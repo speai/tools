@@ -156,8 +156,8 @@
 </aside>
 <main id="main">
 <section class="u26-hero"><div class="container">
-<p class="u26-kicker">Tools · 2026 additions · 2026-12-10</p>
-<h1 class="u26-h1">Agent tool wiring changed eighteen times in 2026</h1>
+<p class="u26-kicker">Tools · 2026 additions · 2026-12-14</p>
+<h1 class="u26-h1">Agent tool wiring changed twenty-two times in 2026</h1>
 <p class="u26-lede">December: Alipay AI Pay turns metered billing into an installable Skill; Vercel MCP lets agents call model generation and extraction inside a session; Anthropic pauses routine frontier releases. Earlier nodes include Claude Ship handing PR review to agents, Replit Missions orchestrating agent swarms, MCP Apps returning a UI, Agent Skills packaging capabilities as folders, AG-UI adding the event stream, the next MCP removing sessions, and AP2/ERC-8004 adding payment authorisation and identity. None is a new model, but each changes tool selection.</p>
 <p class="u26-note">Only nodes with an official spec or announcement; a protocol version does not mean adoption. “Candidate”, “final” and “beta” are labelled separately.</p>
 </div></section>
@@ -193,7 +193,43 @@ Protocols / next MCP
 <circle cx="120" cy="262" r="6" style="fill:var(--cat-blue)"></circle>
 <text class="vz-t-strong" x="140" y="267">MCP Apps</text>
 Protocols / MCP</svg><figcaption>Newest first; Claude Ship and Replit Missions are products, the rest are protocol nodes.</figcaption></figure>
-<div class="u26-grid"><article class="u26-card" id="hermes-agent-v1">
+<div class="u26-grid"><article class="u26-card" id="claude-duet-ga">
+    <div class="u26-meta"><span class="u26-badge">2026-12-13</span><span class="u26-tag"><span data-zh="">产品 / 智能体</span><span data-en="">Product / agent</span></span></div>
+    <h2><span data-zh="">Claude Duet 结束研究预览，覆盖 150+ 国家和地区</span><span data-en="">Claude Duet exits research preview, available in 150+ countries</span></h2>
+    <p class="u26-p"><span data-zh="">Anthropic 将 Claude Duet 从研究预览转为正式可用：取消 Pro/Max/Ultra/Team 用户等候名单，覆盖 150 多个国家和地区；企业版仍私有测试。</span><span data-en="">Anthropic moved Claude Duet from research preview to general availability, removing waitlists for Pro/Max/Ultra/Team users across 150+ countries; Enterprise remains private testing.</span></p>
+    <dl class="u26-dl"><dt><span data-zh="">状态 / status</span><span data-en="">Status</span></dt><dd>正式可用（原研究预览）</dd><dt><span data-zh="">覆盖 / coverage</span><span data-en="">Coverage</span></dt><dd>150+ 国家和地区</dd><dt><span data-zh="">企业 / enterprise</span><span data-en="">Enterprise</span></dt><dd>仍私有测试</dd></dl>
+    <div class="u26-block"><b><span data-zh="">为什么值得看</span><span data-en="">Why it matters</span></b><p><span data-zh="">Duet 转正意味着 Anthropic 的协作式智能体产品进入规模化阶段；对依赖其 API 的团队，等候名单取消直接降低接入摩擦。</span><span data-en="">Duet reaching GA signals Anthropic's collaborative agent product at scale; removing waitlists lowers integration friction for teams on its API.</span></p></div>
+    
+    <div class="u26-block u26-boundary"><b><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></b><p><span data-zh="">企业版未开放，合规场景需等私有测试结束；功能范围以官方文档为准。</span><span data-en="">Enterprise is not open; compliance use cases must wait for private testing to end. Feature scope follows official docs.</span></p></div>
+    <p class="u26-src"><span data-zh="">来源</span><span data-en="">Sources</span>：<a href="https://byobot.ai/ai-news/ai-daily-newsstand-december-13-2026" rel="noopener" target="_blank"><span data-zh="">BYOBot AI Daily（12-13）</span><span data-en="">BYOBot AI Daily (12-13)</span></a></p>
+  </article><article class="u26-card" id="doordash-dsg">
+    <div class="u26-meta"><span class="u26-badge">2026-12-13</span><span class="u26-tag"><span data-zh="">工具 / 搜索网关</span><span data-en="">Tool / search gateway</span></span></div>
+    <h2><span data-zh="">DoorDash 开源 DSG 搜索网关，大模型搜索成本降 98%</span><span data-en="">DoorDash open-sources DSG gateway, cutting LLM search costs by 98%</span></h2>
+    <p class="u26-p"><span data-zh="">DoorDash 推出兼容 MCP 协议的解耦式搜索网关 DSG（Decoupled Search Grounding）：将外部检索证据与模型推理解耦，宣称将大模型查询理解系统的搜索成本削减 98% 以上，支持 Serper、Tavily 及原生模型搜索接入。</span><span data-en="">DoorDash released DSG, an MCP-compatible decoupled search grounding gateway that claims 98%+ search-cost reduction for LLM query understanding, supporting Serper, Tavily and native model search.</span></p>
+    <dl class="u26-dl"><dt><span data-zh="">协议 / protocol</span><span data-en="">Protocol</span></dt><dd>MCP 兼容</dd><dt><span data-zh="">架构 / architecture</span><span data-en="">Architecture</span></dt><dd>检索证据与模型推理解耦</dd><dt><span data-zh="">成本 / cost</span><span data-en="">Cost</span></dt><dd>搜索成本削减 98%+（官方口径）</dd><dt><span data-zh="">供应商 / providers</span><span data-en="">Providers</span></dt><dd>Serper / Tavily / 原生模型搜索</dd></dl>
+    <div class="u26-block"><b><span data-zh="">为什么值得看</span><span data-en="">Why it matters</span></b><p><span data-zh="">「检索与推理解耦」让搜索成本不随模型调用次数线性增长；对自建 Agent 的团队，这是把搜索从模型上下文里独立出来的工程方案。</span><span data-en="">Decoupling retrieval from reasoning stops search costs scaling linearly with model calls; for agent builders it is an engineering pattern to separate search from model context.</span></p></div>
+    
+    <div class="u26-block u26-boundary"><b><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></b><p><span data-zh="">98% 是官方口径，基于 DoorDash 自身负载；效果依赖查询分布与缓存命中率。</span><span data-en="">The 98% is an official figure based on DoorDash's own load; effectiveness depends on query distribution and cache hit rates.</span></p></div>
+    <p class="u26-src"><span data-zh="">来源</span><span data-en="">Sources</span>：<a href="https://daily.ai225.com/daily/2026-12-13" rel="noopener" target="_blank"><span data-zh="">AI225 AI 日报（12-13）</span><span data-en="">AI225 AI Daily (12-13)</span></a></p>
+  </article><article class="u26-card" id="keras-2bit-quant">
+    <div class="u26-meta"><span class="u26-badge">2026-12-13</span><span class="u26-tag"><span data-zh="">工具 / 量化</span><span data-en="">Tool / quantization</span></span></div>
+    <h2><span data-zh="">Keras 支持 2-bit 量化，配 GPTQ/AWQ 一站式完成</span><span data-en="">Keras adds 2-bit quantization with GPTQ/AWQ in one flow</span></h2>
+    <p class="u26-p"><span data-zh="">Keras 新增 TernaryDense 与 2-bit 打包支持，配合 GPTQ/AWQ 一站式完成超低位重量化，可直接用于 KerasHub 模型。</span><span data-en="">Keras adds TernaryDense and 2-bit packing for ultra-low-bit quantization alongside GPTQ/AWQ, usable directly on KerasHub models.</span></p>
+    <dl class="u26-dl"><dt><span data-zh="">支持 / support</span><span data-en="">Support</span></dt><dd>TernaryDense / 2-bit 打包</dd><dt><span data-zh="">方法 / methods</span><span data-en="">Methods</span></dt><dd>GPTQ / AWQ</dd><dt><span data-zh="">模型 / models</span><span data-en="">Models</span></dt><dd>KerasHub 直接可用</dd></dl>
+    <div class="u26-block"><b><span data-zh="">为什么值得看</span><span data-en="">Why it matters</span></b><p><span data-zh="">2-bit 量化进 Keras 官方流程，意味着「把大模型塞进边缘设备」的门槛又降一级；与 GPTQ/AWQ 同流程完成，减少工具切换。</span><span data-en="">2-bit quantization in the official Keras flow lowers the bar for edge deployment; sharing the GPTQ/AWQ pipeline removes tool switching.</span></p></div>
+    
+    <div class="u26-block u26-boundary"><b><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></b><p><span data-zh="">2-bit 量化在复杂任务上的精度损失需实测；「一站式」指工具链，不保证效果无损。</span><span data-en="">2-bit quantisation accuracy loss on complex tasks needs measurement; "one-stop" refers to tooling, not lossless quality.</span></p></div>
+    <p class="u26-src"><span data-zh="">来源</span><span data-en="">Sources</span>：<a href="https://x.com/" rel="noopener" target="_blank"><span data-zh="">François Chollet 公开帖</span><span data-en="">François Chollet post</span></a> · <a href="https://tokenfly.club/zh/daily" rel="noopener" target="_blank"><span data-zh="">TokenFly 早知道</span><span data-en="">TokenFly Daily</span></a></p>
+  </article><article class="u26-card" id="copilot-decision-model">
+    <div class="u26-meta"><span class="u26-badge">2026-12-13</span><span class="u26-tag"><span data-zh="">产品 / 开发者工具</span><span data-en="">Product / dev tool</span></span></div>
+    <h2><span data-zh="">GitHub Copilot 新增决策模型：一次请求最多 32 个结构化问题</span><span data-en="">GitHub Copilot adds decision model: up to 32 structured questions per request</span></h2>
+    <p class="u26-p"><span data-zh="">Copilot SDK 与各客户端支持决策模型：一次请求最多提交 32 个结构化问题并返回每项答案的概率。</span><span data-en="">Copilot SDK and clients now support a decision model that accepts up to 32 structured questions per request and returns per-option probabilities.</span></p>
+    <dl class="u26-dl"><dt><span data-zh="">能力 / capability</span><span data-en="">Capability</span></dt><dd>结构化问题 + 概率返回</dd><dt><span data-zh="">上限 / limit</span><span data-en="">Limit</span></dt><dd>单次最多 32 个问题</dd></dl>
+    <div class="u26-block"><b><span data-zh="">为什么值得看</span><span data-en="">Why it matters</span></b><p><span data-zh="">把「模型做选择」做成产品能力，配合概率返回可用于代码审查、方案推荐等需要置信度的场景；Copilot 生态里决策模型是 12 月的产品化样本。</span><span data-en="">Turning "the model decides" into a product capability with probabilities suits code review and recommendation; it is December's productisation sample for decision models in the Copilot ecosystem.</span></p></div>
+    
+    <div class="u26-block u26-boundary"><b><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></b><p><span data-zh="">概率不保证校准；决策模型与既有 Copilot 功能的边界以官方文档为准。</span><span data-en="">Probabilities are not guaranteed calibrated; boundaries with existing Copilot features follow official docs.</span></p></div>
+    <p class="u26-src"><span data-zh="">来源</span><span data-en="">Sources</span>：<a href="https://tokenfly.club/zh/daily" rel="noopener" target="_blank"><span data-zh="">TPS（12-14 转述）</span><span data-en="">TPS (second-hand, 12-14)</span></a></p>
+  </article><article class="u26-card" id="hermes-agent-v1">
     <div class="u26-meta"><span class="u26-badge">2026-12-08</span><span class="u26-tag">Open tool / agent framework</span></div>
     <h2>Hermes Agent v1.0.0: rebuilt desktop, plugin catalog grown to 2,918</h2>
     <p class="u26-p">Nous Research released Hermes Agent v1.0.0, "The Olympus Release," on 8 December under MIT: the desktop and webapp were rebuilt, Hermes Cloud machines appear automatically and start on login, and several machines can join one group chat. A crashed subagent no longer takes the session down; prompt caching is self-managed, which Nous says saves about 15% of API spend; /mcp manages MCP servers on one screen. The plugin catalog grew from 1,051 at v0.23.0 to 2,918, with roughly 22,110 commits and 3,340 closed issues since.</p>
