@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Yogurt — 工具 | 投机取巧</title>
-<meta content="本地会议笔记桌面应用：录音、转写、摘要全在本机，首次下载模型后可离线使用。" name="description"/>
+<title>Yogurt — Audio | 投机取巧</title>
+<meta content="Yogurt（Frigade）：Yogurt 是「不派机器人入会、会议数据全留本机」的开源会议笔记桌面应用：本机录音、本机转写、本机摘要，首次下载模型后可离线使用；开启本地 MCP server 后，本机其他应用也能读你的笔记与转写。" name="description"/>
 <link href="https://tools.specul.com/audio/yogurt.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Yogurt" property="og:site_name"/>
 <meta content="https://tools.specul.com/audio/yogurt.html" property="og:url"/>
-<meta content="Yogurt — 工具 | 投机取巧" property="og:title"/>
-<meta content="本地会议笔记桌面应用：录音、转写、摘要全在本机，首次下载模型后可离线使用。" property="og:description"/>
+<meta content="Yogurt — Audio | 投机取巧" property="og:title"/>
+<meta content="Yogurt（Frigade）：Yogurt 是「不派机器人入会、会议数据全留本机」的开源会议笔记桌面应用：本机录音、本机转写、本机摘要，首次下载模型后可离线使用；开启本地 MCP server 后，本机其他应用也能读你的笔记与转写。" property="og:description"/>
 <meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -22,7 +22,7 @@
 <script src="../brand.js?v=2348e91866d3"></script>
 <link href="../brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="../site.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Yogurt","applicationCategory":"DeveloperApplication","url":"https://yogurt.so","sameAs":"https://yogurt.so","description":"本地会议笔记桌面应用：录音、转写、摘要全在本机，首次下载模型后可离线使用。","dateModified":"2026-12-06"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Yogurt","applicationCategory":"DeveloperApplication","sameAs":"https://yogurt.so","description":"Yogurt 是「不派机器人入会、会议数据全留本机」的开源会议笔记桌面应用：本机录音、本机转写、本机摘要，首次下载模型后可离线使用；开启本地 MCP server 后，本机其他应用也能读你的笔记与转写。","dateModified":"2026-12-06"}</script>
 <link href="https://tools.specul.com/audio/yogurt.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/audio/yogurt.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/audio/yogurt.html" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
@@ -97,205 +97,176 @@
 </div>
 </aside>
 <main id="main">
-    <div class="container detail">
-      <nav class="crumbs" aria-label="面包屑" data-ui-aria-label-zh="面包屑" data-ui-aria-label-en="Breadcrumb">
-        <a href="https://tools.specul.com/"><span data-zh>AI 工具</span><span data-en>AI Tools</span></a>
-        <span aria-current="page">Audio</span>
-      </nav>
-      <a class="back" href="./">← Audio</a>
-
-      <div class="detail-head">
-        <div class="mark" style="--card-accent:#34d399" aria-hidden="true"><span data-zh>YG</span><span data-en>YO</span></div>
-        <div>
-          <h1><span data-zh>Yogurt</span><span data-en>Yogurt</span></h1>
-          <div class="vendor is-caps">Frigade</div>
-        </div>
-      </div>
-
-      <nav class="panel is-slim" aria-label="档案目录" data-ui-aria-label-zh="档案目录" data-ui-aria-label-en="Profile contents"><p><span data-zh>先看你关心的部分</span><span data-en>Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></a> · <a href="#dimension-runtime"><span data-zh>运行位置</span><span data-en>Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh>本地文件</span><span data-en>Local files</span></a> · <a href="#dimension-background"><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></a> · <a href="#dimension-context"><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></a> · <a href="#dimension-permissions"><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></a> · <a href="#dimension-fit"><span data-zh>适合什么任务</span><span data-en>Best for</span></a></p></nav>
-      <div class="badges">
-        <span class="tag on"><span data-zh>本地优先</span><span data-en>本地优先</span></span>
-        <span class="tag on"><span data-zh>会议笔记</span><span data-en>会议笔记</span></span>
-        <span class="tag on"><span data-zh>离线转写</span><span data-en>离线转写</span></span>
-        <span class="tag on"><span data-zh>MIT</span><span data-en>MIT</span></span>
-        <span class="tag on"><span data-zh>MCP</span><span data-en>MCP</span></span>
-        <span class="tag on"><span data-zh>桌面应用</span><span data-en>Desktop application</span></span>
-        <span class="t-state is-ok"><span data-zh>8 项已核</span><span data-en>8 axes checked</span></span>
-        <span class="t-state is-ok"><span data-zh>活跃</span><span data-en>Active</span></span>
-        <span class="badge"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-06</span>
-      </div>
-
-      <p class="t-sm"><span data-zh>两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en>Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
-      <section class="snapshot" aria-label="决策快照" data-ui-aria-label-zh="决策快照" data-ui-aria-label-en="Decision snapshot">
-      <div class="snap-head">
-        <h2><span data-zh>30 秒判断：它能不能进你的候选名单</span><span data-en>30-second check: should it make your shortlist?</span></h2>
-        
-      </div>
-      <div class="snap-grid">
-        <div class="snap-item"><span class="snap-k"><span data-zh>一句话</span><span data-en>In one line</span></span><p><span data-zh>Yogurt 是「不派机器人入会、会议数据全留本机」的开源会议笔记桌面应用：本机录音、本机转写、本机摘要，首次下载模型后可离线使用；</span><span data-en>Yogurt is the open-source meeting-notes desktop app that sends no bot into your call…</span></p></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>怎么用它</span><span data-en>How you use it</span></span><p><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span> · <span data-zh>本机应用</span><span data-en>Local app</span></p></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>许可 / 商用</span><span data-en>Licence / commercial use</span></span><p><span data-zh>开源许可</span><span data-en>Open licence</span></p><small><span data-zh>商用前读原文，别只看标签</span><span data-en>Read the original licence before commercial use</span></small></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>中国大陆</span><span data-en>Mainland China</span></span><p><span data-zh>大陆可直连</span><span data-en>Direct in mainland</span> · <span data-zh>未见于备案</span><span data-en>Not in filing list</span></p></div>
-      </div>
-      <p class="snap-note"><span data-zh>这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en>These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
-    </section>
-            <div class="panel is-slim">
-        <h2 id="known-unknowns"><span data-zh>未确认的信息</span><span data-en>Information not confirmed</span></h2>
-        <span data-zh>
-        <ul>
-          <li>可跨会议问答的会议数上限、向量库与上下文窗口</li>
-          <li>各平台安装包在大陆的下载可用性与更新服务稳定性</li>
-          <li>非 Zoom / Teams / Meet 会议源的说话人识别表现</li>
-        </ul></span><span data-en>
-        <ul>
-          <li>The meeting-count limit, vector store and context window for cross-meeting Q&amp;A</li>
-          <li>Mainland availability of installers and stability of the update service</li>
-          <li>Speaker identification performance for meeting sources other than Zoom / Teams / Meet</li>
-        </ul></span>
-      </div>
-
-
-            
-      <div class="panel-lead"><span data-zh><p><strong>Yogurt 是「不派机器人入会、会议数据全留本机」的开源会议笔记桌面应用</strong>：本机录音、本机转写、本机摘要，首次下载模型后可离线使用；开启本地 MCP server 后，本机其他应用也能读你的笔记与转写。</p></span><span data-en><p><strong>Yogurt records, transcribes and summarizes meetings on your own machine, with no bot joining the call and no account required.</strong> Models download once, then everything runs offline; an optional local MCP server lets other apps read your notes and transcripts.</p></span></div>
-
-            <div class="panel is-slim">
-        <h2><span data-zh>适合与不适合</span><span data-en>When to use it, when not to</span></h2>
-<span data-zh>        <div><p>适合：客户通话、咨询、法律、董事会音频不能上云的场景；要免账户、离线、数据留本机。 不适合：多人实时协作编辑纪要、跨设备云同步、手机端 App；或机器低于 8GB 内存、磁盘放不下本地模型。</p></div></span><span data-en>        <div><p>Fits client calls, consulting, legal and board meetings whose audio cannot go to the cloud, and teams wanting offline, account-free, on-device data. Not for collaborative cloud editing, cross-device sync, mobile apps, or machines under 8 GB RAM.</p></div></span>
-      </div>
-
-            <div class="panel">
-        <h2><span data-zh>中文生态</span><span data-en>China availability</span> <span class="panel-note"><span data-zh>国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en>domestic / direct access / CAC filing · snapshot</span> 2026-12-06</span></h2>
-        <dl class="cn-rows">
-          <dt><span data-zh>出品属地</span><span data-en>Origin</span></dt><dd><span data-zh>国外出品</span><span data-en>foreign-made</span>　<span data-zh>Yogurt（美国，Frigade）。</span><span data-en>Yogurt (US, Frigade).</span></dd>
-          <dt><span data-zh>国内使用</span><span data-en>Direct access</span></dt><dd><span data-zh>大陆可直连</span><span data-en>direct OK</span>　<span data-zh>yogurt.so 与 GitHub README 于 2026-12-06 可读；安装包下载与大陆网络体验未逐项实测。</span><span data-en>yogurt.so and the GitHub README were readable on 2026-12-06; installer downloads and mainland network experience were not individually tested.</span></dd>
-          <dt><span data-zh>备案状态</span><span data-en>CAC filing</span></dt><dd><span data-zh>未见于备案名单</span><span data-en>not in filing list</span>：<span data-zh>未见于网信办公示名单（2026-12-06 检索）。产品为本地桌面应用，是否面向大陆提供更新与模型下载服务未验证，不据此认定合规。</span><span data-en>Not in the CAC public registry (searched 2026-12-06). It is a local desktop app; mainland availability of updates and model downloads was not verified; this is not a compliance finding.</span></dd>
-        </dl>
-        <p class="cn-foot"><span data-zh>备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en>Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
-      </div>
-
-
-      <div class="block-head">
-        <h2 class="t-h2"><span data-zh>8 个问题，一张表</span><span data-en>8 questions, one table</span></h2>
-        <p class="t-section-lead">8 <span data-zh>个问题</span><span data-en>questions</span>, <span data-zh>与同类对象逐项可比</span><span data-en>each comparable item by item with its peers</span>.</p>
-      </div>
-      <dl class="axes">
-        <div class="axis" id="dimension-model_access">
-          <dt><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></dt>
-          <dd><span data-zh><p>本地自带模型：转写用 whisper.cpp，支持的 Mac 上用 Apple SpeechAnalyzer；英文与 24 种欧洲语言用 NVIDIA Parakeet，其他语言走 Whisper。摘要与跨会议问答由本地开放权重模型经 llama.cpp 运行。用户不直接选模型：安装时按机器内存自动挑（至少 8GB 内存，16GB 以上通常能用更大的摘要模型）。全部模型首次下载后可离线跑。</p></span><span data-en><p>Bundled local models: transcription uses whisper.cpp, or Apple SpeechAnalyzer on supported Macs. English and 24 other European languages use NVIDIA Parakeet; other languages use Whisper. Summaries and cross-meeting Q&amp;A run on a local open-weight model through llama.cpp. Users do not pick models: setup selects one by machine memory (8 GB minimum; 16 GB+ usually gets a larger notes model). After the first download, everything runs offline.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-runtime">
-          <dt><span data-zh>运行位置</span><span data-en>Where it runs</span></dt>
-          <dd><span data-zh><p>Mac（Apple silicon，macOS 14.4+）、Windows 10 2004+ 64 位、Ubuntu 22.04+ 64 位桌面应用；Mac 可 Homebrew 安装。录音先在本机缓存，转写慢的机器改为会后转写。Windows / Linux 用私有日历链接接日历；说话人识别在 Zoom / Teams / Meet 上可用。</p></span><span data-en><p>Desktop app for Mac (Apple silicon, macOS 14.4+), Windows 10 2004+ 64-bit, and Ubuntu 22.04+ 64-bit; Homebrew install on Mac. Audio is cached locally first; slow machines transcribe right after a meeting instead of live. Windows / Linux connect calendars via a private calendar link. Speaker naming works with Zoom, Teams and Meet.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-local_files">
-          <dt><span data-zh>本地文件</span><span data-en>Local files</span></dt>
-          <dd><span data-zh><p>以本机麦克风与系统音频为输入，读取日历链接（若用户提供）；不扫描工作区代码。录音、转写、笔记、设置与模型都存在本机：Mac 在 ~/Library/Application Support/Yogurt，Windows 在 %APPDATA%\Yogurt，Linux 在 ~/.config/Yogurt（或 $XDG_CONFIG_HOME/Yogurt）。可在设置里关掉保存音频。</p></span><span data-en><p>Takes the local microphone and system audio as input and reads a calendar link if you provide one; it does not scan workspace code. Recordings, transcripts, notes, settings and models all stay on the machine: ~/Library/Application Support/Yogurt on Mac, %APPDATA%\Yogurt on Windows, ~/.config/Yogurt (or $XDG_CONFIG_HOME/Yogurt) on Linux. Audio saving can be turned off in settings.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-background">
-          <dt><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></dt>
-          <dd><span data-zh><p>会议进行中实时转写；机器不够快时改为会后自动转写与摘要，属于本地异步处理。没有云端队列或跨设备后台任务，也没有&quot;关机后继续跑&quot;的服务端。</p></span><span data-en><p>Live transcription during a meeting; on slow machines it switches to automatic post-meeting transcription and summarization, which is local asynchronous processing. There is no cloud queue or cross-device background task, and no server that keeps running after shutdown.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-tools">
-          <dt><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></dt>
-          <dd><span data-zh><p>内置本地 MCP server：开启后本机其他应用可读取笔记、转写、保存的音频与每场会议的日历详情（含与会者姓名与邮箱）。支持自定义词表纠正人名术语。没有通用插件市场，也没有把笔记推送到外部 SaaS 的官方连接器。</p></span><span data-en><p>Built-in local MCP server: when enabled, other apps on the machine can read your notes, transcripts, saved audio and each meeting&#39;s calendar details (attendee names and emails). A custom vocabulary corrects names and terms. There is no general plugin marketplace and no official connector pushing notes to external SaaS.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-context">
-          <dt><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></dt>
-          <dd><span data-zh><p>可跨会议问答并给出来源引用；这是它对&quot;长期上下文&quot;的主要形态。官方未公开上下文窗口、可索引会议数或向量库细节，不能按通用大模型上下文估算。会议数据规模取决于本机磁盘与所选摘要模型。</p></span><span data-en><p>Cross-meeting Q&amp;A with source citations is its main form of long-term context. The vendor does not publish a context window, an indexable meeting limit or vector-store details, so it should not be estimated like a general LLM context. Data volume depends on local disk and the chosen notes model.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-permissions">
-          <dt><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></dt>
-          <dd><span data-zh><p>需要麦克风与系统音频采集权限；Mac 上说话人识别用到日历/联系人信息，Windows / Linux 由用户提供私有日历链接。开启本地 MCP server 意味着本机应用能读到会议全文与参会者邮箱——分享机器或多人共用账户时要单独评估。录音同意由用户自行遵守当地法律，官方明确提醒。</p></span><span data-en><p>Requires microphone and system audio capture permission; on Mac, speaker naming uses calendar / contact information, and on Windows / Linux you supply a private calendar link. Enabling the local MCP server means local apps can read full meeting text and attendee emails — evaluate this carefully on shared machines. Recording consent is the user&#39;s responsibility; the vendor states this explicitly.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-fit">
-          <dt><span data-zh>适合什么任务</span><span data-en>Best for</span></dt>
-          <dd><span data-zh><p>适合：客户通话、咨询、法律、董事会等音频不能上云的会议；想要免账户、免机器人入会、数据留在本机的团队。 不适合：需要多人实时协作编辑纪要、跨设备云同步、手机端 App、或非会议场景的通用听写；最低 8GB 内存、磁盘空间要够放本地模型。</p></span><span data-en><p>Fits: client calls, consulting, legal and board meetings whose audio cannot go to the cloud; teams wanting no account, offline use and on-device data. Not for: real-time collaborative note editing, cross-device cloud sync, mobile apps, or general dictation outside meetings; needs at least 8 GB RAM and disk space for local models.</p></span></dd>
-        </div>
-      </dl>
-
-            <div class="panel is-slim" id="license">
-        <h2><span data-zh>许可与使用条款</span><span data-en>Licence and terms of use</span></h2>
-        <p><span data-zh>免费开源（MIT），无需账户；模型下载与更新检查会联网，会议数据留在本地。</span><span data-en>Free and open source (MIT), no account required; model downloads and update checks use the network, meeting data stays local.</span></p>
-      </div>
-
-
-      <nav class="panel is-slim" aria-label="使用排查" data-ui-aria-label-zh="使用排查" data-ui-aria-label-en="Troubleshooting">
-        <h2><span data-zh>使用时遇到问题</span><span data-en>When something fails</span></h2>
-        <p><a href="../mcp/guides/failure-library.html#auth"><span data-zh>账号与权限</span><span data-en>Account and permissions</span></a> · <a href="../mcp/guides/failure-library.html#rate-limit"><span data-zh>限流与重试</span><span data-en>Rate limits and retries</span></a> · <a href="../mcp/guides/failure-library.html#files"><span data-zh>文件读取问题</span><span data-en>File-reading issues</span></a></p>
-      </nav>
-
-            <div class="panel warn">
-        <h2 class="warn"><span data-zh>头号误解</span><span data-en>Top misconception</span></h2>
-        <ul>
-
-          <li><span data-zh>转写准确率依赖机器：太慢的机器会退到更小的 Whisper 模型，非英语错误更明显</span><span data-en>Transcription accuracy depends on the machine: slower computers fall back to a smaller Whisper model, with more errors outside English</span></li>
-          <li><span data-zh>本地 MCP server 一旦开启，本机应用可读会议全文与参会者邮箱，别在共享机器上随手开</span><span data-en>Once the local MCP server is on, local apps can read full meeting text and attendee emails — do not enable it casually on a shared machine</span></li>
-          <li><span data-zh>说话人识别依赖 Zoom / Teams / Meet 与平台支持；其他会议源未承诺</span><span data-en>Speaker naming depends on Zoom / Teams / Meet and platform support; other meeting sources are not promised</span></li>
-          <li><span data-zh>无机器人入会&quot;指不往会议里派 bot，但仍需本机采集音频，录音同意义务在使用者</span><span data-en>&quot;No bot in your call&quot; means no meeting bot is sent, but your machine still captures audio; recording consent remains yours</span></li>
-        </ul>
-      </div>
-
-
-
-
-      <div class="panel">
-        <h2><span data-zh>证据来源</span><span data-en>Evidence sources</span></h2>
-        <p class="t-sm"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-06，<span data-zh>内容更新</span><span data-en>Content updated</span> 2026-12-06。<span data-zh>只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en>This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
-        <table class="src">
-          <thead><tr><th class="w-20"><span data-zh>类型</span><span data-en>Type</span></th><th class="w-52"><span data-zh>名称</span><span data-en>Name</span></th><th><span data-zh>链接</span><span data-en>Link</span></th></tr></thead>
-          <tbody>
-            <tr><td>official</td><td><span data-zh>Yogurt · 官网</span><span data-en>Yogurt · official site</span></td><td><a href="https://yogurt.so" target="_blank" rel="noopener">https://yogurt.so</a></td></tr>
-            <tr><td>official</td><td><span data-zh>Yogurt · GitHub README（能力/隐私/存储路径）</span><span data-en>Yogurt · GitHub README (capabilities / privacy / storage paths)</span></td><td><a href="https://github.com/FrigadeHQ/yogurt" target="_blank" rel="noopener">https://github.com/FrigadeHQ/yogurt</a></td></tr>
-            <tr><td>changelog</td><td><span data-zh>Yogurt · GitHub Releases（各平台安装包与变更记录）</span><span data-en>Yogurt · GitHub Releases (installers and changelog)</span></td><td><a href="https://github.com/FrigadeHQ/yogurt/releases" target="_blank" rel="noopener">https://github.com/FrigadeHQ/yogurt/releases</a></td></tr>
-            <tr><td>official</td><td><span data-zh>Yogurt · LICENSE（MIT）</span><span data-en>Yogurt · LICENSE (MIT)</span></td><td><a href="https://github.com/FrigadeHQ/yogurt/blob/main/LICENSE" target="_blank" rel="noopener">https://github.com/FrigadeHQ/yogurt/blob/main/LICENSE</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-            <div class="panel is-slim">
-        <h2><span data-zh>实测记录</span><span data-en>Test notes</span></h2>
-        <span data-zh><p>本档未跑转写准确率、说话人识别与延迟测试；结论只覆盖官方公开的能力面、隐私面与平台面。</p>
-            <p><strong>实测建议</strong>（三条，都指向官方页没给的东西）：</p>
-            <ul><li><strong>中文与中英混说的转写准确率</strong>：官方强调英文与 24 种欧洲语言用 Parakeet，其他语言走 Whisper，中文实际表现要按你的麦克风与口音实测</li><li><strong>实时转写 vs 会后转写的切换门槛</strong>：官方说慢机器会后转写，但没给机型阈值</li><li><strong>本地 MCP server 的实际读取范围</strong>：开启前用一台测试机确认哪些应用能读到参会者邮箱</li></ul></span><span data-en><p>No transcription accuracy, speaker-identification or latency tests were run for this profile; conclusions cover only the officially published capability, privacy and platform surface.</p></span>
-      </div>
-
-
-      
-
-            <div class="panel is-slim">
-        <h2><span data-zh>相关条目</span><span data-en>Related entries</span></h2>
-        <ul class="rel-list">
-          <li><span class="rel-t"><a href="./otter.html"><span data-zh>Otter</span><span data-en>Otter.ai</span></a></span><span class="rel-n"><span data-zh>云端会议转写与机器人入会，数据留云侧；Yogurt 走本地路线。</span><span data-en>Otter — cloud transcription with a meeting bot, data in the cloud; Yogurt is local-first.</span></span></li>
-          <li><span class="rel-t"><a href="/office/fireflies-ai.html"><span data-zh>Fireflies</span><span data-en>Fireflies.ai</span></a></span><span class="rel-n"><span data-zh>会议助手 SaaS，与 Yogurt 的本地优先定位相反。</span><span data-en>Fireflies — meeting-assistant SaaS, the opposite of Yogurt&#39;s local-first stance.</span></span></li>
-          <li><span class="rel-t"><a href="./wispr-flow.html"><span data-zh>Wispr Flow</span><span data-en>Wispr Flow</span></a></span><span class="rel-n"><span data-zh>输入层听写，不是会议笔记；两者都强调本地与隐私。</span><span data-en>Wispr Flow — dictation for typing, not meeting notes; both emphasize local use and privacy.</span></span></li>
-          <li><span class="rel-t"><a href="./whisper.html"><span data-zh>Whisper</span><span data-en>Whisper</span></a></span><span class="rel-n"><span data-zh>Yogurt 转写链路用到的开源基座对照。</span><span data-en>Whisper — the open-source base used in Yogurt&#39;s transcription chain.</span></span></li>
-        </ul>
-      </div>
-
-
-      <section class="section peer-section" id="peers">
-      <div class="container">
-        <div class="matrix-head">
-          <p class="kicker"><span data-zh>同类对照</span><span data-en>Same-category peers</span></p>
-          <h2><span data-zh>先看这三个，再决定要不要往下读</span><span data-en>Look at these three before reading further</span></h2>
-          <p class="section-desc"><span data-zh>按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en>Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
-        </div>
-        <div class="table-wrap">
-          <table class="cmp peer-table">
-            <thead><tr><th><span data-zh>对象</span><span data-en>Object</span></th><th><span data-zh>跑在哪</span><span data-en>Where</span></th><th><span data-zh>许可</span><span data-en>Licence</span></th><th><span data-zh>证据 / 状态</span><span data-en>Evidence / status</span></th><th><span data-zh>适合做什么</span><span data-en>What it is for</span></th></tr></thead>
-            <tbody><tr><td><a href="./cosyvoice.html"><span data-zh>CosyVoice</span><span data-en>CosyVoice</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>开源许可</span><span data-en>Open licence</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>CosyVoice 是阿里语音团队（QwenAudio/原 FunAudioLLM）的开源 LLM-TTS 模型</span><span data-en>CosyVoice is the Alibaba speech team's (QwenAudio, formerly FunAudioLLM)</span></td></tr><tr><td><a href="./f5-tts.html"><span data-zh>F5-TTS</span><span data-en>F5-TTS</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>开源许可</span><span data-en>Open licence</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>F5-TTS：中国学术团队（上交 X-LANCE 等）的开源 flow-matching TTS 模型：（MIT</span><span data-en>F5-TTS is an open-source flow-matching TTS model from Chinese academic t</span></td></tr><tr><td><a href="./otter.html"><span data-zh>Otter.ai</span><span data-en>Otter.ai</span></a></td><td><span data-zh>云端 / API</span><span data-en>Cloud / API</span></td><td><span data-zh>商业条款</span><span data-en>Commercial terms</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>Otter 是「机器人入会」的会议转写纪要产品：实时转写+行动项+跨会议问答。</span><span data-en>Otter is the bot-joins-the-meeting transcription &amp; notes product: real-t</span></td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-      
-
-      <p class="fine mt-6">
-        <span data-zh>本页由</span><span data-en>This page is generated from the</span> <a href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener" class="link-brand">ai-handbook</a> <span data-zh>数据层生成（CC BY 4.0）。</span><span data-en>data layer (CC BY 4.0).</span>
-        <span data-zh>判断标准与方法说明见仓库内</span><span data-en>For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
+<div class="container detail">
+<nav aria-label="面包屑" class="crumbs" data-ui-aria-label-en="Breadcrumb" data-ui-aria-label-zh="面包屑">
+<a href="https://tools.specul.com/"><span data-zh="">AI 工具</span><span data-en="">AI Tools</span></a>
+<span aria-current="page">Audio</span>
+</nav>
+<a class="back" href="./">← Audio</a>
+<div class="detail-head">
+<div aria-hidden="true" class="mark" style="--card-accent:#34d399"><span data-zh="">YG</span><span data-en="">YO</span></div>
+<div>
+<h1><span data-zh="">Yogurt</span><span data-en="">Yogurt</span></h1>
+<div class="vendor is-caps">Frigade</div>
+</div>
+</div>
+<nav aria-label="档案目录" class="panel is-slim" data-ui-aria-label-en="Profile contents" data-ui-aria-label-zh="档案目录"><p><span data-zh="">先看你关心的部分</span><span data-en="">Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></a> · <a href="#dimension-runtime"><span data-zh="">运行位置</span><span data-en="">Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh="">本地文件</span><span data-en="">Local files</span></a> · <a href="#dimension-background"><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></a> · <a href="#dimension-context"><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></a> · <a href="#dimension-permissions"><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></a> · <a href="#dimension-fit"><span data-zh="">适合什么任务</span><span data-en="">Best for</span></a></p></nav>
+<div class="badges">
+<span class="tag on"><span data-zh="">本地优先</span><span data-en="">本地优先</span></span>
+<span class="tag on"><span data-zh="">会议笔记</span><span data-en="">会议笔记</span></span>
+<span class="tag on"><span data-zh="">离线转写</span><span data-en="">离线转写</span></span>
+<span class="tag on"><span data-zh="">MIT</span><span data-en="">MIT</span></span>
+<span class="tag on"><span data-zh="">MCP</span><span data-en="">MCP</span></span>
+<span class="tag on"><span data-zh="">桌面应用</span><span data-en="">Desktop application</span></span>
+<span class="t-state is-ok"><span data-zh="">8 项已核</span><span data-en="">8 axes checked</span></span>
+<span class="t-state is-ok"><span data-zh="">活跃</span><span data-en="">Active</span></span>
+<span class="badge"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-06</span>
+</div>
+<p class="t-sm"><span data-zh="">两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en="">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
+<section aria-label="决策快照" class="snapshot" data-ui-aria-label-en="Decision snapshot" data-ui-aria-label-zh="决策快照">
+<div class="snap-head">
+<h2><span data-zh="">30 秒判断：它能不能进你的候选名单</span><span data-en="">30-second check: should it make your shortlist?</span></h2>
+</div>
+<div class="snap-grid">
+<div class="snap-item"><span class="snap-k"><span data-zh="">一句话</span><span data-en="">In one line</span></span><p><span data-zh="">Yogurt 是「不派机器人入会、会议数据全留本机」的开源会议笔记桌面应用：本机录音、本机转写、本机摘要，首次下载模型后可离线使用；</span><span data-en="">Yogurt is the open-source meeting-notes desktop app that sends no bot into your call…</span></p></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">怎么用它</span><span data-en="">How you use it</span></span><p><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span> · <span data-zh="">本机应用</span><span data-en="">Local app</span></p></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">许可 / 商用</span><span data-en="">Licence / commercial use</span></span><p><span data-zh="">开源许可</span><span data-en="">Open licence</span></p><small><span data-zh="">商用前读原文，别只看标签</span><span data-en="">Read the original licence before commercial use</span></small></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">中国大陆</span><span data-en="">Mainland China</span></span><p><span data-zh="">大陆可直连</span><span data-en="">Direct in mainland</span> · <span data-zh="">未见于备案</span><span data-en="">Not in filing list</span></p></div>
+</div>
+<p class="snap-note"><span data-zh="">这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en="">These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
+</section>
+<div class="panel is-slim">
+<h2 id="known-unknowns"><span data-zh="">未确认的信息</span><span data-en="">Information not confirmed</span></h2>
+<span data-zh="">
+<ul>
+<li>可跨会议问答的会议数上限、向量库与上下文窗口</li>
+<li>各平台安装包在大陆的下载可用性与更新服务稳定性</li>
+<li>非 Zoom / Teams / Meet 会议源的说话人识别表现</li>
+</ul></span><span data-en="">
+<ul>
+<li>The meeting-count limit, vector store and context window for cross-meeting Q&amp;A</li>
+<li>Mainland availability of installers and stability of the update service</li>
+<li>Speaker identification performance for meeting sources other than Zoom / Teams / Meet</li>
+</ul></span>
+</div>
+<div class="panel-lead"><span data-zh=""><p><strong>Yogurt 是「不派机器人入会、会议数据全留本机」的开源会议笔记桌面应用</strong>：本机录音、本机转写、本机摘要，首次下载模型后可离线使用；开启本地 MCP server 后，本机其他应用也能读你的笔记与转写。</p></span><span data-en=""><p><strong>Yogurt records, transcribes and summarizes meetings on your own machine, with no bot joining the call and no account required.</strong> Models download once, then everything runs offline; an optional local MCP server lets other apps read your notes and transcripts.</p></span></div>
+<div class="panel is-slim">
+<h2><span data-zh="">适合与不适合</span><span data-en="">When to use it, when not to</span></h2>
+<span data-zh=""> <div><p>适合：客户通话、咨询、法律、董事会音频不能上云的场景；要免账户、离线、数据留本机。 不适合：多人实时协作编辑纪要、跨设备云同步、手机端 App；或机器低于 8GB 内存、磁盘放不下本地模型。</p></div></span><span data-en=""> <div><p>Fits client calls, consulting, legal and board meetings whose audio cannot go to the cloud, and teams wanting offline, account-free, on-device data. Not for collaborative cloud editing, cross-device sync, mobile apps, or machines under 8 GB RAM.</p></div></span>
+</div>
+<div class="panel">
+<h2><span data-zh="">中文生态</span><span data-en="">China availability</span> <span class="panel-note"><span data-zh="">国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en="">domestic / direct access / CAC filing · snapshot</span> 2026-12-06</span></h2>
+<dl class="cn-rows">
+<dt><span data-zh="">出品属地</span><span data-en="">Origin</span></dt><dd><span data-zh="">国外出品</span><span data-en="">foreign-made</span>　<span data-zh="">Yogurt（美国，Frigade）。</span><span data-en="">Yogurt (US, Frigade).</span></dd>
+<dt><span data-zh="">国内使用</span><span data-en="">Direct access</span></dt><dd><span data-zh="">大陆可直连</span><span data-en="">direct OK</span>　<span data-zh="">yogurt.so 与 GitHub README 于 2026-12-06 可读；安装包下载与大陆网络体验未逐项实测。</span><span data-en="">yogurt.so and the GitHub README were readable on 2026-12-06; installer downloads and mainland network experience were not individually tested.</span></dd>
+<dt><span data-zh="">备案状态</span><span data-en="">CAC filing</span></dt><dd><span data-zh="">未见于备案名单</span><span data-en="">not in filing list</span>：<span data-zh="">未见于网信办公示名单（2026-12-06 检索）。产品为本地桌面应用，是否面向大陆提供更新与模型下载服务未验证，不据此认定合规。</span><span data-en="">Not in the CAC public registry (searched 2026-12-06). It is a local desktop app; mainland availability of updates and model downloads was not verified; this is not a compliance finding.</span></dd>
+</dl>
+<p class="cn-foot"><span data-zh="">备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en="">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
+</div>
+<div class="block-head">
+<h2 class="t-h2"><span data-zh="">8 个问题，一张表</span><span data-en="">8 questions, one table</span></h2>
+<p class="t-section-lead">8 <span data-zh="">个问题</span><span data-en="">questions</span>, <span data-zh="">与同类对象逐项可比</span><span data-en="">each comparable item by item with its peers</span>.</p>
+</div>
+<dl class="axes">
+<div class="axis" id="dimension-model_access">
+<dt><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></dt>
+<dd><span data-zh=""><p>本地自带模型：转写用 whisper.cpp，支持的 Mac 上用 Apple SpeechAnalyzer；英文与 24 种欧洲语言用 NVIDIA Parakeet，其他语言走 Whisper。摘要与跨会议问答由本地开放权重模型经 llama.cpp 运行。用户不直接选模型：安装时按机器内存自动挑（至少 8GB 内存，16GB 以上通常能用更大的摘要模型）。全部模型首次下载后可离线跑。</p></span><span data-en=""><p>Bundled local models: transcription uses whisper.cpp, or Apple SpeechAnalyzer on supported Macs. English and 24 other European languages use NVIDIA Parakeet; other languages use Whisper. Summaries and cross-meeting Q&amp;A run on a local open-weight model through llama.cpp. Users do not pick models: setup selects one by machine memory (8 GB minimum; 16 GB+ usually gets a larger notes model). After the first download, everything runs offline.</p></span></dd>
+</div>
+<div class="axis" id="dimension-runtime">
+<dt><span data-zh="">运行位置</span><span data-en="">Where it runs</span></dt>
+<dd><span data-zh=""><p>Mac（Apple silicon，macOS 14.4+）、Windows 10 2004+ 64 位、Ubuntu 22.04+ 64 位桌面应用；Mac 可 Homebrew 安装。录音先在本机缓存，转写慢的机器改为会后转写。Windows / Linux 用私有日历链接接日历；说话人识别在 Zoom / Teams / Meet 上可用。</p></span><span data-en=""><p>Desktop app for Mac (Apple silicon, macOS 14.4+), Windows 10 2004+ 64-bit, and Ubuntu 22.04+ 64-bit; Homebrew install on Mac. Audio is cached locally first; slow machines transcribe right after a meeting instead of live. Windows / Linux connect calendars via a private calendar link. Speaker naming works with Zoom, Teams and Meet.</p></span></dd>
+</div>
+<div class="axis" id="dimension-local_files">
+<dt><span data-zh="">本地文件</span><span data-en="">Local files</span></dt>
+<dd><span data-zh=""><p>以本机麦克风与系统音频为输入，读取日历链接（若用户提供）；不扫描工作区代码。录音、转写、笔记、设置与模型都存在本机：Mac 在 ~/Library/Application Support/Yogurt，Windows 在 %APPDATA%\Yogurt，Linux 在 ~/.config/Yogurt（或 $XDG_CONFIG_HOME/Yogurt）。可在设置里关掉保存音频。</p></span><span data-en=""><p>Takes the local microphone and system audio as input and reads a calendar link if you provide one; it does not scan workspace code. Recordings, transcripts, notes, settings and models all stay on the machine: ~/Library/Application Support/Yogurt on Mac, %APPDATA%\Yogurt on Windows, ~/.config/Yogurt (or $XDG_CONFIG_HOME/Yogurt) on Linux. Audio saving can be turned off in settings.</p></span></dd>
+</div>
+<div class="axis" id="dimension-background">
+<dt><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></dt>
+<dd><span data-zh=""><p>会议进行中实时转写；机器不够快时改为会后自动转写与摘要，属于本地异步处理。没有云端队列或跨设备后台任务，也没有"关机后继续跑"的服务端。</p></span><span data-en=""><p>Live transcription during a meeting; on slow machines it switches to automatic post-meeting transcription and summarization, which is local asynchronous processing. There is no cloud queue or cross-device background task, and no server that keeps running after shutdown.</p></span></dd>
+</div>
+<div class="axis" id="dimension-tools">
+<dt><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></dt>
+<dd><span data-zh=""><p>内置本地 MCP server：开启后本机其他应用可读取笔记、转写、保存的音频与每场会议的日历详情（含与会者姓名与邮箱）。支持自定义词表纠正人名术语。没有通用插件市场，也没有把笔记推送到外部 SaaS 的官方连接器。</p></span><span data-en=""><p>Built-in local MCP server: when enabled, other apps on the machine can read your notes, transcripts, saved audio and each meeting's calendar details (attendee names and emails). A custom vocabulary corrects names and terms. There is no general plugin marketplace and no official connector pushing notes to external SaaS.</p></span></dd>
+</div>
+<div class="axis" id="dimension-context">
+<dt><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></dt>
+<dd><span data-zh=""><p>可跨会议问答并给出来源引用；这是它对"长期上下文"的主要形态。官方未公开上下文窗口、可索引会议数或向量库细节，不能按通用大模型上下文估算。会议数据规模取决于本机磁盘与所选摘要模型。</p></span><span data-en=""><p>Cross-meeting Q&amp;A with source citations is its main form of long-term context. The vendor does not publish a context window, an indexable meeting limit or vector-store details, so it should not be estimated like a general LLM context. Data volume depends on local disk and the chosen notes model.</p></span></dd>
+</div>
+<div class="axis" id="dimension-permissions">
+<dt><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></dt>
+<dd><span data-zh=""><p>需要麦克风与系统音频采集权限；Mac 上说话人识别用到日历/联系人信息，Windows / Linux 由用户提供私有日历链接。开启本地 MCP server 意味着本机应用能读到会议全文与参会者邮箱——分享机器或多人共用账户时要单独评估。录音同意由用户自行遵守当地法律，官方明确提醒。</p></span><span data-en=""><p>Requires microphone and system audio capture permission; on Mac, speaker naming uses calendar / contact information, and on Windows / Linux you supply a private calendar link. Enabling the local MCP server means local apps can read full meeting text and attendee emails — evaluate this carefully on shared machines. Recording consent is the user's responsibility; the vendor states this explicitly.</p></span></dd>
+</div>
+<div class="axis" id="dimension-fit">
+<dt><span data-zh="">适合什么任务</span><span data-en="">Best for</span></dt>
+<dd><span data-zh=""><p>适合：客户通话、咨询、法律、董事会等音频不能上云的会议；想要免账户、免机器人入会、数据留在本机的团队。 不适合：需要多人实时协作编辑纪要、跨设备云同步、手机端 App、或非会议场景的通用听写；最低 8GB 内存、磁盘空间要够放本地模型。</p></span><span data-en=""><p>Fits: client calls, consulting, legal and board meetings whose audio cannot go to the cloud; teams wanting no account, offline use and on-device data. Not for: real-time collaborative note editing, cross-device cloud sync, mobile apps, or general dictation outside meetings; needs at least 8 GB RAM and disk space for local models.</p></span></dd>
+</div>
+</dl>
+<div class="panel is-slim" id="license">
+<h2><span data-zh="">许可与使用条款</span><span data-en="">Licence and terms of use</span></h2>
+<p><span data-zh="">免费开源（MIT），无需账户；模型下载与更新检查会联网，会议数据留在本地。</span><span data-en="">Free and open source (MIT), no account required; model downloads and update checks use the network, meeting data stays local.</span></p>
+</div>
+<nav aria-label="使用排查" class="panel is-slim" data-ui-aria-label-en="Troubleshooting" data-ui-aria-label-zh="使用排查">
+<h2><span data-zh="">使用时遇到问题</span><span data-en="">When something fails</span></h2>
+<p><a href="../mcp/guides/failure-library.html#auth"><span data-zh="">账号与权限</span><span data-en="">Account and permissions</span></a> · <a href="../mcp/guides/failure-library.html#rate-limit"><span data-zh="">限流与重试</span><span data-en="">Rate limits and retries</span></a> · <a href="../mcp/guides/failure-library.html#files"><span data-zh="">文件读取问题</span><span data-en="">File-reading issues</span></a></p>
+</nav>
+<div class="panel warn">
+<h2 class="warn"><span data-zh="">头号误解</span><span data-en="">Top misconception</span></h2>
+<ul>
+<li><span data-zh="">转写准确率依赖机器：太慢的机器会退到更小的 Whisper 模型，非英语错误更明显</span><span data-en="">Transcription accuracy depends on the machine: slower computers fall back to a smaller Whisper model, with more errors outside English</span></li>
+<li><span data-zh="">本地 MCP server 一旦开启，本机应用可读会议全文与参会者邮箱，别在共享机器上随手开</span><span data-en="">Once the local MCP server is on, local apps can read full meeting text and attendee emails — do not enable it casually on a shared machine</span></li>
+<li><span data-zh="">说话人识别依赖 Zoom / Teams / Meet 与平台支持；其他会议源未承诺</span><span data-en="">Speaker naming depends on Zoom / Teams / Meet and platform support; other meeting sources are not promised</span></li>
+<li><span data-zh="">无机器人入会"指不往会议里派 bot，但仍需本机采集音频，录音同意义务在使用者</span><span data-en="">"No bot in your call" means no meeting bot is sent, but your machine still captures audio; recording consent remains yours</span></li>
+</ul>
+</div>
+<div class="panel">
+<h2><span data-zh="">证据来源</span><span data-en="">Evidence sources</span></h2>
+<p class="t-sm"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-06，<span data-zh="">内容更新</span><span data-en="">Content updated</span> 2026-12-06。<span data-zh="">只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en="">This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
+<table class="src">
+<thead><tr><th class="w-20"><span data-zh="">类型</span><span data-en="">Type</span></th><th class="w-52"><span data-zh="">名称</span><span data-en="">Name</span></th><th><span data-zh="">链接</span><span data-en="">Link</span></th></tr></thead>
+<tbody>
+<tr><td>official</td><td><span data-zh="">Yogurt · 官网</span><span data-en="">Yogurt · official site</span></td><td><a href="https://yogurt.so" rel="noopener" target="_blank">https://yogurt.so</a></td></tr>
+<tr><td>official</td><td><span data-zh="">Yogurt · GitHub README（能力/隐私/存储路径）</span><span data-en="">Yogurt · GitHub README (capabilities / privacy / storage paths)</span></td><td><a href="https://github.com/FrigadeHQ/yogurt" rel="noopener" target="_blank">https://github.com/FrigadeHQ/yogurt</a></td></tr>
+<tr><td>changelog</td><td><span data-zh="">Yogurt · GitHub Releases（各平台安装包与变更记录）</span><span data-en="">Yogurt · GitHub Releases (installers and changelog)</span></td><td><a href="https://github.com/FrigadeHQ/yogurt/releases" rel="noopener" target="_blank">https://github.com/FrigadeHQ/yogurt/releases</a></td></tr>
+<tr><td>official</td><td><span data-zh="">Yogurt · LICENSE（MIT）</span><span data-en="">Yogurt · LICENSE (MIT)</span></td><td><a href="https://github.com/FrigadeHQ/yogurt/blob/main/LICENSE" rel="noopener" target="_blank">https://github.com/FrigadeHQ/yogurt/blob/main/LICENSE</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="panel is-slim">
+<h2><span data-zh="">实测记录</span><span data-en="">Test notes</span></h2>
+<span data-zh=""><p>本档未跑转写准确率、说话人识别与延迟测试；结论只覆盖官方公开的能力面、隐私面与平台面。</p>
+<p><strong>实测建议</strong>（三条，都指向官方页没给的东西）：</p>
+<ul><li><strong>中文与中英混说的转写准确率</strong>：官方强调英文与 24 种欧洲语言用 Parakeet，其他语言走 Whisper，中文实际表现要按你的麦克风与口音实测</li><li><strong>实时转写 vs 会后转写的切换门槛</strong>：官方说慢机器会后转写，但没给机型阈值</li><li><strong>本地 MCP server 的实际读取范围</strong>：开启前用一台测试机确认哪些应用能读到参会者邮箱</li></ul></span><span data-en=""><p>No transcription accuracy, speaker-identification or latency tests were run for this profile; conclusions cover only the officially published capability, privacy and platform surface.</p></span>
+</div>
+<div class="panel is-slim">
+<h2><span data-zh="">相关条目</span><span data-en="">Related entries</span></h2>
+<ul class="rel-list">
+<li><span class="rel-t"><a href="./otter.html"><span data-zh="">Otter</span><span data-en="">Otter.ai</span></a></span><span class="rel-n"><span data-zh="">云端会议转写与机器人入会，数据留云侧；Yogurt 走本地路线。</span><span data-en="">Otter — cloud transcription with a meeting bot, data in the cloud; Yogurt is local-first.</span></span></li>
+<li><span class="rel-t"><a href="/office/fireflies-ai.html"><span data-zh="">Fireflies</span><span data-en="">Fireflies.ai</span></a></span><span class="rel-n"><span data-zh="">会议助手 SaaS，与 Yogurt 的本地优先定位相反。</span><span data-en="">Fireflies — meeting-assistant SaaS, the opposite of Yogurt's local-first stance.</span></span></li>
+<li><span class="rel-t"><a href="./wispr-flow.html"><span data-zh="">Wispr Flow</span><span data-en="">Wispr Flow</span></a></span><span class="rel-n"><span data-zh="">输入层听写，不是会议笔记；两者都强调本地与隐私。</span><span data-en="">Wispr Flow — dictation for typing, not meeting notes; both emphasize local use and privacy.</span></span></li>
+<li><span class="rel-t"><a href="./whisper.html"><span data-zh="">Whisper</span><span data-en="">Whisper</span></a></span><span class="rel-n"><span data-zh="">Yogurt 转写链路用到的开源基座对照。</span><span data-en="">Whisper — the open-source base used in Yogurt's transcription chain.</span></span></li>
+</ul>
+</div>
+<section class="section peer-section" id="peers">
+<div class="container">
+<div class="matrix-head">
+<p class="kicker"><span data-zh="">同类对照</span><span data-en="">Same-category peers</span></p>
+<h2><span data-zh="">先看这三个，再决定要不要往下读</span><span data-en="">Look at these three before reading further</span></h2>
+<p class="section-desc"><span data-zh="">按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en="">Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
+</div>
+<div class="table-wrap">
+<table class="cmp peer-table">
+<thead><tr><th><span data-zh="">对象</span><span data-en="">Object</span></th><th><span data-zh="">跑在哪</span><span data-en="">Where</span></th><th><span data-zh="">许可</span><span data-en="">Licence</span></th><th><span data-zh="">证据 / 状态</span><span data-en="">Evidence / status</span></th><th><span data-zh="">适合做什么</span><span data-en="">What it is for</span></th></tr></thead>
+<tbody><tr><td><a href="./cosyvoice.html"><span data-zh="">CosyVoice</span><span data-en="">CosyVoice</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">开源许可</span><span data-en="">Open licence</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">CosyVoice 是阿里语音团队（QwenAudio/原 FunAudioLLM）的开源 LLM-TTS 模型</span><span data-en="">CosyVoice is the Alibaba speech team's (QwenAudio, formerly FunAudioLLM)</span></td></tr><tr><td><a href="./f5-tts.html"><span data-zh="">F5-TTS</span><span data-en="">F5-TTS</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">开源许可</span><span data-en="">Open licence</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">F5-TTS：中国学术团队（上交 X-LANCE 等）的开源 flow-matching TTS 模型：（MIT</span><span data-en="">F5-TTS is an open-source flow-matching TTS model from Chinese academic t</span></td></tr><tr><td><a href="./otter.html"><span data-zh="">Otter.ai</span><span data-en="">Otter.ai</span></a></td><td><span data-zh="">云端 / API</span><span data-en="">Cloud / API</span></td><td><span data-zh="">商业条款</span><span data-en="">Commercial terms</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">Otter 是「机器人入会」的会议转写纪要产品：实时转写+行动项+跨会议问答。</span><span data-en="">Otter is the bot-joins-the-meeting transcription &amp; notes product: real-t</span></td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+<p class="fine mt-6">
+<span data-zh="">本页由</span><span data-en="">This page is generated from the</span> <a class="link-brand" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">ai-handbook</a> <span data-zh="">数据层生成（CC BY 4.0）。</span><span data-en="">data layer (CC BY 4.0).</span>
+<span data-zh="">判断标准与方法说明见仓库内</span><span data-en="">For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
       </p>
-    </div>
-  </main>
+</div>
+</main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

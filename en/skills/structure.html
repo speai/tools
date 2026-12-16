@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Anatomy of a Skill: SKILL.md, scripts, resources, triggers…</title>
-<meta content="A usable Skill is not a Markdown note. It must be discoverable, executable and reviewable, and it must state its permission boundary." name="description"/>
+<meta content="Anatomy of a Skill: SKILL.md, scripts, resources, triggers" name="description"/>
 <link href="https://tools.specul.com/en/skills/structure.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Tools" property="og:site_name"/>
@@ -22,7 +21,7 @@
 <link href="/site.css" rel="stylesheet"/>
 <link href="/sections.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anatomy of a Skill: SKILL.md, scripts, resources, triggers…","description":"Anatomy of a Skill: SKILL.md, scripts, resources, triggers","url":"https://tools.specul.com/en/skills/structure.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
-<meta content="Anatomy of a Skill: SKILL.md, scripts, resources, triggers…" name="twitter:title"/><meta content="Anatomy of a Skill: SKILL.md, scripts, resources, triggers" name="twitter:description"/><meta content="index,follow" name="robots"/><link href="https://tools.specul.com/en/skills/structure.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/skills/structure.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/skills/structure.html" hreflang="x-default" rel="alternate"/></head>
+<meta content="Anatomy of a Skill: SKILL.md, scripts, resources, triggers…" name="twitter:title"/><meta content="Anatomy of a Skill: SKILL.md, scripts, resources, triggers" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -95,10 +94,29 @@
 <nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-<main id="main"><div class="container"><nav aria-label="Breadcrumb" class="crumbs"><a href="https://tools.specul.com/en/">AI Tools</a><span aria-current="page">English edition</span></nav><header class="page-head"><p class="eyebrow">Tools · English edition</p><h1>Skill structure: SKILL.md, scripts and resources</h1><p class="lede">A usable Skill is not a Markdown note. It must be discoverable, executable and reviewable, and it must state its permission boundary.</p></header><div class="sec-body"><h2>SKILL.md: trigger first, then steps</h2><p>Start with what the Skill solves, when to use it and when not to use it. Then write the steps: input, action, output, failure branches and acceptance criteria. Steps must be reproducible by another person: not “analyse it”, but “read these files, run this command, check these fields”.</p>
-<h2>scripts: runnable, with boundaries</h2><p>State dependencies, input, output, exit codes and temporary-file locations. Mark every step that touches the network, secrets, writes or deletes. Do not execute remote scripts without explanation; do not put secrets in SKILL.md; do not make delete/overwrite the default action.</p>
-<h2>resources: templates, examples, references</h2><p>Version templates, mark example sources and licences, and date the references. Images, fonts and table templates carry copyright; do not assume commercial use. Keep resources small: the value of a Skill is execution, not a pile of documents.</p>
-<h2>Trigger conditions and compatibility</h2><p>State the supported clients, required tools, required permissions and working directory. If a Skill only works in one client, say so; do not hide the limit behind “universal”.</p></div><div class="sec-sources">English edition. Prices, licences and availability are snapshots; verify the official page before buying.</div></div></main>
+<main id="main">
+<div class="container">
+<header class="sec-head">
+<p class="eyebrow">Tools · Skills</p>
+<h1>Anatomy of a Skill: SKILL.md, scripts, resources, triggers</h1>
+<p class="lede">一个能用的 Skill 不是一段 Markdown。它要能被找到、能被执行、能被检查，还要说清权限边界。</p>
+</header>
+<nav aria-label="Skills pages" class="sec-nav">
+<a href="index.html">What</a>
+<a aria-current="page" href="/en/skills/structure.html">Structure</a>
+<a href="/en/skills/build-test.html">Build &amp; test</a>
+<a href="/en/skills/review.html">Review</a>
+<a href="../index.html">Tools home</a>
+</nav>
+<div class="sec-body">
+<h2>SKILL.md：先写触发条件，再写步骤</h2><p>开头写清楚：这个 Skill 解决什么问题、什么时候该用、什么时候不该用。然后写步骤：输入、动作、输出、失败分支、验收标准。</p><p>步骤要能被别人照着做。不要写“分析一下”，要写“读哪几个文件、跑哪条命令、检查哪几个字段”。</p>
+<h2>scripts：能跑，但要有边界</h2><p>脚本要写清依赖、输入、输出、退出码、临时文件位置。涉及网络、密钥、写文件、删文件的步骤，要单独标注。</p><p>不要在没有说明的情况下执行远程脚本；不要把密钥写进 SKILL.md；不要把“删除/覆盖”做成默认动作。</p>
+<h2>resources：模板、示例、参考资料</h2><p>模板要版本化；示例要标来源与许可；参考资料要写更新日期。图片、字体、表格模板都有版权，不能默认可商用。</p><p>资源不要塞得太多。Skill 的价值在“可执行”，不是“资料堆得全”。</p>
+<h2>触发条件与兼容性</h2><p>写清适用客户端、需要哪些工具、需要什么权限、在什么目录下运行。兼容性不写，别人装了也可能跑不起来。</p><p>如果 Skill 只能在某个客户端用，直接写出来；不要用“通用”掩盖限制。</p>
+</div>
+<div class="sec-sources">参考：<a href="https://github.com/anthropics/skills/tree/main/skill-creator" rel="noopener" target="_blank">Anthropic skill-creator</a> · <a href="https://agentskills.io/" rel="noopener" target="_blank">Agent Skills 规范</a> · <a href="https://github.com/anthropics/skills" rel="noopener" target="_blank">Anthropic Skills 仓库</a></div>
+</div>
+</main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

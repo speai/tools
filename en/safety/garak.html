@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -24,7 +23,7 @@
 <link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"garak | Tools","applicationCategory":"DeveloperApplication","url":"https://tools.specul.com/en/safety/garak.html","sameAs":"https://garak.ai/","description":"Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.","dateModified":"2026-11-06"}</script>
-<meta content="garak | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><meta content="index,follow" name="robots"/><link href="https://tools.specul.com/en/safety/garak.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/safety/garak.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/safety/garak.html" hreflang="x-default" rel="alternate"/></head>
+<meta content="garak | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -160,9 +159,9 @@ English summaries and interface labels are available. Detailed source notes belo
 <div class="panel">
 <h2>China availability <span class="panel-note">domestic / direct access / CAC filing · snapshot 2026-11-06</span></h2>
 <dl class="cn-rows">
-<dt>Origin</dt><dd>foreign-made An open-source project of NVIDIA (US) and maintainer Leon Derczynski; no mainland-facing terms page or Chinese site was captured in this pass.</dd>
-<dt>Direct access</dt><dd>direct unknown github.com, garak.ai and docs.garak.ai returned 200 from the current network in this pass, but no mainland-network direct-connection measurement was made, so it is recorded as unknown; PyPI and GitHub reachability is on you.</dd>
-<dt>CAC filing</dt><dd>filing unknown No official basis; the generative-AI filing registry was not searched in this pass, so no "not filed" conclusion is drawn.</dd>
+<dt>Origin</dt><dd>foreign-made　An open-source project of NVIDIA (US) and maintainer Leon Derczynski; no mainland-facing terms page or Chinese site was captured in this pass.</dd>
+<dt>Direct access</dt><dd>direct unknown　github.com, garak.ai and docs.garak.ai returned 200 from the current network in this pass, but no mainland-network direct-connection measurement was made, so it is recorded as unknown; PyPI and GitHub reachability is on you.</dd>
+<dt>CAC filing</dt><dd>filing unknown：No official basis; the generative-AI filing registry was not searched in this pass, so no "not filed" conclusion is drawn.</dd>
 </dl>
 <p class="cn-foot">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</p>
 </div>
@@ -217,13 +216,14 @@ license field, so the two agree.</p>
 <div class="panel warn">
 <h2 class="warn">Top misconception</h2>
 <ul>
-<li>garak</li>
-<li><code>--list_probes</code></li>
+<li>把「支持哪些探针类别」读成「能拦住多少比例」——它只产出失败样本日志，不做阻断</li>
+<li>以为 garak 是运行时护栏：它是一次性扫描进程，不在请求链路里</li>
+<li>把 <code>--list_probes</code> 的数量当成覆盖面结论：探针名与官方合规映射的关系本批次按官方文档口径</li>
 </ul>
 </div>
 <div class="panel">
 <h2>Evidence sources</h2>
-<p class="t-sm">Checked 2026-11-06 Content updated 2026-11-06 This is the date of the entry, not a claim that every field was rechecked that day.</p>
+<p class="t-sm">Checked 2026-11-06，Content updated 2026-11-06。This is the date of the entry, not a claim that every field was rechecked that day.</p>
 <table class="src">
 <thead><tr><th class="w-20">Type</th><th class="w-52">Name</th><th>Link</th></tr></thead>
 <tbody>
@@ -245,16 +245,21 @@ license field, so the two agree.</p>
 <ul><li><strong>Comparability across targets</strong>: how the same <code>--probes</code> set differs in wall time and failure surface between a local HuggingFace endpoint and a hosted OpenAI-style endpoint</li><li><strong>Default log directory and retention behaviour</strong> (not spelled out in the official docs; confirm where files land)</li><li><strong>Whether any telemetry is on by default</strong> (no official statement captured in this pass)</li><li><strong>Reproducibility under Docker / CI</strong> (no official image statement captured in this pass)</li></ul>
 </div>
 <div class="panel is-slim">
-<p>releases v0.17.1 releases/latest v0.17.1 Python 3.14 evaluators hit@k</p>
-<p>PyPI 0.17.1 2026-10-16</p>
-<p>GitHub releases PyPI unknowns</p>
-<p>lifecycle active</p>
+<h2>变更记录说明</h2>
+<p>本对象有独立 releases 页。最新条目 v0.17.1（releases/latest 直读。标题「v0.17.1」。要点含 Python 3.14 支持与 evaluators 侧新增 hit@k 指标口径）。</p>
+<p><strong>本档不引用这类指标的任何数值</strong>，只记录「官方把评测指标写进了更新日志」这一事实。</p>
+<p>PyPI 项目页记 0.17.1 的发布时间为 2026-10-16。</p>
+<p>GitHub releases 页当日抓取文本里的日期标注与 PyPI 不完全一致，差异原因官方文档未单列，进 unknowns。</p>
+<p>仓库未被标记归档，故 lifecycle 记 active。</p>
 </div>
 <div class="panel is-slim">
-<ul><li>README the response will be marked as FAIL</li><li>generators model_access reference</li><li>README lmrc promptinject encoding snowball xss gcg</li></ul>
+<h2>能力边界</h2>
+<p>按官方在册口径能确认的边界有三条：</p>
+<ul><li>它是<strong>评测工具</strong>，交付物是「失败样本 + 日志」，不是拦截动作。README 的判定表述是「the response will be marked as FAIL」。</li><li>它能接什么模型，等于 generators 插件面覆盖了什么。官方点名的接入见 model_access 维。其余接入方式要查 reference 文档。</li><li>探针名单（README 出现的 lmrc、promptinject、encoding、snowball、xss、gcg 等）说明的是<strong>测试语义的种类</strong>， 与「挡住多少攻击比例」没有关系。 本档不做这类换算，也不做产品排名。</li></ul>
 </div>
 <div class="panel is-slim">
-<ol><li value="1">generator<code>--model_type huggingface --model_name gpt2</code></li><li value="2"><code>python -m pip install -U garak</code><code>python -m garak --list_probes</code><code>--probes</code></li><li value="3"><code>--probes lmrc.Profanity</code></li><li value="5">CI target</li></ol>
+<h2>第一次怎么用</h2>
+<ol><li value="1">先确认被测端点属于哪一类 generator。官方首扫示例是 <code>--model_type huggingface --model_name gpt2</code>。</li><li value="2"><code>python -m pip install -U garak</code>，然后用 <code>python -m garak --list_probes</code> 看探针名，不要凭印象写 <code>--probes</code>。</li><li value="3">点选具体探针跑第一次扫描（文档示例形式：<code>--probes lmrc.Profanity</code>）。把输出文件路径记下来——默认目录未在官方文档逐字说明。</li><li value="4">复核只看失败样本与命中日志。这一步是它的价值所在，也是「评测」与「防护」的分界。</li><li value="5">要进 CI 就先解决 target 的凭据与限流。这两项官方文档在本批次没有给出可直接引用的口径。</li></ol>
 </div>
 <div class="panel is-slim">
 <h2>Related entries</h2>

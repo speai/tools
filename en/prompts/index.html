@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Prompt library: reusable task instructions</title>
-<meta content="6 method guides and 24 task patterns. Each pattern states input, output, checkpoint and failure branch; no universal template, no promised effect." name="description"/>
+<meta content="Reusable prompts with inputs, steps, acceptance checks and failure cases." name="description"/>
 <link href="https://tools.specul.com/en/prompts/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Tools" property="og:site_name"/>
@@ -22,7 +21,7 @@
 <link href="/site.css" rel="stylesheet"/>
 <link href="/sections.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Prompt library: reusable task instructions","description":"Reusable prompts with inputs, steps, acceptance checks and failure cases.","url":"https://tools.specul.com/en/prompts/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
-<meta content="Prompt library: reusable task instructions" name="twitter:title"/><meta content="Reusable prompts with inputs, steps, acceptance checks and failure cases." name="twitter:description"/><meta content="index,follow" name="robots"/><link href="https://tools.specul.com/en/prompts/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/prompts/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/prompts/" hreflang="x-default" rel="alternate"/></head>
+<meta content="Prompt library: reusable task instructions" name="twitter:title"/><meta content="Reusable prompts with inputs, steps, acceptance checks and failure cases." name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -95,11 +94,177 @@
 <nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-<main id="main"><div class="container"><nav aria-label="Breadcrumb" class="crumbs"><a href="https://tools.specul.com/en/">AI Tools</a><span aria-current="page">English edition</span></nav><header class="page-head"><p class="eyebrow">Tools · English edition</p><h1>Prompt library: reusable task instructions</h1><p class="lede">6 method guides and 24 task patterns. Each pattern states input, output, checkpoint and failure branch; no universal template, no promised effect.</p></header><div class="sec-body"><p>This is an index of 6 method guides and 24 reusable task patterns. It does not promise “one prompt for everything”; each case lists input, expected output, a checkpoint and a failure branch. Test with your own input before copying.</p>
-<div class="home-stats"><div><b>6</b><span>method guides</span></div><div><b>24</b><span>task patterns</span></div><div><b>0</b><span>universal templates</span></div></div>
-<h2>Method: read these six first</h2><div class="sec-grid"><article class="sec-card"><div class="sec-card-top"><span class="sec-tag">Guide</span></div><h3>Structured output: three gates</h3><p>Prompt format, API schema and protocol validation each cover a different failure. Valid JSON is not the same as correct content.</p></article><article class="sec-card"><div class="sec-card-top"><span class="sec-tag">Guide</span></div><h3>Context is a budget, not a warehouse</h3><p>A larger window still dilutes attention. Put static instructions first, retrieve on demand, compress and keep notes; spend tokens on high-signal content.</p></article><article class="sec-card"><div class="sec-card-top"><span class="sec-tag">Guide</span></div><h3>The boundary of prompt safety</h3><p>Injection exploits the blurry line between data and instructions. Delimiters, guardrails and least privilege each block one layer, with costs and failure modes.</p></article><article class="sec-card"><div class="sec-card-top"><span class="sec-tag">Guide</span></div><h3>Anatomy of a prompt</h3><p>Split a prompt into role, instruction, delimiter, examples and reasoning. Each block has a job, a placement and a common failure.</p></article><article class="sec-card"><div class="sec-card-top"><span class="sec-tag">Guide</span></div><h3>How to iterate a prompt</h3><p>Change with a baseline and a measurement: human comparison, meta-prompting, automatic search or a generate-evaluate loop. Each has a cost.</p></article><article class="sec-card"><div class="sec-card-top"><span class="sec-tag">Guide</span></div><h3>Define failure before improvement</h3><p>An eval flywheel: label failure modes, build an automatic scorer, calibrate an LLM judge, then compare each prompt change.</p></article></div>
-<h2>Cases: find by task</h2><p>The case table covers code, documents, data, meetings, research, translation, safety and tables. Each row states what the output should contain and what to check; none of them claims a measured effect.</p>
-<div class="decision-table-wrap"><table class="decision-table"><thead><tr><th>Case</th><th>Output and checkpoint</th></tr></thead><tbody><tr><td>Report outline</td><td>Outline plus evidence needed for each section; no unsupported filler.</td></tr><tr><td>Table formula</td><td>Formula, assumptions and a hand-worked example; do not pretend the sheet was run.</td></tr><tr><td>Test cases</td><td>Case table covering normal, boundary and invalid input; do not claim execution.</td></tr><tr><td>Code review checklist</td><td>Issue list tied to diff lines; no style-preference ranking.</td></tr><tr><td>Multi-table merge</td><td>Merged table plus a conflict log; conflicts are never silently overwritten.</td></tr><tr><td>Reproduction checklist</td><td>Data, code, environment and metric checks; write “not reproduced” when true.</td></tr><tr><td>Slide briefing</td><td>Title, bullets, source and checkpoint per slide; no exaggerated effect.</td></tr><tr><td>Meeting actions</td><td>Action table; items without an owner or date are marked unconfirmed.</td></tr><tr><td>Sensitive-field redaction</td><td>Redacted text plus a field log; do not guess unmarked fields.</td></tr><tr><td>Eval rubric</td><td>Dimensions and observable criteria; no total-score ranking.</td></tr><tr><td>Log triage</td><td>Triage table with evidence lines; do not assert the root cause directly.</td></tr><tr><td>Terminology-consistent translation</td><td>Translation plus glossary; unlisted terms are marked for review, not invented.</td></tr><tr><td>Contract clause review</td><td>Clause checklist; flag only what the text supports, with no legal conclusion.</td></tr><tr><td>Literature screening</td><td>Screening table with reasons from title and abstract only; do not invent full-text conclusions.</td></tr><tr><td>Citation-by-citation check</td><td>Claim–citation table; unsupported or mismatched citations are flagged.</td></tr><tr><td>Email drafting</td><td>Draft only from the supplied facts; tone is a parameter, not an excuse to invent.</td></tr><tr><td>Layered long-document summary</td><td>Overview, section points and open questions; each point carries a paragraph locator.</td></tr><tr><td>Evidence table</td><td>Claim–evidence–condition table; claims without a source are marked unsupported.</td></tr><tr><td>Refactor plan</td><td>Steps, verification points and rollback conditions; no performance promise.</td></tr><tr><td>API contract</td><td>Request/response schema plus error table; undefined items are marked unknown.</td></tr><tr><td>Bug reproduction steps</td><td>Environment, steps, expected/actual and missing information; no guessed root cause.</td></tr><tr><td>JSON field validation</td><td>Schema plus validation report; valid format is not factual correctness.</td></tr><tr><td>PDF table extraction</td><td>Rows from supplied table text and schema; mark cells that cannot be confirmed.</td></tr><tr><td>SQL explanation</td><td>Semantic explanation, index checks and risks; do not pretend EXPLAIN was run.</td></tr></tbody></table></div></div><div class="sec-sources">English edition. Prices, licences and availability are snapshots; verify the official page before buying.</div></div></main>
+<main id="main">
+<div class="container">
+<header class="sec-head">
+<p class="eyebrow">Tools · Prompts</p>
+<h1>Prompts: 6 guides + 24 cases</h1>
+<p class="lede">先学结构，再照着做。6 篇指南讲角色、上下文、结构化输出、评测、迭代与安全；24 个案例给出完整 prompt、预期输出、检查点与失败分支。案例标注“效果未实测”，照抄前先用你的真实输入跑一遍。</p>
+</header>
+<div class="sec-nav"><a href="../index.html">← 回工具站</a><a href="../skills/index.html">Skills →</a></div>
+<div class="home-stats">
+<div><b>6</b><span>篇方法指南</span></div>
+<div><b>24</b><span>个可抄案例</span></div>
+<div><b>0</b><span>个“万能模板”</span></div>
+</div>
+<h2>方法：先读这 6 篇</h2>
+<div class="sec-grid"><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">指南</span></div>
+<h3><a href="/en/mcp/guides/prompt-guide-structured-output.html">结构化输出的三道闸</a></h3>
+<p>提示词请求格式、API 层 schema 约束、协议侧校验各管一段。格式合法从来不等于内容正确。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-guide-structured-output.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">指南</span></div>
+<h3><a href="/en/mcp/guides/prompt-guide-context.html">上下文是预算不是仓库</a></h3>
+<p>窗口再大注意力也会稀释：静态前置、按需检索、压缩与笔记，把每个 token 花在高信号处。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-guide-context.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">指南</span></div>
+<h3><a href="/en/mcp/guides/prompt-guide-safety.html">提示词安全的边界</a></h3>
+<p>注入攻击钻的是数据与指令的模糊边界：分隔、护栏、最小权限各挡一层，也各有代价与失效方式。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-guide-safety.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">指南</span></div>
+<h3><a href="/en/mcp/guides/prompt-guide-anatomy.html">提示词的解剖结构</a></h3>
+<p>把提示词拆成角色、指令、分隔符、示例、推理五种块，讲清各块的作用、摆法与常见失效。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-guide-anatomy.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">指南</span></div>
+<h3><a href="/en/mcp/guides/prompt-guide-iteration.html">提示词迭代的方法</a></h3>
+<p>改提示词要有基线和测量：人工对比、元提示、自动搜索、生成-评估循环，四条路各讲机制与代价。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-guide-iteration.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">指南</span></div>
+<h3><a href="/en/mcp/guides/prompt-guide-evaluation.html">先定义失败再谈改进</a></h3>
+<p>评测飞轮三步：人工标注失败模式、建自动评分器、校准 LLM 裁判，让每次提示词改动可比较。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-guide-evaluation.html">打开 →</a>
+</article></div>
+<h2>案例：按任务找</h2>
+<p>24 个案例覆盖代码、文档、数据、会议、研究、翻译、安全与表格。每个案例都写清输入、prompt、预期输出、检查点和失败分支；没有实测，不承诺效果。</p>
+<div class="sec-grid"><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-report-outline.html">报告大纲</a></h3>
+<p>输出大纲与每节所需证据；不填未经来源支持的内容。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-report-outline.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-spreadsheet-formula.html">表格公式</a></h3>
+<p>输出公式、假设与手算样例；不假装已运行表格。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-spreadsheet-formula.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-test-cases.html">测试用例生成</a></h3>
+<p>输出用例表；覆盖正常、边界、错误输入，不声称已运行。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-test-cases.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-code-review.html">代码审查清单</a></h3>
+<p>输出问题清单；每条挂 diff 行号，不写风格偏好排名。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-code-review.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-table-merge.html">多表合并</a></h3>
+<p>输出合并表与冲突日志；冲突不静默覆盖。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-table-merge.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-repro-checklist.html">复现核对清单</a></h3>
+<p>输出数据、代码、环境、指标核对项；未复现写未复现。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-repro-checklist.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-slides-brief.html">幻灯片简报</a></h3>
+<p>输出每页标题、要点、来源与检查点；不夸大效果。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-slides-brief.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-meeting-actions.html">会议行动项</a></h3>
+<p>输出行动项表；没有明确负责人或期限的项标为待确认。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-meeting-actions.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-redact-pii.html">敏感字段脱敏</a></h3>
+<p>输出脱敏文本与字段日志；不猜测未明确字段。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-redact-pii.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-eval-rubric.html">评测量规</a></h3>
+<p>输出维度与可观察判据；禁止总分排行。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-eval-rubric.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-log-triage.html">日志分流</a></h3>
+<p>输出分流表与证据行；不直接断言根因。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-log-triage.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-translate-terminology.html">术语一致翻译</a></h3>
+<p>输出译文与术语对照；未收录术语标待审，不随意造词。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-translate-terminology.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-doc-review.html">文档条款审查</a></h3>
+<p>输出条款核对表；只标原文支持的问题，不给法律结论。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-doc-review.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-literature-screen.html">文献筛选</a></h3>
+<p>输出筛选表与理由；只依据标题摘要，不编全文结论。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-literature-screen.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-citation-check.html">引用逐条核对</a></h3>
+<p>输出断言-引用核对表；不支持或错位引用标红。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-citation-check.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-email-draft.html">邮件起草</a></h3>
+<p>生成邮件草稿；不得添加输入外事实，语气由参数控制。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-email-draft.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-summarize-long.html">长文分层摘要</a></h3>
+<p>输出总述、分节要点与未解决问题；每条要点带段落定位。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-summarize-long.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-evidence-table.html">证据表</a></h3>
+<p>输出主张-证据-条件表；无来源主张标 unsupported。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-evidence-table.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-refactor-plan.html">重构计划</a></h3>
+<p>输出步骤、验证点与回滚条件；不承诺性能提升。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-refactor-plan.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-api-contract.html">API 契约</a></h3>
+<p>输出请求/响应 schema 与错误表；未定义项标未知。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-api-contract.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-bug-repro.html">Bug 复现步骤</a></h3>
+<p>输出环境、步骤、预期/实际与缺失信息；不猜测根因。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-bug-repro.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-json-schema.html">JSON 字段校验</a></h3>
+<p>输出 schema 与校验报告；格式合法不等于事实正确。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-json-schema.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-pdf-table-extract.html">PDF 表格抽取</a></h3>
+<p>给定表格文本与字段 schema，输出 rows 并标注无法确认的单元格。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-pdf-table-extract.html">打开 →</a>
+</article><article class="sec-card">
+<div class="sec-card-top"><span class="sec-tag">案例</span></div>
+<h3><a href="/en/mcp/guides/prompt-case-sql-explain.html">SQL 解释</a></h3>
+<p>输出语义解释、索引核对项与风险；不假装跑过 EXPLAIN。</p>
+<a class="sec-link" href="/en/mcp/guides/prompt-case-sql-explain.html">打开 →</a>
+</article></div>
+<div class="sec-sources">说明：案例页在 <a href="/en/mcp/">工具站 MCP 板块</a> 的指南目录下；本页只做汇总，不复制正文。Prompt 方法的长文在 <a href="https://learn.specul.com/en/" rel="noopener" target="_blank">学 AI 站</a>。</div>
+</div>
+</main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

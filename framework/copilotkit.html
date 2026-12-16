@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>CopilotKit — 工具 | 投机取巧</title>
-<meta content="把已有 agent 变成用户可用的产品：聊天、生成式 UI、共享状态与人工审批都走 AG-UI 事件流。" name="description"/>
+<title>CopilotKit — Frameworks | 投机取巧</title>
+<meta content="CopilotKit（CopilotKit）：CopilotKit 是把已有 agent 变成用户能用的产品的前端栈：聊天、生成式 UI、共享状态与人工审批都接在 AG-UI 事件流上，agent 逻辑不用改。" name="description"/>
 <link href="https://tools.specul.com/framework/copilotkit.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="CopilotKit" property="og:site_name"/>
 <meta content="https://tools.specul.com/framework/copilotkit.html" property="og:url"/>
-<meta content="CopilotKit — 工具 | 投机取巧" property="og:title"/>
-<meta content="把已有 agent 变成用户可用的产品：聊天、生成式 UI、共享状态与人工审批都走 AG-UI 事件流。" property="og:description"/>
+<meta content="CopilotKit — Frameworks | 投机取巧" property="og:title"/>
+<meta content="CopilotKit（CopilotKit）：CopilotKit 是把已有 agent 变成用户能用的产品的前端栈：聊天、生成式 UI、共享状态与人工审批都接在 AG-UI 事件流上，agent 逻辑不用改。" property="og:description"/>
 <meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -22,7 +22,7 @@
 <script src="../brand.js?v=2348e91866d3"></script>
 <link href="../brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="../site.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CopilotKit","applicationCategory":"DeveloperApplication","url":"https://docs.copilotkit.ai","sameAs":"https://docs.copilotkit.ai","description":"把已有 agent 变成用户可用的产品：聊天、生成式 UI、共享状态与人工审批都走 AG-UI 事件流。","dateModified":"2026-12-06"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CopilotKit","applicationCategory":"DeveloperApplication","url":"https://docs.copilotkit.ai","sameAs":"https://docs.copilotkit.ai","description":"CopilotKit 是把已有 agent 变成用户能用的产品的前端栈：聊天、生成式 UI、共享状态与人工审批都接在 AG-UI 事件流上，agent 逻辑不用改。","dateModified":"2026-12-06"}</script>
 <link href="https://tools.specul.com/framework/copilotkit.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/framework/copilotkit.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/framework/copilotkit.html" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
@@ -97,210 +97,182 @@
 </div>
 </aside>
 <main id="main">
-    <div class="container detail">
-      <nav class="crumbs" aria-label="面包屑" data-ui-aria-label-zh="面包屑" data-ui-aria-label-en="Breadcrumb">
-        <a href="https://tools.specul.com/"><span data-zh>AI 工具</span><span data-en>AI Tools</span></a>
-        <span aria-current="page">Frameworks</span>
-      </nav>
-      <a class="back" href="./">← Frameworks</a>
-
-      <div class="detail-head">
-        <div class="mark" style="--card-accent:&quot;#7B61FF&quot;" aria-hidden="true"><span data-zh>CK</span><span data-en>CO</span></div>
-        <div>
-          <h1><span data-zh>CopilotKit</span><span data-en>CopilotKit</span></h1>
-          <div class="vendor is-caps">CopilotKit</div>
-        </div>
-      </div>
-
-      <nav class="panel is-slim" aria-label="档案目录" data-ui-aria-label-zh="档案目录" data-ui-aria-label-en="Profile contents"><p><span data-zh>先看你关心的部分</span><span data-en>Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></a> · <a href="#dimension-runtime"><span data-zh>运行位置</span><span data-en>Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh>本地文件</span><span data-en>Local files</span></a> · <a href="#dimension-background"><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></a> · <a href="#dimension-context"><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></a> · <a href="#dimension-permissions"><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></a> · <a href="#dimension-fit"><span data-zh>适合什么任务</span><span data-en>Best for</span></a></p></nav>
-      <div class="badges">
-        <span class="tag on"><span data-zh>编程底座</span><span data-en>Coding framework</span></span>
-        <span class="tag on"><span data-zh>编排框架</span><span data-en>Orchestration framework</span></span>
-        <span class="tag on"><span data-zh>HITL</span><span data-en>HITL</span></span>
-        <span class="tag on"><span data-zh>状态管理</span><span data-en>State management</span></span>
-        <span class="tag on"><span data-zh>集成生态</span><span data-en>Integration ecosystem</span></span>
-        <span class="tag on"><span data-zh>开源</span><span data-en>Open source</span></span>
-        <span class="tag on"><span data-zh>MCP</span><span data-en>MCP</span></span>
-        <span class="t-state is-ok"><span data-zh>8 项已核</span><span data-en>8 axes checked</span></span>
-        <span class="t-state is-ok"><span data-zh>活跃</span><span data-en>Active</span></span>
-        <span class="badge"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-06</span>
-      </div>
-
-      <p class="t-sm"><span data-zh>两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en>Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
-      <section class="snapshot" aria-label="决策快照" data-ui-aria-label-zh="决策快照" data-ui-aria-label-en="Decision snapshot">
-      <div class="snap-head">
-        <h2><span data-zh>30 秒判断：它能不能进你的候选名单</span><span data-en>30-second check: should it make your shortlist?</span></h2>
-        
-      </div>
-      <div class="snap-grid">
-        <div class="snap-item"><span class="snap-k"><span data-zh>一句话</span><span data-en>In one line</span></span><p><span data-zh>CopilotKit 是把已有 agent 变成用户能用的产品的前端栈：聊天、生成式 UI、共享状态与人工审批都接在 AG-UI 事件流上，agent 逻辑不用改。</span><span data-en>CopilotKit is a frontend stack that puts an existing agent in front of real users…</span></p></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>怎么用它</span><span data-en>How you use it</span></span><p><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span> · <span data-zh>框架 / SDK</span><span data-en>Framework / SDK</span></p></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>许可 / 商用</span><span data-en>Licence / commercial use</span></span><p><span data-zh>开源许可</span><span data-en>Open licence</span></p><small><span data-zh>商用前读原文，别只看标签</span><span data-en>Read the original licence before commercial use</span></small></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>中国大陆</span><span data-en>Mainland China</span></span><p><span data-zh>大陆可直连</span><span data-en>Direct in mainland</span> · <span data-zh>未见于备案</span><span data-en>Not in filing list</span></p></div>
-      </div>
-      <p class="snap-note"><span data-zh>这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en>These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
-    </section>
-            <div class="panel is-slim">
-        <h2 id="known-unknowns"><span data-zh>未确认的信息</span><span data-en>Information not confirmed</span></h2>
-        <span data-zh>
-        <ul>
-          <li>自托管 Intelligence 与云托管在功能上的逐项差异</li>
-          <li>AG-UI Streams 的会话保留时长与存储上限</li>
-          <li>大陆网络下 npm 安装与文档站访问稳定性</li>
-        </ul></span><span data-en>
-        <ul>
-          <li>Feature-by-feature differences between self-hosted and cloud Intelligence</li>
-          <li>Session retention time and storage limits of AG-UI Streams</li>
-          <li>Mainland reliability of npm installs and documentation access</li>
-        </ul></span>
-      </div>
-
-
-            
-      <div class="panel-lead"><span data-zh><p><strong>CopilotKit 是把已有 agent 变成用户能用的产品的前端栈</strong>：聊天、生成式 UI、共享状态与人工审批都接在 AG-UI 事件流上，agent 逻辑不用改。</p></span><span data-en><p><strong>CopilotKit turns an existing agent into a product experience without changing the agent logic.</strong> Events stream over AG-UI so the agent can show its work, read what the user sees, call tools that render UI and pause for approval.</p></span></div>
-
-            <div class="panel is-slim">
-        <h2><span data-zh>适合与不适合</span><span data-en>When to use it, when not to</span></h2>
-<span data-zh>        <div><p>适合已经有 agent 后端、要把它做成 React / Vue / Angular 应用或 Slack / Teams 里可用产品的团队。需要用户在 agent 动手前确认时，HITL 是它的一等能力。</p></div>
-        <div class="warn-p"><p>不适合纯后端编排或没有前端界面的 API agent；那类直接用底层 agent 框架更省事。Intelligence 的持续学习属于商业层，开源栈不含这部分。</p></div></span><span data-en>        <div><p>Fits teams with an agent backend who need a chat interface, generative UI, shared state and human-in-the-loop in React, Vue, Angular or Slack/Teams. Not for backend-only orchestration or API agents with no frontend; continual learning is a commercial layer.</p></div></span>
-      </div>
-
-            <div class="panel">
-        <h2><span data-zh>中文生态</span><span data-en>China availability</span> <span class="panel-note"><span data-zh>国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en>domestic / direct access / CAC filing · snapshot</span> 2026-12-06</span></h2>
-        <dl class="cn-rows">
-          <dt><span data-zh>出品属地</span><span data-en>Origin</span></dt><dd><span data-zh>国外出品</span><span data-en>foreign-made</span>　<span data-zh>CopilotKit（美国公司，AG-UI 协议主要维护方）。</span><span data-en>CopilotKit (US company, main maintainer of the AG-UI protocol).</span></dd>
-          <dt><span data-zh>国内使用</span><span data-en>Direct access</span></dt><dd><span data-zh>大陆可直连</span><span data-en>direct OK</span>　<span data-zh>官方网站、文档、GitHub README、Releases 与定价页于 2026-12-06 可读；大陆网络未逐项实测。</span><span data-en>Official site, docs, GitHub README, Releases and pricing page were readable on 2026-12-06; mainland network reachability was not individually tested.</span></dd>
-          <dt><span data-zh>备案状态</span><span data-en>CAC filing</span></dt><dd><span data-zh>未见于备案名单</span><span data-en>not in filing list</span>：<span data-zh>未见于网信办公示名单（2026-12-06 检索）。开发者向前端框架，不据此认定合规。</span><span data-en>Not in the CAC public registry (searched 2026-12-06). It is a developer-facing frontend stack; this is not a compliance finding.</span></dd>
-        </dl>
-        <p class="cn-foot"><span data-zh>备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en>Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
-      </div>
-
-
-      <div class="block-head">
-        <h2 class="t-h2"><span data-zh>8 个问题，一张表</span><span data-en>8 questions, one table</span></h2>
-        <p class="t-section-lead">8 <span data-zh>个问题</span><span data-en>questions</span>, <span data-zh>与同类对象逐项可比</span><span data-en>each comparable item by item with its peers</span>.</p>
-      </div>
-      <dl class="axes">
-        <div class="axis" id="dimension-model_access">
-          <dt><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></dt>
-          <dd><span data-zh><p>不绑定模型：接入你已有的 agent（LangGraph、CrewAI、Google ADK、Claude Agent SDK 等或内建 agent），模型与密钥留在 agent 侧。CopilotKit 负责把 agent 事件流变成前端体验。</p></span><span data-en><p>It binds to no model: bring an existing agent (LangGraph, CrewAI, Google ADK, Claude Agent SDK or its built-in agent) and keep models and keys on the agent side. CopilotKit turns agent events into a frontend experience.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-runtime">
-          <dt><span data-zh>运行位置</span><span data-en>Where it runs</span></dt>
-          <dd><span data-zh><p>前端 SDK 经 AG-UI 与 agent 后端通信：React / Next.js GA，Angular、Vue、React Native 已支持；Slack / Teams 走 Channels。Intelligence 可云托管，也可自托管进 K8s、VPC 或气隙环境。</p></span><span data-en><p>Frontend SDKs talk to the agent backend over AG-UI: React / Next.js GA, with Angular, Vue and React Native supported; Slack / Teams go through Channels. Intelligence can be cloud-hosted or self-hosted in Kubernetes, a VPC or an air-gapped environment.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-local_files">
-          <dt><span data-zh>本地文件</span><span data-en>Local files</span></dt>
-          <dd><span data-zh><p>不扫描本机工作区代码。agent 与 UI 读写的是应用内共享 state；前端工具调用由你自己的代码执行，数据落在你的应用里。Inspector 是仅本机可见的调试浮层。</p></span><span data-en><p>It does not scan the local workspace. The agent and UI read and write application state; frontend tool calls run code you own, so data stays in your application. The Inspector is a localhost-only debug overlay.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-background">
-          <dt><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></dt>
-          <dd><span data-zh><p>AG-UI Streams 在刷新、换设备与跨会话后恢复对话、生成式 UI 与运行现场。长任务的执行与续跑属于你的 agent 后端职责，CopilotKit 本身没有关机续跑队列。</p></span><span data-en><p>AG-UI Streams restore conversations, generative UI and live run state after reloads, devices and sessions. Long-running execution and resume belong to your agent backend; CopilotKit has no shutdown-resistant queue of its own.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-tools">
-          <dt><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></dt>
-          <dd><span data-zh><p>聊天组件、生成式 UI（受控组件 / A2UI 声明式 / 沙箱 MCP Apps 三种）、共享 state、HITL 审批、前端 tools、Voice、WebMCP 与 Inspector。底层协议为 AG-UI 1.0，团队也是该协议的主要维护方。</p></span><span data-en><p>Chat components, generative UI (registered components, declarative A2UI specs or sandboxed MCP Apps), shared state, HITL approval, frontend tools, Voice, WebMCP and Inspector. AG-UI 1.0 is the underlying protocol, maintained largely by the same team.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-context">
-          <dt><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></dt>
-          <dd><span data-zh><p>共享 state 让 agent 与界面实时读写同一份状态；AG-UI Streams 保存对话与 UI 现场。持续学习把真实使用转成可审核的 Skills，Intelligence 另提供跨会话用户记忆。窗口上限由你接的模型决定。</p></span><span data-en><p>Shared state lets the agent and UI read and write the same live state; AG-UI Streams preserve conversation and UI state. Continual learning turns real usage into reviewable Skills, and Intelligence adds cross-session user memory. Window limits depend on your model.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-permissions">
-          <dt><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></dt>
-          <dd><span data-zh><p>MIT 开源栈内可做 HITL：agent 执行前暂停等用户确认。Intelligence 是商业层，是否数据出域取决于你用云版还是自托管。工具调用的权限边界由你的前端工具代码决定。</p></span><span data-en><p>The MIT stack supports HITL: an agent can pause for user confirmation before acting. Intelligence is commercial; whether data leaves your boundary depends on cloud vs self-hosted deployment. Tool-call permission boundaries are defined by your frontend tool code.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-fit">
-          <dt><span data-zh>适合什么任务</span><span data-en>Best for</span></dt>
-          <dd><span data-zh><p>适合把已有 agent 做成用户可用的产品：要聊天界面、生成式 UI、前后端共享状态与人工审批。不适合纯后端编排或没有前端界面的 API agent，那类直接用 agent 框架即可。</p></span><span data-en><p>Fits teams turning an existing agent into a usable product with chat, generative UI, shared state and human approval. Not for backend-only orchestration or API agents with no frontend; use an agent framework directly there.</p></span></dd>
-        </div>
-      </dl>
-
-            <div class="panel is-slim" id="license">
-        <h2><span data-zh>许可与使用条款</span><span data-en>Licence and terms of use</span></h2>
-        <p><span data-zh>前端栈与核心组件 MIT；CopilotKit Intelligence（持续学习、跨会话记忆、Channels 等）为商业托管层，可云用或自托管。</span><span data-en>The frontend stack and core components are MIT; CopilotKit Intelligence (continual learning, cross-session memory, Channels) is a commercial layer, cloud-hosted or self-hosted.</span></p>
-      </div>
-
-
-      <nav class="panel is-slim" aria-label="使用排查" data-ui-aria-label-zh="使用排查" data-ui-aria-label-en="Troubleshooting">
-        <h2><span data-zh>使用时遇到问题</span><span data-en>When something fails</span></h2>
-        <p><a href="../mcp/guides/failure-library.html#auth"><span data-zh>身份与权限</span><span data-en>Authentication and permissions</span></a> · <a href="../mcp/guides/failure-library.html#tool-input"><span data-zh>工具输入错误</span><span data-en>Invalid tool inputs</span></a> · <a href="../mcp/guides/failure-library.html#json"><span data-zh>输出格式错误</span><span data-en>Invalid output format</span></a></p>
-      </nav>
-
-            <div class="panel warn">
-        <h2 class="warn"><span data-zh>头号误解</span><span data-en>Top misconception</span></h2>
-        <ul>
-
-          <li><span data-zh>以为 CopilotKit 自带模型：它只做 agent 到用户的界面层，推理仍在你自己的 agent</span><span data-en>Assuming CopilotKit brings a model — it is the agent-to-user interface layer, not the reasoner</span></li>
-          <li><span data-zh>把 AG-UI Streams 当服务端持久化：恢复的是会话与 UI 现场，长任务仍归你的后端</span><span data-en>Treating AG-UI Streams as server-side persistence — long tasks still belong to your backend</span></li>
-          <li><span data-zh>以为开源含全部能力：持续学习与跨会话记忆属于商业 Intelligence 层</span><span data-en>Expecting continual learning in the open-source stack — it is part of commercial Intelligence</span></li>
-        </ul>
-      </div>
-
-
-
-
-      <div class="panel">
-        <h2><span data-zh>证据来源</span><span data-en>Evidence sources</span></h2>
-        <p class="t-sm"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-06，<span data-zh>内容更新</span><span data-en>Content updated</span> 2026-12-06。<span data-zh>只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en>This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
-        <table class="src">
-          <thead><tr><th class="w-20"><span data-zh>类型</span><span data-en>Type</span></th><th class="w-52"><span data-zh>名称</span><span data-en>Name</span></th><th><span data-zh>链接</span><span data-en>Link</span></th></tr></thead>
-          <tbody>
-            <tr><td>docs</td><td><span data-zh>CopilotKit · 官方文档（React/Angular/Vue 支持面、AG-UI、生成式 UI、Intelligence）</span><span data-en>CopilotKit · official documentation</span></td><td><a href="https://docs.copilotkit.ai" target="_blank" rel="noopener">https://docs.copilotkit.ai</a></td></tr>
-            <tr><td>repo</td><td><span data-zh>CopilotKit/CopilotKit · README（定位、协议与许可，2026-12-06 直抓）</span><span data-en>CopilotKit/CopilotKit · README</span></td><td><a href="https://github.com/CopilotKit/CopilotKit" target="_blank" rel="noopener">https://github.com/CopilotKit/CopilotKit</a></td></tr>
-            <tr><td>changelog</td><td><span data-zh>CopilotKit/CopilotKit · Releases（变更记录，2026-12-06 直抓）</span><span data-en>CopilotKit/CopilotKit · Releases</span></td><td><a href="https://github.com/CopilotKit/CopilotKit/releases" target="_blank" rel="noopener">https://github.com/CopilotKit/CopilotKit/releases</a></td></tr>
-            <tr><td>pricing</td><td><span data-zh>CopilotKit · 官方定价页（档位结构与能力边界，价格数字不采）</span><span data-en>CopilotKit · official pricing page</span></td><td><a href="https://www.copilotkit.ai/pricing" target="_blank" rel="noopener">https://www.copilotkit.ai/pricing</a></td></tr>
-            <tr><td>docs</td><td><span data-zh>AG-UI · 协议规范（Agent–User Interaction 事件流）</span><span data-en>AG-UI · protocol documentation</span></td><td><a href="https://docs.ag-ui.com/" target="_blank" rel="noopener">https://docs.ag-ui.com/</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-            <div class="panel is-slim">
-        <h2><span data-zh>实测记录</span><span data-en>Test notes</span></h2>
-        <span data-zh><p>本档未跑多框架端到端集成测试；结论只覆盖官方 README 与文档声明的框架支持面、协议能力与许可分层。</p>
-            <p><strong>实测建议</strong>（三条，都指向官方页没给的东西）：</p>
-            <ul><li>同一 agent 接 React 与接 Slack / Teams 时，生成式 UI 组件的复用比例</li><li>AG-UI Streams 恢复会话后，长任务现场与 UI 状态的实际一致程度</li><li>自托管 Intelligence 与云版在持续学习功能上的差异</li></ul></span><span data-en><p>No end-to-end multi-framework integration test was run for this profile; conclusions cover only officially documented framework support, protocol features and license layering.</p></span>
-      </div>
-
-
-            <div class="panel is-slim">
-        <h2>变更记录说明</h2>
-        <span data-zh><p>官方 README 维护 What&#39;s New 表并列有完整 changelog，具体版本以 GitHub Releases 为准。</p></span><span data-en><p>The official README maintains a What&#39;s New table with a full changelog; version details are in GitHub Releases.</p></span>
-      </div>
-
-            <div class="panel is-slim">
-        <h2><span data-zh>相关条目</span><span data-en>Related entries</span></h2>
-        <ul class="rel-list">
-          <li><span class="rel-t"><a href="./langgraph.html"><span data-zh>LangGraph</span><span data-en>LangGraph</span></a></span><span class="rel-n"><span data-zh>常被 CopilotKit 接在后面的 agent 框架；一个管编排，一个管用户界面。</span><span data-en>Claude Code — a coding client that can scaffold CopilotKit integrations.</span></span></li>
-          <li><span class="rel-t"><a href="/automation/dify.html"><span data-zh>Dify</span><span data-en>Dify</span></a></span><span class="rel-n"><span data-zh>同为把 agent 做成可用产品，Dify 走低代码平台路线，CopilotKit 走代码优先前端栈。</span><span data-en>Cursor — another coding client supported by the onboarding flow.</span></span></li>
-          <li><span class="rel-t"><a href="/coding/claude-code.html"><span data-zh>Claude Code IDE 扩展</span><span data-en>Claude Code (IDE extension)</span></a></span><span class="rel-n"><span data-zh>另一层 · AI 编程</span><span data-en>Other layer · AI coding</span></span></li>
-          <li><span class="rel-t"><a href="/coding/cursor.html"><span data-zh>Cursor</span><span data-en>Cursor</span></a></span><span class="rel-n"><span data-zh>另一层 · AI 编程</span><span data-en>Other layer · AI coding</span></span></li>
-        </ul>
-      </div>
-
-
-      <section class="section peer-section" id="peers">
-      <div class="container">
-        <div class="matrix-head">
-          <p class="kicker"><span data-zh>同类对照</span><span data-en>Same-category peers</span></p>
-          <h2><span data-zh>先看这三个，再决定要不要往下读</span><span data-en>Look at these three before reading further</span></h2>
-          <p class="section-desc"><span data-zh>按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en>Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
-        </div>
-        <div class="table-wrap">
-          <table class="cmp peer-table">
-            <thead><tr><th><span data-zh>对象</span><span data-en>Object</span></th><th><span data-zh>跑在哪</span><span data-en>Where</span></th><th><span data-zh>许可</span><span data-en>Licence</span></th><th><span data-zh>证据 / 状态</span><span data-en>Evidence / status</span></th><th><span data-zh>适合做什么</span><span data-en>What it is for</span></th></tr></thead>
-            <tbody><tr><td><a href="./openai-agents-sdk.html"><span data-zh>OpenAI Agents SDK</span><span data-en>OpenAI Agents SDK</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>开源许可</span><span data-en>Open licence</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>OpenAI Agents SDK 是「primitives-only 的多agent harness」。</span><span data-en>&quot;A primitives-only multi-agent harness&quot; — the official description is &quot;l</span></td></tr><tr><td><a href="./smolagents.html"><span data-zh>smolagents</span><span data-en>smolagents</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>开源许可</span><span data-en>Open licence</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>smolagents 是一个薄 agent 库 —— 它让 agent「用代码思考」。</span><span data-en>A thin agent library from Hugging Face — it lets agents think in code. I</span></td></tr><tr><td><a href="./ag2.html"><span data-zh>AG2</span><span data-en>AG2</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>开源许可</span><span data-en>Open licence</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>AG2 是 AutoGen 停更后由社区接棒的续作。</span><span data-en>The community continuation of AutoGen after the original repo stalled. T</span></td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-      
-
-      <p class="fine mt-6">
-        <span data-zh>本页由</span><span data-en>This page is generated from the</span> <a href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener" class="link-brand">ai-handbook</a> <span data-zh>数据层生成（CC BY 4.0）。</span><span data-en>data layer (CC BY 4.0).</span>
-        <span data-zh>判断标准与方法说明见仓库内</span><span data-en>For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
+<div class="container detail">
+<nav aria-label="面包屑" class="crumbs" data-ui-aria-label-en="Breadcrumb" data-ui-aria-label-zh="面包屑">
+<a href="https://tools.specul.com/"><span data-zh="">AI 工具</span><span data-en="">AI Tools</span></a>
+<span aria-current="page">Frameworks</span>
+</nav>
+<a class="back" href="./">← Frameworks</a>
+<div class="detail-head">
+<div aria-hidden="true" class="mark" style='--card-accent:"#7B61FF"'><span data-zh="">CK</span><span data-en="">CO</span></div>
+<div>
+<h1><span data-zh="">CopilotKit</span><span data-en="">CopilotKit</span></h1>
+<div class="vendor is-caps">CopilotKit</div>
+</div>
+</div>
+<nav aria-label="档案目录" class="panel is-slim" data-ui-aria-label-en="Profile contents" data-ui-aria-label-zh="档案目录"><p><span data-zh="">先看你关心的部分</span><span data-en="">Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></a> · <a href="#dimension-runtime"><span data-zh="">运行位置</span><span data-en="">Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh="">本地文件</span><span data-en="">Local files</span></a> · <a href="#dimension-background"><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></a> · <a href="#dimension-context"><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></a> · <a href="#dimension-permissions"><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></a> · <a href="#dimension-fit"><span data-zh="">适合什么任务</span><span data-en="">Best for</span></a></p></nav>
+<div class="badges">
+<span class="tag on"><span data-zh="">编程底座</span><span data-en="">Coding framework</span></span>
+<span class="tag on"><span data-zh="">编排框架</span><span data-en="">Orchestration framework</span></span>
+<span class="tag on"><span data-zh="">HITL</span><span data-en="">HITL</span></span>
+<span class="tag on"><span data-zh="">状态管理</span><span data-en="">State management</span></span>
+<span class="tag on"><span data-zh="">集成生态</span><span data-en="">Integration ecosystem</span></span>
+<span class="tag on"><span data-zh="">开源</span><span data-en="">Open source</span></span>
+<span class="tag on"><span data-zh="">MCP</span><span data-en="">MCP</span></span>
+<span class="t-state is-ok"><span data-zh="">8 项已核</span><span data-en="">8 axes checked</span></span>
+<span class="t-state is-ok"><span data-zh="">活跃</span><span data-en="">Active</span></span>
+<span class="badge"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-06</span>
+</div>
+<p class="t-sm"><span data-zh="">两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en="">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
+<section aria-label="决策快照" class="snapshot" data-ui-aria-label-en="Decision snapshot" data-ui-aria-label-zh="决策快照">
+<div class="snap-head">
+<h2><span data-zh="">30 秒判断：它能不能进你的候选名单</span><span data-en="">30-second check: should it make your shortlist?</span></h2>
+</div>
+<div class="snap-grid">
+<div class="snap-item"><span class="snap-k"><span data-zh="">一句话</span><span data-en="">In one line</span></span><p><span data-zh="">CopilotKit 是把已有 agent 变成用户能用的产品的前端栈：聊天、生成式 UI、共享状态与人工审批都接在 AG-UI 事件流上，agent 逻辑不用改。</span><span data-en="">CopilotKit is a frontend stack that puts an existing agent in front of real users…</span></p></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">怎么用它</span><span data-en="">How you use it</span></span><p><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span> · <span data-zh="">框架 / SDK</span><span data-en="">Framework / SDK</span></p></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">许可 / 商用</span><span data-en="">Licence / commercial use</span></span><p><span data-zh="">开源许可</span><span data-en="">Open licence</span></p><small><span data-zh="">商用前读原文，别只看标签</span><span data-en="">Read the original licence before commercial use</span></small></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">中国大陆</span><span data-en="">Mainland China</span></span><p><span data-zh="">大陆可直连</span><span data-en="">Direct in mainland</span> · <span data-zh="">未见于备案</span><span data-en="">Not in filing list</span></p></div>
+</div>
+<p class="snap-note"><span data-zh="">这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en="">These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
+</section>
+<div class="panel is-slim">
+<h2 id="known-unknowns"><span data-zh="">未确认的信息</span><span data-en="">Information not confirmed</span></h2>
+<span data-zh="">
+<ul>
+<li>自托管 Intelligence 与云托管在功能上的逐项差异</li>
+<li>AG-UI Streams 的会话保留时长与存储上限</li>
+<li>大陆网络下 npm 安装与文档站访问稳定性</li>
+</ul></span><span data-en="">
+<ul>
+<li>Feature-by-feature differences between self-hosted and cloud Intelligence</li>
+<li>Session retention time and storage limits of AG-UI Streams</li>
+<li>Mainland reliability of npm installs and documentation access</li>
+</ul></span>
+</div>
+<div class="panel-lead"><span data-zh=""><p><strong>CopilotKit 是把已有 agent 变成用户能用的产品的前端栈</strong>：聊天、生成式 UI、共享状态与人工审批都接在 AG-UI 事件流上，agent 逻辑不用改。</p></span><span data-en=""><p><strong>CopilotKit turns an existing agent into a product experience without changing the agent logic.</strong> Events stream over AG-UI so the agent can show its work, read what the user sees, call tools that render UI and pause for approval.</p></span></div>
+<div class="panel is-slim">
+<h2><span data-zh="">适合与不适合</span><span data-en="">When to use it, when not to</span></h2>
+<span data-zh=""> <div><p>适合已经有 agent 后端、要把它做成 React / Vue / Angular 应用或 Slack / Teams 里可用产品的团队。需要用户在 agent 动手前确认时，HITL 是它的一等能力。</p></div>
+<div class="warn-p"><p>不适合纯后端编排或没有前端界面的 API agent；那类直接用底层 agent 框架更省事。Intelligence 的持续学习属于商业层，开源栈不含这部分。</p></div></span><span data-en=""> <div><p>Fits teams with an agent backend who need a chat interface, generative UI, shared state and human-in-the-loop in React, Vue, Angular or Slack/Teams. Not for backend-only orchestration or API agents with no frontend; continual learning is a commercial layer.</p></div></span>
+</div>
+<div class="panel">
+<h2><span data-zh="">中文生态</span><span data-en="">China availability</span> <span class="panel-note"><span data-zh="">国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en="">domestic / direct access / CAC filing · snapshot</span> 2026-12-06</span></h2>
+<dl class="cn-rows">
+<dt><span data-zh="">出品属地</span><span data-en="">Origin</span></dt><dd><span data-zh="">国外出品</span><span data-en="">foreign-made</span>　<span data-zh="">CopilotKit（美国公司，AG-UI 协议主要维护方）。</span><span data-en="">CopilotKit (US company, main maintainer of the AG-UI protocol).</span></dd>
+<dt><span data-zh="">国内使用</span><span data-en="">Direct access</span></dt><dd><span data-zh="">大陆可直连</span><span data-en="">direct OK</span>　<span data-zh="">官方网站、文档、GitHub README、Releases 与定价页于 2026-12-06 可读；大陆网络未逐项实测。</span><span data-en="">Official site, docs, GitHub README, Releases and pricing page were readable on 2026-12-06; mainland network reachability was not individually tested.</span></dd>
+<dt><span data-zh="">备案状态</span><span data-en="">CAC filing</span></dt><dd><span data-zh="">未见于备案名单</span><span data-en="">not in filing list</span>：<span data-zh="">未见于网信办公示名单（2026-12-06 检索）。开发者向前端框架，不据此认定合规。</span><span data-en="">Not in the CAC public registry (searched 2026-12-06). It is a developer-facing frontend stack; this is not a compliance finding.</span></dd>
+</dl>
+<p class="cn-foot"><span data-zh="">备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en="">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
+</div>
+<div class="block-head">
+<h2 class="t-h2"><span data-zh="">8 个问题，一张表</span><span data-en="">8 questions, one table</span></h2>
+<p class="t-section-lead">8 <span data-zh="">个问题</span><span data-en="">questions</span>, <span data-zh="">与同类对象逐项可比</span><span data-en="">each comparable item by item with its peers</span>.</p>
+</div>
+<dl class="axes">
+<div class="axis" id="dimension-model_access">
+<dt><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></dt>
+<dd><span data-zh=""><p>不绑定模型：接入你已有的 agent（LangGraph、CrewAI、Google ADK、Claude Agent SDK 等或内建 agent），模型与密钥留在 agent 侧。CopilotKit 负责把 agent 事件流变成前端体验。</p></span><span data-en=""><p>It binds to no model: bring an existing agent (LangGraph, CrewAI, Google ADK, Claude Agent SDK or its built-in agent) and keep models and keys on the agent side. CopilotKit turns agent events into a frontend experience.</p></span></dd>
+</div>
+<div class="axis" id="dimension-runtime">
+<dt><span data-zh="">运行位置</span><span data-en="">Where it runs</span></dt>
+<dd><span data-zh=""><p>前端 SDK 经 AG-UI 与 agent 后端通信：React / Next.js GA，Angular、Vue、React Native 已支持；Slack / Teams 走 Channels。Intelligence 可云托管，也可自托管进 K8s、VPC 或气隙环境。</p></span><span data-en=""><p>Frontend SDKs talk to the agent backend over AG-UI: React / Next.js GA, with Angular, Vue and React Native supported; Slack / Teams go through Channels. Intelligence can be cloud-hosted or self-hosted in Kubernetes, a VPC or an air-gapped environment.</p></span></dd>
+</div>
+<div class="axis" id="dimension-local_files">
+<dt><span data-zh="">本地文件</span><span data-en="">Local files</span></dt>
+<dd><span data-zh=""><p>不扫描本机工作区代码。agent 与 UI 读写的是应用内共享 state；前端工具调用由你自己的代码执行，数据落在你的应用里。Inspector 是仅本机可见的调试浮层。</p></span><span data-en=""><p>It does not scan the local workspace. The agent and UI read and write application state; frontend tool calls run code you own, so data stays in your application. The Inspector is a localhost-only debug overlay.</p></span></dd>
+</div>
+<div class="axis" id="dimension-background">
+<dt><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></dt>
+<dd><span data-zh=""><p>AG-UI Streams 在刷新、换设备与跨会话后恢复对话、生成式 UI 与运行现场。长任务的执行与续跑属于你的 agent 后端职责，CopilotKit 本身没有关机续跑队列。</p></span><span data-en=""><p>AG-UI Streams restore conversations, generative UI and live run state after reloads, devices and sessions. Long-running execution and resume belong to your agent backend; CopilotKit has no shutdown-resistant queue of its own.</p></span></dd>
+</div>
+<div class="axis" id="dimension-tools">
+<dt><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></dt>
+<dd><span data-zh=""><p>聊天组件、生成式 UI（受控组件 / A2UI 声明式 / 沙箱 MCP Apps 三种）、共享 state、HITL 审批、前端 tools、Voice、WebMCP 与 Inspector。底层协议为 AG-UI 1.0，团队也是该协议的主要维护方。</p></span><span data-en=""><p>Chat components, generative UI (registered components, declarative A2UI specs or sandboxed MCP Apps), shared state, HITL approval, frontend tools, Voice, WebMCP and Inspector. AG-UI 1.0 is the underlying protocol, maintained largely by the same team.</p></span></dd>
+</div>
+<div class="axis" id="dimension-context">
+<dt><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></dt>
+<dd><span data-zh=""><p>共享 state 让 agent 与界面实时读写同一份状态；AG-UI Streams 保存对话与 UI 现场。持续学习把真实使用转成可审核的 Skills，Intelligence 另提供跨会话用户记忆。窗口上限由你接的模型决定。</p></span><span data-en=""><p>Shared state lets the agent and UI read and write the same live state; AG-UI Streams preserve conversation and UI state. Continual learning turns real usage into reviewable Skills, and Intelligence adds cross-session user memory. Window limits depend on your model.</p></span></dd>
+</div>
+<div class="axis" id="dimension-permissions">
+<dt><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></dt>
+<dd><span data-zh=""><p>MIT 开源栈内可做 HITL：agent 执行前暂停等用户确认。Intelligence 是商业层，是否数据出域取决于你用云版还是自托管。工具调用的权限边界由你的前端工具代码决定。</p></span><span data-en=""><p>The MIT stack supports HITL: an agent can pause for user confirmation before acting. Intelligence is commercial; whether data leaves your boundary depends on cloud vs self-hosted deployment. Tool-call permission boundaries are defined by your frontend tool code.</p></span></dd>
+</div>
+<div class="axis" id="dimension-fit">
+<dt><span data-zh="">适合什么任务</span><span data-en="">Best for</span></dt>
+<dd><span data-zh=""><p>适合把已有 agent 做成用户可用的产品：要聊天界面、生成式 UI、前后端共享状态与人工审批。不适合纯后端编排或没有前端界面的 API agent，那类直接用 agent 框架即可。</p></span><span data-en=""><p>Fits teams turning an existing agent into a usable product with chat, generative UI, shared state and human approval. Not for backend-only orchestration or API agents with no frontend; use an agent framework directly there.</p></span></dd>
+</div>
+</dl>
+<div class="panel is-slim" id="license">
+<h2><span data-zh="">许可与使用条款</span><span data-en="">Licence and terms of use</span></h2>
+<p><span data-zh="">前端栈与核心组件 MIT；CopilotKit Intelligence（持续学习、跨会话记忆、Channels 等）为商业托管层，可云用或自托管。</span><span data-en="">The frontend stack and core components are MIT; CopilotKit Intelligence (continual learning, cross-session memory, Channels) is a commercial layer, cloud-hosted or self-hosted.</span></p>
+</div>
+<nav aria-label="使用排查" class="panel is-slim" data-ui-aria-label-en="Troubleshooting" data-ui-aria-label-zh="使用排查">
+<h2><span data-zh="">使用时遇到问题</span><span data-en="">When something fails</span></h2>
+<p><a href="../mcp/guides/failure-library.html#auth"><span data-zh="">身份与权限</span><span data-en="">Authentication and permissions</span></a> · <a href="../mcp/guides/failure-library.html#tool-input"><span data-zh="">工具输入错误</span><span data-en="">Invalid tool inputs</span></a> · <a href="../mcp/guides/failure-library.html#json"><span data-zh="">输出格式错误</span><span data-en="">Invalid output format</span></a></p>
+</nav>
+<div class="panel warn">
+<h2 class="warn"><span data-zh="">头号误解</span><span data-en="">Top misconception</span></h2>
+<ul>
+<li><span data-zh="">以为 CopilotKit 自带模型：它只做 agent 到用户的界面层，推理仍在你自己的 agent</span><span data-en="">Assuming CopilotKit brings a model — it is the agent-to-user interface layer, not the reasoner</span></li>
+<li><span data-zh="">把 AG-UI Streams 当服务端持久化：恢复的是会话与 UI 现场，长任务仍归你的后端</span><span data-en="">Treating AG-UI Streams as server-side persistence — long tasks still belong to your backend</span></li>
+<li><span data-zh="">以为开源含全部能力：持续学习与跨会话记忆属于商业 Intelligence 层</span><span data-en="">Expecting continual learning in the open-source stack — it is part of commercial Intelligence</span></li>
+</ul>
+</div>
+<div class="panel">
+<h2><span data-zh="">证据来源</span><span data-en="">Evidence sources</span></h2>
+<p class="t-sm"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-06，<span data-zh="">内容更新</span><span data-en="">Content updated</span> 2026-12-06。<span data-zh="">只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en="">This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
+<table class="src">
+<thead><tr><th class="w-20"><span data-zh="">类型</span><span data-en="">Type</span></th><th class="w-52"><span data-zh="">名称</span><span data-en="">Name</span></th><th><span data-zh="">链接</span><span data-en="">Link</span></th></tr></thead>
+<tbody>
+<tr><td>docs</td><td><span data-zh="">CopilotKit · 官方文档（React/Angular/Vue 支持面、AG-UI、生成式 UI、Intelligence）</span><span data-en="">CopilotKit · official documentation</span></td><td><a href="https://docs.copilotkit.ai" rel="noopener" target="_blank">https://docs.copilotkit.ai</a></td></tr>
+<tr><td>repo</td><td><span data-zh="">CopilotKit/CopilotKit · README（定位、协议与许可，2026-12-06 直抓）</span><span data-en="">CopilotKit/CopilotKit · README</span></td><td><a href="https://github.com/CopilotKit/CopilotKit" rel="noopener" target="_blank">https://github.com/CopilotKit/CopilotKit</a></td></tr>
+<tr><td>changelog</td><td><span data-zh="">CopilotKit/CopilotKit · Releases（变更记录，2026-12-06 直抓）</span><span data-en="">CopilotKit/CopilotKit · Releases</span></td><td><a href="https://github.com/CopilotKit/CopilotKit/releases" rel="noopener" target="_blank">https://github.com/CopilotKit/CopilotKit/releases</a></td></tr>
+<tr><td>pricing</td><td><span data-zh="">CopilotKit · 官方定价页（档位结构与能力边界，价格数字不采）</span><span data-en="">CopilotKit · official pricing page</span></td><td><a href="https://www.copilotkit.ai/pricing" rel="noopener" target="_blank">https://www.copilotkit.ai/pricing</a></td></tr>
+<tr><td>docs</td><td><span data-zh="">AG-UI · 协议规范（Agent–User Interaction 事件流）</span><span data-en="">AG-UI · protocol documentation</span></td><td><a href="https://docs.ag-ui.com/" rel="noopener" target="_blank">https://docs.ag-ui.com/</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="panel is-slim">
+<h2><span data-zh="">实测记录</span><span data-en="">Test notes</span></h2>
+<span data-zh=""><p>本档未跑多框架端到端集成测试；结论只覆盖官方 README 与文档声明的框架支持面、协议能力与许可分层。</p>
+<p><strong>实测建议</strong>（三条，都指向官方页没给的东西）：</p>
+<ul><li>同一 agent 接 React 与接 Slack / Teams 时，生成式 UI 组件的复用比例</li><li>AG-UI Streams 恢复会话后，长任务现场与 UI 状态的实际一致程度</li><li>自托管 Intelligence 与云版在持续学习功能上的差异</li></ul></span><span data-en=""><p>No end-to-end multi-framework integration test was run for this profile; conclusions cover only officially documented framework support, protocol features and license layering.</p></span>
+</div>
+<div class="panel is-slim">
+<h2>变更记录说明</h2>
+<span data-zh=""><p>官方 README 维护 What's New 表并列有完整 changelog，具体版本以 GitHub Releases 为准。</p></span><span data-en=""><p>The official README maintains a What's New table with a full changelog; version details are in GitHub Releases.</p></span>
+</div>
+<div class="panel is-slim">
+<h2><span data-zh="">相关条目</span><span data-en="">Related entries</span></h2>
+<ul class="rel-list">
+<li><span class="rel-t"><a href="./langgraph.html"><span data-zh="">LangGraph</span><span data-en="">LangGraph</span></a></span><span class="rel-n"><span data-zh="">常被 CopilotKit 接在后面的 agent 框架；一个管编排，一个管用户界面。</span><span data-en="">Claude Code — a coding client that can scaffold CopilotKit integrations.</span></span></li>
+<li><span class="rel-t"><a href="/automation/dify.html"><span data-zh="">Dify</span><span data-en="">Dify</span></a></span><span class="rel-n"><span data-zh="">同为把 agent 做成可用产品，Dify 走低代码平台路线，CopilotKit 走代码优先前端栈。</span><span data-en="">Cursor — another coding client supported by the onboarding flow.</span></span></li>
+<li><span class="rel-t"><a href="/coding/claude-code.html"><span data-zh="">Claude Code IDE 扩展</span><span data-en="">Claude Code (IDE extension)</span></a></span><span class="rel-n"><span data-zh="">另一层 · AI 编程</span><span data-en="">Other layer · AI coding</span></span></li>
+<li><span class="rel-t"><a href="/coding/cursor.html"><span data-zh="">Cursor</span><span data-en="">Cursor</span></a></span><span class="rel-n"><span data-zh="">另一层 · AI 编程</span><span data-en="">Other layer · AI coding</span></span></li>
+</ul>
+</div>
+<section class="section peer-section" id="peers">
+<div class="container">
+<div class="matrix-head">
+<p class="kicker"><span data-zh="">同类对照</span><span data-en="">Same-category peers</span></p>
+<h2><span data-zh="">先看这三个，再决定要不要往下读</span><span data-en="">Look at these three before reading further</span></h2>
+<p class="section-desc"><span data-zh="">按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en="">Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
+</div>
+<div class="table-wrap">
+<table class="cmp peer-table">
+<thead><tr><th><span data-zh="">对象</span><span data-en="">Object</span></th><th><span data-zh="">跑在哪</span><span data-en="">Where</span></th><th><span data-zh="">许可</span><span data-en="">Licence</span></th><th><span data-zh="">证据 / 状态</span><span data-en="">Evidence / status</span></th><th><span data-zh="">适合做什么</span><span data-en="">What it is for</span></th></tr></thead>
+<tbody><tr><td><a href="./openai-agents-sdk.html"><span data-zh="">OpenAI Agents SDK</span><span data-en="">OpenAI Agents SDK</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">开源许可</span><span data-en="">Open licence</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">OpenAI Agents SDK 是「primitives-only 的多agent harness」。</span><span data-en="">"A primitives-only multi-agent harness" — the official description is "l</span></td></tr><tr><td><a href="./smolagents.html"><span data-zh="">smolagents</span><span data-en="">smolagents</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">开源许可</span><span data-en="">Open licence</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">smolagents 是一个薄 agent 库 —— 它让 agent「用代码思考」。</span><span data-en="">A thin agent library from Hugging Face — it lets agents think in code. I</span></td></tr><tr><td><a href="./ag2.html"><span data-zh="">AG2</span><span data-en="">AG2</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">开源许可</span><span data-en="">Open licence</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">AG2 是 AutoGen 停更后由社区接棒的续作。</span><span data-en="">The community continuation of AutoGen after the original repo stalled. T</span></td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+<p class="fine mt-6">
+<span data-zh="">本页由</span><span data-en="">This page is generated from the</span> <a class="link-brand" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">ai-handbook</a> <span data-zh="">数据层生成（CC BY 4.0）。</span><span data-en="">data layer (CC BY 4.0).</span>
+<span data-zh="">判断标准与方法说明见仓库内</span><span data-en="">For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
       </p>
-    </div>
-  </main>
+</div>
+</main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

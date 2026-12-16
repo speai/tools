@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -24,7 +23,7 @@
 <link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LangWatch | Tools","applicationCategory":"DeveloperApplication","sameAs":"https://langwatch.ai/docs/","description":"Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.","dateModified":"2026-11-06"}</script>
-<meta content="LangWatch | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><meta content="index,follow" name="robots"/><link href="https://tools.specul.com/en/safety/langwatch.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/safety/langwatch.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/safety/langwatch.html" hreflang="x-default" rel="alternate"/></head>
+<meta content="LangWatch | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -156,9 +155,9 @@ English summaries and interface labels are available. Detailed source notes belo
 <div class="panel">
 <h2>China availability <span class="panel-note">domestic / direct access / CAC filing · snapshot 2026-11-06</span></h2>
 <dl class="cn-rows">
-<dt>Origin</dt><dd>foreign-made Docs and changelog are hosted outside the mainland; both were reachable on the check date (docs.langwatch.ai redirects to langwatch.ai/docs/).</dd>
-<dt>Direct access</dt><dd>direct OK langwatch.ai/docs/ and langwatch.ai/changelog returned 200 direct on 2026-11-06.</dd>
-<dt>CAC filing</dt><dd>filing unknown Filing and in-country availability not verified on the check date; reachability is not availability.</dd>
+<dt>Origin</dt><dd>foreign-made　Docs and changelog are hosted outside the mainland; both were reachable on the check date (docs.langwatch.ai redirects to langwatch.ai/docs/).</dd>
+<dt>Direct access</dt><dd>direct OK　langwatch.ai/docs/ and langwatch.ai/changelog returned 200 direct on 2026-11-06.</dd>
+<dt>CAC filing</dt><dd>filing unknown：Filing and in-country availability not verified on the check date; reachability is not availability.</dd>
 </dl>
 <p class="cn-foot">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</p>
 </div>
@@ -211,11 +210,14 @@ English summaries and interface labels are available. Detailed source notes belo
 <div class="panel warn">
 <h2 class="warn">Top misconception</h2>
 <ul>
+<li>把「能追踪」当成「能判定质量」——评测判法与样本仍要你自己定义</li>
+<li>只看开源核心可自托管，就假设托管版与自托管版功能一致</li>
+<li>允许平台记录完整输入输出前，没先确认里面是否含客户数据与密钥</li>
 </ul>
 </div>
 <div class="panel">
 <h2>Evidence sources</h2>
-<p class="t-sm">Checked 2026-11-06 Content updated 2026-11-06 This is the date of the entry, not a claim that every field was rechecked that day.</p>
+<p class="t-sm">Checked 2026-11-06，Content updated 2026-11-06。This is the date of the entry, not a claim that every field was rechecked that day.</p>
 <table class="src">
 <thead><tr><th class="w-20">Type</th><th class="w-52">Name</th><th>Link</th></tr></thead>
 <tbody>
@@ -229,7 +231,8 @@ English summaries and interface labels are available. Detailed source notes belo
 <p>This entry has not completed measured runs on interception rates, evaluation consistency or performance. Capability wording comes from the official docs and changelog reachable on the check date; the site does not restate their figures as an evaluation, and draws no comparison against similar products.</p>
 </div>
 <div class="panel is-slim">
-<ol><li value="2">trace</li><li value="3">trace</li></ol>
+<h2>第一次怎么用</h2>
+<ol><li value="1">先决定运行位置：能接受托管版就核对留存与删除条款；不能接受就按文档自托管开源核心，并逐项确认你需要的是否在核心内。</li><li value="2">接入时只送必要字段：把客户姓名、订单号、密钥这类内容在进入 trace 前处理掉，事后清理比事前控制难。</li><li value="3">评测从你自己的样本集开始：先写判法（哪些能机器判、哪些必须人判），再挂到线上 trace 上，别用平台默认指标替代验收标准。</li><li value="4">每次改动记录三件东西：提示版本、模型标识、评测样本集版本；缺一件，下一轮的对比就失去解释力。</li></ol>
 </div>
 <div class="panel is-slim">
 <h2>Related entries</h2>

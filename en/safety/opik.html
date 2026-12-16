@@ -4,13 +4,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Opik | Tools</title>
-<meta content="Self-hostable open-source LLM observability and evaluation platform: tracing, evaluation and prompt management share one data model." name="description"/>
+<meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="description"/>
 <link href="https://tools.specul.com/en/safety/opik.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Tools" property="og:site_name"/>
 <meta content="https://tools.specul.com/en/safety/opik.html" property="og:url"/>
 <meta content="Opik | Tools" property="og:title"/>
-<meta content="Self-hostable open-source LLM observability and evaluation platform: tracing, evaluation and prompt management share one data model." property="og:description"/>
+<meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." property="og:description"/>
 <meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -22,8 +22,8 @@
 <script src="/brand.js?v=2348e91866d3"></script>
 <link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Opik | Tools","applicationCategory":"DeveloperApplication","url":"https://tools.specul.com/en/safety/opik.html","sameAs":"https://github.com/comet-ml/opik","description":"Self-hostable open-source LLM observability and evaluation platform: tracing, evaluation and prompt management share one data model.","dateModified":"2026-12-06"}</script>
-<meta content="Fetch MCP Server | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><link href="https://tools.specul.com/safety/opik.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/safety/opik.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/safety/opik.html" hreflang="x-default" rel="alternate"/></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Opik | Tools","applicationCategory":"DeveloperApplication","url":"https://tools.specul.com/en/safety/opik.html","sameAs":"https://github.com/comet-ml/opik","description":"Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.","dateModified":"2026-12-06"}</script>
+<meta content="Opik | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><link href="https://tools.specul.com/safety/opik.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/safety/opik.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/safety/opik.html" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -97,202 +97,173 @@
 </div>
 </aside>
 <main id="main">
-    <div class="container detail">
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="https://tools.specul.com/en/">AI Tools</a>
-        <span aria-current="page">Safety</span>
-      </nav>
-      <a class="back" href="/en/safety/">← Safety</a>
-
-      <div class="detail-head">
-        <div class="mark" style="--card-accent:&quot;#4C7DFF&quot;" aria-hidden="true">OP</div>
-        <div>
-          <h1>Opik</h1>
-          <div class="vendor is-caps">Comet</div>
-        </div>
-      </div>
-
-      <nav class="panel is-slim" aria-label="Profile contents"><p>Jump to what matters to you</p><p><a href="#dimension-model_access">Model & openness</a> · <a href="#dimension-runtime">Where it runs</a> · <a href="#dimension-local_files">Local files</a> · <a href="#dimension-background">Tasks after shutdown</a> · <a href="#dimension-tools">Tools & extensions</a> · <a href="#dimension-context">Context & memory</a> · <a href="#dimension-permissions">Permissions & limits</a> · <a href="#dimension-fit">Best for</a></p></nav>
-      <div class="badges">
-        <span class="tag on">Open source</span>
-        <span class="tag on">Self-hosted</span>
-        <span class="tag on">Cloud</span>
-        <span class="tag on">eval</span>
-        <span class="tag on">Python</span>
-        <span class="tag on">WebUI</span>
-        <span class="tag on">Hybrid</span>
-        <span class="t-state is-ok">8 axes checked</span>
-        <span class="t-state is-ok">Active</span>
-        <span class="badge">Checked 2026-12-06</span>
-      </div>
-
-      <p class="t-sm">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</p>
-      <section class="snapshot" aria-label="Decision snapshot">
-      <div class="snap-head">
-        <h2>30-second check: should it make your shortlist?</h2>
-        
-      </div>
-      <div class="snap-grid">
-        <div class="snap-item"><span class="snap-k">In one line</span><p>Opik is a self-hostable open-source LLM observability and evaluation platform…</p></div>
-        <div class="snap-item"><span class="snap-k">How you use it</span><p>Local + cloud · Local app</p></div>
-        <div class="snap-item"><span class="snap-k">Licence / commercial use</span><p>Open licence</p><small>Read the original licence before commercial use</small></div>
-        <div class="snap-item"><span class="snap-k">Mainland China</span><p>Direct in mainland · Not in filing list</p></div>
-      </div>
-      <p class="snap-note">These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</p>
-    </section>
-            <div class="panel is-slim">
-        <h2 id="known-unknowns">Information not confirmed</h2>
-        
-        <ul>
-          <li>Host mount paths and volume names for self-hosted data</li>
-          <li>Queue, worker and retry design of online evaluation</li>
-          <li>RBAC / SSO, redaction and retention implementation</li>
-          <li>Feature-by-feature differences between cloud and self-hosted tiers</li>
-        </ul>
-      </div>
-
-
-            
-      <div class="panel-lead"><p><strong>Opik follows an LLM application from the first trace in development to production monitoring.</strong> Tracing, datasets, experiments, prompt management and online evaluation run in one platform that can be self-hosted under Apache-2.0.</p></div>
-
-            <div class="panel is-slim">
-        <h2>When to use it, when not to</h2>
-        <div><p>Fits teams that need to turn production traces into regression evaluations while keeping data in their own environment. Not for a single hosted red-team service or teams unwilling to configure judge-model credentials. This profile records capabilities, not scores.</p></div>
-      </div>
-
-            <div class="panel">
-        <h2>China availability <span class="panel-note">domestic / direct access / CAC filing · snapshot 2026-12-06</span></h2>
-        <dl class="cn-rows">
-          <dt>Origin</dt><dd>foreign-made　Comet / Opik (open-source project of the US company Comet ML).</dd>
-          <dt>Direct access</dt><dd>direct OK　The official repository README, LICENSE, Releases and documentation site were readable on 2026-12-06; mainland network reachability was not individually tested.</dd>
-          <dt>CAC filing</dt><dd>not in filing list：Not in the CAC public registry (searched 2026-12-06). It is a developer-facing self-hostable platform; this is not a compliance finding.</dd>
-        </dl>
-        <p class="cn-foot">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</p>
-      </div>
-
-
-      <div class="block-head">
-        <h2 class="t-h2">8 questions, one table</h2>
-        <p class="t-section-lead">8 questions, each comparable item by item with its peers.</p>
-      </div>
-      <dl class="axes">
-        <div class="axis" id="dimension-model_access">
-          <dt>Model & openness</dt>
-          <dd><p>The platform produces no content of its own; it observes whatever models you connect. OpenAI, Anthropic, Gemini, Bedrock, Ollama, DeepSeek, Groq and others have official integrations, and OpenTelemetry or REST can reach self-hosted services.</p></dd>
-        </div>
-        <div class="axis" id="dimension-runtime">
-          <dt>Where it runs</dt>
-          <dd><p>Comet Cloud or self-hosted. Self-host with Docker Compose (./opik.sh, then localhost:5173) or Kubernetes and Helm; backend, web app, tracing, datasets, evaluation and prompt management live in the same repository.</p></dd>
-        </div>
-        <div class="axis" id="dimension-local_files">
-          <dt>Local files</dt>
-          <dd><p>It does not read the local codebase; traces arrive through SDKs, REST or OpenTelemetry. Self-hosted data lands in container volumes and databases. The README gives no host mount paths, so verify them before deployment.</p></dd>
-        </div>
-        <div class="axis" id="dimension-background">
-          <dt>Tasks after shutdown</dt>
-          <dd><p>Online evaluation rules and dashboards provide continuous production monitoring; datasets and experiments can run in CI. Queue, scheduler and worker design for batch evaluation is not stated in the README — do not read it as shutdown-resistant execution.</p></dd>
-        </div>
-        <div class="axis" id="dimension-tools">
-          <dt>Tools & extensions</dt>
-          <dd><p>The @track decorator logs nested calls, tool executions and retrieval steps into a full trace tree. Python / TypeScript SDKs, REST and OpenTelemetry are joined by an official MCP server that lets Claude Code, Cursor and VS Code agents read traces, score outputs and run evaluations.</p></dd>
-        </div>
-        <div class="axis" id="dimension-context">
-          <dt>Context & memory</dt>
-          <dd><p>Multi-step agent calls, tools and retrieval hang off the trace tree; traces and spans can carry feedback scores, and the dashboard tracks scores, trace counts and token trends. Sampling ratios and retention policies are not stated in the README.</p></dd>
-        </div>
-        <div class="axis" id="dimension-permissions">
-          <dt>Permissions & limits</dt>
-          <dd><p>Self-hosting can keep data inside your own infrastructure, and Apache-2.0 covers the full platform; the cloud tier needs a Comet account and API key. The README does not detail RBAC / SSO, redaction or retention, but states containers run as non-root users.</p></dd>
-        </div>
-        <div class="axis" id="dimension-fit">
-          <dt>Best for</dt>
-          <dd><p>Fits teams that want tracing, evaluation, prompt management and production monitoring in one platform with a self-hosting option. Not for a single hosted red-team service or teams unwilling to configure judge-model credentials.</p></dd>
-        </div>
-      </dl>
-
-            <div class="panel is-slim" id="license">
-        <h2>Licence and terms of use</h2>
-        <p>Apache-2.0 for the full platform (server, web application and core observability/evaluation), free to self-host.</p>
-      </div>
-
-
-      <nav class="panel is-slim" aria-label="Troubleshooting">
-        <h2>When something fails</h2>
-        <p><a href="../mcp/guides/failure-library.html#auth">Account and permissions</a> · <a href="../mcp/guides/failure-library.html#rate-limit">Rate limits and retries</a> · <a href="../mcp/guides/failure-library.html#files">File-reading issues</a></p>
-      </nav>
-
-            <div class="panel warn">
-        <h2 class="warn">Top misconception</h2>
-        <ul>
-
-          <li>Assuming the open source is only an SDK — server, web app and core evaluation are Apache-2.0 too</li>
-          <li>Treating self-hosting as zero-config — paths, queues and permission models are not documented in the README</li>
-          <li>Treating judge scores as a built-in model — scoring uses credentials you configure</li>
-        </ul>
-      </div>
-
-
-
-
-      <div class="panel">
-        <h2>Evidence sources</h2>
-        <p class="t-sm">Checked 2026-12-06，Content updated 2026-12-06。This is the date of the entry, not a claim that every field was rechecked that day.</p>
-        <table class="src">
-          <thead><tr><th class="w-20">Type</th><th class="w-52">Name</th><th>Link</th></tr></thead>
-          <tbody>
-            <tr><td>docs</td><td>Opik · official documentation</td><td><a href="https://www.comet.com/docs/opik/" target="_blank" rel="noopener">https://www.comet.com/docs/opik/</a></td></tr>
-            <tr><td>repo</td><td>comet-ml/opik · README</td><td><a href="https://github.com/comet-ml/opik" target="_blank" rel="noopener">https://github.com/comet-ml/opik</a></td></tr>
-            <tr><td>changelog</td><td>comet-ml/opik · Releases</td><td><a href="https://github.com/comet-ml/opik/releases" target="_blank" rel="noopener">https://github.com/comet-ml/opik/releases</a></td></tr>
-            <tr><td>repo</td><td>comet-ml/opik · LICENSE</td><td><a href="https://github.com/comet-ml/opik/blob/main/LICENSE" target="_blank" rel="noopener">https://github.com/comet-ml/opik/blob/main/LICENSE</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-            <div class="panel is-slim">
-        <h2>Test notes</h2>
-        <p>No self-host deployment or evaluation-latency test was run for this profile; conclusions cover only officially documented integration, deployment and licensing surfaces.</p>
-      </div>
-
-
-            <div class="panel is-slim">
-        <h2>变更记录说明</h2>
-        <p>No standalone changelog page; changes are tracked in the official Releases. This profile uses the releases plus the README fetched on 2026-12-06.</p>
-      </div>
-
-            <div class="panel is-slim">
-        <h2>Related entries</h2>
-        <ul class="rel-list">
-          <li><span class="rel-t"><a href="./langfuse.html">Langfuse</a></span><span class="rel-n">LangGraph — a framework whose agent runs are often observed with Opik.</span></li>
-          <li><span class="rel-t"><a href="./langsmith.html">LangSmith</a></span><span class="rel-n">LangChain — another common source of traces for the platform.</span></li>
-          <li><span class="rel-t"><a href="/framework/langgraph.html">LangGraph</a></span><span class="rel-n">Other layer · Frameworks & runtimes</span></li>
-          <li><span class="rel-t"><a href="/framework/langchain.html">LangChain</a></span><span class="rel-n">Other layer · Frameworks & runtimes</span></li>
-        </ul>
-      </div>
-
-
-      <section class="section peer-section" id="peers">
-      <div class="container">
-        <div class="matrix-head">
-          <p class="kicker">Same-category peers</p>
-          <h2>Look at these three before reading further</h2>
-          <p class="section-desc">Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</p>
-        </div>
-        <div class="table-wrap">
-          <table class="cmp peer-table">
-            <thead><tr><th>Object</th><th>Where</th><th>Licence</th><th>Evidence / status</th><th>What it is for</th></tr></thead>
-            <tbody><tr><td><a href="./arize-phoenix.html">Arize Phoenix</a></td><td>Local / self-hosted</td><td>Commercial terms</td><td>8 questions checked<br><span class="td-vendor">Active</span></td><td class="td-fit">Phoenix is an open-licensed observability and evaluation platform that r</td></tr><tr><td><a href="./langfuse.html">Langfuse</a></td><td>Local + cloud</td><td>Open licence</td><td>8 questions checked<br><span class="td-vendor">Active</span></td><td class="td-fit">Langfuse is an open-source observability and evaluation platform. Its co</td></tr><tr><td><a href="./pyrit.html">PyRIT</a></td><td>Local / self-hosted</td><td>Open licence</td><td>8 questions checked<br><span class="td-vendor">Active</span></td><td class="td-fit">PyRIT is Microsoft's build-your-own-red-team toolkit for local runs (MIT</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-      
-
-      <p class="fine mt-6">
-        This page is generated from the <a href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener" class="link-brand">ai-handbook</a> data layer (CC BY 4.0).
-        For the judging criteria and method notes, see <code>METHODOLOGY.md</code>.
+<div class="container detail">
+<nav aria-label="Breadcrumb" class="crumbs">
+<a href="https://tools.specul.com/en/">AI Tools</a>
+<span aria-current="page">Safety</span>
+</nav>
+<a class="back" href="/en/safety/">← Safety</a>
+<div class="detail-head">
+<div aria-hidden="true" class="mark" style='--card-accent:"#4C7DFF"'>OP</div>
+<div>
+<h1>Opik</h1>
+<div class="vendor is-caps">Comet</div>
+</div>
+</div>
+<nav aria-label="Profile contents" class="panel is-slim"><p>Jump to what matters to you</p><p><a href="#dimension-model_access">Model &amp; openness</a> · <a href="#dimension-runtime">Where it runs</a> · <a href="#dimension-local_files">Local files</a> · <a href="#dimension-background">Tasks after shutdown</a> · <a href="#dimension-tools">Tools &amp; extensions</a> · <a href="#dimension-context">Context &amp; memory</a> · <a href="#dimension-permissions">Permissions &amp; limits</a> · <a href="#dimension-fit">Best for</a></p></nav>
+<div class="badges">
+<span class="tag on">Open source</span>
+<span class="tag on">Self-hosted</span>
+<span class="tag on">Cloud</span>
+<span class="tag on">eval</span>
+<span class="tag on">Python</span>
+<span class="tag on">WebUI</span>
+<span class="tag on">Hybrid</span>
+<span class="t-state is-ok">8 axes checked</span>
+<span class="t-state is-ok">Active</span>
+<span class="badge">Checked 2026-12-06</span>
+</div>
+<p class="t-sm">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</p>
+<section aria-label="Decision snapshot" class="snapshot">
+<div class="snap-head">
+<h2>30-second check: should it make your shortlist?</h2>
+</div>
+<div class="snap-grid">
+<div class="snap-item"><span class="snap-k">In one line</span><p>Opik is a self-hostable open-source LLM observability and evaluation platform…</p></div>
+<div class="snap-item"><span class="snap-k">How you use it</span><p>Local + cloud · Local app</p></div>
+<div class="snap-item"><span class="snap-k">Licence / commercial use</span><p>Open licence</p><small>Read the original licence before commercial use</small></div>
+<div class="snap-item"><span class="snap-k">Mainland China</span><p>Direct in mainland · Not in filing list</p></div>
+</div>
+<p class="snap-note">These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</p>
+</section>
+<div class="panel is-slim">
+<h2 id="known-unknowns">Information not confirmed</h2>
+<ul>
+<li>Host mount paths and volume names for self-hosted data</li>
+<li>Queue, worker and retry design of online evaluation</li>
+<li>RBAC / SSO, redaction and retention implementation</li>
+<li>Feature-by-feature differences between cloud and self-hosted tiers</li>
+</ul>
+</div>
+<div class="panel-lead"><p><strong>Opik follows an LLM application from the first trace in development to production monitoring.</strong> Tracing, datasets, experiments, prompt management and online evaluation run in one platform that can be self-hosted under Apache-2.0.</p></div>
+<div class="panel is-slim">
+<h2>When to use it, when not to</h2>
+<div><p>Fits teams that need to turn production traces into regression evaluations while keeping data in their own environment. Not for a single hosted red-team service or teams unwilling to configure judge-model credentials. This profile records capabilities, not scores.</p></div>
+</div>
+<div class="panel">
+<h2>China availability <span class="panel-note">domestic / direct access / CAC filing · snapshot 2026-12-06</span></h2>
+<dl class="cn-rows">
+<dt>Origin</dt><dd>foreign-made　Comet / Opik (open-source project of the US company Comet ML).</dd>
+<dt>Direct access</dt><dd>direct OK　The official repository README, LICENSE, Releases and documentation site were readable on 2026-12-06; mainland network reachability was not individually tested.</dd>
+<dt>CAC filing</dt><dd>not in filing list：Not in the CAC public registry (searched 2026-12-06). It is a developer-facing self-hostable platform; this is not a compliance finding.</dd>
+</dl>
+<p class="cn-foot">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</p>
+</div>
+<div class="block-head">
+<h2 class="t-h2">8 questions, one table</h2>
+<p class="t-section-lead">8 questions, each comparable item by item with its peers.</p>
+</div>
+<dl class="axes">
+<div class="axis" id="dimension-model_access">
+<dt>Model &amp; openness</dt>
+<dd><p>The platform produces no content of its own; it observes whatever models you connect. OpenAI, Anthropic, Gemini, Bedrock, Ollama, DeepSeek, Groq and others have official integrations, and OpenTelemetry or REST can reach self-hosted services.</p></dd>
+</div>
+<div class="axis" id="dimension-runtime">
+<dt>Where it runs</dt>
+<dd><p>Comet Cloud or self-hosted. Self-host with Docker Compose (./opik.sh, then localhost:5173) or Kubernetes and Helm; backend, web app, tracing, datasets, evaluation and prompt management live in the same repository.</p></dd>
+</div>
+<div class="axis" id="dimension-local_files">
+<dt>Local files</dt>
+<dd><p>It does not read the local codebase; traces arrive through SDKs, REST or OpenTelemetry. Self-hosted data lands in container volumes and databases. The README gives no host mount paths, so verify them before deployment.</p></dd>
+</div>
+<div class="axis" id="dimension-background">
+<dt>Tasks after shutdown</dt>
+<dd><p>Online evaluation rules and dashboards provide continuous production monitoring; datasets and experiments can run in CI. Queue, scheduler and worker design for batch evaluation is not stated in the README — do not read it as shutdown-resistant execution.</p></dd>
+</div>
+<div class="axis" id="dimension-tools">
+<dt>Tools &amp; extensions</dt>
+<dd><p>The @track decorator logs nested calls, tool executions and retrieval steps into a full trace tree. Python / TypeScript SDKs, REST and OpenTelemetry are joined by an official MCP server that lets Claude Code, Cursor and VS Code agents read traces, score outputs and run evaluations.</p></dd>
+</div>
+<div class="axis" id="dimension-context">
+<dt>Context &amp; memory</dt>
+<dd><p>Multi-step agent calls, tools and retrieval hang off the trace tree; traces and spans can carry feedback scores, and the dashboard tracks scores, trace counts and token trends. Sampling ratios and retention policies are not stated in the README.</p></dd>
+</div>
+<div class="axis" id="dimension-permissions">
+<dt>Permissions &amp; limits</dt>
+<dd><p>Self-hosting can keep data inside your own infrastructure, and Apache-2.0 covers the full platform; the cloud tier needs a Comet account and API key. The README does not detail RBAC / SSO, redaction or retention, but states containers run as non-root users.</p></dd>
+</div>
+<div class="axis" id="dimension-fit">
+<dt>Best for</dt>
+<dd><p>Fits teams that want tracing, evaluation, prompt management and production monitoring in one platform with a self-hosting option. Not for a single hosted red-team service or teams unwilling to configure judge-model credentials.</p></dd>
+</div>
+</dl>
+<div class="panel is-slim" id="license">
+<h2>Licence and terms of use</h2>
+<p>Apache-2.0 for the full platform (server, web application and core observability/evaluation), free to self-host.</p>
+</div>
+<nav aria-label="Troubleshooting" class="panel is-slim">
+<h2>When something fails</h2>
+<p><a href="/en/mcp/guides/failure-library.html#auth">Account and permissions</a> · <a href="/en/mcp/guides/failure-library.html#rate-limit">Rate limits and retries</a> · <a href="/en/mcp/guides/failure-library.html#files">File-reading issues</a></p>
+</nav>
+<div class="panel warn">
+<h2 class="warn">Top misconception</h2>
+<ul>
+<li>Assuming the open source is only an SDK — server, web app and core evaluation are Apache-2.0 too</li>
+<li>Treating self-hosting as zero-config — paths, queues and permission models are not documented in the README</li>
+<li>Treating judge scores as a built-in model — scoring uses credentials you configure</li>
+</ul>
+</div>
+<div class="panel">
+<h2>Evidence sources</h2>
+<p class="t-sm">Checked 2026-12-06，Content updated 2026-12-06。This is the date of the entry, not a claim that every field was rechecked that day.</p>
+<table class="src">
+<thead><tr><th class="w-20">Type</th><th class="w-52">Name</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>docs</td><td>Opik · official documentation</td><td><a href="https://www.comet.com/docs/opik/" rel="noopener" target="_blank">https://www.comet.com/docs/opik/</a></td></tr>
+<tr><td>repo</td><td>comet-ml/opik · README</td><td><a href="https://github.com/comet-ml/opik" rel="noopener" target="_blank">https://github.com/comet-ml/opik</a></td></tr>
+<tr><td>changelog</td><td>comet-ml/opik · Releases</td><td><a href="https://github.com/comet-ml/opik/releases" rel="noopener" target="_blank">https://github.com/comet-ml/opik/releases</a></td></tr>
+<tr><td>repo</td><td>comet-ml/opik · LICENSE</td><td><a href="https://github.com/comet-ml/opik/blob/main/LICENSE" rel="noopener" target="_blank">https://github.com/comet-ml/opik/blob/main/LICENSE</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="panel is-slim">
+<h2>Test notes</h2>
+<p>No self-host deployment or evaluation-latency test was run for this profile; conclusions cover only officially documented integration, deployment and licensing surfaces.</p>
+</div>
+<div class="panel is-slim">
+<h2>变更记录说明</h2>
+<p>No standalone changelog page; changes are tracked in the official Releases. This profile uses the releases plus the README fetched on 2026-12-06.</p>
+</div>
+<div class="panel is-slim">
+<h2>Related entries</h2>
+<ul class="rel-list">
+<li><span class="rel-t"><a href="/en/safety/langfuse.html">Langfuse</a></span><span class="rel-n">LangGraph — a framework whose agent runs are often observed with Opik.</span></li>
+<li><span class="rel-t"><a href="/en/safety/langsmith.html">LangSmith</a></span><span class="rel-n">LangChain — another common source of traces for the platform.</span></li>
+<li><span class="rel-t"><a href="/en/framework/langgraph.html">LangGraph</a></span><span class="rel-n">Other layer · Frameworks &amp; runtimes</span></li>
+<li><span class="rel-t"><a href="/en/framework/langchain.html">LangChain</a></span><span class="rel-n">Other layer · Frameworks &amp; runtimes</span></li>
+</ul>
+</div>
+<section class="section peer-section" id="peers">
+<div class="container">
+<div class="matrix-head">
+<p class="kicker">Same-category peers</p>
+<h2>Look at these three before reading further</h2>
+<p class="section-desc">Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</p>
+</div>
+<div class="table-wrap">
+<table class="cmp peer-table">
+<thead><tr><th>Object</th><th>Where</th><th>Licence</th><th>Evidence / status</th><th>What it is for</th></tr></thead>
+<tbody><tr><td><a href="/en/safety/arize-phoenix.html">Arize Phoenix</a></td><td>Local / self-hosted</td><td>Commercial terms</td><td>8 questions checked<br/><span class="td-vendor">Active</span></td><td class="td-fit">Phoenix is an open-licensed observability and evaluation platform that r</td></tr><tr><td><a href="/en/safety/langfuse.html">Langfuse</a></td><td>Local + cloud</td><td>Open licence</td><td>8 questions checked<br/><span class="td-vendor">Active</span></td><td class="td-fit">Langfuse is an open-source observability and evaluation platform. Its co</td></tr><tr><td><a href="/en/safety/pyrit.html">PyRIT</a></td><td>Local / self-hosted</td><td>Open licence</td><td>8 questions checked<br/><span class="td-vendor">Active</span></td><td class="td-fit">PyRIT is Microsoft's build-your-own-red-team toolkit for local runs (MIT</td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+<p class="fine mt-6">
+This page is generated from the <a class="link-brand" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">ai-handbook</a> data layer (CC BY 4.0).
+For the judging criteria and method notes, see <code>METHODOLOGY.md</code>.
       </p>
-    </div>
-  </main>
+</div>
+</main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

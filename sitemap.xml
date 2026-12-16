@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tools.specul.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://tools.specul.com/audio/yogurt.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/coding/</loc><priority>0.9</priority></url>
   <url><loc>https://tools.specul.com/coding/aider-cli.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/coding/aider.html</loc><priority>0.7</priority></url>
@@ -119,6 +118,7 @@
   <url><loc>https://tools.specul.com/audio/udio.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/audio/whisper.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/audio/wispr-flow.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/audio/yogurt.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/</loc><priority>0.9</priority></url>
   <url><loc>https://tools.specul.com/research/andi.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/consensus.html</loc><priority>0.7</priority></url>
@@ -390,12 +390,17 @@
   <url><loc>https://tools.specul.com/collection-3d.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/collection-annotation.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/2026.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/2026.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/prompts/</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/skills/build-test.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/skills/</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/skills/review.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/skills/structure.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/prompts/</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/skills/build-test.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/skills/</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/skills/review.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/skills/structure.html</loc><priority>0.6</priority></url>
-  <url><loc>https://tools.specul.com/en/2026.html</loc></url>
   <url><loc>https://tools.specul.com/en/audio/aiva.html</loc></url>
   <url><loc>https://tools.specul.com/en/audio/assemblyai.html</loc></url>
   <url><loc>https://tools.specul.com/en/audio/cartesia.html</loc></url>
@@ -415,6 +420,7 @@
   <url><loc>https://tools.specul.com/en/audio/udio.html</loc></url>
   <url><loc>https://tools.specul.com/en/audio/whisper.html</loc></url>
   <url><loc>https://tools.specul.com/en/audio/wispr-flow.html</loc></url>
+  <url><loc>https://tools.specul.com/en/audio/yogurt.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/activepieces.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/agentforce.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/autogpt.html</loc></url>
@@ -426,7 +432,6 @@
   <url><loc>https://tools.specul.com/en/automation/fastgpt.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/flowise.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/gumloop.html</loc></url>
-  <url><loc>https://tools.specul.com/en/audio/yogurt.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/en/automation/</loc></url>
   <url><loc>https://tools.specul.com/en/automation/langflow.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/lindy.html</loc></url>
@@ -518,7 +523,7 @@
   <url><loc>https://tools.specul.com/en/framework/agno.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/claude-agent-sdk.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/codex-sdk.html</loc></url>
-  <url><loc>https://tools.specul.com/en/framework/copilotkit.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/en/framework/copilotkit.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/crewai.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/deepagents.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/drake.html</loc></url>
@@ -537,6 +542,7 @@
   <url><loc>https://tools.specul.com/en/framework/langgraph.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/lerobot.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/letta.html</loc></url>
+  <url><loc>https://tools.specul.com/en/framework/llamaindex.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/mastra.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/metagpt.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/microsoft-agent-framework.html</loc></url>
@@ -557,6 +563,7 @@
   <url><loc>https://tools.specul.com/en/framework/vercel-ai-sdk.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/vercel-eve.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/webots.html</loc></url>
+  <url><loc>https://tools.specul.com/en/guides/</loc></url>
   <url><loc>https://tools.specul.com/en/image/adobe-firefly.html</loc></url>
   <url><loc>https://tools.specul.com/en/image/clipdrop.html</loc></url>
   <url><loc>https://tools.specul.com/en/image/flux.html</loc></url>
@@ -679,7 +686,7 @@
   <url><loc>https://tools.specul.com/en/mcp/playwright.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/sentry-mcp.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/sequential-thinking.html</loc></url>
-  <url><loc>https://tools.specul.com/en/mcp/serena.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/en/mcp/serena.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/shopify-mcp.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/slack-mcp.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/stripe-mcp.html</loc></url>
@@ -751,6 +758,7 @@
   <url><loc>https://tools.specul.com/en/safety/llm-guard.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/nemo-guardrails.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/openai-evals.html</loc></url>
+  <url><loc>https://tools.specul.com/en/safety/opik.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/promptfoo.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/ragas.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/rebuff.html</loc></url>
@@ -770,24 +778,4 @@
   <url><loc>https://tools.specul.com/en/video/synthesia.html</loc></url>
   <url><loc>https://tools.specul.com/en/video/veo.html</loc></url>
   <url><loc>https://tools.specul.com/en/video/vidu.html</loc></url>
-  <url><loc>https://tools.specul.com/en/guides/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://tools.specul.com/en/framework/llamaindex.html</loc></url>
-  <url><loc>https://tools.specul.com/en/compare/ai-search.html</loc></url>
-  <url><loc>https://tools.specul.com/en/compare/coding-agents.html</loc></url>
-  <url><loc>https://tools.specul.com/en/compare/meeting-notes.html</loc></url>
-  <url><loc>https://tools.specul.com/en/costs/</loc></url>
-  <url><loc>https://tools.specul.com/en/finder/</loc></url>
-  <url><loc>https://tools.specul.com/en/prompts/</loc></url>
-  <url><loc>https://tools.specul.com/en/safety/garak.html</loc></url>
-  <url><loc>https://tools.specul.com/en/safety/gitguardian.html</loc></url>
-  <url><loc>https://tools.specul.com/en/safety/lakera-ai.html</loc></url>
-  <url><loc>https://tools.specul.com/en/safety/langwatch.html</loc></url>
-  <url><loc>https://tools.specul.com/en/safety/nightfall.html</loc></url>
-  <url><loc>https://tools.specul.com/en/safety/opik.html</loc><priority>0.7</priority></url>
-  <url><loc>https://tools.specul.com/en/safety/presidio.html</loc></url>
-  <url><loc>https://tools.specul.com/en/safety/pyrit.html</loc></url>
-  <url><loc>https://tools.specul.com/en/skills/build-test.html</loc></url>
-  <url><loc>https://tools.specul.com/en/skills/</loc></url>
-  <url><loc>https://tools.specul.com/en/skills/review.html</loc></url>
-  <url><loc>https://tools.specul.com/en/skills/structure.html</loc></url>
 </urlset>

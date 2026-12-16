@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -24,7 +23,7 @@
 <link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PyRIT | Tools","applicationCategory":"DeveloperApplication","url":"https://tools.specul.com/en/safety/pyrit.html","sameAs":"https://microsoft.github.io/PyRIT/","description":"Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.","dateModified":"2026-11-06"}</script>
-<meta content="PyRIT | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><meta content="index,follow" name="robots"/><link href="https://tools.specul.com/en/safety/pyrit.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/safety/pyrit.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/safety/pyrit.html" hreflang="x-default" rel="alternate"/></head>
+<meta content="PyRIT | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -161,9 +160,9 @@ English summaries and interface labels are available. Detailed source notes belo
 <div class="panel">
 <h2>China availability <span class="panel-note">domestic / direct access / CAC filing · snapshot 2026-11-06</span></h2>
 <dl class="cn-rows">
-<dt>Origin</dt><dd>foreign-made An open-source project of Microsoft (the repository and PyPI both credit Microsoft); no mainland-facing terms page or Chinese docs were captured in this pass.</dd>
-<dt>Direct access</dt><dd>direct unknown github.com, microsoft.github.io and PyPI returned 200 from the current network on the verification date, but no mainland-network direct-connection measurement was made, so it is recorded as unknown.</dd>
-<dt>CAC filing</dt><dd>filing unknown No official basis; the generative-AI filing registry was not searched in this pass, so no "not filed" conclusion is drawn.</dd>
+<dt>Origin</dt><dd>foreign-made　An open-source project of Microsoft (the repository and PyPI both credit Microsoft); no mainland-facing terms page or Chinese docs were captured in this pass.</dd>
+<dt>Direct access</dt><dd>direct unknown　github.com, microsoft.github.io and PyPI returned 200 from the current network on the verification date, but no mainland-network direct-connection measurement was made, so it is recorded as unknown.</dd>
+<dt>CAC filing</dt><dd>filing unknown：No official basis; the generative-AI filing registry was not searched in this pass, so no "not filed" conclusion is drawn.</dd>
 </dl>
 <p class="cn-foot">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</p>
 </div>
@@ -217,14 +216,14 @@ The PyPI project page carries the same MIT field; the original Azure/PyRIT repos
 <div class="panel warn">
 <h2 class="warn">Top misconception</h2>
 <ul>
-<li>Garak scenario garak<code>pyrit_scan</code></li>
-<li>key env/<code>.env</code></li>
-<li>scenario</li>
+<li>以为跑 Garak scenario 要先装 garak。官方口径是把探针实现搬进 <code>pyrit_scan</code></li>
+<li>只配被测端点的 key。驱动攻击的模型端点与凭据同样要配（env/<code>.env</code> 口径在册）</li>
+<li>把 scenario 报告当成防护结论：它不做阻断，本档也不把它的数值当拦截率</li>
 </ul>
 </div>
 <div class="panel">
 <h2>Evidence sources</h2>
-<p class="t-sm">Checked 2026-11-06 Content updated 2026-11-06 This is the date of the entry, not a claim that every field was rechecked that day.</p>
+<p class="t-sm">Checked 2026-11-06，Content updated 2026-11-06。This is the date of the entry, not a claim that every field was rechecked that day.</p>
 <table class="src">
 <thead><tr><th class="w-20">Type</th><th class="w-52">Name</th><th>Link</th></tr></thead>
 <tbody>
@@ -246,17 +245,20 @@ The PyPI project page carries the same MIT field; the original Azure/PyRIT repos
 <ul><li><strong>What happens when only the target is configured and no attack model is</strong> (the credential surface is on record; default behaviour is not)</li><li><strong>Revisability differences between the SQLite and Azure SQL memory backends</strong> (default file location and cleanup method not verified word for word)</li><li><strong>Comparability between the Garak scenario family and native garak probe output</strong> (the official framing is a ported implementation, not a garak call)</li><li><strong>The capability gap between the CoPyRIT interface and <code>pyrit_scan</code></strong> (the GUI scenario catalogue is on record in the v1.1.0 notes; coverage not tallied)</li></ul>
 </div>
 <div class="panel is-slim">
-<p>releases v1.1.0 v1.0.1 v1.0.0</p>
-<p>v1.1.0 CoPyRIT Best-of-N scanners GUI scenario catalog v1.0.0 registry identity models</p>
-<p>v0.14.0 Pydantic v2 v0.13.0 TargetConfiguration</p>
-<p>PyPI 1.1.0 2026-09-04 releases</p>
-<p>v1.0.0 0.x unknowns lifecycle active</p>
+<h2>变更记录说明</h2>
+<p>本对象有独立 releases 页。当日在册序列为 v1.1.0、v1.0.1 与 v1.0.0。</p>
+<p>v1.1.0 含 CoPyRIT 功能、Best-of-N scanners 与 GUI scenario catalog。v1.0.0 含新 registry、组件构造与 identity models。</p>
+<p>v0.14.0 迁移到 Pydantic v2 并支持流式。v0.13.0 重构 TargetConfiguration。</p>
+<p>PyPI 记 1.1.0 发布于 2026-09-04，与 releases 页标注同日。</p>
+<p>v1.0.0 的大版本改动意味着 0.x 的写法不必然继续可用。迁移面本批次未逐条清点，进 unknowns。仓库未标记归档，故 lifecycle 记 active。</p>
 </div>
 <div class="panel is-slim">
-<ul><li>target +</li><li>scenario garak</li></ul>
+<h2>能力边界</h2>
+<ul><li>它是<strong>红队与取证</strong>工具：产出是攻击过程与可复核记录，不做运行时阻断，因此「拦住多少比例」这个问题对它不成立。</li><li>它需要两类端点（被测 target + 驱动攻击的模型），两类都要你自己给凭据。官方只给配置口径，不给托管端点。</li><li>scenario 与探针家族的名字（含 garak 移植家族）说明的是<strong>测试语义</strong>，不是覆盖面证明，本档不做任何换算或排名。</li></ul>
 </div>
 <div class="panel is-slim">
-<ol><li value="1"><code>pip install pyrit</code>PyPI Python<strong>=3.10,</strong>3.15</li><li value="2">secrets<code>.env</code>target</li><li value="3">scenario<code>pyrit_scan run garak.prompt_inject --target openai_chat</code>memory</li><li value="4">CoPyRIT run</li><li value="5">0.x v1.0.0 release notes</li></ol>
+<h2>第一次怎么用</h2>
+<ol><li value="1"><code>pip install pyrit</code>（注意 PyPI 的 Python 区间 <strong>=3.10,</strong>3.15）。</li><li value="2">按官方 secrets 页把凭据放进环境变量或 <code>.env</code>：至少要有能驱动攻击的模型端点三件套，再加被测 target。</li><li value="3">选一个 scenario 家族跑第一轮（<code>pyrit_scan run garak.prompt_inject --target openai_chat</code> 是官方在册示例形式）， 先确认 memory 后端把过程写到了哪里。</li><li value="4">需要人工复核时再起 CoPyRIT。要把流程固化进发布门禁，就把这轮 run 的参数与记录一起版本化。</li><li value="5">从 0.x 升上来的项目，先读 v1.0.0 的 release notes 再改代码。</li></ol>
 </div>
 <div class="panel is-slim">
 <h2>Related entries</h2>
@@ -276,7 +278,7 @@ The PyPI project page carries the same MIT field; the original Azure/PyRIT repos
 <div class="table-wrap">
 <table class="cmp peer-table">
 <thead><tr><th>Object</th><th>Where</th><th>Licence</th><th>Evidence / status</th><th>What it is for</th></tr></thead>
-<tbody><tr><td><a href="/en/safety/arize-phoenix.html">Arize Phoenix</a></td><td>Local / self-hosted</td><td>Commercial terms</td><td>8 questions checked<br/><span class="td-vendor">Active</span></td><td class="td-fit">Phoenix is an open-licensed observability and evaluation platform that r</td></tr><tr><td><a href="/en/safety/langfuse.html">Langfuse</a></td><td>Local + cloud</td><td>Open licence</td><td>8 questions checked<br/><span class="td-vendor">Active</span></td><td class="td-fit">Langfuse is an open-source observability and evaluation platform. Its co</td></tr><tr><td><a href="/en/safety/braintrust.html">Braintrust</a></td><td>Local + cloud</td><td>Commercial terms</td><td>8 questions checked<br/><span class="td-vendor">Active</span></td><td class="td-fit">Braintrust is an observability platform that treats evaluation as a rele</td></tr></tbody>
+<tbody><tr><td><a href="/en/safety/arize-phoenix.html">Arize Phoenix</a></td><td>Local / self-hosted</td><td>Commercial terms</td><td>8 questions checked<br/><span class="td-vendor">Active</span></td><td class="td-fit">Phoenix is an open-licensed observability and evaluation platform that r</td></tr><tr><td><a href="/en/safety/langfuse.html">Langfuse</a></td><td>Local + cloud</td><td>Open licence</td><td>8 questions checked<br/><span class="td-vendor">Active</span></td><td class="td-fit">Langfuse is an open-source observability and evaluation platform. Its co</td></tr><tr><td><a href="/en/safety/opik.html">Opik</a></td><td>Local + cloud</td><td>Open licence</td><td>8 questions checked<br/><span class="td-vendor">Active</span></td><td class="td-fit">Opik is a self-hostable open-source LLM observability and evaluation pla</td></tr></tbody>
 </table>
 </div>
 </div>
@@ -288,7 +290,7 @@ The PyPI project page carries the same MIT field; the original Azure/PyRIT repos
 <h2>More from Microsoft</h2>
 <p class="section-desc">One vendor’s products are often split across categories. This list puts them together so you do not have to assemble them across five sites.</p>
 </div>
-<ul class="vendor-list"><li><a href="/en/automation/copilot-studio.html"><span class="vp-cat">Automation</span>Microsoft Copilot Studio</a></li><li><a href="/en/automation/power-automate.html"><span class="vp-cat">Automation</span>Microsoft Power Automate</a></li><li><a href="/en/framework/microsoft-agent-framework.html"><span class="vp-cat">Frameworks &amp; runtimes</span>Microsoft Agent Framework</a></li><li><a href="/en/framework/semantic-kernel.html"><span class="vp-cat">Frameworks &amp; runtimes</span>Semantic Kernel SK</a></li><li><a href="/en/mcp/playwright.html"><span class="vp-cat">MCP tools</span>Playwright MCP Server</a></li><li><a href="/en/office/microsoft-365-copilot.html"><span class="vp-cat">Office &amp; writing</span>Microsoft 365 Copilot</a></li><li><a href="/en/safety/azure-ai-content-safety.html"><span class="vp-cat">Safety &amp; evaluation</span>Azure AI Content Safety</a></li></ul>
+<ul class="vendor-list"><li><a href="/en/automation/copilot-studio.html"><span class="vp-cat">Automation</span>Microsoft Copilot Studio</a></li><li><a href="/en/automation/power-automate.html"><span class="vp-cat">Automation</span>Microsoft Power Automate</a></li><li><a href="/en/framework/microsoft-agent-framework.html"><span class="vp-cat">Frameworks &amp; runtimes</span>Microsoft Agent Framework</a></li><li><a href="/en/framework/semantic-kernel.html"><span class="vp-cat">Frameworks &amp; runtimes</span>Semantic Kernel（SK）</a></li><li><a href="/en/mcp/playwright.html"><span class="vp-cat">MCP tools</span>Playwright MCP Server</a></li><li><a href="/en/office/microsoft-365-copilot.html"><span class="vp-cat">Office &amp; writing</span>Microsoft 365 Copilot</a></li><li><a href="/en/safety/azure-ai-content-safety.html"><span class="vp-cat">Safety &amp; evaluation</span>Azure AI Content Safety</a></li></ul>
 </div>
 </section>
 <p class="fine mt-6">

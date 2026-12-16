@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -24,7 +23,7 @@
 <link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nightfall | Tools","applicationCategory":"DeveloperApplication","url":"https://tools.specul.com/en/safety/nightfall.html","sameAs":"https://www.nightfall.ai/","description":"Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.","dateModified":"2026-11-06"}</script>
-<meta content="Nightfall | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><meta content="index,follow" name="robots"/><link href="https://tools.specul.com/en/safety/nightfall.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/safety/nightfall.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/safety/nightfall.html" hreflang="x-default" rel="alternate"/></head>
+<meta content="Nightfall | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -157,9 +156,9 @@ English summaries and interface labels are available. Detailed source notes belo
 <div class="panel">
 <h2>China availability <span class="panel-note">domestic / direct access / CAC filing · snapshot 2026-11-06</span></h2>
 <dl class="cn-rows">
-<dt>Origin</dt><dd>foreign-made Nightfall AI (a US vendor; the site and help centre are English-only with no mainland-facing terms page); the registering entity was not verified item by item in this pass.</dd>
-<dt>Direct access</dt><dd>direct unknown nightfall.ai and help.nightfall.ai returned 200 from the current network on the verification date, but no mainland-network direct-connection measurement was made, so it is recorded as unknown.</dd>
-<dt>CAC filing</dt><dd>filing unknown No official basis; the generative-AI filing registry was not searched in this pass, so no "not filed" conclusion is drawn.</dd>
+<dt>Origin</dt><dd>foreign-made　Nightfall AI (a US vendor; the site and help centre are English-only with no mainland-facing terms page); the registering entity was not verified item by item in this pass.</dd>
+<dt>Direct access</dt><dd>direct unknown　nightfall.ai and help.nightfall.ai returned 200 from the current network on the verification date, but no mainland-network direct-connection measurement was made, so it is recorded as unknown.</dd>
+<dt>CAC filing</dt><dd>filing unknown：No official basis; the generative-AI filing registry was not searched in this pass, so no "not filed" conclusion is drawn.</dd>
 </dl>
 <p class="cn-foot">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</p>
 </div>
@@ -215,14 +214,14 @@ ISO 27001, GDPR/DPA and the subprocessor list are not named on the pages capture
 <div class="panel warn">
 <h2 class="warn">Top misconception</h2>
 <ul>
-<li>MCP Gateway MCP payload 8 KiB</li>
-<li>endpoint agent</li>
-<li>SOC 2</li>
+<li>把「有 MCP Gateway」当成「MCP 流量已全量脱敏」。官方在册审计 payload 上限 8 KiB，超出部分未说明</li>
+<li>把 endpoint agent 当成整套离线：检测与判定按官方口径仍是服务侧能力</li>
+<li>把「SOC 2 在册」读成「留存与训练用途已披露」。那三问本批次官方页面未提供条款答案</li>
 </ul>
 </div>
 <div class="panel">
 <h2>Evidence sources</h2>
-<p class="t-sm">Checked 2026-11-06 Content updated 2026-11-06 This is the date of the entry, not a claim that every field was rechecked that day.</p>
+<p class="t-sm">Checked 2026-11-06，Content updated 2026-11-06。This is the date of the entry, not a claim that every field was rechecked that day.</p>
 <table class="src">
 <thead><tr><th class="w-20">Type</th><th class="w-52">Name</th><th>Link</th></tr></thead>
 <tbody>
@@ -245,14 +244,17 @@ ISO 27001, GDPR/DPA and the subprocessor list are not named on the pages capture
 <ul><li><strong>What happens to payloads beyond 8 KiB</strong> (the Gateway audit boundary is on record; over-limit behaviour is not)</li><li><strong>Restore and audit semantics when redactionConfig meets cryptoConfig</strong></li><li><strong>Whether content handed to the API is retained vendor-side, and for how long</strong> (not on record; a due-diligence must-ask)</li><li><strong>Latency and offline availability between the endpoint agent and hosted verdicts</strong> (the macOS blocking actions are on record; chain behaviour is not)</li></ul>
 </div>
 <div class="panel is-slim">
-<p>changelog /changelog /trust 404 Release Notes 2026-10 Violations Google Drive 2026-09 macOS 27 MDM AirDrop Bluetooth Windows branded block dialogs</p>
-<p>changelog Release Notes</p>
+<h2>变更记录说明</h2>
+<p>本对象没有站内 changelog 页（/changelog 与 /trust 当日返回 404）。但帮助中心有独立 Release Notes。最新在册条目为 2026-10（Violations 页新增加密状态筛选；Google Drive 补救动作给出失败原因）与 2026-09（macOS 27 经 MDM 授予辅助功能权限；AirDrop 与 Bluetooth 外发控制；Windows 各外发通道的 branded block dialogs）。</p>
+<p>这些是<strong>产品变更事实</strong>，不含任何效果指标。本档案的 changelog 链接即指向该 Release Notes 页。</p>
 </div>
 <div class="panel is-slim">
-<ul><li>secrets, source code and customer PII PII, PCI, PHI, and API keys exposed in locations like Slack and GitHub filter sensitive data from your GenAI apps, models, and datasets</li><li>Block/Disable maskConfig substitutionConfig / infoTypeSubstitutionConfig cryptoConfig removeFinding redactedPayload</li><li>air-gapped</li></ul>
+<h2>能力边界</h2>
+<ul><li>检测类别按官方在册表述是「secrets, source code and customer PII」（官网）与「PII, PCI, PHI, and API keys exposed in locations like Slack and GitHub」（帮助中心），后者另写「filter sensitive data from your GenAI apps, models, and datasets」——<strong>是类别清单，不是覆盖率</strong>。</li><li>动作面在册：阻断（Block/Disable）、掩码（maskConfig）、替换（substitutionConfig / infoTypeSubstitutionConfig）、 加密（cryptoConfig）、删除（removeFinding）、返回 redactedPayload。</li><li>边界要说清：判定与扫描发生在厂商侧，端点代理只是把动作推到读取时刻。本批次官方页面未提供自托管或 air-gapped 口径。</li></ul>
 </div>
 <div class="panel is-slim">
-<ol><li value="1">API</li><li value="2">redaction redactedPayload</li><li value="3">MCP Gateway payload 8 KiB</li><li value="4">SOC 2 DPA</li></ol>
+<h2>部署建议</h2>
+<ol><li value="1">先做一次「出境判断」。把准备交给 API 的内容分级，若任何一级明确不允许出边界，本档案这条线就直接排除，不必再比能力。</li><li value="2">若可出境。第一轮只跑 redaction 不跑阻断。把 redactedPayload 与你的原文做人工抽样核对。<strong>注意本档不代为给出命中率结论</strong>。</li><li value="3">上 MCP Gateway 前。先确认审计 payload 上限（官方在册 8 KiB）与你的取证需求是否匹配，并明确超限行为要向厂商确认。</li><li value="4">把 SOC 2 报告与 DPA 索取列为合同前置项。本批次抓到的公开页面只确认了认证存在，未确认留存与训练用途。</li></ol>
 </div>
 <div class="panel is-slim">
 <h2>Related entries</h2>

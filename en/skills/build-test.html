@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>How to build and test: start from the smallest runnable…</title>
-<meta content="Do not start with a large, all-purpose Skill. Build the smallest version that runs, then test failure branches with real tasks." name="description"/>
+<meta content="How to build and test: start from the smallest runnable version" name="description"/>
 <link href="https://tools.specul.com/en/skills/build-test.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Tools" property="og:site_name"/>
@@ -22,7 +21,7 @@
 <link href="/site.css" rel="stylesheet"/>
 <link href="/sections.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"How to build and test: start from the smallest runnable…","description":"How to build and test: start from the smallest runnable version","url":"https://tools.specul.com/en/skills/build-test.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
-<meta content="How to build and test: start from the smallest runnable…" name="twitter:title"/><meta content="How to build and test: start from the smallest runnable version" name="twitter:description"/><meta content="index,follow" name="robots"/><link href="https://tools.specul.com/en/skills/build-test.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/skills/build-test.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/skills/build-test.html" hreflang="x-default" rel="alternate"/></head>
+<meta content="How to build and test: start from the smallest runnable…" name="twitter:title"/><meta content="How to build and test: start from the smallest runnable version" name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -95,10 +94,29 @@
 <nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
-<main id="main"><div class="container"><nav aria-label="Breadcrumb" class="crumbs"><a href="https://tools.specul.com/en/">AI Tools</a><span aria-current="page">English edition</span></nav><header class="page-head"><p class="eyebrow">Tools · English edition</p><h1>How to build and test a Skill: start from the smallest runnable version</h1><p class="lede">Do not start with a large, all-purpose Skill. Build the smallest version that runs, then test failure branches with real tasks.</p></header><div class="sec-body"><h2>Step 1: choose a real, repeated, checkable task</h2><p>The task needs a clear input and output: “extract a PDF invoice into JSON”, “generate the weekly report from a fixed template”, “run a checklist on a PR”. Do not choose “analyse this” with no acceptance criterion. Do it by hand once and record steps, tools, judgment points and rework; that is the skeleton of SKILL.md.</p>
-<h2>Step 2: write the minimum</h2><p>One main flow, no branches; one script, not a pile of templates. Make it run on three real samples before expanding. The minimum includes a trigger, input, steps, output, one failure message and one acceptance check.</p>
-<h2>Step 3: test failure branches</h2><p>Test at least missing input, wrong format, file too large, network failure, insufficient permission and empty output. Every branch needs a readable error and a next step. Do not test only the happy path; most production failures come from dirty input or missing permission.</p>
-<h2>Step 4: version and regress</h2><p>Every change to SKILL.md or a script gets a version, a change note and a reason. Keep a fixed sample set for regression and rerun it. If the Skill writes to a repository or sends messages, run it in dry-run first; grant write permission only after checking the output.</p></div><div class="sec-sources">English edition. Prices, licences and availability are snapshots; verify the official page before buying.</div></div></main>
+<main id="main">
+<div class="container">
+<header class="sec-head">
+<p class="eyebrow">Tools · Skills</p>
+<h1>How to build and test: start from the smallest runnable version</h1>
+<p class="lede">不要一上来写一个大而全的 Skill。先做一个能跑通的最小版本，再用真实任务测失败分支。</p>
+</header>
+<nav aria-label="Skills pages" class="sec-nav">
+<a href="index.html">What</a>
+<a href="/en/skills/structure.html">Structure</a>
+<a aria-current="page" href="/en/skills/build-test.html">Build &amp; test</a>
+<a href="/en/skills/review.html">Review</a>
+<a href="../index.html">Tools home</a>
+</nav>
+<div class="sec-body">
+<h2>第一步：选一个真实、重复、可验收的任务</h2><p>任务要有明确输入与输出。比如“把一份 PDF 发票抽成 JSON”“按固定模板生成周报”“对一个 PR 做检查清单”。不要选“帮我分析一下”这种没有验收标准的任务。</p><p>先手工做一遍，记录步骤、工具、判断点与返工点；这些就是 SKILL.md 的骨架。</p>
+<h2>第二步：写最小版本</h2><p>只写一个主流程，不写分支；只放一个脚本，不放一堆模板。先让 Skill 在 3 个真实样本上跑通，再扩。</p><p>最小版本要包含：触发条件、输入、步骤、输出、一个失败提示、一个验收检查。</p>
+<h2>第三步：测失败分支</h2><p>至少测：输入缺失、格式不对、文件太大、网络失败、权限不足、输出为空。每个分支都要有可读的报错与下一步建议。</p><p>不要只测 happy path。Skill 在生产里出问题，八成是输入不干净或权限不够。</p>
+<h2>第四步：版本化与回归</h2><p>每次改 SKILL.md 或脚本，记版本、改了什么、为什么改。保留一组固定样本做回归，改完重跑。</p><p>如果 Skill 会修改仓库或发消息，先在 dry-run 模式跑；确认输出后再开写权限。</p>
+</div>
+<div class="sec-sources">参考：<a href="https://github.com/anthropics/skills/tree/main/skill-creator" rel="noopener" target="_blank">Anthropic skill-creator</a> · <a href="https://docs.anthropic.com/en/docs/claude-code" rel="noopener" target="_blank">Claude Code 文档</a> · <a href="https://agentskills.io/" rel="noopener" target="_blank">Agent Skills 规范</a></div>
+</div>
+</main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

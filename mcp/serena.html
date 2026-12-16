@@ -4,13 +4,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Serena — MCP | 投机取巧</title>
-<meta content="给编码 agent 的 IDE 级 MCP 工具集：符号级检索与编辑，把跨文件改名压成一次工具调用。" name="description"/>
+<meta content="Serena（oraios）：Serena 是给编码 agent 用的 IDE 级 MCP 工具集：用符号和引用关系读写代码，把跨文件改名、符号体替换这类操作压成一次工具调用。" name="description"/>
 <link href="https://tools.specul.com/mcp/serena.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Serena" property="og:site_name"/>
 <meta content="https://tools.specul.com/mcp/serena.html" property="og:url"/>
 <meta content="Serena — MCP | 投机取巧" property="og:title"/>
-<meta content="给编码 agent 的 IDE 级 MCP 工具集：符号级检索与编辑，把跨文件改名压成一次工具调用。" property="og:description"/>
+<meta content="Serena（oraios）：Serena 是给编码 agent 用的 IDE 级 MCP 工具集：用符号和引用关系读写代码，把跨文件改名、符号体替换这类操作压成一次工具调用。" property="og:description"/>
 <meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -22,7 +22,7 @@
 <script src="../brand.js?v=2348e91866d3"></script>
 <link href="../brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="../site.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Serena","applicationCategory":"DeveloperApplication","url":"https://oraios.github.io/serena","sameAs":"https://oraios.github.io/serena","description":"给编码 agent 的 IDE 级 MCP 工具集：符号级检索与编辑，把跨文件改名压成一次工具调用。","dateModified":"2026-12-06"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Serena","applicationCategory":"DeveloperApplication","url":"https://oraios.github.io/serena","sameAs":"https://oraios.github.io/serena","description":"Serena 是给编码 agent 用的 IDE 级 MCP 工具集：用符号和引用关系读写代码，把跨文件改名、符号体替换这类操作压成一次工具调用。","dateModified":"2026-12-06"}</script>
 <link href="https://tools.specul.com/mcp/serena.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/serena.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/serena.html" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
@@ -97,219 +97,191 @@
 </div>
 </aside>
 <main id="main">
-    <div class="container detail">
-      <nav class="crumbs" aria-label="面包屑" data-ui-aria-label-zh="面包屑" data-ui-aria-label-en="Breadcrumb">
-        <a href="https://tools.specul.com/"><span data-zh>AI 工具</span><span data-en>AI Tools</span></a>
-        <span aria-current="page">MCP</span>
-      </nav>
-      <a class="back" href="./">← MCP</a>
-
-      <div class="detail-head">
-        <div class="mark" style="--card-accent:&quot;#5B8DEF&quot;" aria-hidden="true"><span data-zh>SE</span><span data-en>SE</span></div>
-        <div>
-          <h1><span data-zh>Serena</span><span data-en>Serena</span></h1>
-          <div class="vendor is-caps">oraios</div>
-        </div>
-      </div>
-
-      <nav class="panel is-slim" aria-label="档案目录" data-ui-aria-label-zh="档案目录" data-ui-aria-label-en="Profile contents"><p><span data-zh>先看你关心的部分</span><span data-en>Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></a> · <a href="#dimension-runtime"><span data-zh>运行位置</span><span data-en>Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh>本地文件</span><span data-en>Local files</span></a> · <a href="#dimension-background"><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></a> · <a href="#dimension-context"><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></a> · <a href="#dimension-permissions"><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></a> · <a href="#dimension-fit"><span data-zh>适合什么任务</span><span data-en>Best for</span></a> · <a href="#dimension-transport"><span data-zh>传输方式</span><span data-en>Transport</span></a> · <a href="#dimension-auth"><span data-zh>认证机制</span><span data-en>Authentication</span></a> · <a href="#dimension-scope"><span data-zh>权限范围</span><span data-en>Permission scope</span></a></p></nav>
-      <div class="badges">
-        <span class="tag on"><span data-zh>编程</span><span data-en>Coding</span></span>
-        <span class="tag on"><span data-zh>检索</span><span data-en>Retrieval</span></span>
-        <span class="tag on"><span data-zh>读写</span><span data-en>Read and write</span></span>
-        <span class="tag on"><span data-zh>本地</span><span data-en>Local</span></span>
-        <span class="tag on"><span data-zh>多平台</span><span data-en>Multi-platform</span></span>
-        <span class="t-state is-ok"><span data-zh>8 项已核</span><span data-en>8 axes checked</span></span>
-        <span class="t-state is-ok"><span data-zh>活跃</span><span data-en>Active</span></span>
-        <span class="badge"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-06</span>
-      </div>
-
-      <p class="t-sm"><span data-zh>两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en>Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
-      <section class="snapshot" aria-label="决策快照" data-ui-aria-label-zh="决策快照" data-ui-aria-label-en="Decision snapshot">
-      <div class="snap-head">
-        <h2><span data-zh>30 秒判断：它能不能进你的候选名单</span><span data-en>30-second check: should it make your shortlist?</span></h2>
-        
-      </div>
-      <div class="snap-grid">
-        <div class="snap-item"><span class="snap-k"><span data-zh>一句话</span><span data-en>In one line</span></span><p><span data-zh>Serena 是给编码 agent 用的 IDE 级 MCP 工具集：用符号和引用关系读写代码，把跨文件改名、符号体替换这类操作压成一次工具调用。</span><span data-en>Serena is an IDE-grade MCP toolkit for coding agents: it works at symbol level…</span></p></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>怎么用它</span><span data-en>How you use it</span></span><p><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span> · <span data-zh>MCP 服务</span><span data-en>MCP server</span></p></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>许可 / 商用</span><span data-en>Licence / commercial use</span></span><p><span data-zh>开源许可</span><span data-en>Open licence</span></p><small><span data-zh>商用前读原文，别只看标签</span><span data-en>Read the original licence before commercial use</span></small></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>中国大陆</span><span data-en>Mainland China</span></span><p><span data-zh>大陆可直连</span><span data-en>Direct in mainland</span> · <span data-zh>未见于备案</span><span data-en>Not in filing list</span></p></div>
-      </div>
-      <p class="snap-note"><span data-zh>这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en>These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
-    </section>
-            <div class="panel is-slim">
-        <h2 id="known-unknowns"><span data-zh>未确认的信息</span><span data-en>Information not confirmed</span></h2>
-        <span data-zh>
-        <ul>
-          <li>HTTP 模式是否已有内建认证机制（官方 README 未说明）</li>
-          <li>跨会话 memory 的具体存储路径与容量上限</li>
-          <li>大陆网络下语言服务器依赖下载与更新的稳定性</li>
-        </ul></span><span data-en>
-        <ul>
-          <li>Whether HTTP mode has built-in authentication (not stated in the official README)</li>
-          <li>Storage path and size limit of cross-session memory</li>
-          <li>Mainland reliability of language-server dependency downloads and updates</li>
-        </ul></span>
-      </div>
-
-
-            
-      <div class="panel-lead"><span data-zh><p><strong>Serena 是给编码 agent 用的 IDE 级 MCP 工具集</strong>：用符号和引用关系读写代码，把跨文件改名、符号体替换这类操作压成一次工具调用。</p></span><span data-en><p><strong>Serena gives coding agents IDE-like retrieval and editing through MCP.</strong> It reads code as symbols and references instead of raw files, and works with any MCP client — the model stays on the client side.</p></span></div>
-
-            <div class="panel is-slim">
-        <h2><span data-zh>适合与不适合</span><span data-en>When to use it, when not to</span></h2>
-<span data-zh>        <div><p>适合大仓库的符号级导航、跨文件重命名与重构，尤其当你已经用 Claude Code、Codex 等支持 MCP 的客户端。它不替你选模型，推理仍在客户端。</p></div>
-        <div class="warn-p"><p>不适合只想做纯文本搜索的场景：它自带的文件读写、正则与 shell 基础工具在主流宿主里默认关闭，因为宿主已有同类能力。</p></div></span><span data-en>        <div><p>Fits large repositories needing symbol-level navigation, cross-file renames and refactoring, especially with Claude Code, Codex or another MCP client. It does not choose a model. Not for plain text search: its basic file, regex and shell tools are off by default in mainstream hosts.</p></div></span>
-      </div>
-
-            <div class="panel">
-        <h2><span data-zh>中文生态</span><span data-en>China availability</span> <span class="panel-note"><span data-zh>国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en>domestic / direct access / CAC filing · snapshot</span> 2026-12-06</span></h2>
-        <dl class="cn-rows">
-          <dt><span data-zh>出品属地</span><span data-en>Origin</span></dt><dd><span data-zh>国外出品</span><span data-en>foreign-made</span>　<span data-zh>oraios / Serena（开源项目，主体许可 GPL-3.0-or-later，SolidLSP 为 MIT）。</span><span data-en>oraios / Serena (open source, GPL-3.0-or-later for the application and MIT for SolidLSP).</span></dd>
-          <dt><span data-zh>国内使用</span><span data-en>Direct access</span></dt><dd><span data-zh>大陆可直连</span><span data-en>direct OK</span>　<span data-zh>官方仓库 README、LICENSE、Releases 与文档站于 2026-12-06 可读；大陆网络未逐项实测。</span><span data-en>The official repository README, LICENSE, Releases and documentation site were readable on 2026-12-06; mainland network reachability was not individually tested.</span></dd>
-          <dt><span data-zh>备案状态</span><span data-en>CAC filing</span></dt><dd><span data-zh>未见于备案名单</span><span data-en>not in filing list</span>：<span data-zh>未见于网信办公示名单（2026-12-06 检索）。开发者向本地工具，不据此认定合规。</span><span data-en>Not in the CAC public registry (searched 2026-12-06). It is a developer-facing local tool; this is not a compliance finding.</span></dd>
-        </dl>
-        <p class="cn-foot"><span data-zh>备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en>Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
-      </div>
-
-
-      <div class="block-head">
-        <h2 class="t-h2"><span data-zh>11 个问题，一张表</span><span data-en>11 questions, one table</span></h2>
-        <p class="t-section-lead">11 <span data-zh>个问题</span><span data-en>questions</span>, <span data-zh>与同类对象逐项可比</span><span data-en>each comparable item by item with its peers</span>.</p>
-      </div>
-      <dl class="axes">
-        <div class="axis" id="dimension-model_access">
-          <dt><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></dt>
-          <dd><span data-zh><p>本身不调用模型，只把符号级检索与编辑工具经 MCP 交给客户端 LLM。默认用开源 LSP 后端，覆盖 40 多种语言；也可换付费 JetBrains 插件后端。选哪个模型完全在客户端。</p></span><span data-en><p>It calls no model itself; it exposes symbol-level retrieval and editing tools to the client LLM over MCP. The default backend uses open-source language servers covering 40+ languages; the paid JetBrains plugin is an alternative. Model choice stays entirely with the client.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-runtime">
-          <dt><span data-zh>运行位置</span><span data-en>Where it runs</span></dt>
-          <dd><span data-zh><p>本机 Python 进程，用 uv 安装（uv tool install -p 3.13 serena-agent），由客户端给启动命令拉起；也可自行以 HTTP 模式启动后把 URL 交给客户端。部分语言要另装 language server。</p></span><span data-en><p>A local Python process installed with uv (uv tool install -p 3.13 serena-agent), launched by the client through a command, or started manually in HTTP mode with a URL handed to the client. Some languages need a separate language server.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-local_files">
-          <dt><span data-zh>本地文件</span><span data-en>Local files</span></dt>
-          <dd><span data-zh><p>作用于客户端配置的项目目录：按符号查找、列引用、重命名、替换符号体、前后插入与安全删除。默认 LSP 后端只重命名符号；文件与目录移动、内联是 JetBrains 插件后端能力。</p></span><span data-en><p>Works on the project directory configured in the client: finds symbols, lists references, renames, replaces symbol bodies, inserts before/after and safely deletes. The default LSP backend renames symbols only; file and directory moves and inlining are JetBrains backend features.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-background">
-          <dt><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></dt>
-          <dd><span data-zh><p>按需调用的工具服务，不是云端常驻任务。跨会话记忆写在本地配置中，HTTP 模式可长期运行；关机后没有云端任务继续跑。是否随客户端会话保留由客户端决定。</p></span><span data-en><p>An on-demand tool service, not a cloud task runner. Cross-session memory is stored locally; HTTP mode can stay up for long periods. There is no cloud job continuing after shutdown; session retention depends on the client.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-tools">
-          <dt><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></dt>
-          <dd><span data-zh><p>符号检索、引用查找、重命名、符号体编辑与安全删除为核心；另有正则搜索、读写文件、列目录与执行 shell 命令等基础工具。在 Claude Code / Codex 等宿主中这些基础工具默认关闭。</p></span><span data-en><p>Symbol retrieval, reference lookup, rename, symbol-body editing and safe delete are core. Regex search, file reads/writes, directory listing and shell execution are basic tools, disabled by default inside Claude Code, Codex and similar hosts.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-context">
-          <dt><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></dt>
-          <dd><span data-zh><p>以符号关系替代整文件读取，减少无关上下文。内置 memory 系统可跨会话、用户与项目保存知识，也能关掉；配置分全局、启动命令、项目与模式多层。上下文窗口由客户端模型决定。</p></span><span data-en><p>Symbol relationships replace whole-file reads and cut irrelevant context. A built-in memory system can persist knowledge across sessions, users and projects, or be disabled. Configuration layers cover global, launch command, project and modes. The context window belongs to the client model.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-permissions">
-          <dt><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></dt>
-          <dd><span data-zh><p>继承客户端与本机用户权限：能读写项目文件、执行 shell 命令。工具集与提示词可用项目级 YAML 收紧。LSP 后端免费开源，JetBrains 后端为付费插件，交互调试仅后者提供。</p></span><span data-en><p>Inherits client and local user permissions: it can write project files and run shell commands. Tool sets and prompts can be tightened with project YAML. The LSP backend is free and open source; the JetBrains backend is paid and adds interactive debugging.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-fit">
-          <dt><span data-zh>适合什么任务</span><span data-en>Best for</span></dt>
-          <dd><span data-zh><p>适合大仓库里的跨文件改名、符号级导航与重构。不适合只想做纯文本搜索、或已有客户端内置文件工具够用的场景——基础工具在主流宿主里默认关闭。</p></span><span data-en><p>Fits symbol-level navigation, cross-file renames and refactoring in large repositories, especially with MCP-capable clients. Not for plain text search, since its basic file and shell tools are off by default in mainstream hosts.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-transport">
-          <dt><span data-zh>传输方式</span><span data-en>Transport</span></dt>
-          <dd><span data-zh><p>stdio：客户端配置启动命令 <code>serena</code> 后由客户端拉起。HTTP：自行启动服务并把 URL 交给客户端。v2 另有 REPL 式 agent 接口。</p></span><span data-en><p>stdio: the client runs  as a configured launch command. HTTP: start the service yourself and hand the URL to the client. v2 also adds a REPL-style agent interface.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-auth">
-          <dt><span data-zh>认证机制</span><span data-en>Authentication</span></dt>
-          <dd><span data-zh><p>stdio 形态继承客户端用户权限，没有独立账号层。HTTP 模式官方 README 未说明内建认证，部署时应放在受控网络或代理之后。</p></span><span data-en><p>stdio inherits client user permissions and has no separate account layer. The official README does not state built-in authentication for HTTP mode; place it behind a controlled network or proxy.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-scope">
-          <dt><span data-zh>权限范围</span><span data-en>Permission scope</span></dt>
-          <dd><span data-zh><p>作用于所配置的项目代码：符号检索、重命名、符号体编辑与安全删除，基础文件与 shell 工具可按配置开启。实际可写范围由项目配置与宿主权限共同决定。</p></span><span data-en><p>Acts on the configured project: symbol retrieval, rename, symbol-body edits and safe delete, with basic file and shell tools available by configuration. The writable scope is set by project config plus host permissions.</p></span></dd>
-        </div>
-      </dl>
-
-            <div class="panel is-slim" id="license">
-        <h2><span data-zh>许可与使用条款</span><span data-en>Licence and terms of use</span></h2>
-        <p><span data-zh>按组件授权：SolidLSP（src/solidlsp）为 MIT，其余主体为 GPL-3.0-or-later；两者合并分发时整体按 GPL。</span><span data-en>Per-component licensing: SolidLSP (src/solidlsp) is MIT, the rest is GPL-3.0-or-later; combined distributions are governed by the GPL.</span></p>
-      </div>
-
-
-      <nav class="panel is-slim" aria-label="使用排查" data-ui-aria-label-zh="使用排查" data-ui-aria-label-en="Troubleshooting">
-        <h2><span data-zh>使用时遇到问题</span><span data-en>When something fails</span></h2>
-        <p><a href="../mcp/guides/failure-library.html#auth"><span data-zh>身份与权限</span><span data-en>Authentication and permissions</span></a> · <a href="../mcp/guides/failure-library.html#tool-input"><span data-zh>工具输入错误</span><span data-en>Invalid tool inputs</span></a> · <a href="../mcp/guides/failure-library.html#json"><span data-zh>输出格式错误</span><span data-en>Invalid output format</span></a></p>
-      </nav>
-
-            <div class="panel warn">
-        <h2 class="warn"><span data-zh>头号误解</span><span data-en>Top misconception</span></h2>
-        <ul>
-
-          <li><span data-zh>以为 Serena 自带模型：它只提供工具，推理仍由你的 MCP 客户端完成</span><span data-en>Assuming Serena brings its own model — it only provides tools; the MCP client does the reasoning</span></li>
-          <li><span data-zh>把跨文件改名当全后端通用：文件与目录移动只在 JetBrains 插件后端</span><span data-en>Treating cross-file rename as universal — file and directory moves require the paid JetBrains backend</span></li>
-          <li><span data-zh>照 MCP 市场里的旧命令安装：官方明确提示市场命令过时</span><span data-en>Installing from an outdated MCP marketplace command — the official README explicitly warns against it</span></li>
-        </ul>
-      </div>
-
-
-
-
-      <div class="panel">
-        <h2><span data-zh>证据来源</span><span data-en>Evidence sources</span></h2>
-        <p class="t-sm"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-06，<span data-zh>内容更新</span><span data-en>Content updated</span> 2026-12-06。<span data-zh>只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en>This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
-        <table class="src">
-          <thead><tr><th class="w-20"><span data-zh>类型</span><span data-en>Type</span></th><th class="w-52"><span data-zh>名称</span><span data-en>Name</span></th><th><span data-zh>链接</span><span data-en>Link</span></th></tr></thead>
-          <tbody>
-            <tr><td>docs</td><td><span data-zh>Serena · 官方文档（安装、语言后端、工具与配置）</span><span data-en>Serena · official documentation</span></td><td><a href="https://oraios.github.io/serena/" target="_blank" rel="noopener">https://oraios.github.io/serena/</a></td></tr>
-            <tr><td>repo</td><td><span data-zh>oraios/serena · README（能力面与许可口径，2026-12-06 直抓）</span><span data-en>oraios/serena · README</span></td><td><a href="https://github.com/oraios/serena" target="_blank" rel="noopener">https://github.com/oraios/serena</a></td></tr>
-            <tr><td>changelog</td><td><span data-zh>oraios/serena · Releases（变更记录，2026-12-06 直抓）</span><span data-en>oraios/serena · Releases</span></td><td><a href="https://github.com/oraios/serena/releases" target="_blank" rel="noopener">https://github.com/oraios/serena/releases</a></td></tr>
-            <tr><td>docs</td><td><span data-zh>oraios/serena · LICENSE（组件分层许可）</span><span data-en>oraios/serena · LICENSE</span></td><td><a href="https://github.com/oraios/serena/blob/main/LICENSE" target="_blank" rel="noopener">https://github.com/oraios/serena/blob/main/LICENSE</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-            <div class="panel is-slim">
-        <h2><span data-zh>实测记录</span><span data-en>Test notes</span></h2>
-        <span data-zh><p>本档未跑真实仓库的重命名回归或 token 消耗测试；结论只覆盖官方 README 与文档声明的能力面、后端差异与许可口径。</p>
-            <p><strong>实测建议</strong>（三条，都指向官方页没给的东西）：</p>
-            <ul><li>跨文件改名在多语言 monorepo 里的完整率，尤其是 LSP 后端与 JetBrains 后端的差异</li><li>同一任务下启用 Serena 与只用客户端内置工具的 token 消耗对比</li><li>HTTP 模式在局域网暴露时的认证与访问控制，需要自行补一层</li></ul></span><span data-en><p>No rename-regression or token-usage tests were run for this profile; conclusions cover only the officially documented capability, backend differences and licensing.</p></span>
-      </div>
-
-
-            <div class="panel is-slim">
-        <h2>变更记录说明</h2>
-        <span data-zh><p>无独立 changelog 页，变更记录见官方 Releases；本档以仓库 releases 与 2026-12-06 直抓的 README 为准。</p></span><span data-en><p>No standalone changelog page; changes are tracked in the official Releases. This profile uses the releases plus the README fetched on 2026-12-06.</p></span>
-      </div>
-
-            <div class="panel is-slim">
-        <h2><span data-zh>相关条目</span><span data-en>Related entries</span></h2>
-        <ul class="rel-list">
-          <li><span class="rel-t"><a href="./fetch.html"><span data-zh>Fetch MCP Server</span><span data-en>Fetch MCP Server</span></a></span><span class="rel-n"><span data-zh>同为给 agent 补能力的 MCP server，Serena 补的是符号级代码理解。</span><span data-en>Claude Code — an MCP client that can host Serena&#39;s symbol-level tools.</span></span></li>
-          <li><span class="rel-t"><a href="./filesystem.html"><span data-zh>Filesystem MCP Server</span><span data-en>Filesystem MCP Server</span></a></span><span class="rel-n"><span data-zh>文件系统方向的通用能力；Serena 的基础文件工具默认关闭。</span><span data-en>Codex CLI — another common MCP client for the same tool set.</span></span></li>
-          <li><span class="rel-t"><a href="/coding/claude-code.html"><span data-zh>Claude Code IDE 扩展</span><span data-en>Claude Code (IDE extension)</span></a></span><span class="rel-n"><span data-zh>另一层 · AI 编程</span><span data-en>Other layer · AI coding</span></span></li>
-          <li><span class="rel-t"><a href="/coding/codex-cli.html"><span data-zh>Codex CLI</span><span data-en>Codex CLI</span></a></span><span class="rel-n"><span data-zh>另一层 · AI 编程</span><span data-en>Other layer · AI coding</span></span></li>
-        </ul>
-      </div>
-
-
-      <section class="section peer-section" id="peers">
-      <div class="container">
-        <div class="matrix-head">
-          <p class="kicker"><span data-zh>同类对照</span><span data-en>Same-category peers</span></p>
-          <h2><span data-zh>先看这三个，再决定要不要往下读</span><span data-en>Look at these three before reading further</span></h2>
-          <p class="section-desc"><span data-zh>按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en>Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
-        </div>
-        <div class="table-wrap">
-          <table class="cmp peer-table">
-            <thead><tr><th><span data-zh>对象</span><span data-en>Object</span></th><th><span data-zh>跑在哪</span><span data-en>Where</span></th><th><span data-zh>许可</span><span data-en>Licence</span></th><th><span data-zh>证据 / 状态</span><span data-en>Evidence / status</span></th><th><span data-zh>适合做什么</span><span data-en>What it is for</span></th></tr></thead>
-            <tbody><tr><td><a href="./context7.html"><span data-zh>Context7</span><span data-en>Context7</span></a></td><td><span data-zh>未核</span><span data-en>Not checked</span></td><td><span data-zh>未核</span><span data-en>Not checked</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>远程托管的文档服务 —— 为 Agent 提供版本感知的库文档，MIT 开源但核心服务在 Upstash 侧。</span><span data-en>A remotely hosted documentation service — version-aware library document</span></td></tr><tr><td><a href="./fetch.html"><span data-zh>Fetch MCP Server</span><span data-en>Fetch MCP Server</span></a></td><td><span data-zh>未核</span><span data-en>Not checked</span></td><td><span data-zh>未核</span><span data-en>Not checked</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>把网页内容转成 Markdown 的 reference server，官方在其 README 里明确标注了安全</span><span data-en>A reference server that converts web pages to Markdown, with an explicit</span></td></tr><tr><td><a href="./shopify-mcp.html"><span data-zh>Shopify Dev MCP Server</span><span data-en>Shopify Dev MCP Server</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>开源许可</span><span data-en>Open licence</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>Shopify 官方 Dev MCP server（npm ISC，本地 stdio，无鉴权）：给编码 agen</span><span data-en>Shopify official Dev MCP server (npm ISC, local stdio, no auth): gives y</span></td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-      
-
-      <p class="fine mt-6">
-        <span data-zh>本页由</span><span data-en>This page is generated from the</span> <a href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener" class="link-brand">ai-handbook</a> <span data-zh>数据层生成（CC BY 4.0）。</span><span data-en>data layer (CC BY 4.0).</span>
-        <span data-zh>判断标准与方法说明见仓库内</span><span data-en>For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
+<div class="container detail">
+<nav aria-label="面包屑" class="crumbs" data-ui-aria-label-en="Breadcrumb" data-ui-aria-label-zh="面包屑">
+<a href="https://tools.specul.com/"><span data-zh="">AI 工具</span><span data-en="">AI Tools</span></a>
+<span aria-current="page">MCP</span>
+</nav>
+<a class="back" href="./">← MCP</a>
+<div class="detail-head">
+<div aria-hidden="true" class="mark" style='--card-accent:"#5B8DEF"'><span data-zh="">SE</span><span data-en="">SE</span></div>
+<div>
+<h1><span data-zh="">Serena</span><span data-en="">Serena</span></h1>
+<div class="vendor is-caps">oraios</div>
+</div>
+</div>
+<nav aria-label="档案目录" class="panel is-slim" data-ui-aria-label-en="Profile contents" data-ui-aria-label-zh="档案目录"><p><span data-zh="">先看你关心的部分</span><span data-en="">Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></a> · <a href="#dimension-runtime"><span data-zh="">运行位置</span><span data-en="">Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh="">本地文件</span><span data-en="">Local files</span></a> · <a href="#dimension-background"><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></a> · <a href="#dimension-context"><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></a> · <a href="#dimension-permissions"><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></a> · <a href="#dimension-fit"><span data-zh="">适合什么任务</span><span data-en="">Best for</span></a> · <a href="#dimension-transport"><span data-zh="">传输方式</span><span data-en="">Transport</span></a> · <a href="#dimension-auth"><span data-zh="">认证机制</span><span data-en="">Authentication</span></a> · <a href="#dimension-scope"><span data-zh="">权限范围</span><span data-en="">Permission scope</span></a></p></nav>
+<div class="badges">
+<span class="tag on"><span data-zh="">编程</span><span data-en="">Coding</span></span>
+<span class="tag on"><span data-zh="">检索</span><span data-en="">Retrieval</span></span>
+<span class="tag on"><span data-zh="">读写</span><span data-en="">Read and write</span></span>
+<span class="tag on"><span data-zh="">本地</span><span data-en="">Local</span></span>
+<span class="tag on"><span data-zh="">多平台</span><span data-en="">Multi-platform</span></span>
+<span class="t-state is-ok"><span data-zh="">8 项已核</span><span data-en="">8 axes checked</span></span>
+<span class="t-state is-ok"><span data-zh="">活跃</span><span data-en="">Active</span></span>
+<span class="badge"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-06</span>
+</div>
+<p class="t-sm"><span data-zh="">两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en="">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
+<section aria-label="决策快照" class="snapshot" data-ui-aria-label-en="Decision snapshot" data-ui-aria-label-zh="决策快照">
+<div class="snap-head">
+<h2><span data-zh="">30 秒判断：它能不能进你的候选名单</span><span data-en="">30-second check: should it make your shortlist?</span></h2>
+</div>
+<div class="snap-grid">
+<div class="snap-item"><span class="snap-k"><span data-zh="">一句话</span><span data-en="">In one line</span></span><p><span data-zh="">Serena 是给编码 agent 用的 IDE 级 MCP 工具集：用符号和引用关系读写代码，把跨文件改名、符号体替换这类操作压成一次工具调用。</span><span data-en="">Serena is an IDE-grade MCP toolkit for coding agents: it works at symbol level…</span></p></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">怎么用它</span><span data-en="">How you use it</span></span><p><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span> · <span data-zh="">MCP 服务</span><span data-en="">MCP server</span></p></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">许可 / 商用</span><span data-en="">Licence / commercial use</span></span><p><span data-zh="">开源许可</span><span data-en="">Open licence</span></p><small><span data-zh="">商用前读原文，别只看标签</span><span data-en="">Read the original licence before commercial use</span></small></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">中国大陆</span><span data-en="">Mainland China</span></span><p><span data-zh="">大陆可直连</span><span data-en="">Direct in mainland</span> · <span data-zh="">未见于备案</span><span data-en="">Not in filing list</span></p></div>
+</div>
+<p class="snap-note"><span data-zh="">这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en="">These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
+</section>
+<div class="panel is-slim">
+<h2 id="known-unknowns"><span data-zh="">未确认的信息</span><span data-en="">Information not confirmed</span></h2>
+<span data-zh="">
+<ul>
+<li>HTTP 模式是否已有内建认证机制（官方 README 未说明）</li>
+<li>跨会话 memory 的具体存储路径与容量上限</li>
+<li>大陆网络下语言服务器依赖下载与更新的稳定性</li>
+</ul></span><span data-en="">
+<ul>
+<li>Whether HTTP mode has built-in authentication (not stated in the official README)</li>
+<li>Storage path and size limit of cross-session memory</li>
+<li>Mainland reliability of language-server dependency downloads and updates</li>
+</ul></span>
+</div>
+<div class="panel-lead"><span data-zh=""><p><strong>Serena 是给编码 agent 用的 IDE 级 MCP 工具集</strong>：用符号和引用关系读写代码，把跨文件改名、符号体替换这类操作压成一次工具调用。</p></span><span data-en=""><p><strong>Serena gives coding agents IDE-like retrieval and editing through MCP.</strong> It reads code as symbols and references instead of raw files, and works with any MCP client — the model stays on the client side.</p></span></div>
+<div class="panel is-slim">
+<h2><span data-zh="">适合与不适合</span><span data-en="">When to use it, when not to</span></h2>
+<span data-zh=""> <div><p>适合大仓库的符号级导航、跨文件重命名与重构，尤其当你已经用 Claude Code、Codex 等支持 MCP 的客户端。它不替你选模型，推理仍在客户端。</p></div>
+<div class="warn-p"><p>不适合只想做纯文本搜索的场景：它自带的文件读写、正则与 shell 基础工具在主流宿主里默认关闭，因为宿主已有同类能力。</p></div></span><span data-en=""> <div><p>Fits large repositories needing symbol-level navigation, cross-file renames and refactoring, especially with Claude Code, Codex or another MCP client. It does not choose a model. Not for plain text search: its basic file, regex and shell tools are off by default in mainstream hosts.</p></div></span>
+</div>
+<div class="panel">
+<h2><span data-zh="">中文生态</span><span data-en="">China availability</span> <span class="panel-note"><span data-zh="">国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en="">domestic / direct access / CAC filing · snapshot</span> 2026-12-06</span></h2>
+<dl class="cn-rows">
+<dt><span data-zh="">出品属地</span><span data-en="">Origin</span></dt><dd><span data-zh="">国外出品</span><span data-en="">foreign-made</span>　<span data-zh="">oraios / Serena（开源项目，主体许可 GPL-3.0-or-later，SolidLSP 为 MIT）。</span><span data-en="">oraios / Serena (open source, GPL-3.0-or-later for the application and MIT for SolidLSP).</span></dd>
+<dt><span data-zh="">国内使用</span><span data-en="">Direct access</span></dt><dd><span data-zh="">大陆可直连</span><span data-en="">direct OK</span>　<span data-zh="">官方仓库 README、LICENSE、Releases 与文档站于 2026-12-06 可读；大陆网络未逐项实测。</span><span data-en="">The official repository README, LICENSE, Releases and documentation site were readable on 2026-12-06; mainland network reachability was not individually tested.</span></dd>
+<dt><span data-zh="">备案状态</span><span data-en="">CAC filing</span></dt><dd><span data-zh="">未见于备案名单</span><span data-en="">not in filing list</span>：<span data-zh="">未见于网信办公示名单（2026-12-06 检索）。开发者向本地工具，不据此认定合规。</span><span data-en="">Not in the CAC public registry (searched 2026-12-06). It is a developer-facing local tool; this is not a compliance finding.</span></dd>
+</dl>
+<p class="cn-foot"><span data-zh="">备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en="">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
+</div>
+<div class="block-head">
+<h2 class="t-h2"><span data-zh="">11 个问题，一张表</span><span data-en="">11 questions, one table</span></h2>
+<p class="t-section-lead">11 <span data-zh="">个问题</span><span data-en="">questions</span>, <span data-zh="">与同类对象逐项可比</span><span data-en="">each comparable item by item with its peers</span>.</p>
+</div>
+<dl class="axes">
+<div class="axis" id="dimension-model_access">
+<dt><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></dt>
+<dd><span data-zh=""><p>本身不调用模型，只把符号级检索与编辑工具经 MCP 交给客户端 LLM。默认用开源 LSP 后端，覆盖 40 多种语言；也可换付费 JetBrains 插件后端。选哪个模型完全在客户端。</p></span><span data-en=""><p>It calls no model itself; it exposes symbol-level retrieval and editing tools to the client LLM over MCP. The default backend uses open-source language servers covering 40+ languages; the paid JetBrains plugin is an alternative. Model choice stays entirely with the client.</p></span></dd>
+</div>
+<div class="axis" id="dimension-runtime">
+<dt><span data-zh="">运行位置</span><span data-en="">Where it runs</span></dt>
+<dd><span data-zh=""><p>本机 Python 进程，用 uv 安装（uv tool install -p 3.13 serena-agent），由客户端给启动命令拉起；也可自行以 HTTP 模式启动后把 URL 交给客户端。部分语言要另装 language server。</p></span><span data-en=""><p>A local Python process installed with uv (uv tool install -p 3.13 serena-agent), launched by the client through a command, or started manually in HTTP mode with a URL handed to the client. Some languages need a separate language server.</p></span></dd>
+</div>
+<div class="axis" id="dimension-local_files">
+<dt><span data-zh="">本地文件</span><span data-en="">Local files</span></dt>
+<dd><span data-zh=""><p>作用于客户端配置的项目目录：按符号查找、列引用、重命名、替换符号体、前后插入与安全删除。默认 LSP 后端只重命名符号；文件与目录移动、内联是 JetBrains 插件后端能力。</p></span><span data-en=""><p>Works on the project directory configured in the client: finds symbols, lists references, renames, replaces symbol bodies, inserts before/after and safely deletes. The default LSP backend renames symbols only; file and directory moves and inlining are JetBrains backend features.</p></span></dd>
+</div>
+<div class="axis" id="dimension-background">
+<dt><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></dt>
+<dd><span data-zh=""><p>按需调用的工具服务，不是云端常驻任务。跨会话记忆写在本地配置中，HTTP 模式可长期运行；关机后没有云端任务继续跑。是否随客户端会话保留由客户端决定。</p></span><span data-en=""><p>An on-demand tool service, not a cloud task runner. Cross-session memory is stored locally; HTTP mode can stay up for long periods. There is no cloud job continuing after shutdown; session retention depends on the client.</p></span></dd>
+</div>
+<div class="axis" id="dimension-tools">
+<dt><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></dt>
+<dd><span data-zh=""><p>符号检索、引用查找、重命名、符号体编辑与安全删除为核心；另有正则搜索、读写文件、列目录与执行 shell 命令等基础工具。在 Claude Code / Codex 等宿主中这些基础工具默认关闭。</p></span><span data-en=""><p>Symbol retrieval, reference lookup, rename, symbol-body editing and safe delete are core. Regex search, file reads/writes, directory listing and shell execution are basic tools, disabled by default inside Claude Code, Codex and similar hosts.</p></span></dd>
+</div>
+<div class="axis" id="dimension-context">
+<dt><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></dt>
+<dd><span data-zh=""><p>以符号关系替代整文件读取，减少无关上下文。内置 memory 系统可跨会话、用户与项目保存知识，也能关掉；配置分全局、启动命令、项目与模式多层。上下文窗口由客户端模型决定。</p></span><span data-en=""><p>Symbol relationships replace whole-file reads and cut irrelevant context. A built-in memory system can persist knowledge across sessions, users and projects, or be disabled. Configuration layers cover global, launch command, project and modes. The context window belongs to the client model.</p></span></dd>
+</div>
+<div class="axis" id="dimension-permissions">
+<dt><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></dt>
+<dd><span data-zh=""><p>继承客户端与本机用户权限：能读写项目文件、执行 shell 命令。工具集与提示词可用项目级 YAML 收紧。LSP 后端免费开源，JetBrains 后端为付费插件，交互调试仅后者提供。</p></span><span data-en=""><p>Inherits client and local user permissions: it can write project files and run shell commands. Tool sets and prompts can be tightened with project YAML. The LSP backend is free and open source; the JetBrains backend is paid and adds interactive debugging.</p></span></dd>
+</div>
+<div class="axis" id="dimension-fit">
+<dt><span data-zh="">适合什么任务</span><span data-en="">Best for</span></dt>
+<dd><span data-zh=""><p>适合大仓库里的跨文件改名、符号级导航与重构。不适合只想做纯文本搜索、或已有客户端内置文件工具够用的场景——基础工具在主流宿主里默认关闭。</p></span><span data-en=""><p>Fits symbol-level navigation, cross-file renames and refactoring in large repositories, especially with MCP-capable clients. Not for plain text search, since its basic file and shell tools are off by default in mainstream hosts.</p></span></dd>
+</div>
+<div class="axis" id="dimension-transport">
+<dt><span data-zh="">传输方式</span><span data-en="">Transport</span></dt>
+<dd><span data-zh=""><p>stdio：客户端配置启动命令 <code>serena</code> 后由客户端拉起。HTTP：自行启动服务并把 URL 交给客户端。v2 另有 REPL 式 agent 接口。</p></span><span data-en=""><p>stdio: the client runs <code>serena</code> as a configured launch command. HTTP: start the service yourself and hand the URL to the client. v2 also adds a REPL-style agent interface.</p></span></dd>
+</div>
+<div class="axis" id="dimension-auth">
+<dt><span data-zh="">认证机制</span><span data-en="">Authentication</span></dt>
+<dd><span data-zh=""><p>stdio 形态继承客户端用户权限，没有独立账号层。HTTP 模式官方 README 未说明内建认证，部署时应放在受控网络或代理之后。</p></span><span data-en=""><p>stdio inherits client user permissions and has no separate account layer. The official README does not state built-in authentication for HTTP mode; place it behind a controlled network or proxy.</p></span></dd>
+</div>
+<div class="axis" id="dimension-scope">
+<dt><span data-zh="">权限范围</span><span data-en="">Permission scope</span></dt>
+<dd><span data-zh=""><p>作用于所配置的项目代码：符号检索、重命名、符号体编辑与安全删除，基础文件与 shell 工具可按配置开启。实际可写范围由项目配置与宿主权限共同决定。</p></span><span data-en=""><p>Acts on the configured project: symbol retrieval, rename, symbol-body edits and safe delete, with basic file and shell tools available by configuration. The writable scope is set by project config plus host permissions.</p></span></dd>
+</div>
+</dl>
+<div class="panel is-slim" id="license">
+<h2><span data-zh="">许可与使用条款</span><span data-en="">Licence and terms of use</span></h2>
+<p><span data-zh="">按组件授权：SolidLSP（src/solidlsp）为 MIT，其余主体为 GPL-3.0-or-later；两者合并分发时整体按 GPL。</span><span data-en="">Per-component licensing: SolidLSP (src/solidlsp) is MIT, the rest is GPL-3.0-or-later; combined distributions are governed by the GPL.</span></p>
+</div>
+<nav aria-label="使用排查" class="panel is-slim" data-ui-aria-label-en="Troubleshooting" data-ui-aria-label-zh="使用排查">
+<h2><span data-zh="">使用时遇到问题</span><span data-en="">When something fails</span></h2>
+<p><a href="../mcp/guides/failure-library.html#auth"><span data-zh="">身份与权限</span><span data-en="">Authentication and permissions</span></a> · <a href="../mcp/guides/failure-library.html#tool-input"><span data-zh="">工具输入错误</span><span data-en="">Invalid tool inputs</span></a> · <a href="../mcp/guides/failure-library.html#json"><span data-zh="">输出格式错误</span><span data-en="">Invalid output format</span></a></p>
+</nav>
+<div class="panel warn">
+<h2 class="warn"><span data-zh="">头号误解</span><span data-en="">Top misconception</span></h2>
+<ul>
+<li><span data-zh="">以为 Serena 自带模型：它只提供工具，推理仍由你的 MCP 客户端完成</span><span data-en="">Assuming Serena brings its own model — it only provides tools; the MCP client does the reasoning</span></li>
+<li><span data-zh="">把跨文件改名当全后端通用：文件与目录移动只在 JetBrains 插件后端</span><span data-en="">Treating cross-file rename as universal — file and directory moves require the paid JetBrains backend</span></li>
+<li><span data-zh="">照 MCP 市场里的旧命令安装：官方明确提示市场命令过时</span><span data-en="">Installing from an outdated MCP marketplace command — the official README explicitly warns against it</span></li>
+</ul>
+</div>
+<div class="panel">
+<h2><span data-zh="">证据来源</span><span data-en="">Evidence sources</span></h2>
+<p class="t-sm"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-06，<span data-zh="">内容更新</span><span data-en="">Content updated</span> 2026-12-06。<span data-zh="">只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en="">This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
+<table class="src">
+<thead><tr><th class="w-20"><span data-zh="">类型</span><span data-en="">Type</span></th><th class="w-52"><span data-zh="">名称</span><span data-en="">Name</span></th><th><span data-zh="">链接</span><span data-en="">Link</span></th></tr></thead>
+<tbody>
+<tr><td>docs</td><td><span data-zh="">Serena · 官方文档（安装、语言后端、工具与配置）</span><span data-en="">Serena · official documentation</span></td><td><a href="https://oraios.github.io/serena/" rel="noopener" target="_blank">https://oraios.github.io/serena/</a></td></tr>
+<tr><td>repo</td><td><span data-zh="">oraios/serena · README（能力面与许可口径，2026-12-06 直抓）</span><span data-en="">oraios/serena · README</span></td><td><a href="https://github.com/oraios/serena" rel="noopener" target="_blank">https://github.com/oraios/serena</a></td></tr>
+<tr><td>changelog</td><td><span data-zh="">oraios/serena · Releases（变更记录，2026-12-06 直抓）</span><span data-en="">oraios/serena · Releases</span></td><td><a href="https://github.com/oraios/serena/releases" rel="noopener" target="_blank">https://github.com/oraios/serena/releases</a></td></tr>
+<tr><td>docs</td><td><span data-zh="">oraios/serena · LICENSE（组件分层许可）</span><span data-en="">oraios/serena · LICENSE</span></td><td><a href="https://github.com/oraios/serena/blob/main/LICENSE" rel="noopener" target="_blank">https://github.com/oraios/serena/blob/main/LICENSE</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="panel is-slim">
+<h2><span data-zh="">实测记录</span><span data-en="">Test notes</span></h2>
+<span data-zh=""><p>本档未跑真实仓库的重命名回归或 token 消耗测试；结论只覆盖官方 README 与文档声明的能力面、后端差异与许可口径。</p>
+<p><strong>实测建议</strong>（三条，都指向官方页没给的东西）：</p>
+<ul><li>跨文件改名在多语言 monorepo 里的完整率，尤其是 LSP 后端与 JetBrains 后端的差异</li><li>同一任务下启用 Serena 与只用客户端内置工具的 token 消耗对比</li><li>HTTP 模式在局域网暴露时的认证与访问控制，需要自行补一层</li></ul></span><span data-en=""><p>No rename-regression or token-usage tests were run for this profile; conclusions cover only the officially documented capability, backend differences and licensing.</p></span>
+</div>
+<div class="panel is-slim">
+<h2>变更记录说明</h2>
+<span data-zh=""><p>无独立 changelog 页，变更记录见官方 Releases；本档以仓库 releases 与 2026-12-06 直抓的 README 为准。</p></span><span data-en=""><p>No standalone changelog page; changes are tracked in the official Releases. This profile uses the releases plus the README fetched on 2026-12-06.</p></span>
+</div>
+<div class="panel is-slim">
+<h2><span data-zh="">相关条目</span><span data-en="">Related entries</span></h2>
+<ul class="rel-list">
+<li><span class="rel-t"><a href="./fetch.html"><span data-zh="">Fetch MCP Server</span><span data-en="">Fetch MCP Server</span></a></span><span class="rel-n"><span data-zh="">同为给 agent 补能力的 MCP server，Serena 补的是符号级代码理解。</span><span data-en="">Claude Code — an MCP client that can host Serena's symbol-level tools.</span></span></li>
+<li><span class="rel-t"><a href="./filesystem.html"><span data-zh="">Filesystem MCP Server</span><span data-en="">Filesystem MCP Server</span></a></span><span class="rel-n"><span data-zh="">文件系统方向的通用能力；Serena 的基础文件工具默认关闭。</span><span data-en="">Codex CLI — another common MCP client for the same tool set.</span></span></li>
+<li><span class="rel-t"><a href="/coding/claude-code.html"><span data-zh="">Claude Code IDE 扩展</span><span data-en="">Claude Code (IDE extension)</span></a></span><span class="rel-n"><span data-zh="">另一层 · AI 编程</span><span data-en="">Other layer · AI coding</span></span></li>
+<li><span class="rel-t"><a href="/coding/codex-cli.html"><span data-zh="">Codex CLI</span><span data-en="">Codex CLI</span></a></span><span class="rel-n"><span data-zh="">另一层 · AI 编程</span><span data-en="">Other layer · AI coding</span></span></li>
+</ul>
+</div>
+<section class="section peer-section" id="peers">
+<div class="container">
+<div class="matrix-head">
+<p class="kicker"><span data-zh="">同类对照</span><span data-en="">Same-category peers</span></p>
+<h2><span data-zh="">先看这三个，再决定要不要往下读</span><span data-en="">Look at these three before reading further</span></h2>
+<p class="section-desc"><span data-zh="">按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en="">Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
+</div>
+<div class="table-wrap">
+<table class="cmp peer-table">
+<thead><tr><th><span data-zh="">对象</span><span data-en="">Object</span></th><th><span data-zh="">跑在哪</span><span data-en="">Where</span></th><th><span data-zh="">许可</span><span data-en="">Licence</span></th><th><span data-zh="">证据 / 状态</span><span data-en="">Evidence / status</span></th><th><span data-zh="">适合做什么</span><span data-en="">What it is for</span></th></tr></thead>
+<tbody><tr><td><a href="./context7.html"><span data-zh="">Context7</span><span data-en="">Context7</span></a></td><td><span data-zh="">未核</span><span data-en="">Not checked</span></td><td><span data-zh="">未核</span><span data-en="">Not checked</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">远程托管的文档服务 —— 为 Agent 提供版本感知的库文档，MIT 开源但核心服务在 Upstash 侧。</span><span data-en="">A remotely hosted documentation service — version-aware library document</span></td></tr><tr><td><a href="./fetch.html"><span data-zh="">Fetch MCP Server</span><span data-en="">Fetch MCP Server</span></a></td><td><span data-zh="">未核</span><span data-en="">Not checked</span></td><td><span data-zh="">未核</span><span data-en="">Not checked</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">把网页内容转成 Markdown 的 reference server，官方在其 README 里明确标注了安全</span><span data-en="">A reference server that converts web pages to Markdown, with an explicit</span></td></tr><tr><td><a href="./shopify-mcp.html"><span data-zh="">Shopify Dev MCP Server</span><span data-en="">Shopify Dev MCP Server</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">开源许可</span><span data-en="">Open licence</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">Shopify 官方 Dev MCP server（npm ISC，本地 stdio，无鉴权）：给编码 agen</span><span data-en="">Shopify official Dev MCP server (npm ISC, local stdio, no auth): gives y</span></td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+<p class="fine mt-6">
+<span data-zh="">本页由</span><span data-en="">This page is generated from the</span> <a class="link-brand" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">ai-handbook</a> <span data-zh="">数据层生成（CC BY 4.0）。</span><span data-en="">data layer (CC BY 4.0).</span>
+<span data-zh="">判断标准与方法说明见仓库内</span><span data-en="">For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
       </p>
-    </div>
-  </main>
+</div>
+</main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

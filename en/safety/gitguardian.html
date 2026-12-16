@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -24,7 +23,7 @@
 <link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GitGuardian | Tools","applicationCategory":"DeveloperApplication","url":"https://tools.specul.com/en/safety/gitguardian.html","sameAs":"https://www.gitguardian.com/","description":"Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.","dateModified":"2026-11-06"}</script>
-<meta content="GitGuardian | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><meta content="index,follow" name="robots"/><link href="https://tools.specul.com/en/safety/gitguardian.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/safety/gitguardian.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/safety/gitguardian.html" hreflang="x-default" rel="alternate"/></head>
+<meta content="GitGuardian | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -158,9 +157,9 @@ English summaries and interface labels are available. Detailed source notes belo
 <div class="panel">
 <h2>China availability <span class="panel-note">domestic / direct access / CAC filing · snapshot 2026-11-06</span></h2>
 <dl class="cn-rows">
-<dt>Origin</dt><dd>foreign-made GitGuardian (a French vendor; the docs offer English/Français and both the site and privacy policy state transfers to the US office); the registering entity was not verified item by item in this pass.</dd>
-<dt>Direct access</dt><dd>direct unknown www.gitguardian.com and docs.gitguardian.com returned 200 from the current network on the verification date, but no mainland-network measurement was made; dashboard and API reachability were likewise untested, so it is recorded as unknown.</dd>
-<dt>CAC filing</dt><dd>filing unknown No official basis; the generative-AI filing registry was not searched in this pass, so no "not filed" conclusion is drawn.</dd>
+<dt>Origin</dt><dd>foreign-made　GitGuardian (a French vendor; the docs offer English/Français and both the site and privacy policy state transfers to the US office); the registering entity was not verified item by item in this pass.</dd>
+<dt>Direct access</dt><dd>direct unknown　www.gitguardian.com and docs.gitguardian.com returned 200 from the current network on the verification date, but no mainland-network measurement was made; dashboard and API reachability were likewise untested, so it is recorded as unknown.</dd>
+<dt>CAC filing</dt><dd>filing unknown：No official basis; the generative-AI filing registry was not searched in this pass, so no "not filed" conclusion is drawn.</dd>
 </dl>
 <p class="cn-foot">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</p>
 </div>
@@ -217,13 +216,14 @@ are not disclosed on public pages and go to unknowns.</p>
 <div class="panel warn">
 <h2 class="warn">Top misconception</h2>
 <ul>
-<li>600+</li>
-<li>SaaS self-hosting air-gapped</li>
+<li>把「600+ 密钥类型」读成拦截率：官方口径是类型计数，本站不换算成任何比例</li>
+<li>以为只有 SaaS 一条路。官方文档明确列出 self-hosting 与 air-gapped 两种安装形态</li>
+<li>拿它当模型评测或脱敏工具：对象是凭据与身份，既不评模型行为也不提供脱敏算子</li>
 </ul>
 </div>
 <div class="panel">
 <h2>Evidence sources</h2>
-<p class="t-sm">Checked 2026-11-06 Content updated 2026-11-06 This is the date of the entry, not a claim that every field was rechecked that day.</p>
+<p class="t-sm">Checked 2026-11-06，Content updated 2026-11-06。This is the date of the entry, not a claim that every field was rechecked that day.</p>
 <table class="src">
 <thead><tr><th class="w-20">Type</th><th class="w-52">Name</th><th>Link</th></tr></thead>
 <tbody>
@@ -247,15 +247,18 @@ are not disclosed on public pages and go to unknowns.</p>
 <ul><li><strong>How validity checking actually behaves</strong> (the FAQ states it happens; the exact call pattern and failure modes are not on record)</li><li><strong>The feature delta under self-hosted and air-gapped installs</strong> (which integrations and Honeytoken still work offline)</li><li><strong>How the MCP Server's read-only constraint lands inside a real agent</strong> (the three constraints are on record; the permission model was kept at the official category level)</li><li><strong>Retention of scanned code fragments vendor-side</strong> (not addressed clause by clause; a due-diligence must-ask)</li></ul>
 </div>
 <div class="panel is-slim">
-<p>/changelog 404</p>
-<p>SaaS Releases 2026-10-29 Sync your GitHub teams, members, and perimeters automatically 10-27 10-21 Docker Hub 10-15 vaulted secrets 10-09 Harbor Detection Engine Releases Self-Hosted Releases</p>
-<p>lifecycle SaaS active</p>
+<h2>变更记录说明</h2>
+<p>本对象没有 /changelog 页（当日返回 404）。</p>
+<p>但文档体系里有<strong>三条独立变更记录线</strong>，均按日期成条：SaaS Releases（当日在册最新 2026-10-29「Sync your GitHub teams, members, and perimeters automatically」，其后 10-27 端点扫描降噪、10-21 公共 Docker Hub 镜像、10-15 vaulted secrets 有效性检查、10-09 Harbor 镜像仓库扫描）、Detection Engine Releases 与 Self-Hosted Releases（两条均在文档导航在册，本批次未逐条读取正文）。</p>
+<p>发布密度为周级，仓库形态为闭源。故 lifecycle 按 SaaS 更新节奏判 active。</p>
 </div>
 <div class="panel is-slim">
-<ul><li>FAQ Pre-Validation → Matching → Post-Validation 600+ types of hardcoded secrets</li><li>FAQ a false positive occurs when our detection engine raises an alert for a secret that is not one and has never been one</li><li>ggshield Secrets never leave your perimeter</li></ul>
+<h2>能力边界</h2>
+<ul><li>对象边界：凭据、密钥、非人身份与它们的流动面。<strong>不含模型行为评测、不含个人数据脱敏算子</strong>。</li><li>检测语义边界：官方 FAQ 把引擎写成「Pre-Validation → Matching → Post-Validation」三段，并对命中的凭据做有效性校验。 官网标称的「600+ types of hardcoded secrets」是<strong>类型计数</strong>。 本站不把它换算成拦截率、也不与别的工具排名。</li><li>误报语义：官方 FAQ 自己给的定义是「a false positive occurs when our detection engine raises an alert for a secret that is not one and has never been one」——<strong>这是定义。 不是指标</strong>。</li><li>边界面：ggshield 的扫描在本机跑（官方在册），平台侧扫描在厂商侧跑。「Secrets never leave your perimeter」这类表述 只在自托管/边界面语境下读，本档案不把它当条款引用。</li></ul>
 </div>
 <div class="panel is-slim">
-<ol><li value="1">SaaS Self-Hosting Kubernetes air-gapped</li><li value="2">CI ggshield pre-commit/pre-push</li><li value="3">issuing FAQ</li><li value="4">AI MCP Server read-only secret redaction</li></ol>
+<h2>部署建议</h2>
+<ol><li value="1">先分清约束：能接受托管扫描 → 走 SaaS。不能 → 读 Self-Hosting 文档（Kubernetes 与 air-gapped 两种口径在册）再评估人力。</li><li value="2">接入顺序建议「先只读后阻断」。先做仓库与 CI 的监测与事件分诊，再把 ggshield 的 pre-commit/pre-push 开成阻断。</li><li value="3">有效性校验会向 issuing 服务发起调用（官方 FAQ 口径），接入前确认出网白名单与限流。</li><li value="4">AI 编码助手那面如果要接官方 MCP Server。先把 read-only 与 secret redaction 这两条约束验证一遍再给权限。</li></ol>
 </div>
 <div class="panel is-slim">
 <h2>Related entries</h2>

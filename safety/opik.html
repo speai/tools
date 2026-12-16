@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Opik — 工具 | 投机取巧</title>
-<meta content="可自托管的开源 LLM 观测与评测平台：tracing、评测与 prompt 管理共用一套数据。" name="description"/>
+<title>Opik — Safety | 投机取巧</title>
+<meta content="Opik（Comet）：Opik 是可自托管的开源 LLM 观测与评测平台：从开发期第一条 trace 到生产监控，tracing、评测、prompt 管理共用一套数据。" name="description"/>
 <link href="https://tools.specul.com/safety/opik.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Opik" property="og:site_name"/>
 <meta content="https://tools.specul.com/safety/opik.html" property="og:url"/>
-<meta content="Opik — 工具 | 投机取巧" property="og:title"/>
-<meta content="可自托管的开源 LLM 观测与评测平台：tracing、评测与 prompt 管理共用一套数据。" property="og:description"/>
+<meta content="Opik — Safety | 投机取巧" property="og:title"/>
+<meta content="Opik（Comet）：Opik 是可自托管的开源 LLM 观测与评测平台：从开发期第一条 trace 到生产监控，tracing、评测、prompt 管理共用一套数据。" property="og:description"/>
 <meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -22,7 +22,7 @@
 <script src="../brand.js?v=2348e91866d3"></script>
 <link href="../brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="../site.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Opik","applicationCategory":"DeveloperApplication","url":"https://github.com/comet-ml/opik","sameAs":"https://github.com/comet-ml/opik","description":"可自托管的开源 LLM 观测与评测平台：tracing、评测与 prompt 管理共用一套数据。","dateModified":"2026-12-06"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Opik","applicationCategory":"DeveloperApplication","url":"https://github.com/comet-ml/opik","sameAs":"https://github.com/comet-ml/opik","description":"Opik 是可自托管的开源 LLM 观测与评测平台：从开发期第一条 trace 到生产监控，tracing、评测、prompt 管理共用一套数据。","dateModified":"2026-12-06"}</script>
 <link href="https://tools.specul.com/safety/opik.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/safety/opik.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/safety/opik.html" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
@@ -97,211 +97,183 @@
 </div>
 </aside>
 <main id="main">
-    <div class="container detail">
-      <nav class="crumbs" aria-label="面包屑" data-ui-aria-label-zh="面包屑" data-ui-aria-label-en="Breadcrumb">
-        <a href="https://tools.specul.com/"><span data-zh>AI 工具</span><span data-en>AI Tools</span></a>
-        <span aria-current="page">Safety</span>
-      </nav>
-      <a class="back" href="./">← Safety</a>
-
-      <div class="detail-head">
-        <div class="mark" style="--card-accent:&quot;#4C7DFF&quot;" aria-hidden="true"><span data-zh>OP</span><span data-en>OP</span></div>
-        <div>
-          <h1><span data-zh>Opik</span><span data-en>Opik</span></h1>
-          <div class="vendor is-caps">Comet</div>
-        </div>
-      </div>
-
-      <nav class="panel is-slim" aria-label="档案目录" data-ui-aria-label-zh="档案目录" data-ui-aria-label-en="Profile contents"><p><span data-zh>先看你关心的部分</span><span data-en>Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></a> · <a href="#dimension-runtime"><span data-zh>运行位置</span><span data-en>Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh>本地文件</span><span data-en>Local files</span></a> · <a href="#dimension-background"><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></a> · <a href="#dimension-context"><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></a> · <a href="#dimension-permissions"><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></a> · <a href="#dimension-fit"><span data-zh>适合什么任务</span><span data-en>Best for</span></a></p></nav>
-      <div class="badges">
-        <span class="tag on"><span data-zh>开源</span><span data-en>Open source</span></span>
-        <span class="tag on"><span data-zh>自托管</span><span data-en>Self-hosted</span></span>
-        <span class="tag on"><span data-zh>云端</span><span data-en>Cloud</span></span>
-        <span class="tag on"><span data-zh>eval</span><span data-en>eval</span></span>
-        <span class="tag on"><span data-zh>Python</span><span data-en>Python</span></span>
-        <span class="tag on"><span data-zh>WebUI</span><span data-en>WebUI</span></span>
-        <span class="tag on"><span data-zh>混合</span><span data-en>Hybrid</span></span>
-        <span class="t-state is-ok"><span data-zh>8 项已核</span><span data-en>8 axes checked</span></span>
-        <span class="t-state is-ok"><span data-zh>活跃</span><span data-en>Active</span></span>
-        <span class="badge"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-06</span>
-      </div>
-
-      <p class="t-sm"><span data-zh>两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en>Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
-      <section class="snapshot" aria-label="决策快照" data-ui-aria-label-zh="决策快照" data-ui-aria-label-en="Decision snapshot">
-      <div class="snap-head">
-        <h2><span data-zh>30 秒判断：它能不能进你的候选名单</span><span data-en>30-second check: should it make your shortlist?</span></h2>
-        
-      </div>
-      <div class="snap-grid">
-        <div class="snap-item"><span class="snap-k"><span data-zh>一句话</span><span data-en>In one line</span></span><p><span data-zh>Opik 是可自托管的开源 LLM 观测与评测平台：从开发期第一条 trace 到生产监控，tracing、评测、prompt 管理共用一套数据。</span><span data-en>Opik is a self-hostable open-source LLM observability and evaluation platform…</span></p></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>怎么用它</span><span data-en>How you use it</span></span><p><span data-zh>本地 + 云端</span><span data-en>Local + cloud</span> · <span data-zh>本机应用</span><span data-en>Local app</span></p></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>许可 / 商用</span><span data-en>Licence / commercial use</span></span><p><span data-zh>开源许可</span><span data-en>Open licence</span></p><small><span data-zh>商用前读原文，别只看标签</span><span data-en>Read the original licence before commercial use</span></small></div>
-        <div class="snap-item"><span class="snap-k"><span data-zh>中国大陆</span><span data-en>Mainland China</span></span><p><span data-zh>大陆可直连</span><span data-en>Direct in mainland</span> · <span data-zh>未见于备案</span><span data-en>Not in filing list</span></p></div>
-      </div>
-      <p class="snap-note"><span data-zh>这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en>These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
-    </section>
-            <div class="panel is-slim">
-        <h2 id="known-unknowns"><span data-zh>未确认的信息</span><span data-en>Information not confirmed</span></h2>
-        <span data-zh>
-        <ul>
-          <li>自托管的宿主机挂载路径与数据卷命名</li>
-          <li>在线评测的队列、worker 与失败重试机制</li>
-          <li>RBAC / SSO、数据脱敏与保留策略的具体实现</li>
-          <li>云版与自托管在功能上的逐项差异</li>
-        </ul></span><span data-en>
-        <ul>
-          <li>Host mount paths and volume names for self-hosted data</li>
-          <li>Queue, worker and retry design of online evaluation</li>
-          <li>RBAC / SSO, redaction and retention implementation</li>
-          <li>Feature-by-feature differences between cloud and self-hosted tiers</li>
-        </ul></span>
-      </div>
-
-
-            
-      <div class="panel-lead"><span data-zh><p><strong>Opik 是可自托管的开源 LLM 观测与评测平台</strong>：从开发期第一条 trace 到生产监控，tracing、评测、prompt 管理共用一套数据。</p></span><span data-en><p><strong>Opik follows an LLM application from the first trace in development to production monitoring.</strong> Tracing, datasets, experiments, prompt management and online evaluation run in one platform that can be self-hosted under Apache-2.0.</p></span></div>
-
-            <div class="panel is-slim">
-        <h2><span data-zh>适合与不适合</span><span data-en>When to use it, when not to</span></h2>
-<span data-zh>        <div><p>适合需要把线上 trace 变成可回归评测、又要求数据留在自有环境的团队。它有 Python / TypeScript SDK、OpenTelemetry 接入与 MCP server，agent 侧改动较小。</p></div>
-        <div class="warn-p"><p>不适合只想要单一托管红队服务、不愿自备 judge 模型凭据的场景。本档只记录能力面，不记录它测出来的分数。</p></div></span><span data-en>        <div><p>Fits teams that need to turn production traces into regression evaluations while keeping data in their own environment. Not for a single hosted red-team service or teams unwilling to configure judge-model credentials. This profile records capabilities, not scores.</p></div></span>
-      </div>
-
-            <div class="panel">
-        <h2><span data-zh>中文生态</span><span data-en>China availability</span> <span class="panel-note"><span data-zh>国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en>domestic / direct access / CAC filing · snapshot</span> 2026-12-06</span></h2>
-        <dl class="cn-rows">
-          <dt><span data-zh>出品属地</span><span data-en>Origin</span></dt><dd><span data-zh>国外出品</span><span data-en>foreign-made</span>　<span data-zh>Comet / Opik（美国公司 Comet ML 的开源项目）。</span><span data-en>Comet / Opik (open-source project of the US company Comet ML).</span></dd>
-          <dt><span data-zh>国内使用</span><span data-en>Direct access</span></dt><dd><span data-zh>大陆可直连</span><span data-en>direct OK</span>　<span data-zh>官方仓库 README、LICENSE、Releases 与文档站于 2026-12-06 可读；大陆网络未逐项实测。</span><span data-en>The official repository README, LICENSE, Releases and documentation site were readable on 2026-12-06; mainland network reachability was not individually tested.</span></dd>
-          <dt><span data-zh>备案状态</span><span data-en>CAC filing</span></dt><dd><span data-zh>未见于备案名单</span><span data-en>not in filing list</span>：<span data-zh>未见于网信办公示名单（2026-12-06 检索）。开发者向自托管平台，不据此认定合规。</span><span data-en>Not in the CAC public registry (searched 2026-12-06). It is a developer-facing self-hostable platform; this is not a compliance finding.</span></dd>
-        </dl>
-        <p class="cn-foot"><span data-zh>备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en>Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
-      </div>
-
-
-      <div class="block-head">
-        <h2 class="t-h2"><span data-zh>8 个问题，一张表</span><span data-en>8 questions, one table</span></h2>
-        <p class="t-section-lead">8 <span data-zh>个问题</span><span data-en>questions</span>, <span data-zh>与同类对象逐项可比</span><span data-en>each comparable item by item with its peers</span>.</p>
-      </div>
-      <dl class="axes">
-        <div class="axis" id="dimension-model_access">
-          <dt><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></dt>
-          <dd><span data-zh><p>平台自己不产内容，观测你接入的任意模型：OpenAI、Anthropic、Gemini、Bedrock、Ollama、DeepSeek、Groq 等都有官方集成；也可经 OpenTelemetry 或 REST 接入自建服务。</p></span><span data-en><p>The platform produces no content of its own; it observes whatever models you connect. OpenAI, Anthropic, Gemini, Bedrock, Ollama, DeepSeek, Groq and others have official integrations, and OpenTelemetry or REST can reach self-hosted services.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-runtime">
-          <dt><span data-zh>运行位置</span><span data-en>Where it runs</span></dt>
-          <dd><span data-zh><p>Comet 云或自托管。自托管用 Docker Compose（./opik.sh，访问 localhost:5173）或 Kubernetes + Helm；后端、Web、tracing、datasets、评测与 prompt 管理都在同一仓库内。</p></span><span data-en><p>Comet Cloud or self-hosted. Self-host with Docker Compose (./opik.sh, then localhost:5173) or Kubernetes and Helm; backend, web app, tracing, datasets, evaluation and prompt management live in the same repository.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-local_files">
-          <dt><span data-zh>本地文件</span><span data-en>Local files</span></dt>
-          <dd><span data-zh><p>不读本机代码库；trace 经 SDK、REST 或 OpenTelemetry 上报。自托管的数据落在容器数据卷与数据库里，官方 README 没给宿主机具体挂载路径，部署前要自己核对。</p></span><span data-en><p>It does not read the local codebase; traces arrive through SDKs, REST or OpenTelemetry. Self-hosted data lands in container volumes and databases. The README gives no host mount paths, so verify them before deployment.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-background">
-          <dt><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></dt>
-          <dd><span data-zh><p>生产环境有 online evaluation rules 与 dashboard 做持续监控，实验与数据集可接进 CI。批量评测的队列、调度与 worker 实现官方 README 未说明，不要按「关机续跑」理解。</p></span><span data-en><p>Online evaluation rules and dashboards provide continuous production monitoring; datasets and experiments can run in CI. Queue, scheduler and worker design for batch evaluation is not stated in the README — do not read it as shutdown-resistant execution.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-tools">
-          <dt><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></dt>
-          <dd><span data-zh><p>@track 装饰器记录嵌套调用、工具执行与检索步骤，形成完整 trace tree；Python / TypeScript SDK、REST、OpenTelemetry 之外，官方 MCP server 可让 Claude Code、Cursor、VS Code 的 agent 读 trace、打分并跑评测。</p></span><span data-en><p>The @track decorator logs nested calls, tool executions and retrieval steps into a full trace tree. Python / TypeScript SDKs, REST and OpenTelemetry are joined by an official MCP server that lets Claude Code, Cursor and VS Code agents read traces, score outputs and run evaluations.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-context">
-          <dt><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></dt>
-          <dd><span data-zh><p>多步 agent 的调用、工具与检索都挂在 trace tree 上；可为 trace 与 span 打 feedback score，dashboard 看分数、trace 数与 token 趋势。采样比例与保留策略官方 README 未说明。</p></span><span data-en><p>Multi-step agent calls, tools and retrieval hang off the trace tree; traces and spans can carry feedback scores, and the dashboard tracks scores, trace counts and token trends. Sampling ratios and retention policies are not stated in the README.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-permissions">
-          <dt><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></dt>
-          <dd><span data-zh><p>自托管可做到数据不出自有环境，Apache-2.0 覆盖完整平台；云版要 Comet 账户与 API key。README 未说明 RBAC / SSO、脱敏与保留策略，只写明容器以非 root 用户运行。</p></span><span data-en><p>Self-hosting can keep data inside your own infrastructure, and Apache-2.0 covers the full platform; the cloud tier needs a Comet account and API key. The README does not detail RBAC / SSO, redaction or retention, but states containers run as non-root users.</p></span></dd>
-        </div>
-        <div class="axis" id="dimension-fit">
-          <dt><span data-zh>适合什么任务</span><span data-en>Best for</span></dt>
-          <dd><span data-zh><p>适合要把 tracing、评测、prompt 管理与生产监控放在同一平台、且需要自托管的团队。不适合只想要单一托管红队服务的场景，也不适合不愿自备 judge 模型凭据的团队。</p></span><span data-en><p>Fits teams that want tracing, evaluation, prompt management and production monitoring in one platform with a self-hosting option. Not for a single hosted red-team service or teams unwilling to configure judge-model credentials.</p></span></dd>
-        </div>
-      </dl>
-
-            <div class="panel is-slim" id="license">
-        <h2><span data-zh>许可与使用条款</span><span data-en>Licence and terms of use</span></h2>
-        <p><span data-zh>全平台 Apache-2.0（含 server、Web 应用与核心观测评测能力），可免费自托管。</span><span data-en>Apache-2.0 for the full platform (server, web application and core observability/evaluation), free to self-host.</span></p>
-      </div>
-
-
-      <nav class="panel is-slim" aria-label="使用排查" data-ui-aria-label-zh="使用排查" data-ui-aria-label-en="Troubleshooting">
-        <h2><span data-zh>使用时遇到问题</span><span data-en>When something fails</span></h2>
-        <p><a href="../mcp/guides/failure-library.html#auth"><span data-zh>账号与权限</span><span data-en>Account and permissions</span></a> · <a href="../mcp/guides/failure-library.html#rate-limit"><span data-zh>限流与重试</span><span data-en>Rate limits and retries</span></a> · <a href="../mcp/guides/failure-library.html#files"><span data-zh>文件读取问题</span><span data-en>File-reading issues</span></a></p>
-      </nav>
-
-            <div class="panel warn">
-        <h2 class="warn"><span data-zh>头号误解</span><span data-en>Top misconception</span></h2>
-        <ul>
-
-          <li><span data-zh>以为开源只有 SDK：Opik 的 server、Web 与核心评测能力都按 Apache-2.0 可自托管</span><span data-en>Assuming the open source is only an SDK — server, web app and core evaluation are Apache-2.0 too</span></li>
-          <li><span data-zh>把自托管当零配置：本地路径、任务队列与权限模型官方 README 未给出</span><span data-en>Treating self-hosting as zero-config — paths, queues and permission models are not documented in the README</span></li>
-          <li><span data-zh>把 judge 分数当平台自带模型：评分要用你配置的模型凭据</span><span data-en>Treating judge scores as a built-in model — scoring uses credentials you configure</span></li>
-        </ul>
-      </div>
-
-
-
-
-      <div class="panel">
-        <h2><span data-zh>证据来源</span><span data-en>Evidence sources</span></h2>
-        <p class="t-sm"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-06，<span data-zh>内容更新</span><span data-en>Content updated</span> 2026-12-06。<span data-zh>只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en>This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
-        <table class="src">
-          <thead><tr><th class="w-20"><span data-zh>类型</span><span data-en>Type</span></th><th class="w-52"><span data-zh>名称</span><span data-en>Name</span></th><th><span data-zh>链接</span><span data-en>Link</span></th></tr></thead>
-          <tbody>
-            <tr><td>docs</td><td><span data-zh>Opik · 官方文档（能力面、自托管、集成与 MCP）</span><span data-en>Opik · official documentation</span></td><td><a href="https://www.comet.com/docs/opik/" target="_blank" rel="noopener">https://www.comet.com/docs/opik/</a></td></tr>
-            <tr><td>repo</td><td><span data-zh>comet-ml/opik · README（定位、集成面、许可与自托管，2026-12-06 直抓）</span><span data-en>comet-ml/opik · README</span></td><td><a href="https://github.com/comet-ml/opik" target="_blank" rel="noopener">https://github.com/comet-ml/opik</a></td></tr>
-            <tr><td>changelog</td><td><span data-zh>comet-ml/opik · Releases（变更记录，2026-12-06 直抓）</span><span data-en>comet-ml/opik · Releases</span></td><td><a href="https://github.com/comet-ml/opik/releases" target="_blank" rel="noopener">https://github.com/comet-ml/opik/releases</a></td></tr>
-            <tr><td>repo</td><td><span data-zh>comet-ml/opik · LICENSE（Apache-2.0）</span><span data-en>comet-ml/opik · LICENSE</span></td><td><a href="https://github.com/comet-ml/opik/blob/main/LICENSE" target="_blank" rel="noopener">https://github.com/comet-ml/opik/blob/main/LICENSE</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-            <div class="panel is-slim">
-        <h2><span data-zh>实测记录</span><span data-en>Test notes</span></h2>
-        <span data-zh><p>本档未跑自托管部署或评测延迟测试；结论只覆盖官方 README 声明的接入面、部署面与许可口径。</p>
-            <p><strong>实测建议</strong>（三条，都指向官方页没给的东西）：</p>
-            <ul><li>Docker Compose 自托管后 trace、dataset 与 prompt 数据的实际落盘位置与备份路径</li><li>online evaluation rules 的出分延迟、采样比例与失败重试</li><li>MCP server 在 Claude Code / Cursor 中读取 trace 的权限边界</li></ul></span><span data-en><p>No self-host deployment or evaluation-latency test was run for this profile; conclusions cover only officially documented integration, deployment and licensing surfaces.</p></span>
-      </div>
-
-
-            <div class="panel is-slim">
-        <h2>变更记录说明</h2>
-        <span data-zh><p>无独立 changelog 页，变更记录见官方 Releases；本档以仓库 releases 与 2026-12-06 直抓的 README 为准。</p></span><span data-en><p>No standalone changelog page; changes are tracked in the official Releases. This profile uses the releases plus the README fetched on 2026-12-06.</p></span>
-      </div>
-
-            <div class="panel is-slim">
-        <h2><span data-zh>相关条目</span><span data-en>Related entries</span></h2>
-        <ul class="rel-list">
-          <li><span class="rel-t"><a href="./langfuse.html"><span data-zh>Langfuse</span><span data-en>Langfuse</span></a></span><span class="rel-n"><span data-zh>同为可自托管的开源观测评测平台；Langfuse 以 trace + prompt 版本管理为中心。</span><span data-en>LangGraph — a framework whose agent runs are often observed with Opik.</span></span></li>
-          <li><span class="rel-t"><a href="./langsmith.html"><span data-zh>LangSmith</span><span data-en>LangSmith</span></a></span><span class="rel-n"><span data-zh>同为 tracing 与评测一体，但本体是 SaaS，自托管属企业能力。</span><span data-en>LangChain — another common source of traces for the platform.</span></span></li>
-          <li><span class="rel-t"><a href="/framework/langgraph.html"><span data-zh>LangGraph</span><span data-en>LangGraph</span></a></span><span class="rel-n"><span data-zh>另一层 · 框架与运行时</span><span data-en>Other layer · Frameworks & runtimes</span></span></li>
-          <li><span class="rel-t"><a href="/framework/langchain.html"><span data-zh>LangChain</span><span data-en>LangChain</span></a></span><span class="rel-n"><span data-zh>另一层 · 框架与运行时</span><span data-en>Other layer · Frameworks & runtimes</span></span></li>
-        </ul>
-      </div>
-
-
-      <section class="section peer-section" id="peers">
-      <div class="container">
-        <div class="matrix-head">
-          <p class="kicker"><span data-zh>同类对照</span><span data-en>Same-category peers</span></p>
-          <h2><span data-zh>先看这三个，再决定要不要往下读</span><span data-en>Look at these three before reading further</span></h2>
-          <p class="section-desc"><span data-zh>按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en>Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
-        </div>
-        <div class="table-wrap">
-          <table class="cmp peer-table">
-            <thead><tr><th><span data-zh>对象</span><span data-en>Object</span></th><th><span data-zh>跑在哪</span><span data-en>Where</span></th><th><span data-zh>许可</span><span data-en>Licence</span></th><th><span data-zh>证据 / 状态</span><span data-en>Evidence / status</span></th><th><span data-zh>适合做什么</span><span data-en>What it is for</span></th></tr></thead>
-            <tbody><tr><td><a href="./arize-phoenix.html"><span data-zh>Arize Phoenix</span><span data-en>Arize Phoenix</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>商业条款</span><span data-en>Commercial terms</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>Phoenix 是开源许可下的观测与评测平台，跑在你自己的机器或集群里。</span><span data-en>Phoenix is an open-licensed observability and evaluation platform that r</span></td></tr><tr><td><a href="./langfuse.html"><span data-zh>Langfuse</span><span data-en>Langfuse</span></a></td><td><span data-zh>本地 + 云端</span><span data-en>Local + cloud</span></td><td><span data-zh>开源许可</span><span data-en>Open licence</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>Langfuse 是开源的观测与评测平台。</span><span data-en>Langfuse is an open-source observability and evaluation platform. Its co</span></td></tr><tr><td><a href="./pyrit.html"><span data-zh>PyRIT</span><span data-en>PyRIT</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>开源许可</span><span data-en>Open licence</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>PyRIT 是微软那份「自己搭红队流程」的本机工具箱：MIT 许可。它已从 Azure/PyRIT 迁到 mic</span><span data-en>PyRIT is Microsoft's build-your-own-red-team toolkit for local runs (MIT</span></td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-      
-
-      <p class="fine mt-6">
-        <span data-zh>本页由</span><span data-en>This page is generated from the</span> <a href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener" class="link-brand">ai-handbook</a> <span data-zh>数据层生成（CC BY 4.0）。</span><span data-en>data layer (CC BY 4.0).</span>
-        <span data-zh>判断标准与方法说明见仓库内</span><span data-en>For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
+<div class="container detail">
+<nav aria-label="面包屑" class="crumbs" data-ui-aria-label-en="Breadcrumb" data-ui-aria-label-zh="面包屑">
+<a href="https://tools.specul.com/"><span data-zh="">AI 工具</span><span data-en="">AI Tools</span></a>
+<span aria-current="page">Safety</span>
+</nav>
+<a class="back" href="./">← Safety</a>
+<div class="detail-head">
+<div aria-hidden="true" class="mark" style='--card-accent:"#4C7DFF"'><span data-zh="">OP</span><span data-en="">OP</span></div>
+<div>
+<h1><span data-zh="">Opik</span><span data-en="">Opik</span></h1>
+<div class="vendor is-caps">Comet</div>
+</div>
+</div>
+<nav aria-label="档案目录" class="panel is-slim" data-ui-aria-label-en="Profile contents" data-ui-aria-label-zh="档案目录"><p><span data-zh="">先看你关心的部分</span><span data-en="">Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></a> · <a href="#dimension-runtime"><span data-zh="">运行位置</span><span data-en="">Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh="">本地文件</span><span data-en="">Local files</span></a> · <a href="#dimension-background"><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></a> · <a href="#dimension-context"><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></a> · <a href="#dimension-permissions"><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></a> · <a href="#dimension-fit"><span data-zh="">适合什么任务</span><span data-en="">Best for</span></a></p></nav>
+<div class="badges">
+<span class="tag on"><span data-zh="">开源</span><span data-en="">Open source</span></span>
+<span class="tag on"><span data-zh="">自托管</span><span data-en="">Self-hosted</span></span>
+<span class="tag on"><span data-zh="">云端</span><span data-en="">Cloud</span></span>
+<span class="tag on"><span data-zh="">eval</span><span data-en="">eval</span></span>
+<span class="tag on"><span data-zh="">Python</span><span data-en="">Python</span></span>
+<span class="tag on"><span data-zh="">WebUI</span><span data-en="">WebUI</span></span>
+<span class="tag on"><span data-zh="">混合</span><span data-en="">Hybrid</span></span>
+<span class="t-state is-ok"><span data-zh="">8 项已核</span><span data-en="">8 axes checked</span></span>
+<span class="t-state is-ok"><span data-zh="">活跃</span><span data-en="">Active</span></span>
+<span class="badge"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-06</span>
+</div>
+<p class="t-sm"><span data-zh="">两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en="">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
+<section aria-label="决策快照" class="snapshot" data-ui-aria-label-en="Decision snapshot" data-ui-aria-label-zh="决策快照">
+<div class="snap-head">
+<h2><span data-zh="">30 秒判断：它能不能进你的候选名单</span><span data-en="">30-second check: should it make your shortlist?</span></h2>
+</div>
+<div class="snap-grid">
+<div class="snap-item"><span class="snap-k"><span data-zh="">一句话</span><span data-en="">In one line</span></span><p><span data-zh="">Opik 是可自托管的开源 LLM 观测与评测平台：从开发期第一条 trace 到生产监控，tracing、评测、prompt 管理共用一套数据。</span><span data-en="">Opik is a self-hostable open-source LLM observability and evaluation platform…</span></p></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">怎么用它</span><span data-en="">How you use it</span></span><p><span data-zh="">本地 + 云端</span><span data-en="">Local + cloud</span> · <span data-zh="">本机应用</span><span data-en="">Local app</span></p></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">许可 / 商用</span><span data-en="">Licence / commercial use</span></span><p><span data-zh="">开源许可</span><span data-en="">Open licence</span></p><small><span data-zh="">商用前读原文，别只看标签</span><span data-en="">Read the original licence before commercial use</span></small></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">中国大陆</span><span data-en="">Mainland China</span></span><p><span data-zh="">大陆可直连</span><span data-en="">Direct in mainland</span> · <span data-zh="">未见于备案</span><span data-en="">Not in filing list</span></p></div>
+</div>
+<p class="snap-note"><span data-zh="">这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en="">These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
+</section>
+<div class="panel is-slim">
+<h2 id="known-unknowns"><span data-zh="">未确认的信息</span><span data-en="">Information not confirmed</span></h2>
+<span data-zh="">
+<ul>
+<li>自托管的宿主机挂载路径与数据卷命名</li>
+<li>在线评测的队列、worker 与失败重试机制</li>
+<li>RBAC / SSO、数据脱敏与保留策略的具体实现</li>
+<li>云版与自托管在功能上的逐项差异</li>
+</ul></span><span data-en="">
+<ul>
+<li>Host mount paths and volume names for self-hosted data</li>
+<li>Queue, worker and retry design of online evaluation</li>
+<li>RBAC / SSO, redaction and retention implementation</li>
+<li>Feature-by-feature differences between cloud and self-hosted tiers</li>
+</ul></span>
+</div>
+<div class="panel-lead"><span data-zh=""><p><strong>Opik 是可自托管的开源 LLM 观测与评测平台</strong>：从开发期第一条 trace 到生产监控，tracing、评测、prompt 管理共用一套数据。</p></span><span data-en=""><p><strong>Opik follows an LLM application from the first trace in development to production monitoring.</strong> Tracing, datasets, experiments, prompt management and online evaluation run in one platform that can be self-hosted under Apache-2.0.</p></span></div>
+<div class="panel is-slim">
+<h2><span data-zh="">适合与不适合</span><span data-en="">When to use it, when not to</span></h2>
+<span data-zh=""> <div><p>适合需要把线上 trace 变成可回归评测、又要求数据留在自有环境的团队。它有 Python / TypeScript SDK、OpenTelemetry 接入与 MCP server，agent 侧改动较小。</p></div>
+<div class="warn-p"><p>不适合只想要单一托管红队服务、不愿自备 judge 模型凭据的场景。本档只记录能力面，不记录它测出来的分数。</p></div></span><span data-en=""> <div><p>Fits teams that need to turn production traces into regression evaluations while keeping data in their own environment. Not for a single hosted red-team service or teams unwilling to configure judge-model credentials. This profile records capabilities, not scores.</p></div></span>
+</div>
+<div class="panel">
+<h2><span data-zh="">中文生态</span><span data-en="">China availability</span> <span class="panel-note"><span data-zh="">国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en="">domestic / direct access / CAC filing · snapshot</span> 2026-12-06</span></h2>
+<dl class="cn-rows">
+<dt><span data-zh="">出品属地</span><span data-en="">Origin</span></dt><dd><span data-zh="">国外出品</span><span data-en="">foreign-made</span>　<span data-zh="">Comet / Opik（美国公司 Comet ML 的开源项目）。</span><span data-en="">Comet / Opik (open-source project of the US company Comet ML).</span></dd>
+<dt><span data-zh="">国内使用</span><span data-en="">Direct access</span></dt><dd><span data-zh="">大陆可直连</span><span data-en="">direct OK</span>　<span data-zh="">官方仓库 README、LICENSE、Releases 与文档站于 2026-12-06 可读；大陆网络未逐项实测。</span><span data-en="">The official repository README, LICENSE, Releases and documentation site were readable on 2026-12-06; mainland network reachability was not individually tested.</span></dd>
+<dt><span data-zh="">备案状态</span><span data-en="">CAC filing</span></dt><dd><span data-zh="">未见于备案名单</span><span data-en="">not in filing list</span>：<span data-zh="">未见于网信办公示名单（2026-12-06 检索）。开发者向自托管平台，不据此认定合规。</span><span data-en="">Not in the CAC public registry (searched 2026-12-06). It is a developer-facing self-hostable platform; this is not a compliance finding.</span></dd>
+</dl>
+<p class="cn-foot"><span data-zh="">备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en="">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
+</div>
+<div class="block-head">
+<h2 class="t-h2"><span data-zh="">8 个问题，一张表</span><span data-en="">8 questions, one table</span></h2>
+<p class="t-section-lead">8 <span data-zh="">个问题</span><span data-en="">questions</span>, <span data-zh="">与同类对象逐项可比</span><span data-en="">each comparable item by item with its peers</span>.</p>
+</div>
+<dl class="axes">
+<div class="axis" id="dimension-model_access">
+<dt><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></dt>
+<dd><span data-zh=""><p>平台自己不产内容，观测你接入的任意模型：OpenAI、Anthropic、Gemini、Bedrock、Ollama、DeepSeek、Groq 等都有官方集成；也可经 OpenTelemetry 或 REST 接入自建服务。</p></span><span data-en=""><p>The platform produces no content of its own; it observes whatever models you connect. OpenAI, Anthropic, Gemini, Bedrock, Ollama, DeepSeek, Groq and others have official integrations, and OpenTelemetry or REST can reach self-hosted services.</p></span></dd>
+</div>
+<div class="axis" id="dimension-runtime">
+<dt><span data-zh="">运行位置</span><span data-en="">Where it runs</span></dt>
+<dd><span data-zh=""><p>Comet 云或自托管。自托管用 Docker Compose（./opik.sh，访问 localhost:5173）或 Kubernetes + Helm；后端、Web、tracing、datasets、评测与 prompt 管理都在同一仓库内。</p></span><span data-en=""><p>Comet Cloud or self-hosted. Self-host with Docker Compose (./opik.sh, then localhost:5173) or Kubernetes and Helm; backend, web app, tracing, datasets, evaluation and prompt management live in the same repository.</p></span></dd>
+</div>
+<div class="axis" id="dimension-local_files">
+<dt><span data-zh="">本地文件</span><span data-en="">Local files</span></dt>
+<dd><span data-zh=""><p>不读本机代码库；trace 经 SDK、REST 或 OpenTelemetry 上报。自托管的数据落在容器数据卷与数据库里，官方 README 没给宿主机具体挂载路径，部署前要自己核对。</p></span><span data-en=""><p>It does not read the local codebase; traces arrive through SDKs, REST or OpenTelemetry. Self-hosted data lands in container volumes and databases. The README gives no host mount paths, so verify them before deployment.</p></span></dd>
+</div>
+<div class="axis" id="dimension-background">
+<dt><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></dt>
+<dd><span data-zh=""><p>生产环境有 online evaluation rules 与 dashboard 做持续监控，实验与数据集可接进 CI。批量评测的队列、调度与 worker 实现官方 README 未说明，不要按「关机续跑」理解。</p></span><span data-en=""><p>Online evaluation rules and dashboards provide continuous production monitoring; datasets and experiments can run in CI. Queue, scheduler and worker design for batch evaluation is not stated in the README — do not read it as shutdown-resistant execution.</p></span></dd>
+</div>
+<div class="axis" id="dimension-tools">
+<dt><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></dt>
+<dd><span data-zh=""><p>@track 装饰器记录嵌套调用、工具执行与检索步骤，形成完整 trace tree；Python / TypeScript SDK、REST、OpenTelemetry 之外，官方 MCP server 可让 Claude Code、Cursor、VS Code 的 agent 读 trace、打分并跑评测。</p></span><span data-en=""><p>The @track decorator logs nested calls, tool executions and retrieval steps into a full trace tree. Python / TypeScript SDKs, REST and OpenTelemetry are joined by an official MCP server that lets Claude Code, Cursor and VS Code agents read traces, score outputs and run evaluations.</p></span></dd>
+</div>
+<div class="axis" id="dimension-context">
+<dt><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></dt>
+<dd><span data-zh=""><p>多步 agent 的调用、工具与检索都挂在 trace tree 上；可为 trace 与 span 打 feedback score，dashboard 看分数、trace 数与 token 趋势。采样比例与保留策略官方 README 未说明。</p></span><span data-en=""><p>Multi-step agent calls, tools and retrieval hang off the trace tree; traces and spans can carry feedback scores, and the dashboard tracks scores, trace counts and token trends. Sampling ratios and retention policies are not stated in the README.</p></span></dd>
+</div>
+<div class="axis" id="dimension-permissions">
+<dt><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></dt>
+<dd><span data-zh=""><p>自托管可做到数据不出自有环境，Apache-2.0 覆盖完整平台；云版要 Comet 账户与 API key。README 未说明 RBAC / SSO、脱敏与保留策略，只写明容器以非 root 用户运行。</p></span><span data-en=""><p>Self-hosting can keep data inside your own infrastructure, and Apache-2.0 covers the full platform; the cloud tier needs a Comet account and API key. The README does not detail RBAC / SSO, redaction or retention, but states containers run as non-root users.</p></span></dd>
+</div>
+<div class="axis" id="dimension-fit">
+<dt><span data-zh="">适合什么任务</span><span data-en="">Best for</span></dt>
+<dd><span data-zh=""><p>适合要把 tracing、评测、prompt 管理与生产监控放在同一平台、且需要自托管的团队。不适合只想要单一托管红队服务的场景，也不适合不愿自备 judge 模型凭据的团队。</p></span><span data-en=""><p>Fits teams that want tracing, evaluation, prompt management and production monitoring in one platform with a self-hosting option. Not for a single hosted red-team service or teams unwilling to configure judge-model credentials.</p></span></dd>
+</div>
+</dl>
+<div class="panel is-slim" id="license">
+<h2><span data-zh="">许可与使用条款</span><span data-en="">Licence and terms of use</span></h2>
+<p><span data-zh="">全平台 Apache-2.0（含 server、Web 应用与核心观测评测能力），可免费自托管。</span><span data-en="">Apache-2.0 for the full platform (server, web application and core observability/evaluation), free to self-host.</span></p>
+</div>
+<nav aria-label="使用排查" class="panel is-slim" data-ui-aria-label-en="Troubleshooting" data-ui-aria-label-zh="使用排查">
+<h2><span data-zh="">使用时遇到问题</span><span data-en="">When something fails</span></h2>
+<p><a href="../mcp/guides/failure-library.html#auth"><span data-zh="">账号与权限</span><span data-en="">Account and permissions</span></a> · <a href="../mcp/guides/failure-library.html#rate-limit"><span data-zh="">限流与重试</span><span data-en="">Rate limits and retries</span></a> · <a href="../mcp/guides/failure-library.html#files"><span data-zh="">文件读取问题</span><span data-en="">File-reading issues</span></a></p>
+</nav>
+<div class="panel warn">
+<h2 class="warn"><span data-zh="">头号误解</span><span data-en="">Top misconception</span></h2>
+<ul>
+<li><span data-zh="">以为开源只有 SDK：Opik 的 server、Web 与核心评测能力都按 Apache-2.0 可自托管</span><span data-en="">Assuming the open source is only an SDK — server, web app and core evaluation are Apache-2.0 too</span></li>
+<li><span data-zh="">把自托管当零配置：本地路径、任务队列与权限模型官方 README 未给出</span><span data-en="">Treating self-hosting as zero-config — paths, queues and permission models are not documented in the README</span></li>
+<li><span data-zh="">把 judge 分数当平台自带模型：评分要用你配置的模型凭据</span><span data-en="">Treating judge scores as a built-in model — scoring uses credentials you configure</span></li>
+</ul>
+</div>
+<div class="panel">
+<h2><span data-zh="">证据来源</span><span data-en="">Evidence sources</span></h2>
+<p class="t-sm"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-06，<span data-zh="">内容更新</span><span data-en="">Content updated</span> 2026-12-06。<span data-zh="">只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en="">This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
+<table class="src">
+<thead><tr><th class="w-20"><span data-zh="">类型</span><span data-en="">Type</span></th><th class="w-52"><span data-zh="">名称</span><span data-en="">Name</span></th><th><span data-zh="">链接</span><span data-en="">Link</span></th></tr></thead>
+<tbody>
+<tr><td>docs</td><td><span data-zh="">Opik · 官方文档（能力面、自托管、集成与 MCP）</span><span data-en="">Opik · official documentation</span></td><td><a href="https://www.comet.com/docs/opik/" rel="noopener" target="_blank">https://www.comet.com/docs/opik/</a></td></tr>
+<tr><td>repo</td><td><span data-zh="">comet-ml/opik · README（定位、集成面、许可与自托管，2026-12-06 直抓）</span><span data-en="">comet-ml/opik · README</span></td><td><a href="https://github.com/comet-ml/opik" rel="noopener" target="_blank">https://github.com/comet-ml/opik</a></td></tr>
+<tr><td>changelog</td><td><span data-zh="">comet-ml/opik · Releases（变更记录，2026-12-06 直抓）</span><span data-en="">comet-ml/opik · Releases</span></td><td><a href="https://github.com/comet-ml/opik/releases" rel="noopener" target="_blank">https://github.com/comet-ml/opik/releases</a></td></tr>
+<tr><td>repo</td><td><span data-zh="">comet-ml/opik · LICENSE（Apache-2.0）</span><span data-en="">comet-ml/opik · LICENSE</span></td><td><a href="https://github.com/comet-ml/opik/blob/main/LICENSE" rel="noopener" target="_blank">https://github.com/comet-ml/opik/blob/main/LICENSE</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="panel is-slim">
+<h2><span data-zh="">实测记录</span><span data-en="">Test notes</span></h2>
+<span data-zh=""><p>本档未跑自托管部署或评测延迟测试；结论只覆盖官方 README 声明的接入面、部署面与许可口径。</p>
+<p><strong>实测建议</strong>（三条，都指向官方页没给的东西）：</p>
+<ul><li>Docker Compose 自托管后 trace、dataset 与 prompt 数据的实际落盘位置与备份路径</li><li>online evaluation rules 的出分延迟、采样比例与失败重试</li><li>MCP server 在 Claude Code / Cursor 中读取 trace 的权限边界</li></ul></span><span data-en=""><p>No self-host deployment or evaluation-latency test was run for this profile; conclusions cover only officially documented integration, deployment and licensing surfaces.</p></span>
+</div>
+<div class="panel is-slim">
+<h2>变更记录说明</h2>
+<span data-zh=""><p>无独立 changelog 页，变更记录见官方 Releases；本档以仓库 releases 与 2026-12-06 直抓的 README 为准。</p></span><span data-en=""><p>No standalone changelog page; changes are tracked in the official Releases. This profile uses the releases plus the README fetched on 2026-12-06.</p></span>
+</div>
+<div class="panel is-slim">
+<h2><span data-zh="">相关条目</span><span data-en="">Related entries</span></h2>
+<ul class="rel-list">
+<li><span class="rel-t"><a href="./langfuse.html"><span data-zh="">Langfuse</span><span data-en="">Langfuse</span></a></span><span class="rel-n"><span data-zh="">同为可自托管的开源观测评测平台；Langfuse 以 trace + prompt 版本管理为中心。</span><span data-en="">LangGraph — a framework whose agent runs are often observed with Opik.</span></span></li>
+<li><span class="rel-t"><a href="./langsmith.html"><span data-zh="">LangSmith</span><span data-en="">LangSmith</span></a></span><span class="rel-n"><span data-zh="">同为 tracing 与评测一体，但本体是 SaaS，自托管属企业能力。</span><span data-en="">LangChain — another common source of traces for the platform.</span></span></li>
+<li><span class="rel-t"><a href="/framework/langgraph.html"><span data-zh="">LangGraph</span><span data-en="">LangGraph</span></a></span><span class="rel-n"><span data-zh="">另一层 · 框架与运行时</span><span data-en="">Other layer · Frameworks &amp; runtimes</span></span></li>
+<li><span class="rel-t"><a href="/framework/langchain.html"><span data-zh="">LangChain</span><span data-en="">LangChain</span></a></span><span class="rel-n"><span data-zh="">另一层 · 框架与运行时</span><span data-en="">Other layer · Frameworks &amp; runtimes</span></span></li>
+</ul>
+</div>
+<section class="section peer-section" id="peers">
+<div class="container">
+<div class="matrix-head">
+<p class="kicker"><span data-zh="">同类对照</span><span data-en="">Same-category peers</span></p>
+<h2><span data-zh="">先看这三个，再决定要不要往下读</span><span data-en="">Look at these three before reading further</span></h2>
+<p class="section-desc"><span data-zh="">按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en="">Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
+</div>
+<div class="table-wrap">
+<table class="cmp peer-table">
+<thead><tr><th><span data-zh="">对象</span><span data-en="">Object</span></th><th><span data-zh="">跑在哪</span><span data-en="">Where</span></th><th><span data-zh="">许可</span><span data-en="">Licence</span></th><th><span data-zh="">证据 / 状态</span><span data-en="">Evidence / status</span></th><th><span data-zh="">适合做什么</span><span data-en="">What it is for</span></th></tr></thead>
+<tbody><tr><td><a href="./arize-phoenix.html"><span data-zh="">Arize Phoenix</span><span data-en="">Arize Phoenix</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">商业条款</span><span data-en="">Commercial terms</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">Phoenix 是开源许可下的观测与评测平台，跑在你自己的机器或集群里。</span><span data-en="">Phoenix is an open-licensed observability and evaluation platform that r</span></td></tr><tr><td><a href="./langfuse.html"><span data-zh="">Langfuse</span><span data-en="">Langfuse</span></a></td><td><span data-zh="">本地 + 云端</span><span data-en="">Local + cloud</span></td><td><span data-zh="">开源许可</span><span data-en="">Open licence</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">Langfuse 是开源的观测与评测平台。</span><span data-en="">Langfuse is an open-source observability and evaluation platform. Its co</span></td></tr><tr><td><a href="./pyrit.html"><span data-zh="">PyRIT</span><span data-en="">PyRIT</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">开源许可</span><span data-en="">Open licence</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">PyRIT 是微软那份「自己搭红队流程」的本机工具箱：MIT 许可。它已从 Azure/PyRIT 迁到 mic</span><span data-en="">PyRIT is Microsoft's build-your-own-red-team toolkit for local runs (MIT</span></td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+<p class="fine mt-6">
+<span data-zh="">本页由</span><span data-en="">This page is generated from the</span> <a class="link-brand" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">ai-handbook</a> <span data-zh="">数据层生成（CC BY 4.0）。</span><span data-en="">data layer (CC BY 4.0).</span>
+<span data-zh="">判断标准与方法说明见仓库内</span><span data-en="">For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
       </p>
-    </div>
-  </main>
+</div>
+</main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
