@@ -16,8 +16,8 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<script src="/brand.js"></script>
-<link href="/brand.css" rel="stylesheet"/>
+<script src="/brand.js?v=2348e91866d3"></script>
+<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <style>
 .u26-hero{padding:24px 0 14px}
@@ -246,7 +246,7 @@ Protocols / MCP</svg><figcaption>Newest first; Claude Ship and Replit Missions a
     
     <div class="u26-block u26-boundary"><b><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></b><p><span data-zh="">概率不保证校准；决策模型与既有 Copilot 功能的边界以官方文档为准。</span><span data-en="">Probabilities are not guaranteed calibrated; boundaries with existing Copilot features follow official docs.</span></p></div>
     <p class="u26-src"><span data-zh="">来源</span><span data-en="">Sources</span>：<a href="https://tokenfly.club/zh/daily" rel="noopener" target="_blank"><span data-zh="">TPS（12-14 转述）</span><span data-en="">TPS (second-hand, 12-14)</span></a></p>
-  </article><article class="u26-card" id="hermes-agent-v1">
+  </article><article class="u26-card" id="cloudflare-cli-1"> <div class="u26-meta"><span class="u26-badge">2026-12-08</span><span class="u26-tag"><span data-zh="">工具 / 平台</span><span data-en="">Tool / platform</span></span></div> <h2><span data-zh="">Cloudflare CLI（cf）1.0 GA：2900+ 命令、JSON 默认、面向编码智能体</span><span data-en="">Cloudflare CLI (cf) 1.0 GA: 2,900+ commands, JSON by default, built for coding agents</span></h2> <p class="u26-p"><span data-zh="">Cloudflare 12-08 官方 changelog 宣布 cf 1.0 正式可用，成为新建与现有 Cloudflare 项目的默认推荐 CLI（npm i -g cf@latest）。从 Cloudflare API schema 直接生成 2900+ 命令，每条命令把结构化 JSON 写到 stdout、提示与进度写到 stderr，支持 --dry-run；提供 cf cli search 自然语言找命令、cf schema 查参数、cf docs search 查文档。配置改用 cloudflare.config.ts（类型检查、Vite 默认构建、cf build 一次构建多处部署），可由 Wrangler 一条 cf migrate 迁移。官方称智能体占 Wrangler 使用量从上年的个位数升到 2026 年 3 月四分之一、近期 48%。均为官方口径。</span><span data-en="">Cloudflare's 8 December changelog announces cf 1.0 as generally available, the recommended default CLI for all new and existing Cloudflare projects (npm i -g cf@latest). It generates 2,900+ commands directly from the Cloudflare API schema, each writing structured JSON to stdout and prompts/progress to stderr, with --dry-run; cf cli search finds commands from plain language, cf schema inspects parameters, cf docs search searches documentation. Configuration moves to cloudflare.config.ts (type-checked, Vite default, build-once-deploy-anywhere via cf build), migratable from Wrangler with cf migrate. Cloudflare says agents grew from single-digit Wrangler usage to a quarter in March 2026 and 48% recently. All figures are official.</span></p> <p class="u26-src">Sources: <a href="https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/" rel="noopener">Cloudflare official changelog</a></p> </article><article class="u26-card" id="hermes-agent-v1">
     <div class="u26-meta"><span class="u26-badge">2026-12-08</span><span class="u26-tag">Open tool / agent framework</span></div>
     <h2>Hermes Agent v1.0.0: rebuilt desktop, plugin catalog grown to 2,918</h2>
     <p class="u26-p">Nous Research released Hermes Agent v1.0.0, "The Olympus Release," on 8 December under MIT: the desktop and webapp were rebuilt, Hermes Cloud machines appear automatically and start on login, and several machines can join one group chat. A crashed subagent no longer takes the session down; prompt caching is self-managed, which Nous says saves about 15% of API spend; /mcp manages MCP servers on one screen. The plugin catalog grew from 1,051 at v0.23.0 to 2,918, with roughly 22,110 commits and 3,340 closed issues since.</p>
