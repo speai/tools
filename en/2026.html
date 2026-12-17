@@ -4,13 +4,13 @@
 <script src="/brand.js?v=ddc9b84ca3c0"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Agent tool wiring changed twenty-five times in 2026 | Tools</title>
+<title>Agent tool wiring changed twenty-seven times in 2026 | Tools</title>
 <meta content="December: Alipay AI Pay turns metered billing into an installable Skill; Vercel MCP lets agents call model generation and extraction inside a session…" name="description"/>
 <link href="https://tools.specul.com/en/2026.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Tools" property="og:site_name"/>
 <meta content="https://tools.specul.com/en/2026.html" property="og:url"/>
-<meta content="Agent tool wiring changed twenty-five times in 2026 | Tools" property="og:title"/>
+<meta content="Agent tool wiring changed twenty-seven times in 2026 | Tools" property="og:title"/>
 <meta content="December: Alipay AI Pay turns metered billing into an installable Skill; Vercel MCP lets agents call model generation and extraction inside a session…" property="og:description"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
@@ -20,8 +20,8 @@
 <link href="/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
 <link href="/u26.css?v=d60e521e91f6" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent tool wiring changed twenty-five times in 2026 | Tools","description":"December: Alipay AI Pay turns metered billing into an installable Skill; Vercel MCP lets agents call model generation and extraction inside a session…","url":"https://tools.specul.com/en/2026.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
-<meta content="Agent tool wiring changed twenty-five times in 2026 | Tools" name="twitter:title"/><meta content="December: Alipay AI Pay turns metered billing into an installable Skill; Vercel MCP lets agents call model generation and extraction inside a session…" name="twitter:description"/><link href="https://tools.specul.com/2026.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/2026.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/2026.html" hreflang="x-default" rel="alternate"/></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent tool wiring changed twenty-seven times in 2026 | Tools","description":"December: Alipay AI Pay turns metered billing into an installable Skill; Vercel MCP lets agents call model generation and extraction inside a session…","url":"https://tools.specul.com/en/2026.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="Agent tool wiring changed twenty-seven times in 2026 | Tools" name="twitter:title"/><meta content="December: Alipay AI Pay turns metered billing into an installable Skill; Vercel MCP lets agents call model generation and extraction inside a session…" name="twitter:description"/><link href="https://tools.specul.com/2026.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/2026.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/2026.html" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -96,8 +96,8 @@
 </aside>
 <main id="main">
 <section class="u26-hero"><div class="container">
-<p class="u26-kicker">Tools · 2026 additions · 2026-12-15</p>
-<h1 class="u26-h1">Agent tool wiring changed twenty-five times in 2026</h1>
+<p class="u26-kicker">Tools · 2026 additions · 2026-12-17</p>
+<h1 class="u26-h1">Agent tool wiring changed twenty-seven times in 2026</h1>
 <p class="u26-lede">December: Alipay AI Pay turns metered billing into an installable Skill; Vercel MCP lets agents call model generation and extraction inside a session; Anthropic pauses routine frontier releases. Earlier nodes include Claude Ship handing PR review to agents, Replit Missions orchestrating agent swarms, MCP Apps returning a UI, Agent Skills packaging capabilities as folders, AG-UI adding the event stream, the next MCP removing sessions, and AP2/ERC-8004 adding payment authorisation and identity. None is a new model, but each changes tool selection.</p>
 <p class="u26-note">Only nodes with an official spec or announcement; a protocol version does not mean adoption. “Candidate”, “final” and “beta” are labelled separately.</p>
 </div></section>
@@ -134,14 +134,32 @@ Protocols / next MCP
 <text class="vz-t-strong" x="140" y="267">MCP Apps</text>
 Protocols / MCP</svg><figcaption>Newest first; Claude Ship and Replit Missions are products, the rest are protocol nodes.</figcaption></figure>
 <div class="u26-grid">
+<article class="u26-card" id="ai2-molmoweb-2">
+<div class="u26-meta"><span class="u26-badge">2026-12-16</span><span class="u26-tag">Visual web agent / open source</span></div>
+<h2>AI2 MolmoWeb 2: 2B model runs locally on 8GB, 27B reaches 75.3% on Online-Mind2Web</h2>
+<p class="u26-p">AI2 released the fully open MolmoWeb 2 visual web-agent family on 16 December (2B/4B/9B/27B, fully fine-tuned from Qwen3.5 including the vision encoder): supervised fine-tuning on distilled browsing trajectories followed by online GRPO on live websites. Inputs are a natural-language task, the current screenshot and the last 30 actions; outputs are a thinking trace and the next browser tool call (click, type, scroll, visit URL, etc.). Weights, training data, data-generation pipeline, training code, technical report and a Chrome extension are all open under Apache-2.0. The 2B model has 4.4GB BF16 weights and needs 8–16GB GPU memory, running locally on an M5 Max MacBook Pro. Online-Mind2Web: Qwen3.5-2B base 10.3% → 2B SFT 37.9% → 2B RL 45.1%; 4B 60.3%; 27B 75.3% (the paper says 27B is competitive with GPT-6.2 Astra and Fable 5.2); the 2B model refuses 96.7% of harmful tasks.</p>
+<dl class="u26-dl"><dt>Sizes</dt><dd>2B / 4B / 9B / 27B; all Apache-2.0</dd><dt>IO</dt><dd>Task + screenshot + last 30 actions → thinking + browser tool call</dd><dt>Training</dt><dd>SFT on distilled trajectories + online GRPO (16 rollouts per task group)</dd><dt>Local</dt><dd>2B BF16 4.4GB; 8–16GB GPU; runs on M5 Max MacBook Pro</dd><dt>Eval</dt><dd>Online-Mind2Web 2B 45.1%; 4B 60.3%; 27B 75.3%</dd><dt>Safety</dt><dd>2B refuses 96.7% of harmful tasks (WebTailBench-Refusals)</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>Fully open visual web agents at every size, including data and training code, are rare. The 2B model runs offline on consumer hardware, making it a directly testable baseline for privacy- or cost-sensitive browser automation.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Scores are the paper/AI2 self-evaluation with GPT-6 Luna as judge, not reproduced here; there is still a 30-point gap between 2B (45.1%) and 27B (75.3%), so reliability is not the 2B demo; websites, regions and login state affect success; the Chrome extension and models remain subject to the Responsible Use Guidelines.</p></div>
+<p class="u26-src">Sources：<a href="https://arxiv.org/abs/2612.27067" rel="noopener" target="_blank">arXiv:2612.27067</a> · <a href="https://huggingface.co/allenai/molmoweb2_2B" rel="noopener" target="_blank">Hugging Face (MolmoWeb2-2B)</a></p>
+</article>
+<article class="u26-card" id="cursor-live-apps">
+<div class="u26-meta"><span class="u26-badge">2026-12-16</span><span class="u26-tag">Cloud agent / app hosting</span></div>
+<h2>Cursor Live Apps: build, add a database, wire SSO and host internal apps from a prompt</h2>
+<p class="u26-p">Cursor launched Live Apps on 16 December: users on paid plans with cloud agents enabled can ask a cloud agent to build an app from a new or existing repository (Cursor Origin / GitHub; GitLab later). It scaffolds the app, spins up a Postgres database when needed, adds Cursor SSO sign-in and hosts it on a domain you choose. Before publishing, deterministic and agent-based security checks look for issues such as exposed credentials; nothing goes live until checks pass and the user confirms. Admins can see every app and secret, add review rules and unpublish any app.</p>
+<dl class="u26-dl"><dt>Capability</dt><dd>Prompt-to-app + Postgres + SSO + custom domain hosting</dd><dt>Source</dt><dd>Cursor Origin / GitHub (GitLab planned)</dd><dt>Safety</dt><dd>Deterministic + agent scans; credential/secret checks; manual confirmation before publish</dd><dt>Admin</dt><dd>Admins view apps and secrets, set review rules, unpublish</dd><dt>Plan</dt><dd>All paid plans with cloud agents enabled</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>It moves from generating code to generating an accessible internal tool, removing the glue work around databases, login, domains and release checks. For internal utilities and ops dashboards it is closer to a deliverable than a local demo.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Information comes from Cursor's changelog via OpenTools, not independently tested; it is not a full production-grade PaaS, and database specs, backups and quotas follow Cursor's docs; security scans do not replace code audits; enterprise compliance still needs its own review.</p></div>
+<p class="u26-src">Sources：<a href="https://opentools.ai/news/ai-tool-updates-december-16-am-cursor-live-apps" rel="noopener" target="_blank">OpenTools (12-16)</a> · <a href="https://cursor.com/changelog" rel="noopener" target="_blank">Cursor Changelog</a></p>
+</article>
 <article class="u26-card" id="moss-live-1-1">
-<div class="u26-meta"><span class="u26-badge">2026-12-14</span><span class="u26-tag"></span></div>
-<h2></h2>
-<p class="u26-p"></p>
-<dl class="u26-dl"><dt></dt><dd></dd><dt></dt><dd></dd><dt></dt><dd></dd><dt></dt><dd></dd></dl>
-<div class="u26-block"><b></b><p></p></div>
-<div class="u26-block u26-boundary"><b></b><p></p></div>
-<p class="u26-src">：<a href="https://www.moss.cn/en/products/moss-live" rel="noopener" target="_blank"></a></p>
+<div class="u26-meta"><span class="u26-badge">2026-12-14</span><span class="u26-tag">Real-time interaction / release</span></div>
+<h2>MOSS-Live 1.1: full-duplex real-time interaction upgrade, API free for a limited week</h2>
+<p class="u26-p">MOSS released MOSS-Live 1.1 on 14 December, upgrading visual proactive interaction, multi-speaker recognition and scene-aware turn-taking with a standby mode; API free until 20 December.</p>
+<dl class="u26-dl"><dt>Interaction</dt><dd>Full-duplex; visual proactive interaction</dd><dt>Multi-speaker</dt><dd>Speaker recognition + scene-aware turn-taking</dd><dt>New mode</dt><dd>Standby mode</dd><dt>Free window</dt><dd>API free until 20 Dec</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>Full-duplex with visual proactivity pushes real-time multimodal service / companion / guide experiences further on latency and turn-taking naturalness; the free week is a low-cost validation window.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>"First on six metrics" and μ-Bench 70.7%/63.5% are vendor claims, not independently reproduced; the free window ends 20 Dec with post-window pricing unannounced; sources are the official product page and account.</p></div>
+<p class="u26-src">Sources：<a href="https://www.moss.cn/en/products/moss-live" rel="noopener" target="_blank">MOSS official product page</a></p>
 </article><article class="u26-card" id="claude-duet-ga">
 <div class="u26-meta"><span class="u26-badge">2026-12-13</span><span class="u26-tag">Product / agent</span></div>
 <h2>Claude Duet exits research preview, available in 150+ countries</h2>
