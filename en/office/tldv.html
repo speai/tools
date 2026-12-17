@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html data-lang="en" lang="en">
 <head>
-<script src="/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>tl;dv | Tools</title>
@@ -20,7 +19,8 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<script src="/brand.js?v=56ca1930681b"></script>
+<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"tl;dv | Tools","applicationCategory":"DeveloperApplication","sameAs":"https://tldv.io/","description":"Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.","dateModified":"2026-11-19"}</script>
 <meta content="tl;dv | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><link href="https://tools.specul.com/office/tldv.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/office/tldv.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/office/tldv.html" hreflang="x-default" rel="alternate"/></head>
@@ -35,14 +35,14 @@
 <a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
 <span class="brand-name" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a href="https://specul.com/en/">Home</a>
 <a href="https://learn.specul.com/en/">Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/">Tools</a>
@@ -60,24 +60,24 @@
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="切换到中文" class="icon-btn" href="/office/tldv.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="切换到中文">中文</a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/office/tldv.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -205,9 +205,9 @@
 <div class="panel warn">
 <h2 class="warn">Top misconception</h2>
 <ul>
-<li>把自动说话人识别当准确归属——多人重叠时仍需人工校正。</li>
-<li>忽略录制同意与数据区域——跨国团队要分别核对。</li>
-<li>把摘要里的行动项直接同步到任务系统——先确认负责人和截止日。</li>
+<li>Treat automatic speaker recognition as accurate attribution—manual correction is still needed when multiple people talk at once.</li>
+<li>Ignoring recording consent and data regions — for multinational teams, check separately.</li>
+<li>Sync action items from the summary directly into the task system—first confirm the person responsible and the deadline.</li>
 </ul>
 </div>
 <div class="panel">
@@ -283,7 +283,7 @@ For the judging criteria and method notes, see <code>METHODOLOGY.md</code>.
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>

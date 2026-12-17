@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html data-lang="en" lang="en">
 <head>
-<script src="/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>AI tool cost table: subscription, API, overage and exclusions</title>
@@ -17,11 +16,12 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<script src="/brand.js?v=56ca1930681b"></script>
+<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <link href="/decision.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"AI tool cost table: subscription, API, overage and exclusions","url":"https://tools.specul.com/en/costs/","dateModified":"2026-11-25","description":"Public price snapshots for 19 AI products, plus the five costs most teams miss: seats, model usage, overage, storage and human review."}</script>
-<meta content="AI tool cost table: subscription, API, overage and exclusions" name="twitter:title"/><meta content="Public price snapshots for 19 AI products, plus the five costs most teams miss: seats, model usage, overage, storage and human review." name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
+<meta content="AI tool cost table: subscription, API, overage and exclusions" name="twitter:title"/><meta content="Public price snapshots for 19 AI products, plus the five costs most teams miss: seats, model usage, overage, storage and human review." name="twitter:description"/><link href="https://tools.specul.com/costs/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/costs/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/costs/" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -33,14 +33,14 @@
 <a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
 <span class="brand-name" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a href="https://specul.com/en/">Home</a>
 <a href="https://learn.specul.com/en/">Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/">Tools</a>
@@ -58,24 +58,24 @@
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="切换到中文" class="icon-btn" href="/costs/" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="切换到中文">中文</a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/costs/" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -97,190 +97,190 @@
 <main id="main">
 <section class="decision-hero">
 <div class="container">
-<p class="kicker">成本总表</p>
-<h1>先把“月费”拆成五笔账</h1>
-<p class="lede">订阅费只是第一笔。席位、模型调用、超额 credits、存储/分钟数、人工复核时间，才是账单真正变大的地方。这张表把能看到的价格摊开；看不到的写“未核验”。</p>
-<div class="decision-meta"><span><b>19</b> 个产品快照</span><span>价格核验 <b>2026-11-25</b></span><span class="meta-warn">不是报价单</span></div>
+<p class="kicker">Total cost sheet</p>
+<h1>First break down the 'monthly fee' into five small bills</h1>
+<p class="lede">Subscription fees are just the first payment. Seats, model calls, excess credits, storage/minutes, and manual review time are where the bill really grows. This table spreads out the visible prices; For invisible ones, write "unverified."</p>
+<div class="decision-meta"><span><b>19</b> Product snapshot</span><span>Price verification <b>2026-11-25</b></span><span class="meta-warn">Not a quote</span></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">先排雷</p>
-<h2>五笔账，少算一笔就会低估</h2>
+<p class="kicker">First, a heads-up</p>
+<h2>Five-figure accounts, missing one entry will underestimate</h2>
 <div class="cost-grid">
-<article class="cost-card"><span>01</span><h3>席位费</h3><p>按人/月，不是按“用量”。团队先算活跃席位，别按全员买。</p></article>
-<article class="cost-card"><span>02</span><h3>模型/用量</h3><p>第三方模型、API token、AI credits、按分钟转写，通常另计。</p></article>
-<article class="cost-card"><span>03</span><h3>超额</h3><p>超出套餐后的单价往往比套餐贵；先找“overage”那一行。</p></article>
-<article class="cost-card"><span>04</span><h3>存储/保留</h3><p>会议录音、云端产物、日志的存储与保留期，可能单独收费。</p></article>
-<article class="cost-card"><span>05</span><h3>人工复核</h3><p>转写错、引用错、代码改错，都要人再花时间；这也是成本。</p></article>
+<article class="cost-card"><span>01</span><h3>Seat Fee</h3><p>Pricing is per person/month, not by usage. Teams should count active seats first, don’t buy for all members.</p></article>
+<article class="cost-card"><span>02</span><h3>Model/Usage</h3><p>Third-party models, API tokens, AI credits, and per-minute transcription are usually charged separately.</p></article>
+<article class="cost-card"><span>03</span><h3>Overage</h3><p>Unit price beyond the package is often more expensive than the package; first look for the 'overage' line.</p></article>
+<article class="cost-card"><span>04</span><h3>Storage/Retention</h3><p>Storage and retention of meeting recordings, cloud outputs, logs might be separately charged.</p></article>
+<article class="cost-card"><span>05</span><h3>Manual review</h3><p>Mis-transcriptions, wrong quotes, incorrect code edits all need humans to spend extra time; that’s also a cost.</p></article>
 </div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">订阅快照</p>
-<h2>公开价目表里能对上的档位</h2>
-<p class="section-desc">免费档只写官方页能确认的额度；价格只写官方页能对上的数字。第三方价格另标。汇率、税、最小席位与年付折扣未折算。</p>
+<p class="kicker">Subscription snapshot</p>
+<h2>Price tiers that match the public price list</h2>
+<p class="section-desc">Free Tier only lists the amount confirmed on the official page; Prices only list the numbers that can be matched on the official page. Third-party prices are listed separately. Exchange rates, taxes, minimum seats, and annual discounts are not calculated.</p>
 <div class="cost-filters" id="cost-filters">
-<button class="chip is-on" data-c="all" type="button">全部</button>
-<button class="chip" data-c="coding" type="button">编程</button>
-<button class="chip" data-c="research" type="button">搜索/研究</button>
-<button class="chip" data-c="office" type="button">办公/会议</button>
-<button class="chip" data-c="runner" type="button">本地</button>
-<button class="chip" data-c="chat" type="button">对话</button>
+<button class="chip is-on" data-c="all" type="button">All</button>
+<button class="chip" data-c="coding" type="button">Programming</button>
+<button class="chip" data-c="research" type="button">Search/Research</button>
+<button class="chip" data-c="office" type="button">Office/Meeting</button>
+<button class="chip" data-c="runner" type="button">Local</button>
+<button class="chip" data-c="chat" type="button">Conversation</button>
 </div>
 <div class="decision-table-wrap"><table class="decision-table cost-table" id="cost-table">
-<thead><tr><th>产品</th><th>免费档</th><th>起步价</th><th>计费口径 / 备注</th><th>国内直连</th><th>数据训练/边界</th><th>核验</th></tr></thead>
+<thead><tr><th>Product</th><th>Free Tier</th><th>Starting price</th><th>Billing criteria / notes</th><th>Direct connection within China</th><th>Data training / boundaries</th><th>Verified</th></tr></thead>
 <tbody><tr data-cat="audio" data-cn="yes" data-text="otter.ai otter.ai audio">
-<td class="decision-name"><a href="https://tools.specul.com/en/audio/otter.html">Otter.ai</a><br/><span class="cell-sub">音频</span></td>
-<td>300 分钟/月，单场 30 分钟，3 次文件导入</td>
-<td>$8.33/月起（年付）</td>
-<td>Basic 免费 300 分钟/月、单场 30 分钟；Pro $8.33/席/月（年付）或 $16.99（月付），1,200 分钟；Business $19.99（年付）或 $30（月付），6,000 分钟；Enterprise 定制。</td>
-<td>是</td>
-<td>默认训练口径有争议；以官方隐私政策与账户设置为准，不替它下结论</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/audio/otter.html">Otter.ai</a><br/><span class="cell-sub">Audio</span></td>
+<td>300 minutes/month, 30 minutes per session, 3 file imports</td>
+<td>Starting at $8.33/month (billed annually)</td>
+<td>Basic free 300 minutes/month, 30 minutes per session; Pro $8.33/seat/month (annual) or $16.99 (monthly), 1,200 minutes; Business $19.99 (annual) or $30 (monthly), 6,000 minutes; Enterprise custom.</td>
+<td>Yes</td>
+<td>The default training scope is controversial; follow the official privacy policy and account settings, and do not draw conclusions for it.</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="audio" data-cn="yes" data-text="whisper openai（开源） audio">
-<td class="decision-name"><a href="https://tools.specul.com/en/audio/whisper.html">Whisper</a><br/><span class="cell-sub">音频</span></td>
-<td>无云端额度；受本机算力/显存限制</td>
-<td>免费（自备算力）</td>
-<td>代码与模型 MIT；实际成本是 GPU/CPU 时间与电费，不是订阅费。</td>
-<td>是</td>
-<td>完全本地，音频不出机器（除非你另接云服务）</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/audio/whisper.html">Whisper</a><br/><span class="cell-sub">Audio</span></td>
+<td>No cloud quota; limited by local computing power/VRAM</td>
+<td>Free (bring your own computing power)</td>
+<td>Code and models are MIT; actual cost is GPU/CPU time and electricity, not subscription fees.</td>
+<td>Yes</td>
+<td>Fully local, audio doesn't leave the machine (unless you hook up a cloud service).</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="chat" data-cn="no" data-text="chatgpt openai chat">
-<td class="decision-name"><a href="https://tools.specul.com/en/chat/chatgpt.html">ChatGPT</a><br/><span class="cell-sub">对话</span></td>
-<td>有每日消息/功能限制</td>
-<td>$20/月起</td>
-<td>Free $0；Plus $20/月；Pro $200/月（官方定价页；企业/团队另计）。</td>
-<td>否</td>
-<td>消费者与企业条款不同；训练开关以账户设置为准</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/chat/chatgpt.html">ChatGPT</a><br/><span class="cell-sub">Conversation</span></td>
+<td>Has daily message/function limits</td>
+<td>Starting at $20/month</td>
+<td>Free $0; Plus $20/month; Pro $200/month (official pricing page; enterprise/team separate)</td>
+<td>No</td>
+<td>Terms differ for consumers and enterprises; training toggles follow account settings.</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="coding" data-cn="yes" data-text="claude code ide 扩展 anthropic coding">
-<td class="decision-name"><a href="https://tools.specul.com/en/coding/claude-code.html">Claude Code IDE 扩展</a><br/><span class="cell-sub">编程</span></td>
-<td>无免费档；Pro 起</td>
-<td>$20/月起</td>
-<td>Claude Pro $20/月（$200/年）含 Claude Code；Max $100、Ultra $200。API 另按 token 计。</td>
-<td>是</td>
-<td>按 Anthropic 消费者/商业条款区分，团队版需读合同</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/coding/claude-code.html">Claude Code IDE Extension</a><br/><span class="cell-sub">Programming</span></td>
+<td>No free tier; Pro starts</td>
+<td>Starting at $20/month</td>
+<td>Claude Pro $20/month ($200/year) includes Claude Code; Max $100, Ultra $200. API billed separately by token.</td>
+<td>Yes</td>
+<td>Distinguish by Anthropic consumer/commercial terms; team version requires reading the contract.</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="coding" data-cn="yes" data-text="github copilot github / microsoft coding">
-<td class="decision-name"><a href="https://tools.specul.com/en/coding/copilot.html">GitHub Copilot</a><br/><span class="cell-sub">编程</span></td>
-<td>2,000 completions/月；Chat/Agent 额度另限</td>
-<td>$10/月起</td>
-<td>Free 每月 2,000 次补全；Pro $10（1,000 AI credits）；Pro+ $39（3,900）；Max $100（10,000）；Business $19/席；Enterprise $39/席。超额 $0.01/credit。</td>
-<td>是</td>
-<td>个人版与企业版数据保护不同，需按 GitHub 隐私声明核对</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/coding/copilot.html">GitHub Copilot</a><br/><span class="cell-sub">Programming</span></td>
+<td>2,000 completions/month; Chat/Agent limits separately</td>
+<td>From $10/month</td>
+<td>Free: 2,000 completions per month; Pro $10 (1,000 AI credits); Pro+ $39 (3,900); Max $100 (10,000); Business $19/seat; Enterprise $39/seat. Overage $0.01/credit.</td>
+<td>Yes</td>
+<td>Personal and enterprise data protection differs, check according to GitHub's privacy statement.</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="coding" data-cn="yes" data-text="cursor anysphere coding">
-<td class="decision-name"><a href="https://tools.specul.com/en/coding/cursor.html">Cursor</a><br/><span class="cell-sub">编程</span></td>
-<td>免费档有有限请求与功能限制，具体额度以官方 pricing 页为准</td>
-<td>$8/月起</td>
-<td>Plus $8、Premium $30、Super $100、Ultra $200（月付）；年付 Plus $80、Premium $300、Super $1,000、Ultra $2,000。第三方模型按 API list price 另计。</td>
-<td>是</td>
-<td>隐私模式可开启；默认训练口径要按团队设置与官方隐私页核对</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/coding/cursor.html">Cursor</a><br/><span class="cell-sub">Programming</span></td>
+<td>Free tier has limited requests and features; specific limits are based on the official pricing page.</td>
+<td>From $8/month</td>
+<td>Plus $8, Premium $30, Super $100, Ultra $200 (monthly); annual: Plus $80, Premium $300, Super $1,000, Ultra $2,000. Third-party models billed at API list price.</td>
+<td>Yes</td>
+<td>Privacy mode can be enabled; default training settings must be checked against team setup and official privacy page.</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="coding" data-cn="yes" data-text="qoder cn（原通义灵码） 阿里云 coding">
-<td class="decision-name"><a href="https://tools.specul.com/en/coding/qoder-cn.html">Qoder CN（原通义灵码）</a><br/><span class="cell-sub">编程</span></td>
-<td>有免费额度，具体以产品内计费页为准</td>
-<td>免费档 + 付费档（价格未核验）</td>
-<td>官方页有免费与付费档，具体人民币价格与额度未在本次抓到可引用的价目表，不填数字。</td>
-<td>是</td>
-<td>国内产品，需读隐私政策与团队协议</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/coding/qoder-cn.html">Qoder CN (formerly Tongyi Lingma)</a><br/><span class="cell-sub">Programming</span></td>
+<td>There's a free quota; refer to the in-product billing page for details.</td>
+<td>Free tier + paid tiers (prices not verified)</td>
+<td>The official page has both free and paid versions. The specific RMB prices and limits are not found in the reference price list this time, so no numbers are filled.</td>
+<td>Yes</td>
+<td>Domestic product, need to read the privacy policy and team agreement.</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="office" data-cn="unknown" data-text="飞书智能伙伴 飞书 office">
-<td class="decision-name"><a href="https://tools.specul.com/en/office/feishu-ai.html">飞书智能伙伴</a><br/><span class="cell-sub">办公</span></td>
-<td>体验版 AI 智能纪要 2 篇/人；妙记转写 300 分钟/月</td>
-<td>¥69/月起</td>
-<td>AI 会员 ¥69/月（ASR 3,000 分钟/月）；AI 会员 Plus ¥138/月（6,000 分钟）；企业版 ¥9,900/年（18 万点）等。会议纪要按单场时长消耗额度。</td>
-<td>未核验</td>
-<td>飞书企业数据条款与 AI 服务条款为准；国内产品</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/office/feishu-ai.html">Feishu Smart Partner</a><br/><span class="cell-sub">Office</span></td>
+<td>Trial version: 2 AI smart summaries per person; 300 minutes of transcription per month via Miaoji.</td>
+<td>From ¥69/month</td>
+<td>AI membership ¥69/month (ASR 3,000 minutes/month); AI Membership Plus ¥138/month (6,000 minutes); Enterprise ¥9,900/year (180,000 points), etc. Meeting minutes consume credits based on individual session length.</td>
+<td>Unverified</td>
+<td>Feishu enterprise data terms and AI service terms apply; domestic product.</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="office" data-cn="unknown" data-text="fireflies.ai fireflies.ai office">
-<td class="decision-name"><a href="https://tools.specul.com/en/office/fireflies-ai.html">Fireflies.ai</a><br/><span class="cell-sub">办公</span></td>
-<td>400 分钟/团队存储；AI 摘要/credits 有限</td>
-<td>$10/席/月起（年付）</td>
-<td>Free $0：无限转写、有限 AI 摘要、400 分钟/团队存储、20 AI credits；Pro $10（年付）/$18（月付）；Business $19/$29；Enterprise $39（年付）。</td>
-<td>未核验</td>
-<td>厂商称不使用客户数据训练；需以官方隐私页与合同为准</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/office/fireflies-ai.html">Fireflies.ai</a><br/><span class="cell-sub">Office</span></td>
+<td>400 minutes/team storage; AI summaries/credits limited</td>
+<td>$10/seat/month and up (billed annually)</td>
+<td>Free $0: unlimited transcription, limited AI summaries, 400 minutes/team storage, 20 AI credits; Pro $10/year or $18/month; Business $19/$29; Enterprise $39/year.</td>
+<td>Unverified</td>
+<td>Vendor claims they don’t use customer data for training; official privacy page and contract should be the reference</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="office" data-cn="unknown" data-text="tl;dv tl;dv office">
-<td class="decision-name"><a href="https://tools.specul.com/en/office/tldv.html">tl;dv</a><br/><span class="cell-sub">办公</span></td>
-<td>10 场 AI 纪要/月、10 次 Ask AI、3 个月保留</td>
-<td>$18/席/月起（年付）</td>
-<td>官方博客写明 Free $0：无限录制/转写、10 场 AI 纪要/月、10 次 Ask AI、3 个月数据保留；Pro $18/席/月（年付）或 $29（月付）；Business $29（年付）或 $39（月付）；Enterprise 定制。</td>
-<td>未核验</td>
-<td>官方隐私页需逐条核对；欧盟托管选项以官方为准</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/office/tldv.html">tl;dv</a><br/><span class="cell-sub">Office</span></td>
+<td>10 AI summaries/month, 10 Ask AI, 3 months retention</td>
+<td>$18/seat/month and up (billed annually)</td>
+<td>The official blog states Free $0: unlimited recording/transcription, 10 AI sessions/month, 10 Ask AI sessions, 3 months data retention; Pro $18/seat/month (annual) or $29 (monthly); Business $29 (annual) or $39 (monthly); Enterprise customized.</td>
+<td>Unverified</td>
+<td>Official privacy pages should be checked item by item; EU hosting options follow the official guidance.</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="research" data-cn="yes" data-text="elicit elicit research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/elicit.html">Elicit</a><br/><span class="cell-sub">搜索/研究</span></td>
-<td>免费额度以产品内为准</td>
-<td>免费档 + 付费档（价格未核验）</td>
-<td>有免费与付费档；本次未抓到可引用的官方价目表，不填数字。</td>
-<td>是</td>
-<td>按官方隐私/条款</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/research/elicit.html">Elicit</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>Free quota depends on the product itself</td>
+<td>Free tier + paid tiers (prices not verified)</td>
+<td>Free and paid plans available; couldn’t find official price lists to quote this time, so not filling in numbers.</td>
+<td>Yes</td>
+<td>According to official privacy/terms</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="research" data-cn="yes" data-text="kagi kagi research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/kagi.html">Kagi</a><br/><span class="cell-sub">搜索/研究</span></td>
-<td>仅 100 次试用搜索，无长期免费档</td>
-<td>$5/月起</td>
-<td>Trial 100 次搜索；Starter $5/月 300 次；Professional $10/月不限；Ultimate $25/月。API Search $12/1,000 requests，Extract $4/1,000 pages。</td>
-<td>是</td>
-<td>官方主打无追踪；第三方 AI 摘要按请求转发，细节读隐私页</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/research/kagi.html">Kagi</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>Only 100 trial searches, no long-term free plan</td>
+<td>From $5/month</td>
+<td>Trial 100 searches; Starter $5/month 300 searches; Professional $10/month unlimited; Ultimate $25/month. API Search $12/1,000 requests, Extract $4/1,000 pages.</td>
+<td>Yes</td>
+<td>The official focus is no tracking; third-party AI summaries forwarded on request, details in the privacy page.</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="research" data-cn="yes" data-text="秘塔 ai 搜索 秘塔科技（上海秘塔网络科技） research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/metaso.html">秘塔 AI 搜索</a><br/><span class="cell-sub">搜索/研究</span></td>
-<td>免费额度/次数以产品内为准</td>
-<td>免费 + 会员（价格未核验）</td>
-<td>有免费额度与会员/积分档；本次未抓到可引用的官方价目表，不填数字。</td>
-<td>是</td>
-<td>国内产品，需读隐私政策；企业版条款另看</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/research/metaso.html">MiTower AI Search</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>Free quota/usage is subject to in-product limits</td>
+<td>Free + Membership (price not verified)</td>
+<td>There are free tiers and membership/points tiers; we didn’t find an official pricing table to reference this time, so no numbers are included.</td>
+<td>Yes</td>
+<td>Domestic products require reading the privacy policy; enterprise version terms are separate.</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="research" data-cn="unknown" data-text="notebooklm google research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/notebooklm.html">NotebookLM</a><br/><span class="cell-sub">搜索/研究</span></td>
-<td>来源数量/每日问答有额度，按官方帮助页</td>
-<td>免费（Google 账户）</td>
-<td>个人 Google 账户可用；Workspace/企业档与额度以 Google 官方为准，本次不填价格。</td>
-<td>未核验</td>
-<td>Google 账户条款；企业版另看</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/research/notebooklm.html">NotebookLM</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>Source count/daily Q&amp;A has limits, check the official help page.</td>
+<td>Free (Google account)</td>
+<td>Personal Google accounts work; Workspace/enterprise tiers and limits follow Google official rules, no prices given here.</td>
+<td>Unverified</td>
+<td>Google account terms; see enterprise version separately</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="research" data-cn="no" data-text="perplexity perplexity ai research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/perplexity.html">Perplexity</a><br/><span class="cell-sub">搜索/研究</span></td>
-<td>免费档有每日 Pro 搜索次数限制（第三方价格页称 3 次/天，官方页未逐条核验）</td>
-<td>$20/月起</td>
-<td>Pro $20/月或 $200/年；Max $200/月或 $2,000/年；Enterprise Pro $40/席、Enterprise Max $325/席；API 另计。</td>
-<td>否</td>
-<td>账户设置提供训练开关；默认态未在官方页逐条核验</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/research/perplexity.html">Perplexity</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>The free tier has a daily Pro search limit (third-party pricing pages say 3/day, official page not checked line by line).</td>
+<td>Starting at $20/month</td>
+<td>Pro $20/month or $200/year; Max $200/month or $2,000/year; Enterprise Pro $40/seat, Enterprise Max $325/seat; API billed separately.</td>
+<td>No</td>
+<td>Account settings provide a training switch; the default state is not checked line by line on the official page.</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="research" data-cn="yes" data-text="天工 ai 搜索 昆仑万维 research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/tiangong.html">天工 AI 搜索</a><br/><span class="cell-sub">搜索/研究</span></td>
-<td>免费额度以产品内为准</td>
-<td>免费 + 会员（价格未核验）</td>
-<td>有免费与会员档；本次未抓到可引用的官方价目表，不填数字。</td>
-<td>是</td>
-<td>国内产品，需读隐私政策</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/research/tiangong.html">Tiangong AI Search</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>Free quota depends on the product itself</td>
+<td>Free + Membership (price not verified)</td>
+<td>There are free and member tiers; this time we couldn't get an official price list to reference, so no numbers are filled in.</td>
+<td>Yes</td>
+<td>Domestic product, need to read privacy policy</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="runner" data-cn="yes" data-text="llama.cpp ggml-org runner">
-<td class="decision-name"><a href="https://tools.specul.com/en/runner/llama-cpp.html">llama.cpp</a><br/><span class="cell-sub">本地运行</span></td>
-<td>无订阅；受硬件限制</td>
-<td>免费（自备算力）</td>
-<td>MIT；成本是硬件与电费。</td>
-<td>是</td>
-<td>本地运行，数据不出机器</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/runner/llama-cpp.html">llama.cpp</a><br/><span class="cell-sub">Local run</span></td>
+<td>No subscription; limited by hardware</td>
+<td>Free (bring your own computing power)</td>
+<td>MIT; cost is hardware and electricity.</td>
+<td>Yes</td>
+<td>Runs locally, data stays on the machine</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="runner" data-cn="yes" data-text="ollama ollama inc. runner">
-<td class="decision-name"><a href="https://tools.specul.com/en/runner/ollama.html">Ollama</a><br/><span class="cell-sub">本地运行</span></td>
-<td>无订阅；受硬件限制</td>
-<td>免费（自备算力）</td>
-<td>MIT；成本是硬件与电费。</td>
-<td>是</td>
-<td>本地运行，数据不出机器</td>
+<td class="decision-name"><a href="https://tools.specul.com/en/runner/ollama.html">Ollama</a><br/><span class="cell-sub">Local run</span></td>
+<td>No subscription; limited by hardware</td>
+<td>Free (bring your own computing power)</td>
+<td>MIT; cost is hardware and electricity.</td>
+<td>Yes</td>
+<td>Runs locally, data stays on the machine</td>
 <td class="cell-nowrap">2026-11-25</td>
 </tr><tr data-cat="runner" data-cn="yes" data-text="vllm vllm 项目（pytorch 基金会） runner">
-<td class="decision-name"><a href="https://tools.specul.com/en/runner/vllm.html">vLLM</a><br/><span class="cell-sub">本地运行</span></td>
+<td class="decision-name"><a href="https://tools.specul.com/en/runner/vllm.html">vLLM</a><br/><span class="cell-sub">Local run</span></td>
 <td>unknown</td>
-<td>价格未核验</td>
-<td>工具档案不采价；需要价格时回官网或合同。</td>
-<td>是</td>
+<td>Price not verified</td>
+<td>Tool profiles don't include pricing; check official website or contract if you need cost info.</td>
+<td>Yes</td>
 <td>unknown</td>
 <td class="cell-nowrap">—</td>
 </tr></tbody>
@@ -289,34 +289,34 @@
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">按量单价</p>
-<h2>API 与检索：单价是“每百万 token / 每千次请求”</h2>
-<p class="section-desc">订阅页上的“无限”通常只覆盖产品内用量；API 是另一张价目表。下面只列能回源的单价，计算器里可手动填入。</p>
+<p class="kicker">Pay per use</p>
+<h2>API and retrieval: The unit price is 'per million tokens / per thousand requests'.</h2>
+<p class="section-desc">The 'unlimited' on the subscription page usually only covers in-product usage; API rates are separate. Below, we only list traceable unit prices; you can manually input them into your calculator.</p>
 <div class="decision-table-wrap"><table class="decision-table">
-<thead><tr><th>项目</th><th>单价</th><th>说明</th><th>来源</th></tr></thead>
+<thead><tr><th>Project</th><th>Unit Price</th><th>Description</th><th>Source</th></tr></thead>
 <tbody>
-<tr><td class="decision-name">Claude Sonnet 5（入门价）</td><td>$2 / $10 每百万 token</td><td>输入 / 输出；2026-08-31 前；缓存写入 $2.50，缓存读取 $0.20</td><td><a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude 官方</a></td></tr>
-<tr><td class="decision-name">Claude Sonnet 5（标准价）</td><td>$3 / $15 每百万 token</td><td>输入 / 输出；入门期后</td><td><a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude 官方</a></td></tr>
-<tr><td class="decision-name">Kagi API Search</td><td>$12 / 1,000 requests</td><td>搜索请求；Extract $4 / 1,000 pages</td><td><a href="https://kagi.com/api/pricing" rel="noopener" target="_blank">Kagi 官方</a></td></tr>
-<tr><td class="decision-name">Cursor 第三方模型</td><td>按 API list price</td><td>不含在 Cursor 套餐额度内；按被路由到的模型计费</td><td><a href="https://cursor.com/docs/models-and-pricing" rel="noopener" target="_blank">Cursor 官方</a></td></tr>
+<tr><td class="decision-name">Claude Sonnet 5 (Entry Price)</td><td>$2 / $10 per million tokens</td><td>Input / Output; before 2026-08-31; cache write $2.50, cache read $0.20</td><td><a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude Official</a></td></tr>
+<tr><td class="decision-name">Claude Sonnet 5 (Standard Price)</td><td>$3 / $15 per million tokens</td><td>Input / Output; After Beginner Phase</td><td><a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude Official</a></td></tr>
+<tr><td class="decision-name">Kagi API Search</td><td>$12 / 1,000 requests</td><td>Search request; Extract $4 / 1,000 pages</td><td><a href="https://kagi.com/api/pricing" rel="noopener" target="_blank">Kagi Official</a></td></tr>
+<tr><td class="decision-name">Cursor third-party models</td><td>According to API list price</td><td>Not included in Cursor plan quotas; billed according to the model it routes to.</td><td><a href="https://cursor.com/docs/models-and-pricing" rel="noopener" target="_blank">Cursor Official</a></td></tr>
 </tbody>
 </table></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">算自己的账</p>
-<h2>订阅还是 API？先找盈亏平衡点</h2>
-<p class="section-desc">粗略规则：把“每月 API 调用费”和“席位订阅费 + 超额”放在同一张表；如果 API 费低于订阅费的 60%，先按量；如果接近或超过，订阅更省心。真正的平衡点取决于你的调用量、缓存命中率与人工复核时间。</p>
+<p class="kicker">Do my own accounting</p>
+<h2>Subscription or API? First find the break-even point</h2>
+<p class="section-desc">Rough rule: put 'monthly API call fee' and 'seat subscription + overage' in the same table; if the API fee is less than 60% of the subscription, go pay-per-use first; if it’s close or higher, subscription is more convenient. The real balance depends on your usage, cache hit rate, and human review time.</p>
 <ul class="reading-actions">
-<li><a href="/en/mcp/guides/cost-calculator.html#cost-workbench">打开成本工作台（API / 团队 / 本地 / 视频四组）</a></li>
-<li><a href="/en/mcp/guides/cost-calculator.html#cost-breakeven">用“本地 vs API”盈亏平衡小算器</a></li>
-<li><a href="/en/mcp/guides/cost-control.html">读成本控制指南：哪些费用常被漏算</a></li>
+<li><a href="/en/mcp/guides/cost-calculator.html#cost-workbench">Open the cost workstation (API / Team / Local / Video groups).</a></li>
+<li><a href="/en/mcp/guides/cost-calculator.html#cost-breakeven">Use a “local vs API” break-even mini calculator</a></li>
+<li><a href="/en/mcp/guides/cost-control.html">Read the cost control guide: which expenses are often overlooked.</a></li>
 </ul>
 <div class="gap-box">
-<p class="kicker">未包含</p>
-<h2>这张表不替你做决定</h2>
-<p>税、汇率、年付折扣、最低席位、企业合同价、模型路由的实际单价、存储/导出费用、网络与合规成本、人工复核时间——都没有打进上面的数字。它们会让“看起来便宜”的方案变贵。</p>
+<p class="kicker">Not included</p>
+<h2>This table won’t make the decision for you</h2>
+<p>Taxes, exchange rates, annual payment discounts, minimum seats, enterprise contract prices, actual unit price of model routing, storage/egress fees, network and compliance costs, manual review time — none of these are included in the numbers above. They can make a seemingly cheap option expensive.</p>
 </div>
 </div>
 </section><script src="/costs.js"></script>
@@ -349,7 +349,7 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>

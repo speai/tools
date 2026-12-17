@@ -518,6 +518,11 @@
   <url><loc>https://tools.specul.com/en/collection-browser.html</loc></url>
   <url><loc>https://tools.specul.com/en/collection-memory.html</loc></url>
   <url><loc>https://tools.specul.com/en/collection-realtime.html</loc></url>
+  <url><loc>https://tools.specul.com/en/compare/ai-search.html</loc></url>
+  <url><loc>https://tools.specul.com/en/compare/coding-agents.html</loc></url>
+  <url><loc>https://tools.specul.com/en/compare/meeting-notes.html</loc></url>
+  <url><loc>https://tools.specul.com/en/costs/</loc></url>
+  <url><loc>https://tools.specul.com/en/finder/</loc></url>
   <url><loc>https://tools.specul.com/en/framework/ag2.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/agentscope.html</loc></url>
   <url><loc>https://tools.specul.com/en/framework/agno.html</loc></url>
@@ -749,17 +754,24 @@
   <url><loc>https://tools.specul.com/en/safety/bedrock-guardrails.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/braintrust.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/canary-scan.html</loc></url>
+  <url><loc>https://tools.specul.com/en/safety/garak.html</loc></url>
+  <url><loc>https://tools.specul.com/en/safety/gitguardian.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/helicone.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/</loc></url>
   <url><loc>https://tools.specul.com/en/safety/inspect-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/safety/lakera-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/langfuse.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/langsmith.html</loc></url>
+  <url><loc>https://tools.specul.com/en/safety/langwatch.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/litellm.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/llm-guard.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/nemo-guardrails.html</loc></url>
+  <url><loc>https://tools.specul.com/en/safety/nightfall.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/openai-evals.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/opik.html</loc></url>
+  <url><loc>https://tools.specul.com/en/safety/presidio.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/promptfoo.html</loc></url>
+  <url><loc>https://tools.specul.com/en/safety/pyrit.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/ragas.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/rebuff.html</loc></url>
   <url><loc>https://tools.specul.com/en/safety/truepic.html</loc></url>

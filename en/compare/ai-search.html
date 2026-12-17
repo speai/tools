@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html data-lang="en" lang="en">
 <head>
-<script src="/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>AI search tools compared: Perplexity, Kagi and alternatives</title>
@@ -17,11 +16,12 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<script src="/brand.js?v=56ca1930681b"></script>
+<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <link href="/decision.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 搜索怎么选：Perplexity、Kagi、秘塔、天工","description":"Compare AI search tools by source quality, citations, pricing and China access.","url":"https://tools.specul.com/en/compare/ai-search.html","dateModified":"2026-11-25","author":{"@type":"Organization","name":"投机取巧"}}</script>
-<meta content="AI search tools compared: Perplexity, Kagi and alternatives" name="twitter:title"/><meta content="Compare AI search tools by source quality, citations, pricing and China access." name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
+<meta content="AI search tools compared: Perplexity, Kagi and alternatives" name="twitter:title"/><meta content="Compare AI search tools by source quality, citations, pricing and China access." name="twitter:description"/><link href="https://tools.specul.com/compare/ai-search.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/compare/ai-search.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/compare/ai-search.html" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -33,14 +33,14 @@
 <a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
 <span class="brand-name" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a href="https://specul.com/en/">Home</a>
 <a href="https://learn.specul.com/en/">Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/">Tools</a>
@@ -58,24 +58,24 @@
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="切换到中文" class="icon-btn" href="/compare/ai-search.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="切换到中文">中文</a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/compare/ai-search.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -97,220 +97,220 @@
 <main id="main">
 <section class="decision-hero">
 <div class="container">
-<p class="kicker">决策页 · 多源对照</p>
-<h1>AI 搜索怎么选：Perplexity、Kagi、秘塔、天工</h1>
-<p class="lede">这页不评“谁最聪明”。只回答四件事：它从哪里取资料、引用能不能点开、国内能不能直接用、你每月要付多少。选型看任务，不看榜单。</p>
+<p class="kicker">Decision page · Multi-source comparison</p>
+<h1>How to choose AI search: Perplexity, Kagi, Mita, Tiangong</h1>
+<p class="lede">This page doesn’t rank 'who’s the smartest.' It only answers four things: where it gets its data, whether the citations can be clicked, whether it can be used directly in China, and how much you pay per month. Pick based on the task, not the leaderboard.</p>
 <div class="decision-meta">
-<span><b>4</b> 个候选</span>
-<span>公开价/条款核验 <b>2026-11-25</b></span>
-<span>第三方证据 <b>3</b> 条</span>
-<span class="meta-warn">不是实测排名</span>
+<span><b>4</b> One candidate</span>
+<span>Public price/terms verification <b>2026-11-25</b></span>
+<span>Third-party evidence <b>3</b> Article</span>
+<span class="meta-warn">Not real test ranking</span>
 </div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">先看结论</p>
-<h2>四种情况，四种选法</h2>
+<p class="kicker">Let's look at the conclusion first</p>
+<h2>Four scenarios, four selection methods</h2>
 <div class="decision-quick">
 <article class="quick-card">
 <span class="quick-num">01</span>
-<h3>要英文/全球资料，且愿意逐条点角标</h3>
-<p>先试 Perplexity Pro。它的引用体验最完整，但 Tow Center 2025 年的测试里仍有 37% 的回答出错——“有角标”不等于“已核实”。</p>
+<h3>Want English/global info, and willing to go through each footnote</h3>
+<p>Try Perplexity Pro first. Its citation experience is the most complete, but in Tow Center 2025 tests, 37% of answers were still wrong—'has a badge' doesn’t mean 'verified.'</p>
 </article>
 <article class="quick-card">
 <span class="quick-num">02</span>
-<h3>要无广告、自建索引、付费买隐私</h3>
-<p>看 Kagi。Starter $5/月 300 次搜索，Professional $10/月不限；前端产品默认非商业使用，商用先读 API 条款。</p>
+<h3>Must be ad-free, self-indexed, and pay for privacy</h3>
+<p>Check out Kagi. Starter $5/month for 300 searches, Professional $10/month unlimited; frontend products are non-commercial by default, read API terms first for commercial use.</p>
 </article>
 <article class="quick-card">
 <span class="quick-num">03</span>
-<h3>要国内直连、中文网页/学术/文库</h3>
-<p>秘塔更省事；天工适合“搜完直接出文档/PPT/表格”。两家都有免费档，但公开价目表这次没抓到，页面不编数字。</p>
+<h3>Must have domestic direct connection, Chinese web pages/academic/library</h3>
+<p>MiTower is more convenient; Tiangong is suitable for 'search and directly output documents/PPTs/spreadsheets.' Both offer free tiers, but I couldn't grab the public price list this time—the page doesn’t use numbers.</p>
 </article>
 <article class="quick-card">
 <span class="quick-num">04</span>
-<h3>别把“带引用”当“已核实”</h3>
-<p>四家都没有可复现的中文事实核查基准。最稳的用法是：AI 搜索给线索，角标回原文，关键结论自己再查一次。</p>
+<h3>Don’t mistake “with citations” for “verified”</h3>
+<p>None of the four companies have a reproducible Chinese fact-checking benchmark. The safest approach is: AI search gives clues, superscripts trace back to the original text, and you check key conclusions yourself.</p>
 </article></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">横向摊开</p>
-<h2>一张表先排掉不合适的</h2>
-<p class="section-desc">价格、免费额度与“国内直连”会变；表里只写本次能回源的快照。下单前回官方页再确认一次。</p>
+<p class="kicker">Spread out horizontally</p>
+<h2>Use a table to eliminate unsuitable options first.</h2>
+<p class="section-desc">Prices, free quotas, and 'domestic direct connection' may change; the table only shows snapshots that can be retrieved this time. Check the official page again before placing an order.</p>
 <div class="decision-table-wrap"><table class="decision-table">
-<caption>四家产品的检索来源、引用方式、国内可用性与起步价</caption>
-<thead><tr><th>候选</th><th>检索来源</th><th>引用/核证</th><th>国内直连</th><th>免费/起步价</th><th>主要限制</th></tr></thead>
-<tbody><tr><td class="decision-name">Perplexity</td><td>自建索引 + 多模型路由；Comet 浏览器把检索延伸到网页操作</td><td>答案带来源角标，可点回原文；另有 Spaces/Pages</td><td>否（档案实测 000，需网络环境）</td><td>免费档；Pro $20/月，Max $200/月</td><td>英文/全球资料更强；中文深度检索不是主打；角标要自己核</td></tr><tr><td class="decision-name">Kagi</td><td>自建索引；官方主打无广告、无追踪</td><td>搜索结果 + 摘要；可付费用 API</td><td>是（档案实测 200）</td><td>试用 100 次；Starter $5/月 300 次；Professional $10/月不限</td><td>前端产品默认非商业；中文覆盖与引用质量需自己试</td></tr><tr><td class="decision-name">秘塔</td><td>中文网页、学术、文库、问答等检索域（以官方产品面为准）</td><td>来源列表 + 笔记/思维导图；可导出</td><td>是（国内产品）</td><td>免费 + 会员/积分（价格未核验）</td><td>生成内容仍需回原文；会员额度与价格以产品内为准</td></tr><tr><td class="decision-name">天工</td><td>中文搜索 + 文档/PPT/表格/网页等生成模式</td><td>搜索来源 + 生成物；生成物不是证据</td><td>是（国内产品）</td><td>免费 + 会员（价格未核验）</td><td>能力多但边界杂；生成物要单独核事实</td></tr></tbody>
+<caption>The retrieval sources, citation methods, domestic availability, and starting prices of four products.</caption>
+<thead><tr><th>Candidate</th><th>Source Retrieval</th><th>Citation/Verification</th><th>Direct connection within China</th><th>Free / Starter price</th><th>Main Limitations</th></tr></thead>
+<tbody><tr><td class="decision-name">Perplexity</td><td>Self-built index + multi-model routing; Comet browser extends search to web operations.</td><td>Answers come with source footnotes you can click back to the original; also have Spaces/Pages</td><td>No (actual test 000, requires network environment)</td><td>Free tier; Pro $20/mo, Max $200/mo</td><td>Stronger for English/global content; deep search in Chinese is not the main feature; footnotes need to be verified manually</td></tr><tr><td class="decision-name">Kagi</td><td>Self-built index; officially no ads, no tracking</td><td>Search results + summary; paid API available</td><td>Yes (200 in archive check)</td><td>Trial 100 times; Starter $5/month 300 times; Professional $10/month unlimited</td><td>Front-end products are non-commercial by default; you’ll need to test Chinese coverage and citation quality yourself.</td></tr><tr><td class="decision-name">Secret Tower</td><td>Chinese websites, academic papers, digital libraries, Q&amp;A, and other search domains (based on the official product).</td><td>Source list + notes/mind map; exportable</td><td>Are (domestic products)</td><td>Free + Membership/Points (price not verified)</td><td>Generated content still needs to refer back to the original; membership quotas and prices are per the product.</td></tr><tr><td class="decision-name">Tiangong</td><td>Chinese search + document/PPT/spreadsheet/webpage generation modes</td><td>Search sources + generated content; generated content is not evidence</td><td>Are (domestic products)</td><td>Free + Membership (price not verified)</td><td>Powerful but scattered capabilities; outputs need separate fact-checking</td></tr></tbody>
 </table></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">逐个看</p>
-<h2>每个候选的“适合 / 代价”</h2>
+<p class="kicker">Look at them one by one</p>
+<h2>Each candidate's “suitability / cost”</h2>
 <div class="candidate-grid">
 <article class="candidate-card">
 <div class="candidate-head">
 <h3>Perplexity</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/research/perplexity.html">本站档案 →</a> · <a href="https://www.perplexity.ai" rel="noopener" target="_blank">官方页</a></span>
+<span class="candidate-links"><a href="https://tools.specul.com/en/research/perplexity.html">Site archive →</a> · <a href="https://www.perplexity.ai" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>英文/全球资料的快速核证；需要“答案旁边能点开来源”的问答。</dd>
-<dt>要花多少</dt><dd>Pro $20/月或 $200/年；Max $200/月或 $2,000/年；Enterprise Pro $40/席、Enterprise Max $325/席；API 另计。</dd>
-<dt>国内可用</dt><dd>大陆直连实测 000（2026-10-22），需要网络环境；未见于网信办公示名单。</dd>
-<dt>先记住</dt><dd>官方把“引用”当产品招牌，但引用只说明“它读了这一页”，不说明这一页支持这句话。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">免费档额度、训练开关默认态未在官方页逐条核验；不要拿它替代法律/医疗/金融的原始核证。</dd>
+<dt>Most suitable</dt><dd>Quick verification of English/global sources; need Q&amp;A where sources are clickable next to the answers.</dd>
+<dt>How much it costs</dt><dd>Pro $20/month or $200/year; Max $200/month or $2,000/year; Enterprise Pro $40/seat, Enterprise Max $325/seat; API billed separately.</dd>
+<dt>Available in mainland China</dt><dd>Direct connection from the mainland tested at 000 (2026-10-22), requires network environment; not listed in the official cybersecurity announcement.</dd>
+<dt>Just remember</dt><dd>The official source treats “citation” as a badge of the product, but a citation only shows “it read this page,” it doesn’t show that this page supports the statement.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">Free tier limits and training toggles haven’t been individually verified on the official page by default; don’t use them as a substitute for legal/medical/financial verification.</dd>
 </dl>
 </article>
 <article class="candidate-card">
 <div class="candidate-head">
 <h3>Kagi</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/research/kagi.html">本站档案 →</a> · <a href="https://kagi.com/pricing" rel="noopener" target="_blank">官方页</a></span>
+<span class="candidate-links"><a href="https://tools.specul.com/en/research/kagi.html">Site archive →</a> · <a href="https://kagi.com/pricing" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>讨厌广告与追踪、愿意为搜索付费、需要自建索引的人。</dd>
-<dt>要花多少</dt><dd>Trial 100 次搜索；Starter $5/月 300 次；Professional $10/月不限；Ultimate $25/月；API Search $12/1,000 requests，Extract $4/1,000 pages。</dd>
-<dt>国内可用</dt><dd>档案实测官网直连 200；未见于网信办公示名单。</dd>
-<dt>先记住</dt><dd>工具档案写明：前端产品默认非商业使用，商业使用仅限 API 产品——这条比价格更值得先看。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">中文检索覆盖、中文引用质量没有独立测试；需要自己拿中文问题试。</dd>
+<dt>Most suitable</dt><dd>People who hate ads and tracking, are willing to pay for search, and need to build their own index.</dd>
+<dt>How much it costs</dt><dd>Trial 100 searches; Starter $5/month 300 searches; Professional $10/month unlimited; Ultimate $25/month; API Search $12/1,000 requests, Extract $4/1,000 pages.</dd>
+<dt>Available in mainland China</dt><dd>Files tested connecting directly to the official site 200; not seen on the Cyber Administration announcement list.</dd>
+<dt>Just remember</dt><dd>Tool profiles should note: front-end products are non-commercial by default; commercial use is limited to API products—this is worth checking before price.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">Chinese search coverage and Chinese citation quality haven’t been independently tested; you need to test with your own Chinese questions.</dd>
 </dl>
 </article>
 <article class="candidate-card">
 <div class="candidate-head">
-<h3>秘塔</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/research/metaso.html">本站档案 →</a> · <a href="https://metaso.cn" rel="noopener" target="_blank">官方页</a></span>
+<h3>Secret Tower</h3>
+<span class="candidate-links"><a href="https://tools.specul.com/en/research/metaso.html">Site archive →</a> · <a href="https://metaso.cn" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>国内直连、中文网页/学术/文库检索；需要来源列表、笔记与导图。</dd>
-<dt>要花多少</dt><dd>免费 + 会员/积分；本次未抓到可引用的官方价目表，不填具体数字。</dd>
-<dt>国内可用</dt><dd>国内产品，MetaLLM 备案号 Shanghai-MetaLLM-20231106（档案记录）。</dd>
-<dt>先记住</dt><dd>中文资料的覆盖是优势，但“搜到”不等于“读懂”；学术结论要回论文原文。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">会员价格/额度未核验；生成内容的时效与准确性需逐条核。</dd>
+<dt>Most suitable</dt><dd>Direct access in China, Chinese web/academic/library searches; need lists of sources, notes, and mind maps.</dd>
+<dt>How much it costs</dt><dd>Free + membership/points; didn’t catch an official price list this time, so no specific numbers are filled in.</dd>
+<dt>Available in mainland China</dt><dd>Domestic product, MetaLLM registration number Shanghai-MetaLLM-20231106 (recorded).</dd>
+<dt>Just remember</dt><dd>Coverage of Chinese materials is an advantage, but “finding” doesn’t mean “understanding”; academic conclusions should refer back to the original papers.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">Membership prices/limits not verified; the timeliness and accuracy of generated content need to be checked case by case</dd>
 </dl>
 </article>
 <article class="candidate-card">
 <div class="candidate-head">
-<h3>天工</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/research/tiangong.html">本站档案 →</a> · <a href="https://www.tiangong.cn" rel="noopener" target="_blank">官方页</a></span>
+<h3>Tiangong</h3>
+<span class="candidate-links"><a href="https://tools.specul.com/en/research/tiangong.html">Site archive →</a> · <a href="https://www.tiangong.cn" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>国内直连；搜索之后还要直接出文档、PPT、表格或网页的办公场景。</dd>
-<dt>要花多少</dt><dd>免费 + 会员；本次未抓到可引用的官方价目表，不填具体数字。</dd>
-<dt>国内可用</dt><dd>国内产品，备案号 Beijing-TianGong-20231016（档案记录）。</dd>
-<dt>先记住</dt><dd>它更像“搜索 + 生成工作台”，不是纯搜索引擎；生成物必须当草稿，不当证据。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">多能力打包容易让人误以为“搜过就等于核过”；价格/额度未核验。</dd>
+<dt>Most suitable</dt><dd>Direct access in China; need documents, PPTs, spreadsheets, or web outputs right after searches for office scenarios.</dd>
+<dt>How much it costs</dt><dd>Free + membership; no official price list found this time, so specific numbers are not filled in</dd>
+<dt>Available in mainland China</dt><dd>Domestic product, registration number Beijing-TianGong-20231016 (recorded).</dd>
+<dt>Just remember</dt><dd>It's more like a 'search + generation workbench,' not a pure search engine; outputs should be treated as drafts, not evidence.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">Packaging multiple capabilities makes people easily mistakenly think “search equals verification”; price/limits not verified.</dd>
 </dl>
 </article></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">官方怎么说</p>
-<h2>价格与能力，只引官方页</h2>
-<p class="section-desc">官方页能证明“它这么卖、它这么描述自己”，不能证明“它在你任务上一定好用”。</p>
+<p class="kicker">What the official says</p>
+<h2>Price and capability, only refer to the official page.</h2>
+<p class="section-desc">The official page can prove 'this is how it’s sold, this is how it describes itself,' but it can’t prove 'it will definitely work well for your task.'</p>
 <div class="evidence-list">
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>Perplexity 官方价目：Pro $20/月，Max $200/月</h3>
-<p>官方帮助中心列出 Free、Pro、Max、Enterprise 四档：Pro $20/月或 $200/年；Max $200/月或 $2,000/年；Enterprise Pro $40/席、Enterprise Max $325/席。API 单独计费。页面没有把“第三方模型费用”打包进订阅，实际账单要按模型用量另算。</p>
-<p class="evidence-source"><a href="https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max" rel="noopener" target="_blank">Perplexity 官方帮助中心</a></p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>Perplexity Official Pricing: Pro $20/month, Max $200/month</h3>
+<p>The official help center lists four tiers: Free, Pro, Max, and Enterprise: Pro $20/month or $200/year; Max $200/month or $2,000/year; Enterprise Pro $40/seat, Enterprise Max $325/seat. API billing is done separately. The page does not package "third-party model fees" into the subscription; actual billing must be calculated separately based on model usage.</p>
+<p class="evidence-source"><a href="https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max" rel="noopener" target="_blank">Perplexity Official Help Center</a></p>
 </article>
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>Kagi 官方价目：$5 起步，API 另计</h3>
-<p>Trial 给 100 次搜索；Starter $5/月 300 次；Professional $10/月不限；Ultimate $25/月。API Search $12/1,000 requests，Extract $4/1,000 pages。官方同时强调无广告、无追踪；商业使用要走 API 产品条款，不是买个前端订阅就能商用。</p>
-<p class="evidence-source"><a href="https://kagi.com/pricing" rel="noopener" target="_blank">Kagi 官方定价页</a></p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>Kagi official pricing: starts at $5, API billed separately</h3>
+<p>Trial grants 100 searches; Starter $5/month for 300 searches; Professional $10/month without limit; Ultimate $25/month. API Search $12/1,000 requests，Extract $4/1,000 pages。 The official team also emphasizes no ads and no tracking; Commercial use requires API product terms, not just a frontend subscription to be commercially available.</p>
+<p class="evidence-source"><a href="https://kagi.com/pricing" rel="noopener" target="_blank">Kagi official pricing page</a></p>
 </article>
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>秘塔：中文检索域 + 来源列表</h3>
-<p>官方产品面把网页、学术、文库、问答等检索域放在同一个入口，输出可整理成笔记/导图。档案记录其 MetaLLM 备案号 Shanghai-MetaLLM-20231106。它的价值在中文资料的“找得到”，不在“替你做结论”。</p>
-<p class="evidence-source"><a href="https://metaso.cn" rel="noopener" target="_blank">秘塔官方站</a></p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>MiTower: Chinese search domain + source list</h3>
+<p>On the official product side, the web, academic, document libraries, Q&amp;A search domains are all in the same entry, outputs can be organized into notes/mind maps. Record its MetaLLM registration number Shanghai-MetaLLM-20231106. Its value lies in 'finding info in Chinese sources,' not 'drawing conclusions for you.'</p>
+<p class="evidence-source"><a href="https://metaso.cn" rel="noopener" target="_blank">Mita official site</a></p>
 </article>
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>天工：搜索 + 文档/PPT/表格生成</h3>
-<p>官方产品面把 AI 搜索、文档、PPT、表格、网页等模式放在同一工作台；档案记录备案号 Beijing-TianGong-20231016。适合“先搜再出稿”，但不适合把生成物直接当事实结论。</p>
-<p class="evidence-source"><a href="https://www.tiangong.cn" rel="noopener" target="_blank">天工官方站</a></p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>Tiangong: search + generate documents/PPT/spreadsheets</h3>
+<p>Official product side integrates AI search, documents, PPT, tables, web pages, and other modes on a single workbench; Archive record number Beijing-TianGong-20231016. Suitable for "search first, then publish," but not to treat generated content directly as factual.</p>
+<p class="evidence-source"><a href="https://www.tiangong.cn" rel="noopener" target="_blank">Tiangong official site</a></p>
 </article></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">第三方证据</p>
-<h2>谁测过，测了什么，不能推到哪</h2>
-<p class="section-desc">独立研究、厂商自测、个人体验分开标。厂商有利益关系的，不装成独立。</p>
+<p class="kicker">Third-party evidence</p>
+<h2>Who tested, what was tested, what cannot be inferred</h2>
+<p class="section-desc">Separate independent research, vendor self-testing, and personal experience ratings. If the vendor has a vested interest, don’t pretend it’s independent.</p>
 <div class="evidence-list">
 <article class="evidence-card evidence-third">
-<div class="evidence-top"><span class="evidence-kind">独立研究</span><span class="evidence-date">2025-03-06</span></div>
-<h3>Tow Center：8 个 AI 搜索，整体 60%+ 回答有错</h3>
-<p>哥伦比亚大学 Tow Center 在 2025 年用 1,600 条查询测试 8 个生成式搜索工具，整体超过 60% 的回答存在错误；Perplexity 的错误率最低，仍有 37%。报告还提到：付费版不一定更准，反而可能更“自信地错”；部分工具会伪造链接或绕过 robots。</p>
+<div class="evidence-top"><span class="evidence-kind">Independent Research</span><span class="evidence-date">2025-03-06</span></div>
+<h3>Tow Center: 8 AI searches, over 60% of answers are wrong</h3>
+<p>Columbia University’s Tow Center tested 8 generative search tools with 1,600 queries in 2025, and overall, over 60% of the answers were wrong; Perplexity had the lowest error rate, but still 37%. The report also mentioned: the paid version isn’t necessarily more accurate, and might actually be ‘confidently wrong’; some tools can fabricate links or bypass robots.txt.</p>
 <dl class="evidence-method">
-<dt>方法</dt><dd>1,600 条新闻类查询；8 个工具；人工核对引用与答案。</dd>
-<dt>局限</dt><dd>新闻引用任务，2025 年快照；不能直接推到中文、学术、法律等场景，也不能当成 2026 年产品现状。</dd>
+<dt>Method</dt><dd>1,600 news-related queries; 8 tools; manually verified citations and answers.</dd>
+<dt>Limitations</dt><dd>News citation task, snapshot of 2025; cannot directly extrapolate to Chinese, academic, legal, or other scenarios, nor treat it as the 2026 product status.</dd>
 </dl>
 <p class="evidence-source"><a href="https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php" rel="noopener" target="_blank">Columbia Journalism Review · Tow Center</a></p>
 </article>
 <article class="evidence-card evidence-third">
-<div class="evidence-top"><span class="evidence-kind">第三方媒体</span><span class="evidence-date">2026-11-25</span></div>
-<h3>第三方横评：引用纪律与“引用是否支持原句”是两件事</h3>
-<p>Flozic 的横评把 Perplexity 的引用纪律排在前列，同时提醒“引用不等于支持原句”；Kagi 的卖点是无广告、无追踪。这类文章能帮你列检查项，但不是可复现的基准测试。</p>
+<div class="evidence-top"><span class="evidence-kind">Third-party media</span><span class="evidence-date">2026-11-25</span></div>
+<h3>Third-party comparisons: citation discipline and “whether original sentences are supported” are two different things.</h3>
+<p>Flozic's cross-review places Perplexity's citation discipline at the top and reminds that "citation does not support the original sentence"; Kagi's selling point is no ads and no tracking. These articles can help you list checks, but they are not reproducible benchmarks.</p>
 <dl class="evidence-method">
-<dt>方法</dt><dd>编辑横评，未披露统一查询集与人工核对流程。</dd>
-<dt>局限</dt><dd>第三方媒体，不是实验室测试；结论只能当线索。</dd>
+<dt>Method</dt><dd>Editing horizontal review, did not disclose unified query set or manual verification process.</dd>
+<dt>Limitations</dt><dd>Third-party media, not lab testing; conclusions can only be taken as a clue.</dd>
 </dl>
-<p class="evidence-source"><a href="https://www.flozic.ai/blog/best-ai-search-engines" rel="noopener" target="_blank">Flozic 编辑横评</a></p>
+<p class="evidence-source"><a href="https://www.flozic.ai/blog/best-ai-search-engines" rel="noopener" target="_blank">Flozic Editor Comparison</a></p>
 </article>
 <article class="evidence-card evidence-third">
-<div class="evidence-top"><span class="evidence-kind">第三方价格整理</span><span class="evidence-date">2026-11-22</span></div>
-<h3>第三方价格页：免费档每天 3 次 Pro 搜索</h3>
-<p>ToolColumn 的价格整理称 Perplexity 免费档每天 3 次 Pro 搜索，Pro $20/月、Max $200/月。官方帮助中心确认了 Pro/Max 的价格，但免费档的具体次数没有在同一页逐条确认——这条只当“第三方价格整理”，不当官方口径。</p>
+<div class="evidence-top"><span class="evidence-kind">Third-party price collation</span><span class="evidence-date">2026-11-22</span></div>
+<h3>Third-party pricing page: free tier 3 Pro searches per day</h3>
+<p>ToolColumn price summary: Perplexity free tier 3 searches/day, Pro $20/month, Max $200/month. Official help confirmed Pro/Max pricing, but the exact daily free tier wasn’t confirmed line by line—treat this as a third-party price summary, not official.</p>
 <dl class="evidence-method">
-<dt>方法</dt><dd>价格聚合页，标注更新于 2026-11-22。</dd>
-<dt>局限</dt><dd>非官方；免费额度可能随产品调整。</dd>
+<dt>Method</dt><dd>Price aggregation page, updated on 2026-11-22.</dd>
+<dt>Limitations</dt><dd>Unofficial; free quota may change with product adjustments</dd>
 </dl>
-<p class="evidence-source"><a href="https://toolcolumn.com/tools/perplexity" rel="noopener" target="_blank">ToolColumn 价格页</a></p>
+<p class="evidence-source"><a href="https://toolcolumn.com/tools/perplexity" rel="noopener" target="_blank">ToolColumn Pricing Page</a></p>
 </article></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
 <div class="gap-box">
-<p class="kicker">缺口</p>
-<h2>用户反馈：这次没有可核验的代表性样本</h2>
-<p>公开讨论里常见“引用打不开”“答案很自信但错了”“中文资料不如英文”三类说法，但本次没有拿到可核验的样本量、查询集与产品版本，不写成“用户普遍认为”。你可以用文末的 5 问法自己收样；样本够了再改这页。</p>
+<p class="kicker">Gap</p>
+<h2>User feedback: This time there’s no verifiable representative sample.</h2>
+<p>Common public discussion claims include “links don’t open,” “answers are confident but wrong,” and “Chinese documentation isn’t as good as English.” This time we didn’t get verifiable sample sizes, query sets, or product versions, so we won’t write “users generally think.” You can use the 5-question method at the end of the article to collect your own samples; update this page once the sample size is sufficient.</p>
 </div>
-<p class="kicker">还不知道</p>
-<h2>这些结论，本页没有证据</h2>
-<ul class="unknown-list"><li>四家在中国大陆的中文事实核查准确率：没有独立、可复现的测试。</li><li>Kagi 的中文检索覆盖与引用质量：官方页没有中文基准数据。</li><li>秘塔/天工的会员价格、额度与模型清单：本次没有抓到可引用的官方价目表。</li><li>Perplexity 免费档的具体每日额度与训练开关默认态：官方页未逐条确认。</li><li>各家“深度研究”模式的实际引用覆盖率：产品内行为，静态页面无法验证。</li></ul>
+<p class="kicker">Still don’t know</p>
+<h2>These conclusions have no evidence on this page.</h2>
+<ul class="unknown-list"><li>Accuracy of four Chinese fact-checkers in mainland China: no independent, reproducible tests.</li><li>Kagi's coverage and citation quality in Chinese: No official benchmark data on the official page.</li><li>Secret Tower/Tiangong member prices, limits, and model lists: this time there’s no official price list available to reference.</li><li>Perplexity free tier’s specific daily limits and default training switch status: official page not verified item by item.</li><li>The actual citation coverage of each provider's 'deep research' mode: only observable from in-product behavior, static pages cannot verify it.</li></ul>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">按你的情况选</p>
-<h2>决策表：先选，再验证</h2>
+<p class="kicker">Choose according to your situation</p>
+<h2>Decision table: choose first, then verify</h2>
 <div class="verdict-table-wrap"><table class="decision-table verdict-table">
-<thead><tr><th>你的情况</th><th>先选</th><th>为什么</th></tr></thead>
-<tbody><tr><td>英文/全球资料，必须能点开来源</td><td class="decision-name">Perplexity Pro</td><td>引用体验最完整；但把“点角标”设为硬动作，别直接信答案。</td></tr><tr><td>无广告、自建索引、愿意付费</td><td class="decision-name">Kagi</td><td>订阅制、无追踪；先确认前端非商业限制，商用走 API。</td></tr><tr><td>国内直连、中文网页/学术/文库</td><td class="decision-name">秘塔</td><td>中文检索域和来源列表更顺手；会员价格待核。</td></tr><tr><td>搜索后要直接出文档/PPT/表格</td><td class="decision-name">天工</td><td>一个工作台完成搜索与生成；生成物必须单独核事实。</td></tr><tr><td>法律、医疗、金融等高风险结论</td><td class="decision-name">任何一家都不单独用</td><td>AI 搜索只能给线索；回到法规、论文、原始数据与专业人士。</td></tr></tbody>
+<thead><tr><th>Your situation</th><th>Choose first</th><th>Why</th></tr></thead>
+<tbody><tr><td>English/global sources, must be able to open the source</td><td class="decision-name">Perplexity Pro</td><td>Citation experience is the most complete; but consider “footnotes” as a strict action, don't blindly trust answers.</td></tr><tr><td>Ad-free, self-built index, willing to pay</td><td class="decision-name">Kagi</td><td>Subscription-based, no tracking; first confirm that the front end has no commercial restrictions, commercial use goes through the API.</td></tr><tr><td>Direct connection within China, Chinese web pages / academic / document library</td><td class="decision-name">Secret Tower</td><td>Chinese search domains and source lists are more convenient; membership prices need to be verified.</td></tr><tr><td>After searching, directly get documents/PPTs/spreadsheets</td><td class="decision-name">Tiangong</td><td>One workspace to handle search and generation; the generated results must be fact-checked separately.</td></tr><tr><td>Legal, medical, financial, and other high-risk conclusions</td><td class="decision-name">Don’t use any of them alone</td><td>AI search can only provide clues; always go back to regulations, papers, raw data, and professionals.</td></tr></tbody>
 </table></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">下一步</p>
-<h2>别停在“看完”，去做一次小测</h2>
-<div class="next-grid"><article class="next-card"><h3><a href="/en/mcp/guides/playbook-research-brief.html">用 5 个问题做一次自己的小测</a></h3><p>研究 brief 模板：问题、来源、结论、反证四栏。</p></article><article class="next-card"><h3><a href="/en/mcp/guides/compare-research-tools.html">看研究类工具逐项档案</a></h3><p>模型接入、数据去向、权限与适合任务。</p></article><article class="next-card"><h3><a href="/en/costs/">算订阅与 API 成本</a></h3><p>价格快照 + 计算器，先按自己的用量算。</p></article></div>
+<p class="kicker">Next</p>
+<h2>Don’t just 'read it,' try a small test yourself.</h2>
+<div class="next-grid"><article class="next-card"><h3><a href="/en/mcp/guides/playbook-research-brief.html">Do a little self-quiz with 5 questions</a></h3><p>Research brief template: four columns - question, source, conclusion, counterevidence</p></article><article class="next-card"><h3><a href="/en/mcp/guides/compare-research-tools.html">Check research tools one by one</a></h3><p>Model access, data destination, permissions, and suitable tasks</p></article><article class="next-card"><h3><a href="/en/costs/">Calculate Subscription and API Costs</a></h3><p>Price snapshot + calculator, first calculate based on your own usage</p></article></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">来源</p>
-<h2>本页所有外链</h2>
-<div class="source-list"><div class="source-row"><span class="source-kind">官方</span><a href="https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max" rel="noopener" target="_blank">Perplexity 官方帮助中心：Max 档价格</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://kagi.com/pricing" rel="noopener" target="_blank">Kagi 官方定价页</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://kagi.com/api/pricing" rel="noopener" target="_blank">Kagi API 定价</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://metaso.cn" rel="noopener" target="_blank">秘塔官方站</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://www.tiangong.cn" rel="noopener" target="_blank">天工官方站</a></div><div class="source-row"><span class="source-kind">独立研究</span><a href="https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php" rel="noopener" target="_blank">Tow Center：8 个 AI 搜索引用测试</a></div><div class="source-row"><span class="source-kind">第三方媒体</span><a href="https://www.flozic.ai/blog/best-ai-search-engines" rel="noopener" target="_blank">Flozic：AI 搜索横评</a></div><div class="source-row"><span class="source-kind">第三方价格整理</span><a href="https://toolcolumn.com/tools/perplexity" rel="noopener" target="_blank">ToolColumn：Perplexity 价格页</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/research/perplexity.html" rel="noopener" target="_blank">本站 Perplexity 档案</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/research/kagi.html" rel="noopener" target="_blank">本站 Kagi 档案</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/research/metaso.html" rel="noopener" target="_blank">本站秘塔档案</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/research/tiangong.html" rel="noopener" target="_blank">本站天工档案</a></div></div>
-<p class="decision-disclaimer">本页是资料对照，不是法律、投资或采购建议。价格与许可可能随时调整；关键决定前回官方原文与合同核对。</p>
+<p class="kicker">Source</p>
+<h2>All external links on this page</h2>
+<div class="source-list"><div class="source-row"><span class="source-kind">Official</span><a href="https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max" rel="noopener" target="_blank">Perplexity official help center: Max tier pricing</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://kagi.com/pricing" rel="noopener" target="_blank">Kagi official pricing page</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://kagi.com/api/pricing" rel="noopener" target="_blank">Kagi API Pricing</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://metaso.cn" rel="noopener" target="_blank">Mita official site</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://www.tiangong.cn" rel="noopener" target="_blank">Tiangong official site</a></div><div class="source-row"><span class="source-kind">Independent Research</span><a href="https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php" rel="noopener" target="_blank">Tow Center: 8 AI search citation tests</a></div><div class="source-row"><span class="source-kind">Third-party media</span><a href="https://www.flozic.ai/blog/best-ai-search-engines" rel="noopener" target="_blank">Flozic: AI Search Comparison</a></div><div class="source-row"><span class="source-kind">Third-party price collation</span><a href="https://toolcolumn.com/tools/perplexity" rel="noopener" target="_blank">ToolColumn: Perplexity Pricing Page</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/research/perplexity.html" rel="noopener" target="_blank">This Site Perplexity Profile</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/research/kagi.html" rel="noopener" target="_blank">This Site Kagi Profile</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/research/metaso.html" rel="noopener" target="_blank">Site Secret Tower Archives</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/research/tiangong.html" rel="noopener" target="_blank">Site Tiangong Archives</a></div></div>
+<p class="decision-disclaimer">This page is for reference only, not legal, investment, or procurement advice. Prices and licenses may change anytime; check official text and contract before key decisions.</p>
 </div>
 </section>
 </main>
@@ -342,7 +342,7 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>

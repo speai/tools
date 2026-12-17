@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html data-lang="en" lang="en">
 <head>
-<script src="/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Gemini (chat app) | Tools</title>
@@ -20,7 +19,8 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<script src="/brand.js?v=56ca1930681b"></script>
+<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gemini (chat app) | Tools","applicationCategory":"DeveloperApplication","sameAs":"https://gemini.google.com/","description":"Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.","dateModified":"2026-11-19"}</script>
 <meta content="Gemini (chat app) | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><link href="https://tools.specul.com/chat/gemini-chat.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/chat/gemini-chat.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/chat/gemini-chat.html" hreflang="x-default" rel="alternate"/></head>
@@ -35,14 +35,14 @@
 <a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
 <span class="brand-name" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a href="https://specul.com/en/">Home</a>
 <a href="https://learn.specul.com/en/">Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/">Tools</a>
@@ -60,24 +60,24 @@
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="切换到中文" class="icon-btn" href="/chat/gemini-chat.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="切换到中文">中文</a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/chat/gemini-chat.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -235,12 +235,9 @@ English summaries and interface labels are available. Detailed source notes belo
 <p>This site has not completed measured runs. The coding-oriented test protocol is at <a href="https://github.com/speculcom/ai-handbook/blob/main/tools/protocols/coding/_protocol.md" rel="noopener" target="_blank">protocols/coding/_protocol.md</a> (the coding task suite does not apply to chat products).</p>
 </div>
 <div class="panel is-slim">
-<h2>第一次怎么用</h2>
-<ol><li value="1">打开 Keep Activity 设置，确认未来对话是否用于训练。临时聊天保留 72 小时且不训练。</li><li value="2">研究线用 Deep Research / Deep Research Max（2026-04-21 起支持 MCP 与自定义来源）。要求它给出来源表。</li><li value="3">图像线用 Nano Banana 2（2026-02-26 上线）。先定用途再定风格。</li><li value="4">需要 Workspace 联动时，逐项确认 Connected Apps 的授权范围。</li><li value="5">大陆直连会稳定超时（2026-10-20 两次 000），需要自备网络路径。</li></ol>
-<pre class="code"><code>给我一份带来源的研究摘要：主题【 】，时间范围【 】。
-要求：每条结论后标来源与日期。
-找不到就写「未找到」。
-不要合并冲突来源。</code></pre>
+<h2>How to use it the first time</h2>
+<ol><li value="1">Turn on Keep Activity settings to confirm whether future conversations are used for training. Temporary chats are kept for 72 hours and not used for training.</li><li value="2">For research lines, use Deep Research / Deep Research Max (supports MCP and custom sources from 2026-04-21). Ask it to provide a source table.</li><li value="3">Image line uses Nano Banana 2 (launched 2026-02-26). Decide the use first, then the style</li><li value="4">When Workspace integration is needed, confirm the authorization scope of Connected Apps item by item</li><li value="5">Direct connection from mainland will consistently timeout (two failures on 2026-10-20, 000), need your own network route.</li></ol>
+<pre class="code"><code>Give me a research summary with sources: Topic [ ], Time range [ ]. Requirements: Each conclusion should be followed by source and date. If not found, write "Not found." Do not merge conflicting sources.</code></pre>
 </div>
 <div class="panel is-slim">
 <h2>Related entries</h2>
@@ -311,7 +308,7 @@ For the judging criteria and method notes, see <code>METHODOLOGY.md</code>.
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>

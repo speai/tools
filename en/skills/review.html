@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+
 <html data-lang="en" lang="en">
 <head>
-<script src="/brand.js?v=2348e91866d3"></script>
+<script src="/brand.js?v=56ca1930681b"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Reviewing a third-party Skill: start with what it touches…</title>
@@ -17,7 +18,7 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <link href="/sections.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Reviewing a third-party Skill: start with what it touches…","description":"Reviewing a third-party Skill: start with what it touches","url":"https://tools.specul.com/en/skills/review.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
@@ -33,14 +34,14 @@
 <a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a href="https://specul.com/en/">Home</a>
 <a href="https://learn.specul.com/en/">Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/">Tools</a>
@@ -58,24 +59,24 @@
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="切换到中文" class="icon-btn" href="/skills/review.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="切换到中文">中文</a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -99,7 +100,7 @@
 <header class="sec-head">
 <p class="eyebrow">Tools · Skills</p>
 <h1>Reviewing a third-party Skill: start with what it touches</h1>
-<p class="lede">第三方 Skill 是可执行代码，不是一段无害的文本。装之前先看权限、脚本、网络、密钥与供应链。</p>
+<p class="lede">Third-party Skills are executable code, not harmless text. Before installing, check permissions, scripts, network access, keys, and the supply chain.</p>
 </header>
 <nav aria-label="Skills pages" class="sec-nav">
 <a href="index.html">What</a>
@@ -109,12 +110,12 @@
 <a href="../index.html">Tools home</a>
 </nav>
 <div class="sec-body">
-<h2>先看来源与许可</h2><p>来源要是可核的仓库或官方市场；要有 LICENSE；要有最近提交与 issue 记录。没有来源、没有许可、长期不维护的，不装。</p><p>不要因为 star 多就信任。star 可以买，代码不会因此变安全。</p>
-<h2>再看它碰什么</h2><p>读 SKILL.md 与脚本，找这几类动作：读写哪些目录、删不删文件、跑不跑 shell、访不访问网络、要不要密钥、启不启动本地服务。</p><p>任何“下载后直接执行”“curl | bash”“把密钥写到文件”“关闭安全设置”的步骤，都按高风险处理。</p>
-<h2>然后看依赖与供应链</h2><p>脚本依赖的包是否锁版本？有没有从不可信源安装？有没有 postinstall 脚本？有没有把环境变量整体传出？</p><p>把 Skill 放在隔离目录或容器里跑；先给最小权限，确认输出后再扩权。</p>
-<h2>最后做一次小样本试跑</h2><p>用脱敏样本跑，观察它实际读写哪些文件、发出哪些网络请求。不要拿生产密钥或客户数据做第一次测试。</p><p>试跑后看日志与临时文件；确认没有残留、没有把数据写到奇怪的位置。</p>
+<h2>First, look at source and license</h2><p>Source must be verifiable repositories or official marketplaces; must have a LICENSE; must have recent commits and issue records. Don’t install things with no source, no license, or that haven’t been maintained long-term.</p><p>Don’t trust a project just because it has many stars. Stars can be bought; code doesn’t magically become safe.</p>
+<h2>See what it hits next</h2><p>Read SKILL.md and scripts, look for these actions: which directories are read/written, whether files are deleted, whether shells run, whether the network is accessed, whether keys are needed, whether local services start.</p><p>Any step like 'download and run directly,' 'curl | bash,' 'write keys into a file,' or 'turn off security settings' should be treated as high risk.</p>
+<h2>Then check dependencies and supply chain</h2><p>Are the script dependencies version-locked? Installed from untrusted sources? Any postinstall scripts? Are environment variables being exposed entirely?</p><p>Run Skills in isolated directories or containers; start with minimal permissions and expand after confirming output.</p>
+<h2>Do a small sample test run at the end.</h2><p>Run with sanitized samples to see which files it actually reads/writes and what network requests it makes. Don’t use production keys or client data for the first test.</p><p>Test run and then check logs and temp files; make sure nothing is left over and no data is written to weird places.</p>
 </div>
-<div class="sec-sources">参考：<a href="https://github.com/anthropics/skills" rel="noopener" target="_blank">Anthropic Skills 仓库</a> · <a href="https://agentskills.io/" rel="noopener" target="_blank">Agent Skills 规范</a> · <a href="https://openssf.org/resources/" rel="noopener" target="_blank">OpenSSF 供应链安全指南</a></div>
+<div class="sec-sources">References:<a href="https://github.com/anthropics/skills" rel="noopener" target="_blank">Anthropic Skills repository</a> · <a href="https://agentskills.io/" rel="noopener" target="_blank">Agent Skills specification</a> · <a href="https://openssf.org/resources/" rel="noopener" target="_blank">OpenSSF Supply Chain Security Guide</a></div>
 </div>
 </main>
 <footer class="site-footer foot-single">
@@ -145,7 +146,7 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>

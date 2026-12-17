@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html data-lang="en" lang="en">
 <head>
-<script src="/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Meeting notes tools compared: Otter, Fireflies, tl;dv and Whisper</title>
@@ -17,11 +16,12 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<script src="/brand.js?v=56ca1930681b"></script>
+<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <link href="/decision.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"会议转写怎么选：Otter、Fireflies、tl;dv、飞书、Whisper","description":"Compare meeting-note tools by transcription, speaker labels, action items and data boundary.","url":"https://tools.specul.com/en/compare/meeting-notes.html","dateModified":"2026-11-25","author":{"@type":"Organization","name":"投机取巧"}}</script>
-<meta content="Meeting notes tools compared: Otter, Fireflies, tl;dv and Whisper" name="twitter:title"/><meta content="Compare meeting-note tools by transcription, speaker labels, action items and data boundary." name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
+<meta content="Meeting notes tools compared: Otter, Fireflies, tl;dv and Whisper" name="twitter:title"/><meta content="Compare meeting-note tools by transcription, speaker labels, action items and data boundary." name="twitter:description"/><link href="https://tools.specul.com/compare/meeting-notes.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/compare/meeting-notes.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/compare/meeting-notes.html" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -33,14 +33,14 @@
 <a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
 <span class="brand-name" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a href="https://specul.com/en/">Home</a>
 <a href="https://learn.specul.com/en/">Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/">Tools</a>
@@ -58,24 +58,24 @@
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="切换到中文" class="icon-btn" href="/compare/meeting-notes.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="切换到中文">中文</a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/compare/meeting-notes.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -97,239 +97,239 @@
 <main id="main">
 <section class="decision-hero">
 <div class="container">
-<p class="kicker">决策页 · 多源对照</p>
-<h1>会议转写怎么选：Otter、Fireflies、tl;dv、飞书、Whisper</h1>
-<p class="lede">这页不比“转写准确率 99%”的广告词。会议工具真正的差别是：谁能进你的会、免费额度够不够、数据留在哪、中文多人交叉说话时还能不能用。按会议类型选，不按宣传页选。</p>
+<p class="kicker">Decision page · Multi-source comparison</p>
+<h1>How to choose meeting transcription: Otter, Fireflies, tl;dv, Feishu, Whisper</h1>
+<p class="lede">This page isn’t about sales slogans like '99% transcription accuracy.' The real differences in meeting tools are: who can join your meetings, if the free quota is enough, where data is stored, and if it still works when multiple people speak Chinese at once. Choose based on meeting type, not brochures.</p>
 <div class="decision-meta">
-<span><b>5</b> 个候选</span>
-<span>公开价/条款核验 <b>2026-11-25</b></span>
-<span>第三方证据 <b>3</b> 条</span>
-<span class="meta-warn">不是实测排名</span>
+<span><b>5</b> One candidate</span>
+<span>Public price/terms verification <b>2026-11-25</b></span>
+<span>Third-party evidence <b>3</b> Article</span>
+<span class="meta-warn">Not real test ranking</span>
 </div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">先看结论</p>
-<h2>四种情况，四种选法</h2>
+<p class="kicker">Let's look at the conclusion first</p>
+<h2>Four scenarios, four selection methods</h2>
 <div class="decision-quick">
 <article class="quick-card">
 <span class="quick-num">01</span>
-<h3>预算为零，先判断“能不能用”</h3>
-<p>Otter Basic 每月 300 分钟、单场 30 分钟；Fireflies Free 每月 400 分钟/团队存储；tl;dv Free 无限录制/转写，但 AI 纪要只有 10 场/月。先看你的会议时长和场次，不要看“免费”两个字。</p>
+<h3>Budget is zero, first check if it ‘can be used’</h3>
+<p>Otter Basic: 300 minutes/month, 30 minutes per session; Fireflies Free: 400 minutes/month/team storage; tl;dv Free: unlimited recording/transcription, but AI summaries only 10 sessions/month. First, look at your meeting duration and number of sessions, don’t just focus on the word 'free'.</p>
 </article>
 <article class="quick-card">
 <span class="quick-num">02</span>
-<h3>中文会议 + 已在飞书办公</h3>
-<p>先试飞书智能会议：AI 会员 ¥69/月含 3,000 分钟 ASR，Plus ¥138/月含 6,000 分钟；体验版只有 2 篇 AI 纪要/人。它的优势是纪要在飞书文档里，不是转写模型本身。</p>
+<h3>Chinese meetings + already using Feishu for work</h3>
+<p>Try Feishu Intelligent Meeting First: AI membership ¥69/month including 3,000 minutes ASR, Plus ¥138/month including 6,000 minutes; The trial version only includes 2 AI minutes per person. Its advantage is that the minutes are in the Feishu document, not the transcription model itself.</p>
 </article>
 <article class="quick-card">
 <span class="quick-num">03</span>
-<h3>销售/招聘会议，要把记录同步进 CRM</h3>
-<p>Fireflies 或 tl;dv 更对口：CRM 同步、片段回看、团队分析在付费档；Otter 的强项是转写与 Otter Chat，不是 CRM 工作流。</p>
+<h3>Sales/recruitment meetings, need to sync records into CRM</h3>
+<p>Fireflies or tl; dv is more aligned: CRM synchronization, fragment playback, team analytics in paid files; Otter's strength lies in transcription with Otter Chat, not CRM workflows.</p>
 </article>
 <article class="quick-card">
 <span class="quick-num">04</span>
-<h3>会议内容不能出本机</h3>
-<p>Whisper 本地跑，MIT 许可；但官方仓库没有说话人分离，多人会议要另配 WhisperX/pyannote，且要自己承担算力与切段。</p>
+<h3>Meeting content cannot leave the device</h3>
+<p>Running Whisper locally, MIT license; but the official repo doesn’t support speaker separation, so for multi-person meetings you need WhisperX/pyannote, and you have to handle computing and segmentation yourself.</p>
 </article></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">横向摊开</p>
-<h2>一张表先排掉不合适的</h2>
-<p class="section-desc">价格、免费额度与“国内直连”会变；表里只写本次能回源的快照。下单前回官方页再确认一次。</p>
+<p class="kicker">Spread out horizontally</p>
+<h2>Use a table to eliminate unsuitable options first.</h2>
+<p class="section-desc">Prices, free quotas, and 'domestic direct connection' may change; the table only shows snapshots that can be retrieved this time. Check the official page again before placing an order.</p>
 <div class="decision-table-wrap"><table class="decision-table">
-<caption>五条路线的免费额度、起步价与边界</caption>
-<thead><tr><th>候选</th><th>形态</th><th>免费额度</th><th>起步价</th><th>中文/国内</th><th>主要限制</th></tr></thead>
-<tbody><tr><td class="decision-name">Otter</td><td>云端机器人 + 网页/App</td><td>300 分钟/月，单场 30 分钟，3 次文件导入</td><td>Pro $8.33/席/月（年付），$16.99 月付</td><td>大陆直连实测 200；转写引擎偏英文</td><td>中文会议不是主打；训练口径有争议；云端处理</td></tr><tr><td class="decision-name">Fireflies</td><td>云端机器人 + 网页/App</td><td>400 分钟/团队存储；有限 AI 摘要；20 credits</td><td>Pro $10/席/月（年付），$18 月付</td><td>100+ 语言；大陆直连未核验</td><td>免费存储很快满；CRM/分析在付费档；记录需参会人同意</td></tr><tr><td class="decision-name">tl;dv</td><td>云端机器人 + 桌面/网页</td><td>无限录制/转写；10 场 AI 纪要/月；10 次 Ask AI；3 个月保留</td><td>Pro $18/席/月（年付），$29 月付</td><td>40+ 语言；大陆直连未核验</td><td>免费档 AI 纪要场次少；数据保留短；CRM/MCP 在付费档</td></tr><tr><td class="decision-name">飞书智能会议</td><td>飞书内录制 + 纪要 + 逐字稿</td><td>体验版 2 篇 AI 纪要/人；妙记 300 分钟/月</td><td>AI 会员 ¥69/月（3,000 分钟 ASR）</td><td>国内产品；中文会议原生</td><td>绑定飞书生态；企业按点数套餐；跨企业检索弱</td></tr><tr><td class="decision-name">Whisper</td><td>本地开源模型 + 自建脚本</td><td>无云端额度，成本是算力</td><td>免费（MIT）</td><td>多语言；本地运行</td><td>无官方说话人分离；长音频要自己切；准确率随音频质量波动</td></tr></tbody>
+<caption>Free quotas, starting prices, and limits for the five paths</caption>
+<thead><tr><th>Candidate</th><th>Form</th><th>Free quota</th><th>Starting price</th><th>Chinese/Domestic</th><th>Main Limitations</th></tr></thead>
+<tbody><tr><td class="decision-name">Otter</td><td>Cloud bot + web/App</td><td>300 minutes/month, 30 minutes per session, 3 file imports</td><td>Pro $8.33/seat/month (annual), $16.99 monthly</td><td>Mainland direct connection tested at 200; transcription engine leans toward English</td><td>Chinese conferences are not a main focus; training standards are controversial; processed in the cloud.</td></tr><tr><td class="decision-name">Fireflies</td><td>Cloud bot + web/App</td><td>400 minutes/team storage; limited AI summaries; 20 credits</td><td>Pro $10/seat/month (billed annually), $18 month-to-month</td><td>100+ languages; direct connection in mainland not verified</td><td>Free storage fills up quickly; CRM/analytics are in paid tiers; recording requires attendee consent.</td></tr><tr><td class="decision-name">tl;dv</td><td>Cloud bot + desktop/web</td><td>Unlimited recording/transcription; 10 AI summaries/month; 10 Ask AI; 3 months retention</td><td>Pro $18/seat/month (billed annually), $29 month-to-month</td><td>40+ languages; direct connection in mainland not verified</td><td>Free-tier AI: few summary sessions; short data retention; CRM/MCP in paid tiers.</td></tr><tr><td class="decision-name">Feishu Smart Meeting</td><td>Record in Feishu + summary + transcript</td><td>Trial version: 2 AI summaries per person; MiaoJi: 300 minutes/month</td><td>AI membership ¥69/mo (3,000 minutes ASR)</td><td>Domestic product; Chinese meetings native</td><td>Tied to Feishu ecosystem; enterprises go by point packages; cross-company search is weak.</td></tr><tr><td class="decision-name">Whisper</td><td>Local open-source model + custom scripts</td><td>No cloud quota, cost is computing power</td><td>Free (MIT)</td><td>Multilingual; local operation</td><td>No official speaker separation; long audio needs self-cutting; accuracy varies with audio quality.</td></tr></tbody>
 </table></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">逐个看</p>
-<h2>每个候选的“适合 / 代价”</h2>
+<p class="kicker">Look at them one by one</p>
+<h2>Each candidate's “suitability / cost”</h2>
 <div class="candidate-grid">
 <article class="candidate-card">
 <div class="candidate-head">
 <h3>Otter</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/audio/otter.html">本站档案 →</a> · <a href="https://otter.ai/pricing" rel="noopener" target="_blank">官方页</a></span>
+<span class="candidate-links"><a href="https://tools.specul.com/en/audio/otter.html">Site archive →</a> · <a href="https://otter.ai/pricing" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>英文为主的会议、访谈、讲座；需要自动入会、逐字稿、摘要与 Otter Chat。</dd>
-<dt>要花多少</dt><dd>Basic 免费 300 分钟/月、单场 30 分钟；Pro $8.33/席/月（年付）或 $16.99（月付），1,200 分钟；Business $19.99（年付）或 $30（月付），6,000 分钟；Enterprise 定制。</dd>
-<dt>国内可用</dt><dd>otter.ai 大陆直连实测 200（2026-10-22）；转写引擎英文向，中文会议不是它的主场景。</dd>
-<dt>先记住</dt><dd>官方产品面把实时转写、说话人分离、自动纪要、Otter Chat 放在一起；档案记录其历史上有“用客户音频训练”的争议，当前口径要读隐私页。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">免费档只适合短会；中文多人交叉说话时的归属要人工校正；云端处理，敏感会议先脱敏。</dd>
+<dt>Most suitable</dt><dd>Mainly English conferences, interviews, talks; requires automatic joining, verbatim transcripts, summaries, and Otter Chat.</dd>
+<dt>How much it costs</dt><dd>Basic free 300 minutes/month, 30 minutes per session; Pro $8.33/seat/month (annual) or $16.99 (monthly), 1,200 minutes; Business $19.99 (annual) or $30 (monthly), 6,000 minutes; Enterprise custom.</dd>
+<dt>Available in mainland China</dt><dd>otter.ai tested directly in mainland China, 200 (2026-10-22); transcription engine is English-focused, not ideal for Chinese meetings</dd>
+<dt>Just remember</dt><dd>The official product page combines real-time transcription, speaker separation, automatic minutes, and Otter Chat; The archive records its historical controversy over "training with customer audio," and the current basis should be read on the privacy page.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">Free tier is good only for short meetings; speaker attribution needs manual correction in multi-person Chinese conversations; cloud processing, desensitize sensitive meetings first.</dd>
 </dl>
 </article>
 <article class="candidate-card">
 <div class="candidate-head">
 <h3>Fireflies</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/office/fireflies-ai.html">本站档案 →</a> · <a href="https://fireflies.ai/pricing" rel="noopener" target="_blank">官方页</a></span>
+<span class="candidate-links"><a href="https://tools.specul.com/en/office/fireflies-ai.html">Site archive →</a> · <a href="https://fireflies.ai/pricing" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>销售、招聘、项目例会；需要 100+ 语言、CRM 同步、团队分析。</dd>
-<dt>要花多少</dt><dd>Free $0：无限转写、有限 AI 摘要、400 分钟/团队存储、20 AI credits；Pro $10/席/月（年付）或 $18（月付）；Business $19/$29；Enterprise $39（年付）。</dd>
-<dt>国内可用</dt><dd>档案未核验大陆直连；100+ 语言支持中文，但中文准确率要自己试。</dd>
-<dt>先记住</dt><dd>官方 pricing 页与官方博客对免费存储有 400 分钟/团队 vs 800 分钟/席的两种口径；下单前以你看到的当前页面为准。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">免费存储很快满；CRM/分析/无限存储在付费档；机器人入会必须取得参会人同意。</dd>
+<dt>Most suitable</dt><dd>Sales, recruiting, project meetings; needs 100+ languages, CRM sync, team analysis.</dd>
+<dt>How much it costs</dt><dd>Free $0: unlimited transcription, limited AI summaries, 400 min/team storage, 20 AI credits; Pro $10/seat/month (annual) or $18 (monthly); Business $19/$29; Enterprise $39 (annual).</dd>
+<dt>Available in mainland China</dt><dd>Files not verified for direct connection in mainland China; supports 100+ languages including Chinese, but Chinese accuracy needs to be tested.</dd>
+<dt>Just remember</dt><dd>Official pricing page and blog have two different interpretations of free storage: 400 minutes/team vs 800 minutes/seat; check the current page before ordering.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">Free storage fills up quickly; CRM/analytics/unlimited storage are paid tiers; robot participants must get consent from attendees.</dd>
 </dl>
 </article>
 <article class="candidate-card">
 <div class="candidate-head">
 <h3>tl;dv</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/office/tldv.html">本站档案 →</a> · <a href="https://tldv.io/" rel="noopener" target="_blank">官方页</a></span>
+<span class="candidate-links"><a href="https://tools.specul.com/en/office/tldv.html">Site archive →</a> · <a href="https://tldv.io/" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>客户通话、多语言会议、需要片段回看与 CRM 同步的销售/成功团队。</dd>
-<dt>要花多少</dt><dd>Free $0：无限录制/转写、10 场 AI 纪要/月、10 次 Ask AI、3 个月数据保留；Pro $18/席/月（年付）或 $29（月付）；Business $29/$39；Enterprise 定制。</dd>
-<dt>国内可用</dt><dd>档案未核验大陆直连；40+ 语言，中文覆盖以产品为准。</dd>
-<dt>先记住</dt><dd>免费档是“真免费”但 AI 纪要只有 10 场/月，适合先试两星期，不适合长期存档。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">免费档数据只留 3 个月；CRM/MCP/团队智能在付费档；多人重叠时说话人识别仍需校正。</dd>
+<dt>Most suitable</dt><dd>Sales/success teams for customer calls, multilingual meetings, needing clip playback and CRM sync.</dd>
+<dt>How much it costs</dt><dd>Free $0: unlimited recording/transcription, 10 AI minutes/month, 10 Ask AI times, 3 months data retention; Pro $18/seat/month (annual) or $29 (monthly); Business $29/$39; Enterprise customized.</dd>
+<dt>Available in mainland China</dt><dd>No verification of mainland China direct connection; 40+ languages, Chinese coverage depends on the product.</dd>
+<dt>Just remember</dt><dd>The free tier is truly free, but AI summaries are limited to 10 sessions/month, good for trying out for two weeks, not suitable for long-term archiving.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">Free tier data is kept for only 3 months; CRM/MCP/team intelligence are paid tiers; speaker recognition still needs manual correction in multi-person overlap.</dd>
 </dl>
 </article>
 <article class="candidate-card">
 <div class="candidate-head">
-<h3>飞书智能会议</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/office/feishu-ai.html">本站档案 →</a> · <a href="https://www.feishu.cn/ai_meeting_trial" rel="noopener" target="_blank">官方页</a></span>
+<h3>Feishu Smart Meeting</h3>
+<span class="candidate-links"><a href="https://tools.specul.com/en/office/feishu-ai.html">Site archive →</a> · <a href="https://www.feishu.cn/ai_meeting_trial" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>已经在飞书办公的团队；中文会议；纪要和待办直接落到飞书文档。</dd>
-<dt>要花多少</dt><dd>体验版 ¥0：AI 纪要 2 篇/人、妙记 300 分钟/月；AI 会员 ¥69/月（3,000 分钟 ASR）；AI 会员 Plus ¥138/月（6,000 分钟）；企业版 ¥9,900/年（18 万点）等。</dd>
-<dt>国内可用</dt><dd>国内产品；会议纪要按单场会议开启 AI 总结/录制的累计时长计费。</dd>
-<dt>先记住</dt><dd>官方帮助中心写明：AI 纪要、会议总结、分角色逐字稿、上传音视频生成纪要都消耗额度；新版豆包工作伙伴从 2026-11-16 起按 token 计费。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">绑定飞书生态；跨企业/跨平台统一检索弱；企业点数套餐要算清楚“会议时长”和“其他 AI 功能”共用额度。</dd>
+<dt>Most suitable</dt><dd>Teams already working in Feishu; Chinese meetings; minutes and to-dos go directly into Feishu Docs.</dd>
+<dt>How much it costs</dt><dd>Trial ¥0: 2 AI summaries per person, 300 minutes Miaoji/month; AI membership ¥69/month (3,000 minutes ASR); AI membership Plus ¥138/month (6,000 minutes); Enterprise ¥9,900/year (180,000 points), etc.</dd>
+<dt>Available in mainland China</dt><dd>Domestic product; meeting minutes billed based on cumulative duration when AI summary/recording is activated per meeting.</dd>
+<dt>Just remember</dt><dd>The official help center states: AI minutes, meeting summaries, role-by-character transcripts, and uploading audio and video transcripts all consume credit limits; The new Doubao work partners will be charged by token starting from 2026-11-16.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">Tied to the Feishu ecosystem; weak cross-company/cross-platform search; for enterprise points packages, calculate shared limits for 'meeting duration' and 'other AI features.'</dd>
 </dl>
 </article>
 <article class="candidate-card">
 <div class="candidate-head">
 <h3>Whisper</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/audio/whisper.html">本站档案 →</a> · <a href="https://github.com/openai/whisper" rel="noopener" target="_blank">官方页</a></span>
+<span class="candidate-links"><a href="https://tools.specul.com/en/audio/whisper.html">Site archive →</a> · <a href="https://github.com/openai/whisper" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>会议内容不能出本机；愿意自己写脚本、切音频、配说话人分离。</dd>
-<dt>要花多少</dt><dd>免费（MIT）；实际成本是 GPU/CPU 时间与电费。</dd>
-<dt>国内可用</dt><dd>本地运行，不依赖境外服务；模型权重经 Hugging Face 分发，需自备网络/镜像。</dd>
-<dt>先记住</dt><dd>官方仓库提供多语言转写与时间戳，但没有官方说话人分离；多人会议要另配 WhisperX/pyannote 等工具。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">不是开箱产品：切段、降噪、说话人分离、术语表都要自己做；长会议要批处理。</dd>
+<dt>Most suitable</dt><dd>Meeting content cannot leave the local machine; willing to script, cut audio, and handle speaker separation.</dd>
+<dt>How much it costs</dt><dd>Free (MIT); real cost is GPU/CPU time and electricity</dd>
+<dt>Available in mainland China</dt><dd>Local operation, no reliance on overseas services; model weights distributed via Hugging Face, need your own network/mirror.</dd>
+<dt>Just remember</dt><dd>Official repo provides multi-language transcription and timestamps but no official speaker separation; for multi-person meetings you need tools like WhisperX/pyannote.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">Not an unboxing product: segmentation, noise reduction, speaker separation, and terminology all need to be done by yourself; Long meetings require batch processing.</dd>
 </dl>
 </article></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">官方怎么说</p>
-<h2>价格与能力，只引官方页</h2>
-<p class="section-desc">官方页能证明“它这么卖、它这么描述自己”，不能证明“它在你任务上一定好用”。</p>
+<p class="kicker">What the official says</p>
+<h2>Price and capability, only refer to the official page.</h2>
+<p class="section-desc">The official page can prove 'this is how it’s sold, this is how it describes itself,' but it can’t prove 'it will definitely work well for your task.'</p>
 <div class="evidence-list">
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>Otter 官方价目：免费 300 分钟，Pro $8.33 起</h3>
-<p>官方 pricing 页列 Basic 免费 300 分钟/月、单场 30 分钟、3 次文件导入；Pro $8.33/席/月（年付）或 $16.99（月付），1,200 分钟；Business $19.99（年付）或 $30（月付），6,000 分钟；Enterprise 定制。</p>
-<p class="evidence-source"><a href="https://otter.ai/pricing" rel="noopener" target="_blank">Otter 官方定价页</a></p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>Otter official pricing: Free 300 minutes, Pro starting at $8.33</h3>
+<p>Official pricing page lists Basic free 300 mins/month, 30 mins per session, 3 file imports; Pro $8.33/seat/month (annual) or $16.99 (monthly), 1,200 mins; Business $19.99 (annual) or $30 (monthly), 6,000 mins; Enterprise is customized.</p>
+<p class="evidence-source"><a href="https://otter.ai/pricing" rel="noopener" target="_blank">Otter official pricing page</a></p>
 </article>
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>Fireflies 官方价目：免费 400 分钟/团队，Pro $10 起</h3>
-<p>官方 pricing 页列 Free $0：无限转写、有限 AI 摘要、400 分钟/团队存储、20 AI credits；Pro $10/席/月（年付）或 $18（月付）；Business $19/$29；Enterprise $39（年付）。官方博客另有一处写 800 分钟/席，两个口径不一致，页面如实标出。</p>
-<p class="evidence-source"><a href="https://fireflies.ai/pricing" rel="noopener" target="_blank">Fireflies 官方定价页</a></p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>Fireflies official pricing: free 400 minutes/team, Pro starting at $10</h3>
+<p>The official pricing page lists Free $0: unlimited transcription, limited AI summaries, 400 minutes/team storage, 20 AI credits; Pro $10/seat/month (annual) or $18 (monthly); Business $19/$29; Enterprise $39 (annual). The official blog also mentions 800 minutes/seat, so the numbers don’t match, and the page shows both openly.</p>
+<p class="evidence-source"><a href="https://fireflies.ai/pricing" rel="noopener" target="_blank">Fireflies official pricing page</a></p>
 </article>
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>tl;dv 官方：免费无限转写，AI 纪要 10 场/月</h3>
-<p>官方博客写明：Free $0 无限录制/转写、10 场 AI 纪要/月、10 次 Ask AI、3 个月数据保留；Pro $18/席/月（年付）或 $29（月付）；Business $29/39；Enterprise 定制。CRM 同步、MCP、API 在 Pro 起。</p>
-<p class="evidence-source"><a href="https://tldv.io/blog/tldv-honest-review/" rel="noopener" target="_blank">tl;dv 官方博客（厂商自述）</a></p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>tl;dv official: free unlimited transcripts, AI summaries 10 sessions/month</h3>
+<p>Official blog states: Free $0 unlimited recording/transcription, 10 AI summaries/month, 10 Ask AI, 3 months data retention; Pro $18/seat/month (annual) or $29 (monthly); Business $29/39; Enterprise customized. CRM sync, MCP, API start from Pro.</p>
+<p class="evidence-source"><a href="https://tldv.io/blog/tldv-honest-review/" rel="noopener" target="_blank">tl;dv official blog (vendor self-description)</a></p>
 </article>
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>飞书官方：AI 会员 ¥69/月，3,000 分钟 ASR</h3>
-<p>飞书 AI 服务页列 AI 会员 ¥69/月（ASR 3,000 分钟/月）、AI 会员 Plus ¥138/月（6,000 分钟）、企业版 ¥9,900/年（18 万点）等。智能会议体验版给 2 篇 AI 纪要/人、妙记 300 分钟/月。会议纪要按单场会议开启 AI 总结/录制的累计时长计费。</p>
-<p class="evidence-source"><a href="https://www.feishu.cn/service/ai?tab=personal" rel="noopener" target="_blank">飞书 AI 官方定价页</a></p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>Feishu Official: AI Membership ¥69/month, 3,000 minutes ASR</h3>
+<p>Feishu AI service page lists AI Membership ¥69/month (ASR 3,000 minutes/month), AI Membership Plus ¥138/month (6,000 minutes), Enterprise Edition ¥9,900/year (180,000 points), etc. The smart meeting trial version gives 2 AI summaries/person, Miaoji 300 minutes/month. Meeting minutes are billed according to the total time AI summary/recording is activated per meeting.</p>
+<p class="evidence-source"><a href="https://www.feishu.cn/service/ai?tab=personal" rel="noopener" target="_blank">Feishu AI official pricing page</a></p>
 </article>
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>Whisper 官方：MIT，但没有官方说话人分离</h3>
-<p>官方仓库提供多语言语音识别与时间戳，代码与模型 MIT；README 没有把“说话人分离”列为内置能力。多人会议要另配 WhisperX/pyannote 等第三方工具，且这些工具各有自己的许可与依赖。</p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>Whisper official: MIT, but no official speaker separation</h3>
+<p>The official repo offers multilingual speech recognition and timestamps, code and models are MIT; README doesn’t list "speaker separation" as built-in. Multi-person meetings require additional tools like WhisperX/pyannote, and each of these tools has its own licenses and dependencies.</p>
 <p class="evidence-source"><a href="https://github.com/openai/whisper" rel="noopener" target="_blank">OpenAI Whisper GitHub</a></p>
 </article></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">第三方证据</p>
-<h2>谁测过，测了什么，不能推到哪</h2>
-<p class="section-desc">独立研究、厂商自测、个人体验分开标。厂商有利益关系的，不装成独立。</p>
+<p class="kicker">Third-party evidence</p>
+<h2>Who tested, what was tested, what cannot be inferred</h2>
+<p class="section-desc">Separate independent research, vendor self-testing, and personal experience ratings. If the vendor has a vested interest, don’t pretend it’s independent.</p>
 <div class="evidence-list">
 <article class="evidence-card evidence-third">
-<div class="evidence-top"><span class="evidence-kind">厂商自测（有利益关系）</span><span class="evidence-date">2026-11-25</span></div>
-<h3>tl;dv 的“诚实评测”是厂商自测，不是独立测试</h3>
-<p>tl;dv 官方博客把自己、Fireflies、Otter 放在同一张准确率表里，tl;dv 与 Fireflies 接近 90%，Otter 约 84%。这是厂商自测：测试音频、语言、说话人条件、评分口径都由厂商掌握，存在利益冲突。它能说明“差异可能存在”，不能说明“谁对中文会议更好”。</p>
+<div class="evidence-top"><span class="evidence-kind">Vendor self-test (conflict of interest)</span><span class="evidence-date">2026-11-25</span></div>
+<h3>tl;dv's “honest review” is vendor self-test, not independent testing</h3>
+<p>tl;dv official blog puts itself, Fireflies, and Otter on the same accuracy chart; tl;dv and Fireflies are close to 90%, Otter around 84%. This is vendor self-testing: test audio, language, speakers, and scoring criteria are controlled by the vendor, so there’s a conflict of interest. It can show “differences may exist,” but can’t tell you “which is better for Chinese meetings.”</p>
 <dl class="evidence-method">
-<dt>方法</dt><dd>厂商自测，未公开完整音频集与评分脚本。</dd>
-<dt>局限</dt><dd>厂商有利益关系；不是独立第三方；不能外推到中文/多人/嘈杂会议。</dd>
+<dt>Method</dt><dd>Vendor self-testing; full audio sets and scoring scripts not publicly released.</dd>
+<dt>Limitations</dt><dd>Vendors have vested interests; not independent third parties; cannot generalize to Chinese/multi-person/noisy meetings.</dd>
 </dl>
-<p class="evidence-source"><a href="https://tldv.io/blog/tldv-alternatives/" rel="noopener" target="_blank">tl;dv 官方对比文</a></p>
+<p class="evidence-source"><a href="https://tldv.io/blog/tldv-alternatives/" rel="noopener" target="_blank">tl;dv official comparison article</a></p>
 </article>
 <article class="evidence-card evidence-third">
-<div class="evidence-top"><span class="evidence-kind">第三方自测（小样本）</span><span class="evidence-date">2026-11-25</span></div>
-<h3>独立博客测试：清音 90–95%，手机麦克风约 80%</h3>
-<p>MuseAI 的独立评测称 Otter 在清音下约 90–95%，4 人交叉对话约 85%，手机麦克风约 80%。这组数字比厂商广告更接近真实使用，但仍是单博客、小样本，没有公开音频与标注。</p>
+<div class="evidence-top"><span class="evidence-kind">Third-Party Self-Test (Small Sample)</span><span class="evidence-date">2026-11-25</span></div>
+<h3>Independent blog test: clear audio 90–95%, smartphone microphone about 80%</h3>
+<p>MuseAI's independent review states Otter performs about 90–95% under clear audio, about 85% in four-person cross-talk, and about 80% on mobile microphones. These numbers are closer to real use than manufacturer ads but still single-blog, small sample sizes, with no public audio or annotations.</p>
 <dl class="evidence-method">
-<dt>方法</dt><dd>独立博客自测；未公开样本量、音频集、标注规范。</dd>
-<dt>局限</dt><dd>单博客、小样本；不能当行业基准；中文场景未覆盖。</dd>
+<dt>Method</dt><dd>Self-tested on independent blogs; sample size, audio sets, annotation specs not publicly disclosed.</dd>
+<dt>Limitations</dt><dd>Single blog, small sample; can't be used as an industry benchmark; Chinese scenarios not covered.</dd>
 </dl>
-<p class="evidence-source"><a href="https://museai.blog/otterai-review-2026-meeting-notes-tested/" rel="noopener" target="_blank">MuseAI 独立评测</a></p>
+<p class="evidence-source"><a href="https://museai.blog/otterai-review-2026-meeting-notes-tested/" rel="noopener" target="_blank">MuseAI independent review</a></p>
 </article>
 <article class="evidence-card evidence-third">
-<div class="evidence-top"><span class="evidence-kind">第三方媒体（二手测试）</span><span class="evidence-date">2026-11-25</span></div>
-<h3>SimilarLabs：自称独立，但引用的是单一博客测试</h3>
-<p>SimilarLabs 的 Fireflies/Otter/Fathom 对比自称独立，但准确率段落引用的是单一博客测试，没有自己做多人/中文/嘈杂环境实验。它可以用来了解功能差异，不能用来给准确率排序。</p>
+<div class="evidence-top"><span class="evidence-kind">Third-party media (second-hand testing)</span><span class="evidence-date">2026-11-25</span></div>
+<h3>SimilarLabs: Claims to be independent, but only references a single blog test.</h3>
+<p>SimilarLabs' Fireflies/Otter/Fathom comparison claims to be independent, but the accuracy section references a single blog test and does not conduct its own multi-user/Chinese/noisy environment experiments. It can be used to understand functional differences but not to rank accuracy.</p>
 <dl class="evidence-method">
-<dt>方法</dt><dd>功能对比 + 引用二手测试。</dd>
-<dt>局限</dt><dd>二手数据；没有原始音频与评分表。</dd>
+<dt>Method</dt><dd>Feature comparison + reference secondary tests</dd>
+<dt>Limitations</dt><dd>Second-hand data; no original audio or score sheets.</dd>
 </dl>
-<p class="evidence-source"><a href="https://similarlabs.com/zh/blog/fireflies-vs-otter-vs-fathom" rel="noopener" target="_blank">SimilarLabs 对比文</a></p>
+<p class="evidence-source"><a href="https://similarlabs.com/zh/blog/fireflies-vs-otter-vs-fathom" rel="noopener" target="_blank">SimilarLabs Comparison Article</a></p>
 </article></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
 <div class="gap-box">
-<p class="kicker">缺口</p>
-<h2>用户反馈：中文多人会议样本不足</h2>
-<p>本次没有收集到足够的中文多人会议样本（行业、口音、麦克风、参会人数、是否交叉发言），不写“中文准确率 95%”这类结论。公开讨论里反复出现的是“人名/术语错”“多人说话归错人”“免费额度不够”，这些应在你自己的 3 场会议上逐项记录。</p>
+<p class="kicker">Gap</p>
+<h2>User feedback: insufficient Chinese multi-person meeting samples</h2>
+<p>We did not collect enough Chinese multi-speaker meeting samples (industry, accent, microphone, participant count, overlapping speech), so we do not make claims such as “95% Chinese accuracy”. Recurring issues in public discussion — wrong names or terms, speakers misattributed, free quota running out — should each be logged in your own three meetings.</p>
 </div>
-<p class="kicker">还不知道</p>
-<h2>这些结论，本页没有证据</h2>
-<ul class="unknown-list"><li>五款工具在中文多人交叉说话场景下的字错率与说话人归属准确率：没有独立、可复现的公开测试。</li><li>Fireflies 免费存储的 400 分钟/团队 vs 800 分钟/席：官方两个页面口径不一致，下单前需确认。</li><li>Otter/Fireflies/tl;dv 的默认数据训练与保留口径：需要逐条读隐私政策与合同。</li><li>飞书智能会议在跨企业会议、外部参会人场景下的权限边界：官方页未逐条展开。</li><li>Whisper + WhisperX 在中文专有名词上的实际表现：取决于模型、术语表与音频质量。</li></ul>
+<p class="kicker">Still don’t know</p>
+<h2>These conclusions have no evidence on this page.</h2>
+<ul class="unknown-list"><li>Word error rates and speaker attribution accuracy of the five tools in Chinese multi-speaker scenarios: no independent, reproducible public tests exist.</li><li>Fireflies free storage 400 minutes/team vs 800 minutes/user: the two official pages disagree, make sure to confirm before ordering.</li><li>Default data training and retention for Otter/Fireflies/tl;dv: you need to read privacy policies and contracts one by one</li><li>Feishu Smart Meeting’s permission boundaries for cross-company meetings and external participants: the official page doesn’t lay it out point by point.</li><li>Whisper + WhisperX actual performance on Chinese proper nouns: depends on model, terminology, and audio quality.</li></ul>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">按你的情况选</p>
-<h2>决策表：先选，再验证</h2>
+<p class="kicker">Choose according to your situation</p>
+<h2>Decision table: choose first, then verify</h2>
 <div class="verdict-table-wrap"><table class="decision-table verdict-table">
-<thead><tr><th>你的情况</th><th>先选</th><th>为什么</th></tr></thead>
-<tbody><tr><td>英文会议、想先零成本试</td><td class="decision-name">Otter Basic</td><td>300 分钟/月够短会；中文不是它的强项。</td></tr><tr><td>销售/招聘会议，要 CRM 同步</td><td class="decision-name">Fireflies Pro 或 tl;dv Pro</td><td>CRM、片段、团队分析在付费档；先确认免费存储/纪要场次。</td></tr><tr><td>免费、短会、多语言，先试两周</td><td class="decision-name">tl;dv Free</td><td>无限录制/转写；AI 纪要 10 场/月；数据只留 3 个月。</td></tr><tr><td>中文会议 + 已在飞书</td><td class="decision-name">飞书智能会议</td><td>纪要与待办直接进飞书文档；按 ASR 分钟/点数算成本。</td></tr><tr><td>内容不能出本机</td><td class="decision-name">Whisper + WhisperX</td><td>MIT、本地跑；但要自己承担切段、分离、术语表与算力。</td></tr><tr><td>受监管谈话、秘密会议</td><td class="decision-name">不要用云端机器人</td><td>录制同意、数据区域、保留期都要先过法务；本地方案也要审计。</td></tr></tbody>
+<thead><tr><th>Your situation</th><th>Choose first</th><th>Why</th></tr></thead>
+<tbody><tr><td>English meetings, want to try for free first</td><td class="decision-name">Otter Basic</td><td>300 minutes/month is enough for short meetings; Chinese is not its strong suit.</td></tr><tr><td>Sales/recruitment meetings need CRM sync</td><td class="decision-name">Fireflies Pro or tl;dv Pro</td><td>CRM, snippets, team analytics are in paid tiers; first confirm free storage/minutes used.</td></tr><tr><td>Free, short meetings, multilingual, try for two weeks first</td><td class="decision-name">tl;dv Free</td><td>Unlimited recording/transcription; AI meeting summary for 10 sessions/month; data kept for 3 months only.</td></tr><tr><td>Chinese Meeting + Already on Feishu</td><td class="decision-name">Feishu Smart Meeting</td><td>Meeting notes and to-dos go directly into Feishu docs; costs calculated by ASR minutes/points.</td></tr><tr><td>Content cannot leave the device</td><td class="decision-name">Whisper + WhisperX</td><td>MIT license, runs locally; but you have to handle segmenting, separation, glossary, and computing power yourself.</td></tr><tr><td>Regulated conversations, secret meetings</td><td class="decision-name">Don’t use cloud bots</td><td>Recording consent, data region, retention periods must pass legal review first; local solutions also require audit.</td></tr></tbody>
 </table></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">下一步</p>
-<h2>别停在“看完”，去做一次小测</h2>
-<div class="next-grid"><article class="next-card"><h3><a href="/en/mcp/guides/playbook-meeting-notes.html">用会议纪要任务手册试一遍</a></h3><p>带虚构录音、纪要与行动项验收标准。</p></article><article class="next-card"><h3><a href="/en/mcp/guides/compare-media-tools.html">看办公类工具逐项档案</a></h3><p>转写、会议、音频工具的权限与数据去向。</p></article><article class="next-card"><h3><a href="/en/costs/">算会议订阅成本</a></h3><p>按席位、按分钟、按点数三种计费分开算。</p></article></div>
+<p class="kicker">Next</p>
+<h2>Don’t just 'read it,' try a small test yourself.</h2>
+<div class="next-grid"><article class="next-card"><h3><a href="/en/mcp/guides/playbook-meeting-notes.html">Try it once with a meeting minutes task manual</a></h3><p>Includes fictional recordings, minutes, and action item acceptance criteria.</p></article><article class="next-card"><h3><a href="/en/mcp/guides/compare-media-tools.html">Check office tool files one by one</a></h3><p>Permissions and data handling for transcription, meetings, and audio tools.</p></article><article class="next-card"><h3><a href="/en/costs/">Calculate meeting subscription cost</a></h3><p>Billing is calculated separately by seat, by minute, and by point.</p></article></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">来源</p>
-<h2>本页所有外链</h2>
-<div class="source-list"><div class="source-row"><span class="source-kind">官方</span><a href="https://otter.ai/pricing" rel="noopener" target="_blank">Otter 官方定价</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://fireflies.ai/pricing" rel="noopener" target="_blank">Fireflies 官方定价</a></div><div class="source-row"><span class="source-kind">官方（厂商自述）</span><a href="https://tldv.io/blog/tldv-honest-review/" rel="noopener" target="_blank">tl;dv 官方免费档说明</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://www.feishu.cn/service/ai?tab=personal" rel="noopener" target="_blank">飞书 AI 官方定价</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://www.feishu.cn/ai_meeting_trial" rel="noopener" target="_blank">飞书智能会议官方页</a></div><div class="source-row"><span class="source-kind">官方开源</span><a href="https://github.com/openai/whisper" rel="noopener" target="_blank">OpenAI Whisper GitHub</a></div><div class="source-row"><span class="source-kind">厂商自测</span><a href="https://tldv.io/blog/tldv-alternatives/" rel="noopener" target="_blank">tl;dv 厂商对比文</a></div><div class="source-row"><span class="source-kind">第三方自测</span><a href="https://museai.blog/otterai-review-2026-meeting-notes-tested/" rel="noopener" target="_blank">MuseAI Otter 独立评测</a></div><div class="source-row"><span class="source-kind">第三方媒体</span><a href="https://similarlabs.com/zh/blog/fireflies-vs-otter-vs-fathom" rel="noopener" target="_blank">SimilarLabs 会议工具对比</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/audio/otter.html" rel="noopener" target="_blank">本站 Otter 档案</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/office/fireflies-ai.html" rel="noopener" target="_blank">本站 Fireflies 档案</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/office/tldv.html" rel="noopener" target="_blank">本站 tl;dv 档案</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/office/feishu-ai.html" rel="noopener" target="_blank">本站飞书智能伙伴档案</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/audio/whisper.html" rel="noopener" target="_blank">本站 Whisper 档案</a></div></div>
-<p class="decision-disclaimer">本页是资料对照，不是法律、投资或采购建议。价格与许可可能随时调整；关键决定前回官方原文与合同核对。</p>
+<p class="kicker">Source</p>
+<h2>All external links on this page</h2>
+<div class="source-list"><div class="source-row"><span class="source-kind">Official</span><a href="https://otter.ai/pricing" rel="noopener" target="_blank">Otter official pricing</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://fireflies.ai/pricing" rel="noopener" target="_blank">Fireflies official pricing</a></div><div class="source-row"><span class="source-kind">Official (vendor-stated)</span><a href="https://tldv.io/blog/tldv-honest-review/" rel="noopener" target="_blank">tl;dv official free plan explanation</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://www.feishu.cn/service/ai?tab=personal" rel="noopener" target="_blank">Feishu AI official pricing</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://www.feishu.cn/ai_meeting_trial" rel="noopener" target="_blank">Feishu Smart Meeting Official Page</a></div><div class="source-row"><span class="source-kind">Officially open-source</span><a href="https://github.com/openai/whisper" rel="noopener" target="_blank">OpenAI Whisper GitHub</a></div><div class="source-row"><span class="source-kind">Vendor self-test</span><a href="https://tldv.io/blog/tldv-alternatives/" rel="noopener" target="_blank">tl;dv vendor comparison article</a></div><div class="source-row"><span class="source-kind">Third-party self-test</span><a href="https://museai.blog/otterai-review-2026-meeting-notes-tested/" rel="noopener" target="_blank">MuseAI Otter independent review</a></div><div class="source-row"><span class="source-kind">Third-party media</span><a href="https://similarlabs.com/zh/blog/fireflies-vs-otter-vs-fathom" rel="noopener" target="_blank">SimilarLabs meeting tools comparison</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/audio/otter.html" rel="noopener" target="_blank">Otter files on this site</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/office/fireflies-ai.html" rel="noopener" target="_blank">Fireflies files on this site</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/office/tldv.html" rel="noopener" target="_blank">tl;dv files on this site</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/office/feishu-ai.html" rel="noopener" target="_blank">Feishu smart assistant files on this site</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/audio/whisper.html" rel="noopener" target="_blank">Whisper files on this site</a></div></div>
+<p class="decision-disclaimer">This page is for reference only, not legal, investment, or procurement advice. Prices and licenses may change anytime; check official text and contract before key decisions.</p>
 </div>
 </section>
 </main>
@@ -361,7 +361,7 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>

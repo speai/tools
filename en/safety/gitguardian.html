@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html data-lang="en" lang="en">
 <head>
-<script src="/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>GitGuardian | Tools</title>
@@ -20,10 +19,11 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<script src="/brand.js?v=56ca1930681b"></script>
+<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GitGuardian | Tools","applicationCategory":"DeveloperApplication","url":"https://tools.specul.com/en/safety/gitguardian.html","sameAs":"https://www.gitguardian.com/","description":"Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.","dateModified":"2026-11-06"}</script>
-<meta content="GitGuardian | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
+<meta content="GitGuardian | Tools" name="twitter:title"/><meta content="Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it." name="twitter:description"/><link href="https://tools.specul.com/safety/gitguardian.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/safety/gitguardian.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/safety/gitguardian.html" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -35,14 +35,14 @@
 <a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
 <span class="brand-name" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a href="https://specul.com/en/">Home</a>
 <a href="https://learn.specul.com/en/">Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/">Tools</a>
@@ -60,24 +60,24 @@
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="切换到中文" class="icon-btn" href="/safety/gitguardian.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="切换到中文">中文</a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/safety/gitguardian.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -216,9 +216,9 @@ are not disclosed on public pages and go to unknowns.</p>
 <div class="panel warn">
 <h2 class="warn">Top misconception</h2>
 <ul>
-<li>把「600+ 密钥类型」读成拦截率：官方口径是类型计数，本站不换算成任何比例</li>
-<li>以为只有 SaaS 一条路。官方文档明确列出 self-hosting 与 air-gapped 两种安装形态</li>
-<li>拿它当模型评测或脱敏工具：对象是凭据与身份，既不评模型行为也不提供脱敏算子</li>
+<li>Reading “600+ key types” as interception rate: the official statement is a count of types; we don’t convert it into any ratio.</li>
+<li>Thought there was only SaaS. Official documentation clearly lists self-hosting and air-gapped as two installation options.</li>
+<li>Using it as a model evaluation or de-identification tool: the focus is on credentials and identity, it neither evaluates model behavior nor provides de-identification operators.</li>
 </ul>
 </div>
 <div class="panel">
@@ -247,18 +247,18 @@ are not disclosed on public pages and go to unknowns.</p>
 <ul><li><strong>How validity checking actually behaves</strong> (the FAQ states it happens; the exact call pattern and failure modes are not on record)</li><li><strong>The feature delta under self-hosted and air-gapped installs</strong> (which integrations and Honeytoken still work offline)</li><li><strong>How the MCP Server's read-only constraint lands inside a real agent</strong> (the three constraints are on record; the permission model was kept at the official category level)</li><li><strong>Retention of scanned code fragments vendor-side</strong> (not addressed clause by clause; a due-diligence must-ask)</li></ul>
 </div>
 <div class="panel is-slim">
-<h2>变更记录说明</h2>
-<p>本对象没有 /changelog 页（当日返回 404）。</p>
-<p>但文档体系里有<strong>三条独立变更记录线</strong>，均按日期成条：SaaS Releases（当日在册最新 2026-10-29「Sync your GitHub teams, members, and perimeters automatically」，其后 10-27 端点扫描降噪、10-21 公共 Docker Hub 镜像、10-15 vaulted secrets 有效性检查、10-09 Harbor 镜像仓库扫描）、Detection Engine Releases 与 Self-Hosted Releases（两条均在文档导航在册，本批次未逐条读取正文）。</p>
-<p>发布密度为周级，仓库形态为闭源。故 lifecycle 按 SaaS 更新节奏判 active。</p>
+<h2>Change log explanation</h2>
+<p>This object doesn't have a /changelog page (returns 404 on that day).</p>
+<p>But in the documentation system there is<strong>Three independent change record lines</strong>Items are listed by date: SaaS Releases (latest registered on the day 2026-10-29 “Sync your GitHub teams, members, and perimeters automatically,” then 10-27 endpoint scan noise reduction, 10-21 public Docker Hub images, 10-15 vaulted secrets validity check, 10-09 Harbor image repository scan), Detection Engine Releases, and Self-Hosted Releases (both listed in the document navigation, this batch did not read full text line by line).</p>
+<p>The release frequency is on a weekly basis, and the repository is closed-source. Therefore, lifecycle is considered active according to the SaaS update schedule.</p>
 </div>
 <div class="panel is-slim">
-<h2>能力边界</h2>
-<ul><li>对象边界：凭据、密钥、非人身份与它们的流动面。<strong>不含模型行为评测、不含个人数据脱敏算子</strong>。</li><li>检测语义边界：官方 FAQ 把引擎写成「Pre-Validation → Matching → Post-Validation」三段，并对命中的凭据做有效性校验。 官网标称的「600+ types of hardcoded secrets」是<strong>类型计数</strong>。 本站不把它换算成拦截率、也不与别的工具排名。</li><li>误报语义：官方 FAQ 自己给的定义是「a false positive occurs when our detection engine raises an alert for a secret that is not one and has never been one」——<strong>这是定义。 不是指标</strong>。</li><li>边界面：ggshield 的扫描在本机跑（官方在册），平台侧扫描在厂商侧跑。「Secrets never leave your perimeter」这类表述 只在自托管/边界面语境下读，本档案不把它当条款引用。</li></ul>
+<h2>Capability boundaries</h2>
+<ul><li>Object boundaries: credentials, keys, non-human identities, and their flows.<strong>Does not include model behavior evaluation or personal data anonymization operators</strong>。</li><li>Detect semantic boundaries: The official FAQ splits the engine into 'Pre-Validation → Matching → Post-Validation', and validates the evidence that hits. The official claim of '600+ types of hardcoded secrets' refers to<strong>Type Counting</strong>This site doesn’t convert it into interception rates or rank it against other tools.</li><li>False positive semantics: the official FAQ defines it as 'a false positive occurs when our detection engine raises an alert for a secret that is not one and has never been one'——<strong>This is a definition. Not a metric</strong>。</li><li>Perimeter: Scanning by ggshield is run locally (officially recorded), while platform-side scanning is run on the vendor side. Expressions like "Secrets never leave your perimeter" are only read in self-hosted/perimeter contexts; this file does not cite them as clauses.</li></ul>
 </div>
 <div class="panel is-slim">
-<h2>部署建议</h2>
-<ol><li value="1">先分清约束：能接受托管扫描 → 走 SaaS。不能 → 读 Self-Hosting 文档（Kubernetes 与 air-gapped 两种口径在册）再评估人力。</li><li value="2">接入顺序建议「先只读后阻断」。先做仓库与 CI 的监测与事件分诊，再把 ggshield 的 pre-commit/pre-push 开成阻断。</li><li value="3">有效性校验会向 issuing 服务发起调用（官方 FAQ 口径），接入前确认出网白名单与限流。</li><li value="4">AI 编码助手那面如果要接官方 MCP Server。先把 read-only 与 secret redaction 这两条约束验证一遍再给权限。</li></ol>
+<h2>Deployment recommendations</h2>
+<ol><li value="1">First, distinguish constraints: accept managed scanning → go SaaS. Don't → read Self-Hosting documentation (both Kubernetes and air-gapped) before evaluating manpower.</li><li value="2">Recommended connection order: 'read first, block later.' First monitor the repo and CI and triage events, then turn ggshield's pre-commit/pre-push into blocking mode.</li><li value="3">Validation will initiate a call to the issuing service (official FAQ scope) to confirm outbound whitelist and bandwidth limits before access.</li><li value="4">For the AI coding assistant side, if connecting to the official MCP Server, first verify the read-only and secret redaction constraints before granting access.</li></ol>
 </div>
 <div class="panel is-slim">
 <h2>Related entries</h2>
@@ -319,7 +319,7 @@ For the judging criteria and method notes, see <code>METHODOLOGY.md</code>.
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>

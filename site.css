@@ -18,9 +18,7 @@
   border-bottom: 0;
 }
 .kicker {
-  display: flex; align-items: center; gap: var(--sp-2);
-  font-size: var(--fs-micro); font-weight: 600; letter-spacing: .14em;
-  color: var(--ink-faint); margin: 0 0 var(--sp-3);
+  display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-micro); margin: 0 0 var(--sp-3);
 }
 .kicker::before {
   content: ""; width: 14px; height: 2px; border-radius:var(--r-xs);
@@ -31,8 +29,7 @@
    六站主标下边距实测各不相同（0 / 4.8 / 8 / 10 / 12 / 13.8 / 20px），
    h1 属骨架，间距也该由 brand.css 一处决定。 */
 .lede {
-  color: var(--ink-mid); font-size: 17px; line-height: 1.6;
-  max-width: var(--measure-wide); margin: 0;
+  color: var(--ink-mid); font-size: 17px; max-width: var(--measure-wide); margin: 0;
 }
 .hero-meta {
   display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5);
@@ -528,8 +525,7 @@ th.w-28 { width: 112px; } th.w-52 { width: 208px; }
 }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--sp-5); }
 .badge {
-  font-size: var(--fs-micro); padding: 4px 10px; border-radius:var(--r-sm);
-  border: 1px solid var(--line); color: var(--ink-dim);
+  font-size: var(--fs-micro); padding: 4px 10px; border: 1px solid var(--line); color: var(--ink-dim);
 }
 .badge.accent {
   color: var(--accent, var(--brand));

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+
 <html data-lang="en" lang="en">
 <head>
-<script src="/brand.js?v=2348e91866d3"></script>
+<script src="/brand.js?v=56ca1930681b"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Skills: capability packages for AI agents</title>
@@ -17,7 +18,7 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <link href="/sections.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Skills: capability packages for AI agents","description":"What a skill package contains, how it is triggered and how to review one before installing it.","url":"https://tools.specul.com/en/skills/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
@@ -33,14 +34,14 @@
 <a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a href="https://specul.com/en/">Home</a>
 <a href="https://learn.specul.com/en/">Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/">Tools</a>
@@ -58,24 +59,24 @@
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="切换到中文" class="icon-btn" href="/skills/" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="切换到中文">中文</a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -99,7 +100,7 @@
 <header class="sec-head">
 <p class="eyebrow">Tools · Skills</p>
 <h1>What Skills are: capability packages, not prompts</h1>
-<p class="lede">Skill 是把一套可复用的工作流、脚本和资源打成一个包。它和 prompt、MCP、agent 不是同一层东西；先分清边界，再决定要不要装。</p>
+<p class="lede">Skill is a package of reusable workflows, scripts, and resources. It’s not at the same level as prompts, MCP, or agents; figure out the boundaries first, then decide if you want to install it.</p>
 </header>
 <nav aria-label="Skills pages" class="sec-nav">
 <a aria-current="page" href="index.html">What</a>
@@ -108,161 +109,161 @@
 <a href="/en/skills/review.html">Review</a>
 <a href="../index.html">Tools home</a>
 </nav>
-<div class="sec-note"><b>先分清：</b>Skill 是能力包，不是更长的提示词；MCP 是工具接口，agent 是执行主体。Skill 可以调用 MCP，也可以被 agent 加载。下面 12 条只做索引，不执行仓库脚本，也不背书安全与许可。</div>
+<div class="sec-note"><b>First distinguish:</b>Skill is a capability package, not a longer prompt; MCP is a tool interface, agent is the executing entity. Skill can call MCP, and also be loaded by an agent. The 12 items below are just for indexing, not executing repository scripts, nor endorsing security or licensing.</div>
 <div class="sec-body">
-<h2>和 prompt 的分界</h2><p>Prompt 是这一次对话里的指令；Skill 是跨会话可复用的能力包。Prompt 可以只有几句话；Skill 一般包含 SKILL.md、脚本、模板、参考资料和触发条件。</p><p>Skill 里的 SKILL.md 可以包含提示词，但它的重点不是“怎么说”，而是“按什么步骤做、用哪个脚本、产出什么、怎么验收”。</p>
-<h2>和 MCP 的分界</h2><p>MCP 是工具接口：把外部服务暴露成模型能调用的工具，重点是协议、参数与权限。Skill 是能力包：告诉模型在什么场景、按什么顺序、调用哪些工具与脚本，最后怎么检查。</p><p>一个 Skill 可以调用 MCP 工具；一个 MCP server 也可以被多个 Skill 复用。两者不是替代关系。</p>
-<h2>和 agent 的分界</h2><p>Agent 是一个会自己规划、调用工具、循环执行的主体；Skill 是它可加载的一份“操作手册”。Agent 可以选择加载哪个 Skill，但 Skill 本身不负责长期运行与调度。</p><p>把 Skill 当成“给 agent 的 SOP + 工具箱”，比当成“更长的提示词”更准确。</p>
-<h2>什么时候值得做成 Skill</h2><p>同一套步骤每周重复、步骤里有固定脚本或模板、产出有明确验收标准、需要别人也能复现——这四种情况适合做成 Skill。</p><p>只写一次、没有固定步骤、不需要脚本的任务，写成 prompt 或清单就够了；不要为了“看起来高级”把一句话包成 Skill。</p>
+<h2>Boundary with prompt</h2><p>Prompt is the instruction in this conversation; Skill is a capability pack that can be reused across sessions. A prompt can be as few sentences; Skill generally includes SKILL.md, script, template, references, and trigger conditions.</p><p>SKILL.md in Skill can include prompts, but the focus is not on "how to say it," rather on "what steps to follow, which script to use, what to produce, and how to accept."</p>
+<h2>Boundary with MCP</h2><p>MCP is a tool interface: expose external services as tools callable by the model, focusing on protocol, parameters, and permissions. Skill is a capability package: tells the model in what scenario, in what order, which tools and scripts to call, and how to check at the end.</p><p>One Skill can call an MCP tool; one MCP server can also be reused by multiple Skills. They’re not substitutes for each other.</p>
+<h2>Boundary with agent</h2><p>An Agent is an entity that plans, calls tools, and loops on its own; a Skill is an 'operation manual' it can load. Agents can choose which Skills to load, but Skills themselves don’t run long-term or handle scheduling.</p><p>Treat a Skill as an “SOP + toolbox for the agent” rather than a “longer prompt”—that’s more accurate.</p>
+<h2>When it’s worth turning into a Skill</h2><p>Four situations are suitable for making a Skill: the same set of steps repeated weekly, fixed scripts or templates in the steps, clear acceptance standards for output, and others needing to replicate them.</p><p>Tasks done once, with no fixed steps, and no need for scripts can be written as prompts or checklists; don’t turn a single sentence into a Skill just to 'look fancy.'</p>
 </div>
-<h2>首批 12 条：6 条官方 + 6 条社区</h2>
-<p>点进仓库看 SKILL.md、脚本、权限与许可；先按「怎么审第三方 Skill」走一遍，再决定装不装。</p>
+<h2>First batch of 12: 6 official + 6 community</h2>
+<p>Click into the repo to check SKILL.md, scripts, permissions, and licenses; first go through 'How to Review Third-Party Skills' before deciding whether to install.</p>
 <div class="sec-grid"><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">官方</span><span class="sec-badge">Anthropic</span></div>
+<div class="sec-card-top"><span class="sec-tag">Official</span><span class="sec-badge">Anthropic</span></div>
 <h3><a href="https://github.com/anthropics/skills/tree/main/skill-creator" rel="noopener" target="_blank">Skill Creator</a></h3>
-<p>教你把一个工作流写成 SKILL.md：触发条件、步骤、脚本、资源与验收。</p>
+<p>Teach you how to write a workflow into SKILL.md: trigger conditions, steps, scripts, resources, and acceptance criteria.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>Anthropic 官方</dd></div>
-<div><dt>许可</dt><dd>Apache-2.0（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>以 SKILL.md 为准；通常只读写工作区文件</dd></div>
-<div><dt>兼容</dt><dd>Claude Code / 兼容 Agent Skills 的客户端</dd></div>
+<div><dt>Source</dt><dd>Anthropic Official</dd></div>
+<div><dt>License</dt><dd>Apache-2.0 (refer to the LICENSE in the repo)</dd></div>
+<div><dt>Permissions</dt><dd>Follow SKILL.md; usually only read/write workspace files</dd></div>
+<div><dt>Compatible</dt><dd>Claude Code / client compatible with Agent Skills</dd></div>
 </dl>
-<p class="sec-caveat">低到中：会生成新文件与目录；先在小项目试。</p>
-<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/skill-creator" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">Low to medium: will generate new files and directories; try on a small project first.</p>
+<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/skill-creator" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">官方</span><span class="sec-badge">Anthropic</span></div>
+<div class="sec-card-top"><span class="sec-tag">Official</span><span class="sec-badge">Anthropic</span></div>
 <h3><a href="https://github.com/anthropics/skills/tree/main/pdf" rel="noopener" target="_blank">PDF</a></h3>
-<p>读取、拆分、合并、填表、抽取 PDF 内容，并保留页面结构。</p>
+<p>Read, split, merge, fill forms, extract PDF content, and preserve page layout.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>Anthropic 官方</dd></div>
-<div><dt>许可</dt><dd>Apache-2.0（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>读写本地 PDF 与输出文件；可能调用 Python 库</dd></div>
-<div><dt>兼容</dt><dd>Claude Code / 兼容 Agent Skills 的客户端</dd></div>
+<div><dt>Source</dt><dd>Anthropic Official</dd></div>
+<div><dt>License</dt><dd>Apache-2.0 (refer to the LICENSE in the repo)</dd></div>
+<div><dt>Permissions</dt><dd>Reading/writing local PDFs and output files; may call Python libraries.</dd></div>
+<div><dt>Compatible</dt><dd>Claude Code / client compatible with Agent Skills</dd></div>
 </dl>
-<p class="sec-caveat">中：处理敏感 PDF 时注意本地缓存与日志；不要直接处理未脱敏文件。</p>
-<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/pdf" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">When handling sensitive PDFs: watch out for local cache and logs; don’t process unredacted files directly.</p>
+<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/pdf" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">官方</span><span class="sec-badge">Anthropic</span></div>
+<div class="sec-card-top"><span class="sec-tag">Official</span><span class="sec-badge">Anthropic</span></div>
 <h3><a href="https://github.com/anthropics/skills/tree/main/docx" rel="noopener" target="_blank">DOCX</a></h3>
-<p>创建、编辑 Word 文档，处理样式、表格、页眉页脚与批注。</p>
+<p>Create and edit Word documents, handle styles, tables, headers/footers, and comments.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>Anthropic 官方</dd></div>
-<div><dt>许可</dt><dd>Apache-2.0（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>读写本地 .docx；可能调用 LibreOffice 或 Python 库</dd></div>
-<div><dt>兼容</dt><dd>Claude Code / 兼容 Agent Skills 的客户端</dd></div>
+<div><dt>Source</dt><dd>Anthropic Official</dd></div>
+<div><dt>License</dt><dd>Apache-2.0 (refer to the LICENSE in the repo)</dd></div>
+<div><dt>Permissions</dt><dd>Reads and writes local .docx; may call LibreOffice or Python libraries.</dd></div>
+<div><dt>Compatible</dt><dd>Claude Code / client compatible with Agent Skills</dd></div>
 </dl>
-<p class="sec-caveat">中：模板可能带宏或外部链接；打开前先审。</p>
-<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/docx" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">Templates may include macros or external links; review before opening.</p>
+<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/docx" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">官方</span><span class="sec-badge">Anthropic</span></div>
+<div class="sec-card-top"><span class="sec-tag">Official</span><span class="sec-badge">Anthropic</span></div>
 <h3><a href="https://github.com/anthropics/skills/tree/main/pptx" rel="noopener" target="_blank">PPTX</a></h3>
-<p>生成、编辑幻灯片，处理版式、图表、备注与导出。</p>
+<p>Generate and edit slides, handle layouts, charts, notes, and export.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>Anthropic 官方</dd></div>
-<div><dt>许可</dt><dd>Apache-2.0（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>读写本地 .pptx；可能调用渲染工具</dd></div>
-<div><dt>兼容</dt><dd>Claude Code / 兼容 Agent Skills 的客户端</dd></div>
+<div><dt>Source</dt><dd>Anthropic Official</dd></div>
+<div><dt>License</dt><dd>Apache-2.0 (refer to the LICENSE in the repo)</dd></div>
+<div><dt>Permissions</dt><dd>Read/write local .pptx; may call rendering tools</dd></div>
+<div><dt>Compatible</dt><dd>Claude Code / client compatible with Agent Skills</dd></div>
 </dl>
-<p class="sec-caveat">中：模板中的图片与字体有版权；商用前逐项核对。</p>
-<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/pptx" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">In China: Images and fonts in the templates are copyrighted; check each item before commercial use.</p>
+<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/pptx" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">官方</span><span class="sec-badge">Anthropic</span></div>
+<div class="sec-card-top"><span class="sec-tag">Official</span><span class="sec-badge">Anthropic</span></div>
 <h3><a href="https://github.com/anthropics/skills/tree/main/xlsx" rel="noopener" target="_blank">XLSX</a></h3>
-<p>创建、编辑表格，处理公式、格式、透视表与图表。</p>
+<p>Create and edit spreadsheets, handle formulas, formatting, pivot tables, and charts.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>Anthropic 官方</dd></div>
-<div><dt>许可</dt><dd>Apache-2.0（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>读写本地 .xlsx；可能调用 Python 库</dd></div>
-<div><dt>兼容</dt><dd>Claude Code / 兼容 Agent Skills 的客户端</dd></div>
+<div><dt>Source</dt><dd>Anthropic Official</dd></div>
+<div><dt>License</dt><dd>Apache-2.0 (refer to the LICENSE in the repo)</dd></div>
+<div><dt>Permissions</dt><dd>Read and write local .xlsx; might call Python libraries</dd></div>
+<div><dt>Compatible</dt><dd>Claude Code / client compatible with Agent Skills</dd></div>
 </dl>
-<p class="sec-caveat">中：公式与外部链接可能泄露数据；不要直接打开来源不明的表。</p>
-<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/xlsx" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">Formulas and external links may leak data; don’t open tables from unknown sources directly.</p>
+<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/xlsx" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">官方</span><span class="sec-badge">Anthropic</span></div>
+<div class="sec-card-top"><span class="sec-tag">Official</span><span class="sec-badge">Anthropic</span></div>
 <h3><a href="https://github.com/anthropics/skills/tree/main/mcp-builder" rel="noopener" target="_blank">MCP Builder</a></h3>
-<p>把一个 API 或工具包封装成 MCP server，含工具描述、参数与错误处理。</p>
+<p>Wrap an API or toolkit into an MCP server, including tool description, parameters, and error handling.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>Anthropic 官方</dd></div>
-<div><dt>许可</dt><dd>Apache-2.0（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>可能读写项目文件、启动本地进程、访问网络</dd></div>
-<div><dt>兼容</dt><dd>Claude Code / 兼容 MCP 的客户端</dd></div>
+<div><dt>Source</dt><dd>Anthropic Official</dd></div>
+<div><dt>License</dt><dd>Apache-2.0 (refer to the LICENSE in the repo)</dd></div>
+<div><dt>Permissions</dt><dd>Might read/write project files, launch local processes, access the network</dd></div>
+<div><dt>Compatible</dt><dd>Claude Code / MCP-compatible client</dd></div>
 </dl>
-<p class="sec-caveat">中到高：会启动本地服务并访问网络；先读工具描述与权限。</p>
-<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/mcp-builder" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">Medium to high: will start local services and access the network; read tool descriptions and permissions first.</p>
+<a class="sec-link" href="https://github.com/anthropics/skills/tree/main/mcp-builder" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">社区</span><span class="sec-badge">第三方</span></div>
+<div class="sec-card-top"><span class="sec-tag">Community</span><span class="sec-badge">Third-party</span></div>
 <h3><a href="https://github.com/obra/superpowers" rel="noopener" target="_blank">Superpowers</a></h3>
-<p>一组面向开发流程的技能：需求澄清、计划、TDD、调试、代码审查。</p>
+<p>A set of developer workflow skills: requirement clarification, planning, TDD, debugging, code review.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>社区（obra）</dd></div>
-<div><dt>许可</dt><dd>MIT（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>以各 SKILL.md 为准；可能读写仓库、运行测试</dd></div>
-<div><dt>兼容</dt><dd>Claude Code 为主</dd></div>
+<div><dt>Source</dt><dd>Community (obra)</dd></div>
+<div><dt>License</dt><dd>MIT (based on the repository LICENSE).</dd></div>
+<div><dt>Permissions</dt><dd>Follow each SKILL.md; may read/write the repo and run tests.</dd></div>
+<div><dt>Compatible</dt><dd>Mainly Claude Code</dd></div>
 </dl>
-<p class="sec-caveat">中：会运行测试与修改仓库；先在分支上试。</p>
-<a class="sec-link" href="https://github.com/obra/superpowers" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">Will run tests and modify the repository; try first on a branch.</p>
+<a class="sec-link" href="https://github.com/obra/superpowers" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">社区</span><span class="sec-badge">第三方</span></div>
+<div class="sec-card-top"><span class="sec-tag">Community</span><span class="sec-badge">Third-party</span></div>
 <h3><a href="https://github.com/travisvn/awesome-claude-skills" rel="noopener" target="_blank">Awesome Claude Skills</a></h3>
-<p>技能索引与分类清单，适合发现社区技能，不直接提供技能实现。</p>
+<p>Skill index and classification list are good for discovering community Skills, but don’t provide actual Skill implementations.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>社区（travisvn）</dd></div>
-<div><dt>许可</dt><dd>MIT（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>只读清单；外链到第三方仓库</dd></div>
-<div><dt>兼容</dt><dd>通用索引</dd></div>
+<div><dt>Source</dt><dd>Community (travisvn)</dd></div>
+<div><dt>License</dt><dd>MIT (based on the repository LICENSE).</dd></div>
+<div><dt>Permissions</dt><dd>Read-only manifest; links to third-party repos</dd></div>
+<div><dt>Compatible</dt><dd>General index</dd></div>
 </dl>
-<p class="sec-caveat">低：只做索引；但外链技能要逐个审来源与权限。</p>
-<a class="sec-link" href="https://github.com/travisvn/awesome-claude-skills" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">Low: only indexing; but external link skills need source and permission checked individually.</p>
+<a class="sec-link" href="https://github.com/travisvn/awesome-claude-skills" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">社区</span><span class="sec-badge">第三方</span></div>
+<div class="sec-card-top"><span class="sec-tag">Community</span><span class="sec-badge">Third-party</span></div>
 <h3><a href="https://github.com/K-Dense-AI/claude-scientific-skills" rel="noopener" target="_blank">Claude Scientific Skills</a></h3>
-<p>科研场景技能：文献检索、数据整理、统计分析、图表与写作辅助。</p>
+<p>Research scenario skills: literature search, data organization, statistical analysis, charting, and writing assistance.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>社区（K-Dense AI）</dd></div>
-<div><dt>许可</dt><dd>MIT（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>可能访问数据库、读写数据文件、调用 Python</dd></div>
-<div><dt>兼容</dt><dd>Claude Code 为主</dd></div>
+<div><dt>Source</dt><dd>Community (K-Dense AI)</dd></div>
+<div><dt>License</dt><dd>MIT (based on the repository LICENSE).</dd></div>
+<div><dt>Permissions</dt><dd>May access databases, read/write data files, and call Python.</dd></div>
+<div><dt>Compatible</dt><dd>Mainly Claude Code</dd></div>
 </dl>
-<p class="sec-caveat">中：会接触研究数据与外部数据库；敏感数据先脱敏。</p>
-<a class="sec-link" href="https://github.com/K-Dense-AI/claude-scientific-skills" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">Medium: will access research data and external databases; sensitive data should be anonymized first.</p>
+<a class="sec-link" href="https://github.com/K-Dense-AI/claude-scientific-skills" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">社区</span><span class="sec-badge">第三方</span></div>
+<div class="sec-card-top"><span class="sec-tag">Community</span><span class="sec-badge">Third-party</span></div>
 <h3><a href="https://github.com/vercel-labs/skills" rel="noopener" target="_blank">Vercel Skills</a></h3>
-<p>面向 Web 开发与部署的技能集合，含前端、API、部署与调试流程。</p>
+<p>A skill set for web development and deployment, including frontend, API, deployment, and debugging workflows.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>社区（Vercel Labs）</dd></div>
-<div><dt>许可</dt><dd>Apache-2.0（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>可能读写项目、调用 CLI、访问部署平台</dd></div>
-<div><dt>兼容</dt><dd>Claude Code / 兼容 Agent Skills 的客户端</dd></div>
+<div><dt>Source</dt><dd>Community (Vercel Labs)</dd></div>
+<div><dt>License</dt><dd>Apache-2.0 (refer to the LICENSE in the repo)</dd></div>
+<div><dt>Permissions</dt><dd>May read/write the project, call CLI, or access deployed platforms.</dd></div>
+<div><dt>Compatible</dt><dd>Claude Code / client compatible with Agent Skills</dd></div>
 </dl>
-<p class="sec-caveat">中到高：部署命令可能影响线上环境；先 dry-run。</p>
-<a class="sec-link" href="https://github.com/vercel-labs/skills" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">Medium to high: Deployment commands might affect the live environment; do a dry-run first.</p>
+<a class="sec-link" href="https://github.com/vercel-labs/skills" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">社区</span><span class="sec-badge">第三方</span></div>
+<div class="sec-card-top"><span class="sec-tag">Community</span><span class="sec-badge">Third-party</span></div>
 <h3><a href="https://github.com/tech-leads-club/agent-skills" rel="noopener" target="_blank">Agent Skills</a></h3>
-<p>面向工程团队的技能模板与示例，覆盖代码审查、文档、测试与协作。</p>
+<p>Skills templates and examples aimed at engineering teams, covering code review, documentation, testing, and collaboration.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>社区（Tech Leads Club）</dd></div>
-<div><dt>许可</dt><dd>MIT（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>以各 SKILL.md 为准；可能读写仓库与运行命令</dd></div>
-<div><dt>兼容</dt><dd>Claude Code / 兼容 Agent Skills 的客户端</dd></div>
+<div><dt>Source</dt><dd>Community (Tech Leads Club)</dd></div>
+<div><dt>License</dt><dd>MIT (based on the repository LICENSE).</dd></div>
+<div><dt>Permissions</dt><dd>Refer to each SKILL.md; may involve reading/writing repositories and running commands</dd></div>
+<div><dt>Compatible</dt><dd>Claude Code / client compatible with Agent Skills</dd></div>
 </dl>
-<p class="sec-caveat">中：团队流程类技能会改仓库；先在测试分支试。</p>
-<a class="sec-link" href="https://github.com/tech-leads-club/agent-skills" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">Medium: team workflow skills will modify repos; test first on the test branch.</p>
+<a class="sec-link" href="https://github.com/tech-leads-club/agent-skills" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article><article class="sec-card">
-<div class="sec-card-top"><span class="sec-tag">社区</span><span class="sec-badge">第三方</span></div>
-<h3><a href="https://github.com/alirezarezvani/claude-skills" rel="noopener" target="_blank">Claude Skills（社区合集）</a></h3>
-<p>多角色技能合集：产品、工程、数据、写作与运营。</p>
+<div class="sec-card-top"><span class="sec-tag">Community</span><span class="sec-badge">Third-party</span></div>
+<h3><a href="https://github.com/alirezarezvani/claude-skills" rel="noopener" target="_blank">Claude Skills (Community Collection)</a></h3>
+<p>Multi-role skill set: product, engineering, data, writing, and operations.</p>
 <dl class="sec-facts">
-<div><dt>来源</dt><dd>社区（alirezarezvani）</dd></div>
-<div><dt>许可</dt><dd>MIT（以仓库 LICENSE 为准）</dd></div>
-<div><dt>权限</dt><dd>以各 SKILL.md 为准；可能读写文件与访问网络</dd></div>
-<div><dt>兼容</dt><dd>Claude Code 为主</dd></div>
+<div><dt>Source</dt><dd>Community (alirezarezvani)</dd></div>
+<div><dt>License</dt><dd>MIT (based on the repository LICENSE).</dd></div>
+<div><dt>Permissions</dt><dd>Refer to each SKILL.md; may involve reading/writing files and accessing the network</dd></div>
+<div><dt>Compatible</dt><dd>Mainly Claude Code</dd></div>
 </dl>
-<p class="sec-caveat">中：合集质量参差；按单个技能审，不要整包信任。</p>
-<a class="sec-link" href="https://github.com/alirezarezvani/claude-skills" rel="noopener" target="_blank">看源码 / SKILL.md →</a>
+<p class="sec-caveat">Medium: the quality of collections varies; review skills individually, don’t trust the whole package.</p>
+<a class="sec-link" href="https://github.com/alirezarezvani/claude-skills" rel="noopener" target="_blank">View Source / SKILL.md →</a>
 </article></div>
-<div class="sec-sources">参考：<a href="https://github.com/anthropics/skills" rel="noopener" target="_blank">Anthropic Skills 仓库</a> · <a href="https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills" rel="noopener" target="_blank">Anthropic Agent Skills 文档</a> · <a href="https://modelcontextprotocol.io/" rel="noopener" target="_blank">MCP 官方文档</a></div>
+<div class="sec-sources">References:<a href="https://github.com/anthropics/skills" rel="noopener" target="_blank">Anthropic Skills repository</a> · <a href="https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills" rel="noopener" target="_blank">Anthropic Agent Skills Documentation</a> · <a href="https://modelcontextprotocol.io/" rel="noopener" target="_blank">MCP Official Documentation</a></div>
 </div>
 </main>
 <footer class="site-footer foot-single">
@@ -293,7 +294,7 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>

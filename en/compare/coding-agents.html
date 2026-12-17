@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html data-lang="en" lang="en">
 <head>
-<script src="/brand.js?v=2348e91866d3"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>How to choose an AI coding tool: Cursor, Claude Code, Copilot and Qoder CN</title>
@@ -17,11 +16,12 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<script src="/brand.js?v=56ca1930681b"></script>
+<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
 <link href="/decision.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 编程助手怎么选：Cursor、Claude Code、Copilot、Qoder CN","description":"Compare four forms of AI coding tool by workflow, permissions, pricing and China availability.","url":"https://tools.specul.com/en/compare/coding-agents.html","dateModified":"2026-11-25","author":{"@type":"Organization","name":"投机取巧"}}</script>
-<meta content="How to choose an AI coding tool: Cursor, Claude Code, Copilot and Qoder CN" name="twitter:title"/><meta content="Compare four forms of AI coding tool by workflow, permissions, pricing and China availability." name="twitter:description"/><meta content="noindex,follow" name="robots"/></head>
+<meta content="How to choose an AI coding tool: Cursor, Claude Code, Copilot and Qoder CN" name="twitter:title"/><meta content="Compare four forms of AI coding tool by workflow, permissions, pricing and China availability." name="twitter:description"/><link href="https://tools.specul.com/compare/coding-agents.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/compare/coding-agents.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/compare/coding-agents.html" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -33,14 +33,14 @@
 <a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
 <span class="brand-name" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a href="https://specul.com/en/">Home</a>
 <a href="https://learn.specul.com/en/">Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/">Tools</a>
@@ -58,24 +58,24 @@
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="切换到中文" class="icon-btn" href="/compare/coding-agents.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="切换到中文">中文</a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/compare/coding-agents.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -97,220 +97,220 @@
 <main id="main">
 <section class="decision-hero">
 <div class="container">
-<p class="kicker">决策页 · 多源对照</p>
-<h1>AI 编程助手怎么选：Cursor、Claude Code、Copilot、Qoder CN</h1>
-<p class="lede">这页不比“谁写代码更强”。编程工具的好坏，一半在模型，一半在它怎么拿你的文件、怎么跑命令、怎么计费。按你的工作流选，不按演示视频选。</p>
+<p class="kicker">Decision page · Multi-source comparison</p>
+<h1>How to choose an AI coding assistant: Cursor, Claude Code, Copilot, Qoder CN</h1>
+<p class="lede">This page is not about "who codes better." The quality of programming tools depends half on the model and half on how it handles your files, executes commands, and charges. Choose according to your workflow, not demo videos.</p>
 <div class="decision-meta">
-<span><b>4</b> 个候选</span>
-<span>公开价/条款核验 <b>2026-11-25</b></span>
-<span>第三方证据 <b>3</b> 条</span>
-<span class="meta-warn">不是实测排名</span>
+<span><b>4</b> One candidate</span>
+<span>Public price/terms verification <b>2026-11-25</b></span>
+<span>Third-party evidence <b>3</b> Article</span>
+<span class="meta-warn">Not real test ranking</span>
 </div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">先看结论</p>
-<h2>四种情况，四种选法</h2>
+<p class="kicker">Let's look at the conclusion first</p>
+<h2>Four scenarios, four selection methods</h2>
 <div class="decision-quick">
 <article class="quick-card">
 <span class="quick-num">01</span>
-<h3>已经在 GitHub 里干活、团队用多种 IDE</h3>
-<p>先看 Copilot。它的覆盖面最广，Pro $10/席/月起，Business $19/席；代码补全在付费档不限量，AI credits 超额 $0.01/credit。</p>
+<h3>Already working on GitHub, the team uses multiple IDEs</h3>
+<p>Check Copilot first. Its coverage is the widest, Pro $10/seat/month, Business $19/seat; code completion in paid plans is unlimited, AI credits extra $0.01/credit.</p>
 </article>
 <article class="quick-card">
 <span class="quick-num">02</span>
-<h3>想要 IDE 里直接开 Agent，还能把任务丢到云端</h3>
-<p>看 Cursor。Plus $8/月起，Premium $30、Super $100、Ultra $200；第三方模型额度不含在套餐里，要另算 API 账。</p>
+<h3>Want to start an Agent directly in the IDE and still be able to throw tasks to the cloud</h3>
+<p>Check Cursor. Plus starts at $8/month, Premium $30, Super $100, Ultra $200; third-party model quotas not included in the package, need separate API billing.</p>
 </article>
 <article class="quick-card">
 <span class="quick-num">03</span>
-<h3>终端优先、经常做大范围重构、在意权限边界</h3>
-<p>看 Claude Code。Pro $20/月起含 Claude Code；工作目录边界、allow/ask/deny 规则是它最值得读的部分。</p>
+<h3>Terminal-first, often does large-scale refactoring, cares about permission boundaries.</h3>
+<p>Check Claude Code. Pro $20/month includes Claude Code; the most important part to check is working directory boundaries and allow/ask/deny rules.</p>
 </article>
 <article class="quick-card">
 <span class="quick-num">04</span>
-<h3>国内直连、国产模型、团队要 VPC</h3>
-<p>看 Qoder CN。IDE/CLI/云端 Agent 同账号，Credits 共享；价格页这次没抓到可引用的数字，别照旧教程里的“通义灵码”价格算。</p>
+<h3>Direct access in China, domestic models, team needs VPC</h3>
+<p>Check Qoder CN. IDE/CLI/cloud Agent share Credits under the same account; couldn’t find usable numbers on the price page this time, so don’t use the 'Tongyi Lingma' prices from old tutorials.</p>
 </article></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">横向摊开</p>
-<h2>一张表先排掉不合适的</h2>
-<p class="section-desc">价格、免费额度与“国内直连”会变；表里只写本次能回源的快照。下单前回官方页再确认一次。</p>
+<p class="kicker">Spread out horizontally</p>
+<h2>Use a table to eliminate unsuitable options first.</h2>
+<p class="section-desc">Prices, free quotas, and 'domestic direct connection' may change; the table only shows snapshots that can be retrieved this time. Check the official page again before placing an order.</p>
 <div class="decision-table-wrap"><table class="decision-table">
-<caption>四种形态的工作方式、计费与边界</caption>
-<thead><tr><th>候选</th><th>形态</th><th>最适合</th><th>起步价</th><th>国内直连</th><th>主要代价</th></tr></thead>
-<tbody><tr><td class="decision-name">Cursor</td><td>AI 原生 IDE + CLI + 云端 Agent</td><td>需要 IDE 内 Agent、云端续跑、多模型路由</td><td>Plus $8/月；Premium $30；Ultra $200</td><td>是（档案实测 200）</td><td>第三方模型额度另计；团队用量池按周刷新；默认训练口径要核对</td></tr><tr><td class="decision-name">Claude Code</td><td>终端 + IDE 扩展 + GitHub @claude</td><td>终端工作流、大重构、细粒度权限</td><td>Pro $20/月（含 Claude Code）</td><td>是（档案实测 200）</td><td>无免费档；只走 Anthropic 模型；套餐超额按 API/升级</td></tr><tr><td class="decision-name">GitHub Copilot</td><td>IDE 扩展 + GitHub 网站 + CLI + 云 Agent</td><td>GitHub 生态、多 IDE、企业额度治理</td><td>Pro $10/席/月；Business $19/席</td><td>是（档案实测 200）</td><td>AI credits 超额另计；非 GitHub 仓库语义索引会把数据传到 GitHub</td></tr><tr><td class="decision-name">Qoder CN</td><td>桌面 IDE + JetBrains 插件 + CLI + 云 Agent</td><td>国内直连、国产模型、阿里云企业 VPC</td><td>免费+付费（价格未核验）</td><td>是（国内产品）</td><td>海外模型面窄；VS Code 插件已停维护；价格/额度待核</td></tr></tbody>
+<caption>Four modes of work, billing, and boundaries</caption>
+<thead><tr><th>Candidate</th><th>Form</th><th>Most suitable</th><th>Starting price</th><th>Direct connection within China</th><th>Main costs</th></tr></thead>
+<tbody><tr><td class="decision-name">Cursor</td><td>AI Native IDE + CLI + Cloud Agent</td><td>Needs Agent inside the IDE, cloud continuation, and multi-model routing</td><td>Plus $8/month; Premium $30; Ultra $200</td><td>Yes (200 in archive check)</td><td>Third-party model quotas are extra; team usage pools refresh weekly; default training scope needs verification</td></tr><tr><td class="decision-name">Claude Code</td><td>Terminal + IDE Extension + GitHub @claude</td><td>Terminal workflow, major refactoring, fine-grained permissions</td><td>Pro $20/month (Includes Claude Code)</td><td>Yes (200 in archive check)</td><td>No free tier; only uses Anthropic models; overages charged per API/upgrade</td></tr><tr><td class="decision-name">GitHub Copilot</td><td>IDE extension + GitHub site + CLI + cloud agent</td><td>GitHub ecosystem, multiple IDEs, enterprise quota management</td><td>Pro $10/seat/month; Business $19/seat</td><td>Yes (200 in archive check)</td><td>AI credits are counted separately if exceeded; semantic indexes outside GitHub repos will send data to GitHub.</td></tr><tr><td class="decision-name">Qoder CN</td><td>Desktop IDE + JetBrains plugin + CLI + cloud agent</td><td>Direct connection within China, domestic models, Alibaba Cloud enterprise VPC</td><td>Free + paid (prices unverified)</td><td>Are (domestic products)</td><td>Limited overseas model capabilities; VS Code plugin is no longer maintained; price/quotas TBD.</td></tr></tbody>
 </table></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">逐个看</p>
-<h2>每个候选的“适合 / 代价”</h2>
+<p class="kicker">Look at them one by one</p>
+<h2>Each candidate's “suitability / cost”</h2>
 <div class="candidate-grid">
 <article class="candidate-card">
 <div class="candidate-head">
 <h3>Cursor</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/coding/cursor.html">本站档案 →</a> · <a href="https://cursor.com/pricing" rel="noopener" target="_blank">官方页</a></span>
+<span class="candidate-links"><a href="https://tools.specul.com/en/coding/cursor.html">Site archive →</a> · <a href="https://cursor.com/pricing" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>已经习惯 VS Code 式编辑器，又想要“选中一段、开 Agent、合上电脑任务继续跑”的人。</dd>
-<dt>要花多少</dt><dd>Plus $8/月、Premium $30/月、Super $100/月、Ultra $200/月；年付 Plus $80、Premium $300、Super $1,000、Ultra $2,000。第三方模型按 API list price 另计。</dd>
-<dt>国内可用</dt><dd>官网直连实测 200（2026-10-23）；未见于网信办公示名单。</dd>
-<dt>先记住</dt><dd>官方定价页已从“按月额度倍数”改成“跨 Cursor 与 Grok 的共享用量池、按周刷新”；旧教程里的 Pro/Pro+ 口径已过时。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">Plus 仅含 Grok 模型，第三方模型额度不含在套餐内；团队总成本很容易被“模型另计”抬高。</dd>
+<dt>Most suitable</dt><dd>People who are used to VS Code-style editors but still want to “select a segment, start an Agent, and have the task continue even after closing the laptop.”</dd>
+<dt>How much it costs</dt><dd>Plus $8/month, Premium $30/month, Super $100/month, Ultra $200/month; annual payment: Plus $80, Premium $300, Super $1,000, Ultra $2,000. Third-party models are charged separately at the API list price.</dd>
+<dt>Available in mainland China</dt><dd>Direct test from the official site 200 (2026-10-23); not found on the Cyberspace Administration’s announced list.</dd>
+<dt>Just remember</dt><dd>The official pricing page has changed from "monthly credit multiples" to "shared usage pool across Cursor and Grok, refreshed weekly"; The Pro/Pro+ basis in the old tutorial is outdated.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">Plus only includes the Grok model, third-party model quotas are not included in the package; total team cost can easily be raised due to "models charged separately."</dd>
 </dl>
 </article>
 <article class="candidate-card">
 <div class="candidate-head">
 <h3>Claude Code</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/coding/claude-code.html">本站档案 →</a> · <a href="https://code.claude.com/docs/en/overview" rel="noopener" target="_blank">官方页</a></span>
+<span class="candidate-links"><a href="https://tools.specul.com/en/coding/claude-code.html">Site archive →</a> · <a href="https://code.claude.com/docs/en/overview" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>终端里干活、需要读整个仓库、做大范围重构、愿意先配权限再放手的人。</dd>
-<dt>要花多少</dt><dd>Claude Pro $20/月（$200/年）含 Claude Code；Max $100/月、Ultra $200/月；API 另按 token 计。</dd>
-<dt>国内可用</dt><dd>官网直连实测 200（2026-10-23）；未见于网信办公示名单。</dd>
-<dt>先记住</dt><dd>权限模型与工作目录强绑定：默认只读写启动目录及子目录；可用 allow/ask/deny 规则按工具与路径放行。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">没有免费档；只走 Anthropic 自家模型；终端 Agent 的“能跑命令”是能力也是风险，沙箱默认关闭。</dd>
+<dt>Most suitable</dt><dd>For people working in terminal, reading the entire repo, doing large-scale refactoring, willing to set permissions first before letting it run.</dd>
+<dt>How much it costs</dt><dd>Claude Pro $20/month ($200/year) includes Claude Code; Max $100/month, Ultra $200/month; API billed per token.</dd>
+<dt>Available in mainland China</dt><dd>Direct test from the official site 200 (2026-10-23); not found on the Cyberspace Administration’s announced list.</dd>
+<dt>Just remember</dt><dd>Permission model is strongly bound to working directories: by default, read-write startup directories and subdirectories; Allow/ask/deny rules can be used to release by tool and path.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">No free tier; only use Anthropic’s own models; the terminal Agent’s “can run commands” is both a capability and a risk, sandbox is off by default.</dd>
 </dl>
 </article>
 <article class="candidate-card">
 <div class="candidate-head">
 <h3>GitHub Copilot</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/coding/copilot.html">本站档案 →</a> · <a href="https://docs.github.com/en/copilot/get-started/plans" rel="noopener" target="_blank">官方页</a></span>
+<span class="candidate-links"><a href="https://tools.specul.com/en/coding/copilot.html">Site archive →</a> · <a href="https://docs.github.com/en/copilot/get-started/plans" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>团队已经在 GitHub 上用 PR/Issue/Actions，且成员分散在 VS Code、JetBrains、Eclipse、Xcode。</dd>
-<dt>要花多少</dt><dd>Free 每月 2,000 次补全；Pro $10/月（1,000 AI credits）；Pro+ $39（3,900）；Max $100（10,000）；Business $19/席；Enterprise $39/席；超额 $0.01/credit。</dd>
-<dt>国内可用</dt><dd>官网直连实测 200（2026-10-23）；未见于网信办公示名单。</dd>
-<dt>先记住</dt><dd>官方明说语义索引结果不用于模型训练；非 GitHub 仓库的语义索引默认关闭，开启后会把数据上传到 GitHub。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">AI credits 把“补全”和“Agent/ Chat”拆成两种账；企业采购要同时看席位费与 credits 池。</dd>
+<dt>Most suitable</dt><dd>The team is already using PR/Issue/Actions on GitHub, with members scattered across VS Code, JetBrains, Eclipse, Xcode.</dd>
+<dt>How much it costs</dt><dd>Free: 2,000 completions per month; Pro $10/month (1,000 AI credits); Pro+ $39 (3,900); Max $100 (10,000); Business $19/seat; Enterprise $39/seat; Overages $0.01/credit</dd>
+<dt>Available in mainland China</dt><dd>Direct test from the official site 200 (2026-10-23); not found on the Cyberspace Administration’s announced list.</dd>
+<dt>Just remember</dt><dd>The official statement states that semantic index results are not used for model training; Semantic indexes outside GitHub repositories are disabled by default, and when enabled, data is uploaded to GitHub.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">AI credits split 'completion' and 'Agent/Chat' into two types of accounts; businesses need to check both seat fees and the credits pool.</dd>
 </dl>
 </article>
 <article class="candidate-card">
 <div class="candidate-head">
 <h3>Qoder CN</h3>
-<span class="candidate-links"><a href="https://tools.specul.com/en/coding/qoder-cn.html">本站档案 →</a> · <a href="https://qoder.com.cn" rel="noopener" target="_blank">官方页</a></span>
+<span class="candidate-links"><a href="https://tools.specul.com/en/coding/qoder-cn.html">Site archive →</a> · <a href="https://qoder.com.cn" rel="noopener" target="_blank">Official page</a></span>
 </div>
 <dl class="candidate-facts">
-<dt>最适合</dt><dd>国内团队、要国产模型清单、要阿里云账号体系与 VPC 专属部署。</dd>
-<dt>要花多少</dt><dd>免费+付费，Credits 跨产品共享；本次未抓到可引用的官方价目表，不填数字。</dd>
-<dt>国内可用</dt><dd>国内产品，官网 qoder.com.cn；国际版是 qoder.com，两条产品线不能互相推断。</dd>
-<dt>先记住</dt><dd>原通义灵码，2026-05-20 更名 Qoder CN；旧教程里的“通义灵码”“Lingma IDE”“Quest 视窗”可能已失效。</dd>
-<dt>主要代价</dt><dd class="candidate-limit">海外模型自选面窄；VS Code 插件已停维护，JetBrains 插件继续；价格与额度要回产品内确认。</dd>
+<dt>Most suitable</dt><dd>Domestic team, need a list of domestic models, need Alibaba Cloud account system &amp; VPC dedicated deployment</dd>
+<dt>How much it costs</dt><dd>Free + paid, credits are shared across products; no official price list was found this time, so no numbers are filled in.</dd>
+<dt>Available in mainland China</dt><dd>Domestic product is at the official site qoder.com.cn; international version is qoder.com. The two product lines cannot infer from each other.</dd>
+<dt>Just remember</dt><dd>Originally Tongyi Lingma, renamed Qoder CN on 2026-05-20; the old tutorials' “Tongyi Lingma”, “Lingma IDE”, “Quest Window” may no longer work.</dd>
+<dt>Main costs</dt><dd class="candidate-limit">Overseas model options are limited; VS Code plugin is no longer maintained, JetBrains plugin continues; check price and quota within the product.</dd>
 </dl>
 </article></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">官方怎么说</p>
-<h2>价格与能力，只引官方页</h2>
-<p class="section-desc">官方页能证明“它这么卖、它这么描述自己”，不能证明“它在你任务上一定好用”。</p>
+<p class="kicker">What the official says</p>
+<h2>Price and capability, only refer to the official page.</h2>
+<p class="section-desc">The official page can prove 'this is how it’s sold, this is how it describes itself,' but it can’t prove 'it will definitely work well for your task.'</p>
 <div class="evidence-list">
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>Cursor 官方价目：Plus $8 起，第三方模型另计</h3>
-<p>官方 pricing 页列 Free、Plus $8、Premium $30、Super $100、Ultra $200（月付）；年付分别为 $80/$300/$1,000/$2,000。Teams 按席位 $30/$100/$200，Enterprise 定制。官方 docs 明确：第三方模型按 API list price 另计，不含在套餐额度里。</p>
-<p class="evidence-source"><a href="https://cursor.com/pricing" rel="noopener" target="_blank">Cursor 官方定价页</a></p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>Official Cursor pricing: Plus starts at $8, third-party models extra</h3>
+<p>Official pricing page lists Free, Plus $8, Premium $30, Super $100, Ultra $200 (monthly); annual payment is $80/$300/$1,000/$2,000. Teams charged per seat at $30/$100/$200; Enterprise is customized. Docs make it clear: third-party models are charged at API list prices, not included in plan quotas.</p>
+<p class="evidence-source"><a href="https://cursor.com/pricing" rel="noopener" target="_blank">Cursor official pricing page</a></p>
 </article>
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>Claude 官方价目：Pro $20 含 Claude Code</h3>
-<p>Claude 官方 pricing 页列 Free、Pro $20/月（$200/年）、Max $100/月、Ultra $200/月；Team 标准席 $20/月（年付）或 $25（月付），premium seat $100；Enterprise $20/席 + API 用量。Claude Code 包含在 Pro 里，不需要单独买 IDE 插件。</p>
-<p class="evidence-source"><a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude 官方定价页</a></p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>Claude official price: Pro $20 includes Claude Code</h3>
+<p>Claude’s official pricing page lists Free, Pro $20/mo ($200/yr), Max $100/mo, Ultra $200/mo; Team standard seat $20/mo (yearly) or $25/mo, premium seat $100; Enterprise $20/seat + API usage. Claude Code is included in Pro, no separate IDE plugin purchase needed.</p>
+<p class="evidence-source"><a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude official pricing page</a></p>
 </article>
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>GitHub Copilot 官方价目：$10 起，credits 另算</h3>
-<p>GitHub Docs 列 Free $0（2,000 completions/月）、Pro $10（1,000 AI credits）、Pro+ $39（3,900）、Max $100（10,000）、Business $19/席（1,900）、Enterprise $39/席（3,900）；超出按 $0.01/credit。付费计划的代码补全不限量。</p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>GitHub Copilot official pricing: from $10, credits extra</h3>
+<p>GitHub Docs lists Free $0 (2,000 completions/month), Pro $10 (1,000 AI credits), Pro+ $39 (3,900), Max $100 (10,000), Business $19/seat (1,900), Enterprise $39/seat (3,900); excess is $0.01/credit. Paid plans have unlimited code completions.</p>
 <p class="evidence-source"><a href="https://docs.github.com/en/copilot/get-started/plans" rel="noopener" target="_blank">GitHub Docs · Copilot plans</a></p>
 </article>
 <article class="evidence-card">
-<div class="evidence-top"><span class="evidence-kind">官方</span><span class="evidence-date">核验 2026-11-25</span></div>
-<h3>Qoder CN 官方：原通义灵码，2026-05-20 更名</h3>
-<p>官方产品页把桌面 IDE、JetBrains 插件、CLI、Cloud Agents CN、QoderWake CN 放在同一系列；模型可选 Qwen3.8/3.7、DeepSeek-V4、GLM-5.3、Kimi-K3、MiniMax-M3.1 等国内模型，也支持 BYOK。企业侧有标准版与 VPC 专属版。</p>
-<p class="evidence-source"><a href="https://qoder.com.cn" rel="noopener" target="_blank">Qoder CN 官方站</a></p>
+<div class="evidence-top"><span class="evidence-kind">Official</span><span class="evidence-date">Verified 2026-11-25</span></div>
+<h3>Qoder CN Official: Originally Tongyi Lingma, renamed on 2026-05-20</h3>
+<p>The official product page places desktop IDE, JetBrains plugins, CLI, Cloud Agents CN, and QoderWake CN in the same series; Models include Qwen3.8/3.7, DeepSeek-V4, GLM-5.3, Kimi-K3, MiniMax-M3.1, and other domestic models, and also supports BYOK. The enterprise side offers both standard and VPC-exclusive versions.</p>
+<p class="evidence-source"><a href="https://qoder.com.cn" rel="noopener" target="_blank">Qoder CN Official Site</a></p>
 </article></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">第三方证据</p>
-<h2>谁测过，测了什么，不能推到哪</h2>
-<p class="section-desc">独立研究、厂商自测、个人体验分开标。厂商有利益关系的，不装成独立。</p>
+<p class="kicker">Third-party evidence</p>
+<h2>Who tested, what was tested, what cannot be inferred</h2>
+<p class="section-desc">Separate independent research, vendor self-testing, and personal experience ratings. If the vendor has a vested interest, don’t pretend it’s independent.</p>
 <div class="evidence-list">
 <article class="evidence-card evidence-third">
-<div class="evidence-top"><span class="evidence-kind">第三方编辑对比</span><span class="evidence-date">2026-11-25</span></div>
-<h3>Rework：先按“工具形态”分，不要按模型名分</h3>
-<p>Rework 的对比把三者按形态拆开：Claude Code 是终端里的 agentic coding，Cursor 是 AI 原生 IDE，Copilot 是嵌进现有 IDE 的助手。它建议先问“团队的工作流能不能接受终端/新 IDE”，再问模型。这个框架有用；但它不是统一代码库上的可复现测试。</p>
+<div class="evidence-top"><span class="evidence-kind">Comparison of third-party editors</span><span class="evidence-date">2026-11-25</span></div>
+<h3>Rework: first divide by 'tool mode,' not by model name</h3>
+<p>The Rework comparison breaks down the three by form: Claude Code is the agentic coding inside the terminal, Cursor is the AI-native IDE, and Copilot is the assistant embedded into the existing IDE. It suggests first asking "Can the team's workflow accept the terminal/new IDE?" before asking the model. This framework is useful; But it is not a reproducible test on a unified codebase.</p>
 <dl class="evidence-method">
-<dt>方法</dt><dd>编辑对比，按形态/团队/合规给决策框架。</dd>
-<dt>局限</dt><dd>第三方商业内容站，没有公开查询集、仓库与评分方法。</dd>
+<dt>Method</dt><dd>Editorial comparison, decision framework by form/team/compliance.</dd>
+<dt>Limitations</dt><dd>Third-party commercial content sites don’t publicly share query sets, repositories, or scoring methods.</dd>
 </dl>
-<p class="evidence-source"><a href="https://resources.rework.com/id/tools/ai-coding/claude-code-vs-cursor-vs-copilot" rel="noopener" target="_blank">Rework 对比文</a></p>
+<p class="evidence-source"><a href="https://resources.rework.com/id/tools/ai-coding/claude-code-vs-cursor-vs-copilot" rel="noopener" target="_blank">Rework Comparison</a></p>
 </article>
 <article class="evidence-card evidence-third">
-<div class="evidence-top"><span class="evidence-kind">第三方自测（不可复现）</span><span class="evidence-date">2026-11-25</span></div>
-<h3>ToolChase：宣称在真实代码库上试过，但方法不可复现</h3>
-<p>ToolChase 的文章声称在真实代码库上比较了三款工具，结论偏向“Cursor 的 IDE 体验最完整、Claude Code 更适合大重构、Copilot 覆盖最广”。这类体验描述能帮你形成假设；没有仓库、任务集、评分表，就不能当基准。</p>
+<div class="evidence-top"><span class="evidence-kind">Third-party self-test (cannot be reproduced)</span><span class="evidence-date">2026-11-25</span></div>
+<h3>ToolChase: claims tested on real codebases, but methods are not reproducible.</h3>
+<p>ToolChase’s article claims to compare three tools on a real codebase, concluding that 'Cursor has the most complete IDE experience, Claude Code is more suitable for large refactors, Copilot covers the widest range.' Descriptions like this can help you form hypotheses; without a repository, task set, or scoring sheet, it can’t be treated as a benchmark.</p>
 <dl class="evidence-method">
-<dt>方法</dt><dd>作者自述的实机体验，未公开代码库与评分标准。</dd>
-<dt>局限</dt><dd>第三方编辑自测；产品版本、模型、提示词都未固定。</dd>
+<dt>Method</dt><dd>Author’s own hands-on experience, codebase and scoring standards not made public.</dd>
+<dt>Limitations</dt><dd>Third-party editor self-test; product version, model, and prompts are not fixed.</dd>
 </dl>
-<p class="evidence-source"><a href="https://toolchase.com/blog/cursor-vs-copilot-vs-claude-code/" rel="noopener" target="_blank">ToolChase 对比文</a></p>
+<p class="evidence-source"><a href="https://toolchase.com/blog/cursor-vs-copilot-vs-claude-code/" rel="noopener" target="_blank">ToolChase Comparison</a></p>
 </article>
 <article class="evidence-card evidence-third">
-<div class="evidence-top"><span class="evidence-kind">个人体验</span><span class="evidence-date">2026-11-25</span></div>
-<h3>开发者个人横评：工具性格差异大于“强弱”</h3>
-<p>Nick Liu 的个人横评把 Cursor 描述成“编辑器里长出来的 Agent”，Claude Code 是“终端里的同事”，Copilot 是“到处都在的补全层”。这是个人体验，不是统计；但和官方形态描述能对上，适合用来向团队解释“为什么不是同一类工具”。</p>
+<div class="evidence-top"><span class="evidence-kind">Personal Experience</span><span class="evidence-date">2026-11-25</span></div>
+<h3>Developer personal review: tool personality differences are bigger than “strength vs. weakness.”</h3>
+<p>Nick Liu’s personal comparison describes Cursor as 'an Agent grown inside the editor', Claude Code as 'a colleague in the terminal', and Copilot as 'an autocomplete layer everywhere'. This is personal experience, not statistics; but it matches official descriptions and is useful for explaining to your team 'why these aren’t the same type of tool'.</p>
 <dl class="evidence-method">
-<dt>方法</dt><dd>个人博客，作者自用体验。</dd>
-<dt>局限</dt><dd>单人、单项目、单时间段；不能外推到团队或大仓库。</dd>
+<dt>Method</dt><dd>Personal blog, author's own experience</dd>
+<dt>Limitations</dt><dd>Single user, single project, single time period; cannot extrapolate to team or large repositories.</dd>
 </dl>
-<p class="evidence-source"><a href="https://nick-liu.com/posts/vibe-coding-tools-compared/" rel="noopener" target="_blank">Nick Liu · 个人博客</a></p>
+<p class="evidence-source"><a href="https://nick-liu.com/posts/vibe-coding-tools-compared/" rel="noopener" target="_blank">Nick Liu · Personal Blog</a></p>
 </article></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
 <div class="gap-box">
-<p class="kicker">缺口</p>
-<h2>用户反馈：没有可核验的团队样本</h2>
-<p>本次没有收集到足够的团队样本（人数、仓库规模、模型、任务类型、账单周期），不写“用户普遍觉得谁更强”。公开讨论里常见的抱怨是“额度算不清”“Agent 改坏文件”“企业版功能要申请”，这些应该在你的 5 人试点里单独记账，而不是靠帖子下结论。</p>
+<p class="kicker">Gap</p>
+<h2>User feedback: no verifiable team samples</h2>
+<p>We did not collect enough team samples (headcount, repo size, models, task types, billing cycles), so we do not claim “users broadly think X is stronger”. Common complaints in public discussion — “the limits are hard to calculate”, “the agent broke my files”, “enterprise features require an application” — should each be tracked separately in your own five-person pilot rather than settled from forum posts.</p>
 </div>
-<p class="kicker">还不知道</p>
-<h2>这些结论，本页没有证据</h2>
-<ul class="unknown-list"><li>四款工具在同一仓库、同一任务集上的通过率：没有独立、可复现的公开测试。</li><li>Cursor/Qoder CN 的团队总成本：模型另计、credits 系数、汇率与税都会改变结果。</li><li>Copilot 与 Cursor 的默认数据训练口径：个人版与企业版不同，必须按合同核对。</li><li>Claude Code 的沙箱默认关闭时，实际团队怎么配 allow/deny：没有公开的团队配置样本。</li><li>Qoder CN 的官方价目与 Credits 系数：本次没有抓到可引用的价目表。</li></ul>
+<p class="kicker">Still don’t know</p>
+<h2>These conclusions have no evidence on this page.</h2>
+<ul class="unknown-list"><li>The pass rates of four tools on the same repository and task set: no independent, reproducible public tests.</li><li>The total team cost for Cursor/Qoder CN: models are extra, credits coefficients, exchange rates, and taxes all affect the result.</li><li>Default data training standards for Copilot and Cursor: personal and enterprise versions differ, must check according to contract.</li><li>When Claude Code’s sandbox is off by default, how the team actually configures allow/deny: no public team configuration examples.</li><li>Official pricing and Credits ratio for Qoder CN: couldn’t find a reference price list this time.</li></ul>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">按你的情况选</p>
-<h2>决策表：先选，再验证</h2>
+<p class="kicker">Choose according to your situation</p>
+<h2>Decision table: choose first, then verify</h2>
 <div class="verdict-table-wrap"><table class="decision-table verdict-table">
-<thead><tr><th>你的情况</th><th>先选</th><th>为什么</th></tr></thead>
-<tbody><tr><td>团队已在 GitHub，成员用多种 IDE，先要低摩擦</td><td class="decision-name">GitHub Copilot</td><td>覆盖最广、按席位起步；先用 Pro/Business 跑一个月，再决定要不要上 Agent 额度。</td></tr><tr><td>想要 IDE 内 Agent，且需要云端续跑</td><td class="decision-name">Cursor</td><td>形态最贴近“AI 原生编辑器”；把第三方模型预算单独列一行。</td></tr><tr><td>终端工作流、大重构、权限要细</td><td class="decision-name">Claude Code</td><td>工作目录边界 + allow/ask/deny 规则最值得先读；先在小仓库开沙箱试。</td></tr><tr><td>国内直连、国产模型、企业 VPC</td><td class="decision-name">Qoder CN</td><td>账号与部署在国内云；别按旧“通义灵码”教程操作。</td></tr><tr><td>团队超过 10 人，或代码含敏感数据</td><td class="decision-name">先做 5 人试点，不直接全量</td><td>先量账单、权限事件、返工率；没有这些数，任何“最强”都是别人的故事。</td></tr></tbody>
+<thead><tr><th>Your situation</th><th>Choose first</th><th>Why</th></tr></thead>
+<tbody><tr><td>Team is already on GitHub, members use various IDEs, so start with low friction</td><td class="decision-name">GitHub Copilot</td><td>Broadest coverage, starting per seat; try Pro/Business for a month first, then decide whether to get Agent quota</td></tr><tr><td>Want an IDE-based Agent with cloud continuation</td><td class="decision-name">Cursor</td><td>Morphology is closest to an “AI-native editor”; list third-party model budgets on a separate line.</td></tr><tr><td>Terminal workflow, major refactoring, permissions need to be detailed</td><td class="decision-name">Claude Code</td><td>Directory boundaries + allow/ask/deny rules are the first thing worth reading; try a sandbox in a small repo first.</td></tr><tr><td>Domestic direct connection, domestic models, enterprise VPC</td><td class="decision-name">Qoder CN</td><td>Account and deployment on domestic cloud; don’t follow the old “Tongyi Lingma” tutorial.</td></tr><tr><td>Team has more than 10 people, or the code contains sensitive data</td><td class="decision-name">Start with a 5-person pilot, not full rollout</td><td>First check the bills, permission events, and rework rate; without these numbers, any 'strongest' claim is just someone else's story.</td></tr></tbody>
 </table></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">下一步</p>
-<h2>别停在“看完”，去做一次小测</h2>
-<div class="next-grid"><article class="next-card"><h3><a href="/en/mcp/guides/compare-coding-agents.html">看编程类工具逐项档案</a></h3><p>模型接入、运行位置、本地文件、权限、上下文七维对照。</p></article><article class="next-card"><h3><a href="/en/mcp/guides/playbook-fix-a-bug.html">用“修一个 bug”的任务手册试工具</a></h3><p>带输入、验收与失败样例，不依赖厂商演示。</p></article><article class="next-card"><h3><a href="/en/costs/">把席位费与 API 费分开算</a></h3><p>成本总表 + 计算器，含“未包含项”清单。</p></article></div>
+<p class="kicker">Next</p>
+<h2>Don’t just 'read it,' try a small test yourself.</h2>
+<div class="next-grid"><article class="next-card"><h3><a href="/en/mcp/guides/compare-coding-agents.html">Check programming tools one by one</a></h3><p>Seven-dimensional comparison for model integration, runtime location, local files, permissions, and context.</p></article><article class="next-card"><h3><a href="/en/mcp/guides/playbook-fix-a-bug.html">Try the tool with a 'fix a bug' task manual</a></h3><p>Include input, acceptance, and failure examples; don’t rely on vendor demos.</p></article><article class="next-card"><h3><a href="/en/costs/">Separate seat fees and API fees</a></h3><p>Total cost sheet + calculator, including a list of 'not included' items.</p></article></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">来源</p>
-<h2>本页所有外链</h2>
-<div class="source-list"><div class="source-row"><span class="source-kind">官方</span><a href="https://cursor.com/pricing" rel="noopener" target="_blank">Cursor 官方定价</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://cursor.com/docs/models-and-pricing" rel="noopener" target="_blank">Cursor 模型与计费文档</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude 官方定价</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://support.claude.com/en/articles/11049762-choose-a-claude-plan" rel="noopener" target="_blank">Claude 计划选择帮助页</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://docs.github.com/en/copilot/get-started/plans" rel="noopener" target="_blank">GitHub Copilot 计划</a></div><div class="source-row"><span class="source-kind">官方</span><a href="https://qoder.com.cn" rel="noopener" target="_blank">Qoder CN 官方站</a></div><div class="source-row"><span class="source-kind">第三方</span><a href="https://resources.rework.com/id/tools/ai-coding/claude-code-vs-cursor-vs-copilot" rel="noopener" target="_blank">Rework 对比文</a></div><div class="source-row"><span class="source-kind">第三方</span><a href="https://toolchase.com/blog/cursor-vs-copilot-vs-claude-code/" rel="noopener" target="_blank">ToolChase 对比文</a></div><div class="source-row"><span class="source-kind">个人体验</span><a href="https://nick-liu.com/posts/vibe-coding-tools-compared/" rel="noopener" target="_blank">Nick Liu 个人横评</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/coding/cursor.html" rel="noopener" target="_blank">本站 Cursor 档案</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/coding/claude-code.html" rel="noopener" target="_blank">本站 Claude Code 档案</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/coding/copilot.html" rel="noopener" target="_blank">本站 Copilot 档案</a></div><div class="source-row"><span class="source-kind">本站</span><a href="https://tools.specul.com/en/coding/qoder-cn.html" rel="noopener" target="_blank">本站 Qoder CN 档案</a></div></div>
-<p class="decision-disclaimer">本页是资料对照，不是法律、投资或采购建议。价格与许可可能随时调整；关键决定前回官方原文与合同核对。</p>
+<p class="kicker">Source</p>
+<h2>All external links on this page</h2>
+<div class="source-list"><div class="source-row"><span class="source-kind">Official</span><a href="https://cursor.com/pricing" rel="noopener" target="_blank">Cursor Official Pricing</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://cursor.com/docs/models-and-pricing" rel="noopener" target="_blank">Cursor model and billing documentation</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude Official Pricing</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://support.claude.com/en/articles/11049762-choose-a-claude-plan" rel="noopener" target="_blank">Claude plan selection help page</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://docs.github.com/en/copilot/get-started/plans" rel="noopener" target="_blank">GitHub Copilot Plans</a></div><div class="source-row"><span class="source-kind">Official</span><a href="https://qoder.com.cn" rel="noopener" target="_blank">Qoder CN Official Site</a></div><div class="source-row"><span class="source-kind">Third-party</span><a href="https://resources.rework.com/id/tools/ai-coding/claude-code-vs-cursor-vs-copilot" rel="noopener" target="_blank">Rework Comparison</a></div><div class="source-row"><span class="source-kind">Third-party</span><a href="https://toolchase.com/blog/cursor-vs-copilot-vs-claude-code/" rel="noopener" target="_blank">ToolChase Comparison</a></div><div class="source-row"><span class="source-kind">Personal Experience</span><a href="https://nick-liu.com/posts/vibe-coding-tools-compared/" rel="noopener" target="_blank">Nick Liu Personal Comparison</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/coding/cursor.html" rel="noopener" target="_blank">This site's Cursor profile</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/coding/claude-code.html" rel="noopener" target="_blank">This site's Claude Code profile</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/coding/copilot.html" rel="noopener" target="_blank">This site's Copilot profile</a></div><div class="source-row"><span class="source-kind">This site</span><a href="https://tools.specul.com/en/coding/qoder-cn.html" rel="noopener" target="_blank">This site's Qoder CN profile</a></div></div>
+<p class="decision-disclaimer">This page is for reference only, not legal, investment, or procurement advice. Prices and licenses may change anytime; check official text and contract before key decisions.</p>
 </div>
 </section>
 </main>
@@ -342,7 +342,7 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
