@@ -16,8 +16,9 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="../site.css" rel="stylesheet"/>
 <link href="../decision.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI 选型器","url":"https://tools.specul.com/finder/","applicationCategory":"BusinessApplication","operatingSystem":"Web"}</script>
@@ -163,7 +164,7 @@
 <h3 id="finder-compare-title"><span data-zh="">两项并排看</span><span data-en="">Compare two side by side</span></h3>
 <p class="t-xs"><span data-zh="">勾选结果卡上的“加入对比”，最多两项。这里不生成总分，只把硬字段摊开。</span><span data-en="">Tick “add to compare” on up to two result cards. No total score — only hard fields side by side.</span></p>
 </div>
-<div class="decision-table-wrap"><table class="decision-table finder-compare-table"><thead id="finder-compare-head"></thead><tbody id="finder-compare-body"></tbody></table></div>
+<div class="decision-table-wrap"><table class="decision-table finder-compare-table"><caption class="u-sr-only">并排对比两个选项</caption><thead id="finder-compare-head"><tr><th scope="col">字段</th><th scope="col">选项一</th><th scope="col">选项二</th></tr></thead><tbody id="finder-compare-body"></tbody></table></div>
 </section>
 <div class="finder-legend">
 <span class="legend-strong">强匹配</span>：任务与硬条件都对上，但没实测。

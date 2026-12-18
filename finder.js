@@ -185,7 +185,7 @@
       return;
     }
     compareBox.hidden = false;
-    compareHead.innerHTML = '<tr><th>字段</th>' + picked.map((x) => `<th>${esc(x.name)}</th>`).join('') + '</tr>';
+    compareHead.innerHTML = '<tr><th scope="col">字段</th>' + picked.map((x) => `<th scope="col">${esc(x.name)}</th>`).join('') + '</tr>';
     const row = (label, fn) => '<tr><th scope="row">' + label + '</th>' + picked.map((x) => `<td>${fn(x)}</td>`).join('') + '</tr>';
     compareBody.innerHTML = [
       row('类型', (x) => x.type === 'model' ? '模型' : '工具'),
