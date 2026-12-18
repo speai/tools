@@ -19,8 +19,9 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="../site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AI 视频创作","description":"<span data-zh>视频生成产品：文生视频、图生视频、数字人视频。数字人线（造人说话）与生成线（造世界）是两种产品，档案里互链写清差别。国产阵营的备案号口径逐家挂公示编号。</span><span data-en>Video-generation products: text-to-video, image-to-video, digital-human video. The digital-human line (making a person talk) and the generative line (making a world) are different products — the entries cross-link and spell out the difference. For Chinese products, the CAC filing number is quoted from the public registry, one by one.</span>","url":"https://tools.specul.com/video/","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"},"about":[{"@type":"SoftwareApplication","name":"D-ID","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Genmo","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"海螺视频","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"HeyGen","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Higgsfield","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"invideo AI","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"可灵 Kling AI","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Luma（Dream Machine）","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Pika","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"PixVerse","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Runway","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Synthesia","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Veo（Google）","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Vidu","applicationCategory":"DeveloperApplication"}]}</script>
 <link href="https://tools.specul.com/video/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/video/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/video/" hreflang="x-default" rel="alternate"/></head>
@@ -689,162 +690,7 @@ scorm 等企业学习生态对接是它的护城河；订阅为主的产品姿�
 </section>
 <p class="t-sm topics-line"><span data-zh="">这页出现在主题：</span><span data-en="">This page appears in: </span><a href="https://specul.com/topic-video.html"><span data-zh="">用 AI 做视频</span><span data-en="">Make video with AI</span></a></p>
 <!-- B2：索引页筛选与排序（脚本读独立文件 agent-filter.js，作用域 .afilter） -->
-<script>/* 工具站客户端筛选与排序（2026-11-21 扩展）
- *
- * 作用域：`.afilter`
- *   搜索     data-blob
- *   分组     data-attr（形态 / 抽象层；tools 页没有这一项）
- *   证据     data-conf
- *   用途     data-job（空格分隔多值，按 token 匹配）
- *   部署     data-deploy（单值）
- *   许可     data-license（单值）
- *   费用     data-cost（单值）
- *   中文生态 data-cn-origin / data-cn-direct / data-cn-filing
- *   排序     data-done & data-total（只在同一 .grid 内重排）
- *
- * URL 可还原：?q=&form=&conf=&life=&job=&deploy=&license=&cost=&cnorigin=&cndirect=&cnfiling=&sort=
- */
-(function () {
-  'use strict';
-
-  var box = document.querySelector('.afilter');
-  if (!box) return;
-
-  var q = box.querySelector('.aq');
-  var selForm = box.querySelector('.asel-form');
-  var selConf = box.querySelector('.asel-conf');
-  var selLife = box.querySelector('.asel-life');
-  var selSort = box.querySelector('.asel-sort');
-  var facetSels = [
-    { el: box.querySelector('.asel-job'), attr: 'data-job', key: 'job', multi: true },
-    { el: box.querySelector('.asel-deploy'), attr: 'data-deploy', key: 'deploy', multi: false },
-    { el: box.querySelector('.asel-license'), attr: 'data-license', key: 'license', multi: false },
-    { el: box.querySelector('.asel-cost'), attr: 'data-cost', key: 'cost', multi: false },
-  ].filter(function (x) { return x.el; });
-  var cnSels = [
-    { el: box.querySelector('.asel-cnorigin'), attr: 'data-cn-origin', key: 'cnorigin' },
-    { el: box.querySelector('.asel-cndirect'), attr: 'data-cn-direct', key: 'cndirect' },
-    { el: box.querySelector('.asel-cnfiling'), attr: 'data-cn-filing', key: 'cnfiling' },
-  ].filter(function (x) { return x.el; });
-  var count = box.querySelector('.acount');
-  var allCards = Array.prototype.slice.call(document.querySelectorAll('.grid > .card'));
-  if (!allCards.length) return;
-
-  function param(n) {
-    try { return new URLSearchParams(location.search).get(n) || ''; } catch (e) { return ''; }
-  }
-  function writeUrl() {
-    try {
-      var u = new URL(location.href);
-      var vals = {
-        q: q ? q.value.trim() : '',
-        form: selForm ? selForm.value : '',
-        conf: selConf ? selConf.value : '',
-        life: selLife ? selLife.value : '',
-        sort: selSort ? selSort.value : ''
-      };
-      facetSels.forEach(function (x) { vals[x.key] = x.el.value; });
-      cnSels.forEach(function (x) { vals[x.key] = x.el.value; });
-      Object.keys(vals).forEach(function (k) {
-        if (vals[k]) u.searchParams.set(k, vals[k]); else u.searchParams.delete(k);
-      });
-      history.replaceState(null, '', u.toString());
-    } catch (e) { /* file:// 等场景静默降级：功能可用，地址栏不同步 */ }
-  }
-
-  function ratio(c) {
-    var d = Number(c.getAttribute('data-done') || 0);
-    var t = Number(c.getAttribute('data-total') || 0);
-    return t ? d / t : 0;
-  }
-
-  function matchFacet(c, x) {
-    var want = x.el.value;
-    if (!want) return true;
-    var have = c.getAttribute(x.attr) || '';
-    if (x.multi) return have.split(/\s+/).indexOf(want) !== -1;
-    return have === want;
-  }
-
-  function apply() {
-    var term = q ? q.value.trim().toLowerCase() : '';
-    var form = selForm ? selForm.value : '';
-    var formAttr = selForm ? (selForm.getAttribute('data-attr') || 'track') : 'track';
-    var conf = selConf ? selConf.value : '';
-    var life = selLife ? selLife.value : '';
-    var shown = 0;
-    allCards.forEach(function (c) {
-      var okQ = !term || (c.getAttribute('data-blob') || '').indexOf(term) !== -1;
-      var okForm = !form || c.getAttribute('data-' + formAttr) === form;
-      var okConf = !conf || c.getAttribute('data-conf') === conf;
-      var okLife = !life || c.getAttribute('data-lifecycle') === life;
-      var okFacet = facetSels.every(function (x) { return matchFacet(c, x); });
-      var okCn = cnSels.every(function (x) {
-        return !x.el.value || (c.getAttribute(x.attr) || '') === x.el.value;
-      });
-      var on = okQ && okForm && okConf && okLife && okFacet && okCn;
-      c.hidden = !on;
-      if (on) shown++;
-    });
-    Array.prototype.slice.call(document.querySelectorAll('.fam-block')).forEach(function (b) {
-      var vis = Array.prototype.slice.call(b.querySelectorAll('.card')).some(function (c) { return !c.hidden; });
-      b.hidden = !vis;
-    });
-    if (count) {
-      count.textContent = shown + ' / ' + allCards.length;
-      count.setAttribute('data-zh', shown + ' / ' + allCards.length + ' 份档案');
-      count.setAttribute('data-en', shown + ' / ' + allCards.length + ' entries');
-    }
-  }
-
-  function sort() {
-    var mode = selSort ? selSort.value : '';
-    if (!mode) return;
-    Array.prototype.slice.call(document.querySelectorAll('.grid')).forEach(function (g) {
-      var cards = Array.prototype.slice.call(g.children).filter(function (c) { return c.classList.contains('card'); });
-      if (cards.length < 2) return;
-      cards.sort(function (a, b) {
-        var d = ratio(b) - ratio(a);
-        if (mode.indexOf('asc') !== -1) d = -d;
-        return d || (a.getAttribute('data-name') || '').localeCompare(b.getAttribute('data-name') || '', 'zh');
-      });
-      cards.forEach(function (c) { g.appendChild(c); });
-    });
-  }
-
-  function restore(el, key) {
-    if (!el) return;
-    var v = param(key);
-    if (!v) return;
-    var found = Array.prototype.some.call(el.options, function (o) { return o.value === v; });
-    if (!found) {
-      var extra = document.createElement('option');
-      extra.value = v; extra.textContent = v;
-      el.appendChild(extra);
-    }
-    el.value = v;
-  }
-
-  if (q) q.value = param('q');
-  restore(selForm, 'form');
-  restore(selConf, 'conf');
-  restore(selLife, 'life');
-  restore(selSort, 'sort');
-  facetSels.forEach(function (x) { restore(x.el, x.key); });
-  cnSels.forEach(function (x) { restore(x.el, x.key); });
-
-  if (q) q.addEventListener('input', function () { apply(); writeUrl(); });
-  if (selForm) selForm.addEventListener('change', function () { apply(); writeUrl(); });
-  if (selConf) selConf.addEventListener('change', function () { apply(); writeUrl(); });
-  if (selLife) selLife.addEventListener('change', function () { apply(); writeUrl(); });
-  facetSels.forEach(function (x) { x.el.addEventListener('change', function () { apply(); writeUrl(); }); });
-  cnSels.forEach(function (x) { x.el.addEventListener('change', function () { apply(); writeUrl(); }); });
-  if (selSort) selSort.addEventListener('change', function () { sort(); writeUrl(); });
-
-  sort();
-  apply();
-})();
-</script>
+<script src="/category.js?v=20261218a"></script>
 </main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
