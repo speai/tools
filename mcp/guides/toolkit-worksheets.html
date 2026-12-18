@@ -19,8 +19,9 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="../../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<script src="../../brand.js?v=ddc9b84ca3c0"></script>
-<link href="../../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../../brand.js?v=0f5068992789"></script>
+<link href="../../brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="../../site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Toolkit: four worksheets","description":"Four copyable checklists: project kickoff, pre-publish, model migration assessment and data-leak path review.","dateModified":"2026-11-03"}</script>
 <link href="https://tools.specul.com/mcp/guides/toolkit-worksheets.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/guides/toolkit-worksheets.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/guides/toolkit-worksheets.html" hreflang="x-default" rel="alternate"/></head>
@@ -121,42 +122,42 @@
 <li class="ws-item">
 <input data-key="goal" data-ws="kickoff" id="ws-kickoff-goal" type="checkbox"/>
 <label for="ws-kickoff-goal"><span data-zh="">目标一句话：要解决谁的什么问题</span><span data-en="">One-sentence goal: whose problem, solved how</span></label>
-<input class="ws-note" data-key="goal" data-note="1" data-ui-aria-label-en="One-sentence goal: whose problem, solved how" data-ui-aria-label-zh="目标一句话：要解决谁的什么问题" data-ws="kickoff" id="ws-kickoff-goal-note" maxlength="400" type="text"/>
+<input aria-label="目标一句话：要解决谁的什么问题" class="ws-note" data-key="goal" data-note="1" data-ui-aria-label-en="One-sentence goal: whose problem, solved how" data-ui-aria-label-zh="目标一句话：要解决谁的什么问题" data-ws="kickoff" id="ws-kickoff-goal-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="nogoals" data-ws="kickoff" id="ws-kickoff-nogoals" type="checkbox"/>
 <label for="ws-kickoff-nogoals"><span data-zh="">不做清单：明确不做什么</span><span data-en="">Not-doing list: what this project excludes</span></label>
-<input class="ws-note" data-key="nogoals" data-note="1" data-ui-aria-label-en="Not-doing list: what this project excludes" data-ui-aria-label-zh="不做清单：明确不做什么" data-ws="kickoff" id="ws-kickoff-nogoals-note" maxlength="400" type="text"/>
+<input aria-label="不做清单：明确不做什么" class="ws-note" data-key="nogoals" data-note="1" data-ui-aria-label-en="Not-doing list: what this project excludes" data-ui-aria-label-zh="不做清单：明确不做什么" data-ws="kickoff" id="ws-kickoff-nogoals-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="data" data-ws="kickoff" id="ws-kickoff-data" type="checkbox"/>
 <label for="ws-kickoff-data"><span data-zh="">数据来源与许可：能否使用、能否留存</span><span data-en="">Data source and licence: usable? retainable?</span></label>
-<input class="ws-note" data-key="data" data-note="1" data-ui-aria-label-en="Data source and licence: usable? retainable?" data-ui-aria-label-zh="数据来源与许可：能否使用、能否留存" data-ws="kickoff" id="ws-kickoff-data-note" maxlength="400" type="text"/>
+<input aria-label="数据来源与许可：能否使用、能否留存" class="ws-note" data-key="data" data-note="1" data-ui-aria-label-en="Data source and licence: usable? retainable?" data-ui-aria-label-zh="数据来源与许可：能否使用、能否留存" data-ws="kickoff" id="ws-kickoff-data-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="models" data-ws="kickoff" id="ws-kickoff-models" type="checkbox"/>
 <label for="ws-kickoff-models"><span data-zh="">模型与工具：主选、备选、许可证</span><span data-en="">Models and tools: primary, fallback, licences</span></label>
-<input class="ws-note" data-key="models" data-note="1" data-ui-aria-label-en="Models and tools: primary, fallback, licences" data-ui-aria-label-zh="模型与工具：主选、备选、许可证" data-ws="kickoff" id="ws-kickoff-models-note" maxlength="400" type="text"/>
+<input aria-label="模型与工具：主选、备选、许可证" class="ws-note" data-key="models" data-note="1" data-ui-aria-label-en="Models and tools: primary, fallback, licences" data-ui-aria-label-zh="模型与工具：主选、备选、许可证" data-ws="kickoff" id="ws-kickoff-models-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="budget" data-ws="kickoff" id="ws-kickoff-budget" type="checkbox"/>
 <label for="ws-kickoff-budget"><span data-zh="">成本上限：月调用/硬件/人力</span><span data-en="">Cost ceiling: monthly calls / hardware / people</span></label>
-<input class="ws-note" data-key="budget" data-note="1" data-ui-aria-label-en="Cost ceiling: monthly calls / hardware / people" data-ui-aria-label-zh="成本上限：月调用/硬件/人力" data-ws="kickoff" id="ws-kickoff-budget-note" maxlength="400" type="text"/>
+<input aria-label="成本上限：月调用/硬件/人力" class="ws-note" data-key="budget" data-note="1" data-ui-aria-label-en="Cost ceiling: monthly calls / hardware / people" data-ui-aria-label-zh="成本上限：月调用/硬件/人力" data-ws="kickoff" id="ws-kickoff-budget-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="acceptance" data-ws="kickoff" id="ws-kickoff-acceptance" type="checkbox"/>
 <label for="ws-kickoff-acceptance"><span data-zh="">验收指标：三条可量化</span><span data-en="">Acceptance metrics: three countable ones</span></label>
-<input class="ws-note" data-key="acceptance" data-note="1" data-ui-aria-label-en="Acceptance metrics: three countable ones" data-ui-aria-label-zh="验收指标：三条可量化" data-ws="kickoff" id="ws-kickoff-acceptance-note" maxlength="400" type="text"/>
+<input aria-label="验收指标：三条可量化" class="ws-note" data-key="acceptance" data-note="1" data-ui-aria-label-en="Acceptance metrics: three countable ones" data-ui-aria-label-zh="验收指标：三条可量化" data-ws="kickoff" id="ws-kickoff-acceptance-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="rollback" data-ws="kickoff" id="ws-kickoff-rollback" type="checkbox"/>
 <label for="ws-kickoff-rollback"><span data-zh="">失败回滚：谁负责、怎么退</span><span data-en="">Rollback: who owns it, how to step back</span></label>
-<input class="ws-note" data-key="rollback" data-note="1" data-ui-aria-label-en="Rollback: who owns it, how to step back" data-ui-aria-label-zh="失败回滚：谁负责、怎么退" data-ws="kickoff" id="ws-kickoff-rollback-note" maxlength="400" type="text"/>
+<input aria-label="失败回滚：谁负责、怎么退" class="ws-note" data-key="rollback" data-note="1" data-ui-aria-label-en="Rollback: who owns it, how to step back" data-ui-aria-label-zh="失败回滚：谁负责、怎么退" data-ws="kickoff" id="ws-kickoff-rollback-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="timebox" data-ws="kickoff" id="ws-kickoff-timebox" type="checkbox"/>
 <label for="ws-kickoff-timebox"><span data-zh="">时间盒：到哪天必须评审</span><span data-en="">Time box: the date a review must happen</span></label>
-<input class="ws-note" data-key="timebox" data-note="1" data-ui-aria-label-en="Time box: the date a review must happen" data-ui-aria-label-zh="时间盒：到哪天必须评审" data-ws="kickoff" id="ws-kickoff-timebox-note" maxlength="400" type="text"/>
+<input aria-label="时间盒：到哪天必须评审" class="ws-note" data-key="timebox" data-note="1" data-ui-aria-label-en="Time box: the date a review must happen" data-ui-aria-label-zh="时间盒：到哪天必须评审" data-ws="kickoff" id="ws-kickoff-timebox-note" maxlength="400" type="text"/>
 </li>
 </ul>
 </section>
@@ -166,42 +167,42 @@
 <li class="ws-item">
 <input data-key="facts" data-ws="prepublish" id="ws-prepublish-facts" type="checkbox"/>
 <label for="ws-prepublish-facts"><span data-zh="">事实：每条结论有来源与日期</span><span data-en="">Facts: every conclusion has a source and a date</span></label>
-<input class="ws-note" data-key="facts" data-note="1" data-ui-aria-label-en="Facts: every conclusion has a source and a date" data-ui-aria-label-zh="事实：每条结论有来源与日期" data-ws="prepublish" id="ws-prepublish-facts-note" maxlength="400" type="text"/>
+<input aria-label="事实：每条结论有来源与日期" class="ws-note" data-key="facts" data-note="1" data-ui-aria-label-en="Facts: every conclusion has a source and a date" data-ui-aria-label-zh="事实：每条结论有来源与日期" data-ws="prepublish" id="ws-prepublish-facts-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="quotes" data-ws="prepublish" id="ws-prepublish-quotes" type="checkbox"/>
 <label for="ws-prepublish-quotes"><span data-zh="">引文：单条不超过 100 字符或一句</span><span data-en="">Quotes: one line, under 100 characters</span></label>
-<input class="ws-note" data-key="quotes" data-note="1" data-ui-aria-label-en="Quotes: one line, under 100 characters" data-ui-aria-label-zh="引文：单条不超过 100 字符或一句" data-ws="prepublish" id="ws-prepublish-quotes-note" maxlength="400" type="text"/>
+<input aria-label="引文：单条不超过 100 字符或一句" class="ws-note" data-key="quotes" data-note="1" data-ui-aria-label-en="Quotes: one line, under 100 characters" data-ui-aria-label-zh="引文：单条不超过 100 字符或一句" data-ws="prepublish" id="ws-prepublish-quotes-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="rights" data-ws="prepublish" id="ws-prepublish-rights" type="checkbox"/>
 <label for="ws-prepublish-rights"><span data-zh="">权利：图片/音乐/字体/数字人许可已登记</span><span data-en="">Rights: image, audio, font and avatar licences recorded</span></label>
-<input class="ws-note" data-key="rights" data-note="1" data-ui-aria-label-en="Rights: image, audio, font and avatar licences recorded" data-ui-aria-label-zh="权利：图片/音乐/字体/数字人许可已登记" data-ws="prepublish" id="ws-prepublish-rights-note" maxlength="400" type="text"/>
+<input aria-label="权利：图片/音乐/字体/数字人许可已登记" class="ws-note" data-key="rights" data-note="1" data-ui-aria-label-en="Rights: image, audio, font and avatar licences recorded" data-ui-aria-label-zh="权利：图片/音乐/字体/数字人许可已登记" data-ws="prepublish" id="ws-prepublish-rights-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="privacy" data-ws="prepublish" id="ws-prepublish-privacy" type="checkbox"/>
 <label for="ws-prepublish-privacy"><span data-zh="">隐私：无客户姓名、订单号、密钥</span><span data-en="">Privacy: no customer names, order ids or secrets</span></label>
-<input class="ws-note" data-key="privacy" data-note="1" data-ui-aria-label-en="Privacy: no customer names, order ids or secrets" data-ui-aria-label-zh="隐私：无客户姓名、订单号、密钥" data-ws="prepublish" id="ws-prepublish-privacy-note" maxlength="400" type="text"/>
+<input aria-label="隐私：无客户姓名、订单号、密钥" class="ws-note" data-key="privacy" data-note="1" data-ui-aria-label-en="Privacy: no customer names, order ids or secrets" data-ui-aria-label-zh="隐私：无客户姓名、订单号、密钥" data-ws="prepublish" id="ws-prepublish-privacy-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="label" data-ws="prepublish" id="ws-prepublish-label" type="checkbox"/>
 <label for="ws-prepublish-label"><span data-zh="">标注：需要 AI 生成标注的平台已标注</span><span data-en="">Labelling: platforms that require AI labels are labelled</span></label>
-<input class="ws-note" data-key="label" data-note="1" data-ui-aria-label-en="Labelling: platforms that require AI labels are labelled" data-ui-aria-label-zh="标注：需要 AI 生成标注的平台已标注" data-ws="prepublish" id="ws-prepublish-label-note" maxlength="400" type="text"/>
+<input aria-label="标注：需要 AI 生成标注的平台已标注" class="ws-note" data-key="label" data-note="1" data-ui-aria-label-en="Labelling: platforms that require AI labels are labelled" data-ui-aria-label-zh="标注：需要 AI 生成标注的平台已标注" data-ws="prepublish" id="ws-prepublish-label-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="version" data-ws="prepublish" id="ws-prepublish-version" type="checkbox"/>
 <label for="ws-prepublish-version"><span data-zh="">版本：模型版本与生成参数已存档</span><span data-en="">Version: model version and generation parameters archived</span></label>
-<input class="ws-note" data-key="version" data-note="1" data-ui-aria-label-en="Version: model version and generation parameters archived" data-ui-aria-label-zh="版本：模型版本与生成参数已存档" data-ws="prepublish" id="ws-prepublish-version-note" maxlength="400" type="text"/>
+<input aria-label="版本：模型版本与生成参数已存档" class="ws-note" data-key="version" data-note="1" data-ui-aria-label-en="Version: model version and generation parameters archived" data-ui-aria-label-zh="版本：模型版本与生成参数已存档" data-ws="prepublish" id="ws-prepublish-version-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="a11y" data-ws="prepublish" id="ws-prepublish-a11y" type="checkbox"/>
 <label for="ws-prepublish-a11y"><span data-zh="">可访问性：字幕、对比度、替代文本</span><span data-en="">Accessibility: captions, contrast, alternative text</span></label>
-<input class="ws-note" data-key="a11y" data-note="1" data-ui-aria-label-en="Accessibility: captions, contrast, alternative text" data-ui-aria-label-zh="可访问性：字幕、对比度、替代文本" data-ws="prepublish" id="ws-prepublish-a11y-note" maxlength="400" type="text"/>
+<input aria-label="可访问性：字幕、对比度、替代文本" class="ws-note" data-key="a11y" data-note="1" data-ui-aria-label-en="Accessibility: captions, contrast, alternative text" data-ui-aria-label-zh="可访问性：字幕、对比度、替代文本" data-ws="prepublish" id="ws-prepublish-a11y-note" maxlength="400" type="text"/>
 </li>
 <li class="ws-item">
 <input data-key="withdraw" data-ws="prepublish" id="ws-prepublish-withdraw" type="checkbox"/>
 <label for="ws-prepublish-withdraw"><span data-zh="">回滚：发布后 24 小时内可撤</span><span data-en="">Withdrawal: can be pulled within 24 hours</span></label>
-<input class="ws-note" data-key="withdraw" data-note="1" data-ui-aria-label-en="Withdrawal: can be pulled within 24 hours" data-ui-aria-label-zh="回滚：发布后 24 小时内可撤" data-ws="prepublish" id="ws-prepublish-withdraw-note" maxlength="400" type="text"/>
+<input aria-label="回滚：发布后 24 小时内可撤" class="ws-note" data-key="withdraw" data-note="1" data-ui-aria-label-en="Withdrawal: can be pulled within 24 hours" data-ui-aria-label-zh="回滚：发布后 24 小时内可撤" data-ws="prepublish" id="ws-prepublish-withdraw-note" maxlength="400" type="text"/>
 </li>
 </ul>
 </section>
@@ -212,57 +213,57 @@
 <tr><th scope="col"><span data-zh="">项目</span><span data-en="">Item</span></th><th scope="col"><span data-zh="">旧模型</span><span data-en="">Old model</span></th><th scope="col"><span data-zh="">新模型</span><span data-en="">New model</span></th><th scope="col"><span data-zh="">结论</span><span data-en="">Verdict</span></th></tr>
 <tr>
 <th scope="row"><span data-zh="">上下文窗口</span><span data-en="">Context window</span></th>
-<td><input class="ws-cell" data-col="old" data-row="context" data-ui-aria-label-en="Context window — Old model" data-ui-aria-label-zh="上下文窗口 — 旧模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="new" data-row="context" data-ui-aria-label-en="Context window — New model" data-ui-aria-label-zh="上下文窗口 — 新模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="verdict" data-row="context" data-ui-aria-label-en="Context window — Verdict" data-ui-aria-label-zh="上下文窗口 — 结论" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="上下文窗口 — 旧模型" class="ws-cell" data-col="old" data-row="context" data-ui-aria-label-en="Context window — Old model" data-ui-aria-label-zh="上下文窗口 — 旧模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="上下文窗口 — 新模型" class="ws-cell" data-col="new" data-row="context" data-ui-aria-label-en="Context window — New model" data-ui-aria-label-zh="上下文窗口 — 新模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="上下文窗口 — 结论" class="ws-cell" data-col="verdict" data-row="context" data-ui-aria-label-en="Context window — Verdict" data-ui-aria-label-zh="上下文窗口 — 结论" data-ws="migration" maxlength="200" type="text"/>
 </td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">工具调用 schema</span><span data-en="">Tool-call schema</span></th>
-<td><input class="ws-cell" data-col="old" data-row="schema" data-ui-aria-label-en="Tool-call schema — Old model" data-ui-aria-label-zh="工具调用 schema — 旧模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="new" data-row="schema" data-ui-aria-label-en="Tool-call schema — New model" data-ui-aria-label-zh="工具调用 schema — 新模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="verdict" data-row="schema" data-ui-aria-label-en="Tool-call schema — Verdict" data-ui-aria-label-zh="工具调用 schema — 结论" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="工具调用 schema — 旧模型" class="ws-cell" data-col="old" data-row="schema" data-ui-aria-label-en="Tool-call schema — Old model" data-ui-aria-label-zh="工具调用 schema — 旧模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="工具调用 schema — 新模型" class="ws-cell" data-col="new" data-row="schema" data-ui-aria-label-en="Tool-call schema — New model" data-ui-aria-label-zh="工具调用 schema — 新模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="工具调用 schema — 结论" class="ws-cell" data-col="verdict" data-row="schema" data-ui-aria-label-en="Tool-call schema — Verdict" data-ui-aria-label-zh="工具调用 schema — 结论" data-ws="migration" maxlength="200" type="text"/>
 </td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">流式与错误码</span><span data-en="">Streaming and error codes</span></th>
-<td><input class="ws-cell" data-col="old" data-row="stream" data-ui-aria-label-en="Streaming and error codes — Old model" data-ui-aria-label-zh="流式与错误码 — 旧模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="new" data-row="stream" data-ui-aria-label-en="Streaming and error codes — New model" data-ui-aria-label-zh="流式与错误码 — 新模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="verdict" data-row="stream" data-ui-aria-label-en="Streaming and error codes — Verdict" data-ui-aria-label-zh="流式与错误码 — 结论" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="流式与错误码 — 旧模型" class="ws-cell" data-col="old" data-row="stream" data-ui-aria-label-en="Streaming and error codes — Old model" data-ui-aria-label-zh="流式与错误码 — 旧模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="流式与错误码 — 新模型" class="ws-cell" data-col="new" data-row="stream" data-ui-aria-label-en="Streaming and error codes — New model" data-ui-aria-label-zh="流式与错误码 — 新模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="流式与错误码 — 结论" class="ws-cell" data-col="verdict" data-row="stream" data-ui-aria-label-en="Streaming and error codes — Verdict" data-ui-aria-label-zh="流式与错误码 — 结论" data-ws="migration" maxlength="200" type="text"/>
 </td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">中文质量（20 条）</span><span data-en="">Chinese quality (20 samples)</span></th>
-<td><input class="ws-cell" data-col="old" data-row="zh" data-ui-aria-label-en="Chinese quality (20 samples) — Old model" data-ui-aria-label-zh="中文质量（20 条） — 旧模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="new" data-row="zh" data-ui-aria-label-en="Chinese quality (20 samples) — New model" data-ui-aria-label-zh="中文质量（20 条） — 新模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="verdict" data-row="zh" data-ui-aria-label-en="Chinese quality (20 samples) — Verdict" data-ui-aria-label-zh="中文质量（20 条） — 结论" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="中文质量（20 条） — 旧模型" class="ws-cell" data-col="old" data-row="zh" data-ui-aria-label-en="Chinese quality (20 samples) — Old model" data-ui-aria-label-zh="中文质量（20 条） — 旧模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="中文质量（20 条） — 新模型" class="ws-cell" data-col="new" data-row="zh" data-ui-aria-label-en="Chinese quality (20 samples) — New model" data-ui-aria-label-zh="中文质量（20 条） — 新模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="中文质量（20 条） — 结论" class="ws-cell" data-col="verdict" data-row="zh" data-ui-aria-label-en="Chinese quality (20 samples) — Verdict" data-ui-aria-label-zh="中文质量（20 条） — 结论" data-ws="migration" maxlength="200" type="text"/>
 </td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">代码/结构化输出（20 条）</span><span data-en="">Code and structured output (20 samples)</span></th>
-<td><input class="ws-cell" data-col="old" data-row="code" data-ui-aria-label-en="Code and structured output (20 samples) — Old model" data-ui-aria-label-zh="代码/结构化输出（20 条） — 旧模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="new" data-row="code" data-ui-aria-label-en="Code and structured output (20 samples) — New model" data-ui-aria-label-zh="代码/结构化输出（20 条） — 新模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="verdict" data-row="code" data-ui-aria-label-en="Code and structured output (20 samples) — Verdict" data-ui-aria-label-zh="代码/结构化输出（20 条） — 结论" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="代码/结构化输出（20 条） — 旧模型" class="ws-cell" data-col="old" data-row="code" data-ui-aria-label-en="Code and structured output (20 samples) — Old model" data-ui-aria-label-zh="代码/结构化输出（20 条） — 旧模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="代码/结构化输出（20 条） — 新模型" class="ws-cell" data-col="new" data-row="code" data-ui-aria-label-en="Code and structured output (20 samples) — New model" data-ui-aria-label-zh="代码/结构化输出（20 条） — 新模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="代码/结构化输出（20 条） — 结论" class="ws-cell" data-col="verdict" data-row="code" data-ui-aria-label-en="Code and structured output (20 samples) — Verdict" data-ui-aria-label-zh="代码/结构化输出（20 条） — 结论" data-ws="migration" maxlength="200" type="text"/>
 </td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">幻觉率（20 条）</span><span data-en="">Hallucination rate (20 samples)</span></th>
-<td><input class="ws-cell" data-col="old" data-row="halluc" data-ui-aria-label-en="Hallucination rate (20 samples) — Old model" data-ui-aria-label-zh="幻觉率（20 条） — 旧模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="new" data-row="halluc" data-ui-aria-label-en="Hallucination rate (20 samples) — New model" data-ui-aria-label-zh="幻觉率（20 条） — 新模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="verdict" data-row="halluc" data-ui-aria-label-en="Hallucination rate (20 samples) — Verdict" data-ui-aria-label-zh="幻觉率（20 条） — 结论" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="幻觉率（20 条） — 旧模型" class="ws-cell" data-col="old" data-row="halluc" data-ui-aria-label-en="Hallucination rate (20 samples) — Old model" data-ui-aria-label-zh="幻觉率（20 条） — 旧模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="幻觉率（20 条） — 新模型" class="ws-cell" data-col="new" data-row="halluc" data-ui-aria-label-en="Hallucination rate (20 samples) — New model" data-ui-aria-label-zh="幻觉率（20 条） — 新模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="幻觉率（20 条） — 结论" class="ws-cell" data-col="verdict" data-row="halluc" data-ui-aria-label-en="Hallucination rate (20 samples) — Verdict" data-ui-aria-label-zh="幻觉率（20 条） — 结论" data-ws="migration" maxlength="200" type="text"/>
 </td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">单价与配额</span><span data-en="">Price and quota</span></th>
-<td><input class="ws-cell" data-col="old" data-row="price" data-ui-aria-label-en="Price and quota — Old model" data-ui-aria-label-zh="单价与配额 — 旧模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="new" data-row="price" data-ui-aria-label-en="Price and quota — New model" data-ui-aria-label-zh="单价与配额 — 新模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="verdict" data-row="price" data-ui-aria-label-en="Price and quota — Verdict" data-ui-aria-label-zh="单价与配额 — 结论" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="单价与配额 — 旧模型" class="ws-cell" data-col="old" data-row="price" data-ui-aria-label-en="Price and quota — Old model" data-ui-aria-label-zh="单价与配额 — 旧模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="单价与配额 — 新模型" class="ws-cell" data-col="new" data-row="price" data-ui-aria-label-en="Price and quota — New model" data-ui-aria-label-zh="单价与配额 — 新模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="单价与配额 — 结论" class="ws-cell" data-col="verdict" data-row="price" data-ui-aria-label-en="Price and quota — Verdict" data-ui-aria-label-zh="单价与配额 — 结论" data-ws="migration" maxlength="200" type="text"/>
 </td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">许可证与商用</span><span data-en="">Licence and commercial use</span></th>
-<td><input class="ws-cell" data-col="old" data-row="licence" data-ui-aria-label-en="Licence and commercial use — Old model" data-ui-aria-label-zh="许可证与商用 — 旧模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="new" data-row="licence" data-ui-aria-label-en="Licence and commercial use — New model" data-ui-aria-label-zh="许可证与商用 — 新模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="verdict" data-row="licence" data-ui-aria-label-en="Licence and commercial use — Verdict" data-ui-aria-label-zh="许可证与商用 — 结论" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="许可证与商用 — 旧模型" class="ws-cell" data-col="old" data-row="licence" data-ui-aria-label-en="Licence and commercial use — Old model" data-ui-aria-label-zh="许可证与商用 — 旧模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="许可证与商用 — 新模型" class="ws-cell" data-col="new" data-row="licence" data-ui-aria-label-en="Licence and commercial use — New model" data-ui-aria-label-zh="许可证与商用 — 新模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="许可证与商用 — 结论" class="ws-cell" data-col="verdict" data-row="licence" data-ui-aria-label-en="Licence and commercial use — Verdict" data-ui-aria-label-zh="许可证与商用 — 结论" data-ws="migration" maxlength="200" type="text"/>
 </td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">回滚方案</span><span data-en="">Rollback plan</span></th>
-<td><input class="ws-cell" data-col="old" data-row="rollback" data-ui-aria-label-en="Rollback plan — Old model" data-ui-aria-label-zh="回滚方案 — 旧模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="new" data-row="rollback" data-ui-aria-label-en="Rollback plan — New model" data-ui-aria-label-zh="回滚方案 — 新模型" data-ws="migration" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="verdict" data-row="rollback" data-ui-aria-label-en="Rollback plan — Verdict" data-ui-aria-label-zh="回滚方案 — 结论" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="回滚方案 — 旧模型" class="ws-cell" data-col="old" data-row="rollback" data-ui-aria-label-en="Rollback plan — Old model" data-ui-aria-label-zh="回滚方案 — 旧模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="回滚方案 — 新模型" class="ws-cell" data-col="new" data-row="rollback" data-ui-aria-label-en="Rollback plan — New model" data-ui-aria-label-zh="回滚方案 — 新模型" data-ws="migration" maxlength="200" type="text"/>
+<td><input aria-label="回滚方案 — 结论" class="ws-cell" data-col="verdict" data-row="rollback" data-ui-aria-label-en="Rollback plan — Verdict" data-ui-aria-label-zh="回滚方案 — 结论" data-ws="migration" maxlength="200" type="text"/>
 </td></td></td></tr>
 </table>
 </div>
@@ -275,52 +276,52 @@
 <tr><th scope="col"><span data-zh="">项目</span><span data-en="">Item</span></th><th scope="col"><span data-zh="">是否出网</span><span data-en="">Leaves the machine</span></th><th scope="col"><span data-zh="">留存多久</span><span data-en="">How long retained</span></th><th scope="col"><span data-zh="">是否训练</span><span data-en="">Used for training</span></th><th scope="col"><span data-zh="">控制措施</span><span data-en="">Control in place</span></th></tr>
 <tr>
 <th scope="row"><span data-zh="">聊天输入</span><span data-en="">Chat input</span></th>
-<td><input class="ws-cell" data-col="out" data-row="chat" data-ui-aria-label-en="Chat input — Leaves the machine" data-ui-aria-label-zh="聊天输入 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="retained" data-row="chat" data-ui-aria-label-en="Chat input — How long retained" data-ui-aria-label-zh="聊天输入 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="training" data-row="chat" data-ui-aria-label-en="Chat input — Used for training" data-ui-aria-label-zh="聊天输入 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="control" data-row="chat" data-ui-aria-label-en="Chat input — Control in place" data-ui-aria-label-zh="聊天输入 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="聊天输入 — 是否出网" class="ws-cell" data-col="out" data-row="chat" data-ui-aria-label-en="Chat input — Leaves the machine" data-ui-aria-label-zh="聊天输入 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="聊天输入 — 留存多久" class="ws-cell" data-col="retained" data-row="chat" data-ui-aria-label-en="Chat input — How long retained" data-ui-aria-label-zh="聊天输入 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="聊天输入 — 是否训练" class="ws-cell" data-col="training" data-row="chat" data-ui-aria-label-en="Chat input — Used for training" data-ui-aria-label-zh="聊天输入 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="聊天输入 — 控制措施" class="ws-cell" data-col="control" data-row="chat" data-ui-aria-label-en="Chat input — Control in place" data-ui-aria-label-zh="聊天输入 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
 </td></td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">上传文件</span><span data-en="">Uploaded files</span></th>
-<td><input class="ws-cell" data-col="out" data-row="upload" data-ui-aria-label-en="Uploaded files — Leaves the machine" data-ui-aria-label-zh="上传文件 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="retained" data-row="upload" data-ui-aria-label-en="Uploaded files — How long retained" data-ui-aria-label-zh="上传文件 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="training" data-row="upload" data-ui-aria-label-en="Uploaded files — Used for training" data-ui-aria-label-zh="上传文件 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="control" data-row="upload" data-ui-aria-label-en="Uploaded files — Control in place" data-ui-aria-label-zh="上传文件 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="上传文件 — 是否出网" class="ws-cell" data-col="out" data-row="upload" data-ui-aria-label-en="Uploaded files — Leaves the machine" data-ui-aria-label-zh="上传文件 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="上传文件 — 留存多久" class="ws-cell" data-col="retained" data-row="upload" data-ui-aria-label-en="Uploaded files — How long retained" data-ui-aria-label-zh="上传文件 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="上传文件 — 是否训练" class="ws-cell" data-col="training" data-row="upload" data-ui-aria-label-en="Uploaded files — Used for training" data-ui-aria-label-zh="上传文件 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="上传文件 — 控制措施" class="ws-cell" data-col="control" data-row="upload" data-ui-aria-label-en="Uploaded files — Control in place" data-ui-aria-label-zh="上传文件 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
 </td></td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">工具调用参数</span><span data-en="">Tool-call arguments</span></th>
-<td><input class="ws-cell" data-col="out" data-row="tools" data-ui-aria-label-en="Tool-call arguments — Leaves the machine" data-ui-aria-label-zh="工具调用参数 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="retained" data-row="tools" data-ui-aria-label-en="Tool-call arguments — How long retained" data-ui-aria-label-zh="工具调用参数 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="training" data-row="tools" data-ui-aria-label-en="Tool-call arguments — Used for training" data-ui-aria-label-zh="工具调用参数 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="control" data-row="tools" data-ui-aria-label-en="Tool-call arguments — Control in place" data-ui-aria-label-zh="工具调用参数 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="工具调用参数 — 是否出网" class="ws-cell" data-col="out" data-row="tools" data-ui-aria-label-en="Tool-call arguments — Leaves the machine" data-ui-aria-label-zh="工具调用参数 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="工具调用参数 — 留存多久" class="ws-cell" data-col="retained" data-row="tools" data-ui-aria-label-en="Tool-call arguments — How long retained" data-ui-aria-label-zh="工具调用参数 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="工具调用参数 — 是否训练" class="ws-cell" data-col="training" data-row="tools" data-ui-aria-label-en="Tool-call arguments — Used for training" data-ui-aria-label-zh="工具调用参数 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="工具调用参数 — 控制措施" class="ws-cell" data-col="control" data-row="tools" data-ui-aria-label-en="Tool-call arguments — Control in place" data-ui-aria-label-zh="工具调用参数 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
 </td></td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">日志与追踪</span><span data-en="">Logs and tracing</span></th>
-<td><input class="ws-cell" data-col="out" data-row="logs" data-ui-aria-label-en="Logs and tracing — Leaves the machine" data-ui-aria-label-zh="日志与追踪 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="retained" data-row="logs" data-ui-aria-label-en="Logs and tracing — How long retained" data-ui-aria-label-zh="日志与追踪 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="training" data-row="logs" data-ui-aria-label-en="Logs and tracing — Used for training" data-ui-aria-label-zh="日志与追踪 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="control" data-row="logs" data-ui-aria-label-en="Logs and tracing — Control in place" data-ui-aria-label-zh="日志与追踪 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="日志与追踪 — 是否出网" class="ws-cell" data-col="out" data-row="logs" data-ui-aria-label-en="Logs and tracing — Leaves the machine" data-ui-aria-label-zh="日志与追踪 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="日志与追踪 — 留存多久" class="ws-cell" data-col="retained" data-row="logs" data-ui-aria-label-en="Logs and tracing — How long retained" data-ui-aria-label-zh="日志与追踪 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="日志与追踪 — 是否训练" class="ws-cell" data-col="training" data-row="logs" data-ui-aria-label-en="Logs and tracing — Used for training" data-ui-aria-label-zh="日志与追踪 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="日志与追踪 — 控制措施" class="ws-cell" data-col="control" data-row="logs" data-ui-aria-label-en="Logs and tracing — Control in place" data-ui-aria-label-zh="日志与追踪 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
 </td></td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">缓存与索引</span><span data-en="">Cache and indexing</span></th>
-<td><input class="ws-cell" data-col="out" data-row="cache" data-ui-aria-label-en="Cache and indexing — Leaves the machine" data-ui-aria-label-zh="缓存与索引 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="retained" data-row="cache" data-ui-aria-label-en="Cache and indexing — How long retained" data-ui-aria-label-zh="缓存与索引 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="training" data-row="cache" data-ui-aria-label-en="Cache and indexing — Used for training" data-ui-aria-label-zh="缓存与索引 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="control" data-row="cache" data-ui-aria-label-en="Cache and indexing — Control in place" data-ui-aria-label-zh="缓存与索引 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="缓存与索引 — 是否出网" class="ws-cell" data-col="out" data-row="cache" data-ui-aria-label-en="Cache and indexing — Leaves the machine" data-ui-aria-label-zh="缓存与索引 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="缓存与索引 — 留存多久" class="ws-cell" data-col="retained" data-row="cache" data-ui-aria-label-en="Cache and indexing — How long retained" data-ui-aria-label-zh="缓存与索引 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="缓存与索引 — 是否训练" class="ws-cell" data-col="training" data-row="cache" data-ui-aria-label-en="Cache and indexing — Used for training" data-ui-aria-label-zh="缓存与索引 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="缓存与索引 — 控制措施" class="ws-cell" data-col="control" data-row="cache" data-ui-aria-label-en="Cache and indexing — Control in place" data-ui-aria-label-zh="缓存与索引 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
 </td></td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">备份</span><span data-en="">Backups</span></th>
-<td><input class="ws-cell" data-col="out" data-row="backup" data-ui-aria-label-en="Backups — Leaves the machine" data-ui-aria-label-zh="备份 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="retained" data-row="backup" data-ui-aria-label-en="Backups — How long retained" data-ui-aria-label-zh="备份 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="training" data-row="backup" data-ui-aria-label-en="Backups — Used for training" data-ui-aria-label-zh="备份 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="control" data-row="backup" data-ui-aria-label-en="Backups — Control in place" data-ui-aria-label-zh="备份 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="备份 — 是否出网" class="ws-cell" data-col="out" data-row="backup" data-ui-aria-label-en="Backups — Leaves the machine" data-ui-aria-label-zh="备份 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="备份 — 留存多久" class="ws-cell" data-col="retained" data-row="backup" data-ui-aria-label-en="Backups — How long retained" data-ui-aria-label-zh="备份 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="备份 — 是否训练" class="ws-cell" data-col="training" data-row="backup" data-ui-aria-label-en="Backups — Used for training" data-ui-aria-label-zh="备份 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="备份 — 控制措施" class="ws-cell" data-col="control" data-row="backup" data-ui-aria-label-en="Backups — Control in place" data-ui-aria-label-zh="备份 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
 </td></td></td></td></tr>
 <tr>
 <th scope="row"><span data-zh="">第三方子处理者</span><span data-en="">Third-party sub-processors</span></th>
-<td><input class="ws-cell" data-col="out" data-row="vendors" data-ui-aria-label-en="Third-party sub-processors — Leaves the machine" data-ui-aria-label-zh="第三方子处理者 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="retained" data-row="vendors" data-ui-aria-label-en="Third-party sub-processors — How long retained" data-ui-aria-label-zh="第三方子处理者 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="training" data-row="vendors" data-ui-aria-label-en="Third-party sub-processors — Used for training" data-ui-aria-label-zh="第三方子处理者 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
-<td><input class="ws-cell" data-col="control" data-row="vendors" data-ui-aria-label-en="Third-party sub-processors — Control in place" data-ui-aria-label-zh="第三方子处理者 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="第三方子处理者 — 是否出网" class="ws-cell" data-col="out" data-row="vendors" data-ui-aria-label-en="Third-party sub-processors — Leaves the machine" data-ui-aria-label-zh="第三方子处理者 — 是否出网" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="第三方子处理者 — 留存多久" class="ws-cell" data-col="retained" data-row="vendors" data-ui-aria-label-en="Third-party sub-processors — How long retained" data-ui-aria-label-zh="第三方子处理者 — 留存多久" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="第三方子处理者 — 是否训练" class="ws-cell" data-col="training" data-row="vendors" data-ui-aria-label-en="Third-party sub-processors — Used for training" data-ui-aria-label-zh="第三方子处理者 — 是否训练" data-ws="leakmap" maxlength="200" type="text"/>
+<td><input aria-label="第三方子处理者 — 控制措施" class="ws-cell" data-col="control" data-row="vendors" data-ui-aria-label-en="Third-party sub-processors — Control in place" data-ui-aria-label-zh="第三方子处理者 — 控制措施" data-ws="leakmap" maxlength="200" type="text"/>
 </td></td></td></td></tr>
 </table>
 </div>
