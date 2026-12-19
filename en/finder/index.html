@@ -17,7 +17,7 @@
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="/brand.js?v=0f5068992789"></script>
+<script defer="" src="/brand.js?v=0f5068992789"></script>
 <link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="/site.css?v=5bdb7abd2df2" rel="stylesheet"/>
 <link href="/decision.css?v=834d4402745d" rel="stylesheet"/>
@@ -101,7 +101,7 @@
 <p class="kicker">AI Selector</p>
 <h1>Say three things, eliminate half first</h1>
 <p class="lede">Selection isn't about "which is strongest," but "which doesn't violate your hard requirements." Check tasks, budget, domestic availability, local/privacy, and below are three candidates and a "why." The result is calculated by the rules, no internet, no input saved.</p>
-<div class="decision-meta"><span><b>287</b> A tool profile</span><span><b>16</b> A model record</span><span class="meta-warn">Rule Filtering, Not Evaluation</span></div>
+<div class="decision-meta"><span><b>337</b> A tool profile</span><span><b>16</b> A model record</span><span class="meta-warn">Rule Filtering, Not Evaluation</span></div>
 </div>
 </section>
 <section class="section">
@@ -114,12 +114,12 @@
 </div>
 </fieldset>
 <fieldset>
-<legend>2. How much can you spend per month?<span>Rough Filter by Public Starting Price</span></legend>
+<legend>2. Which billing model is acceptable?<span>Filter by business model only, not by specific price</span></legend>
 <div class="chip-grid">
-<label class="chip-check"><input checked="" name="budget" type="radio" value="free"/><span>Only accept free</span></label>
-<label class="chip-check"><input name="budget" type="radio" value="under50"/><span>≤ $50 / month</span></label>
-<label class="chip-check"><input name="budget" type="radio" value="under150"/><span>≤ $150 / month</span></label>
-<label class="chip-check"><input name="budget" type="radio" value="any"/><span>Check capabilities first, no price limit</span></label>
+<label class="chip-check"><input checked="" name="model" type="radio" value="any"/><span>Unlimited</span></label>
+<label class="chip-check"><input name="model" type="radio" value="open-source"/><span>Open source / self-hosted</span></label>
+<label class="chip-check"><input name="model" type="radio" value="freemium"/><span>Freemium</span></label>
+<label class="chip-check"><input name="model" type="radio" value="paid"/><span>Paid (see official page)</span></label>
 </div>
 </fieldset>
 <fieldset>
@@ -140,7 +140,7 @@
 </fieldset>
 <div class="finder-actions">
 <button class="btn-primary" type="submit">Give me 3 options</button>
-<p>It won’t upload any input; refreshing clears everything. The results are just filter suggestions, you still have to check official pages for price/license info.</p>
+<p>Nothing is uploaded; refreshing clears everything. Results are suggestions only — still confirm billing model and licence on official pages; this site lists no specific prices.</p>
 </div>
 </form>
 </div>
@@ -154,7 +154,7 @@
 <span aria-live="polite" class="t-xs" id="finder-share-status" role="status"></span>
 </div>
 </div>
-<p class="finder-result-note">Results are filtered by your hard constraints, not ranked. Prices and licences carry checked dates; anything older than 90 days is marked for review.</p>
+<p class="finder-result-note">Results are filtered by your hard constraints, not ranked. Billing model and licences carry checked dates; anything older than 90 days is marked for review.</p>
 <div class="finder-results" id="finder-results">
 <p class="finder-empty">First, select at least one option in the 'What do you want it to do' section above.</p>
 </div>
@@ -169,7 +169,7 @@
 <div class="finder-legend">
 <span class="legend-strong">Strong match</span>: Tasks and hard requirements both match, but not actually tested
       <span class="legend-ok">Can consider</span>Main conditions match, one item unknown
-      <span class="legend-warn">Needs confirmation</span>Price/license/data boundaries are unknown, ask first before buying.
+      <span class="legend-warn">Needs confirmation</span>: billing model, licence or data boundaries are unknown — check official pages first.
     </div>
 </div>
 </section>
@@ -178,13 +178,13 @@
 <p class="kicker">Why filter this way</p>
 <h2>There are only four rules, you can verify for yourself</h2>
 <div class="next-grid">
-<article class="next-card"><h3>Task Priority</h3><p>First look at task tags in the profile; if a tool doesn’t handle this task, no matter how cheap, it won’t make it into the results.</p></article>
-<article class="next-card"><h3>Hard requirements vetoed with one vote</h3><p>Direct connection from China, local operation, free only—if violated, exclude; don’t use “will support in the future” as a reason.</p></article>
-<article class="next-card"><h3>Don’t pretend to know the unknown</h3><p>When price/training spec/license is unknown, mark “needs confirmation” in the results instead of making up a number.</p></article>
+<article class="next-card"><h3>Task Priority</h3><p>Start with the task tags in each profile; if a tool does not do the job, it does not enter the results.</p></article>
+<article class="next-card"><h3>Hard requirements vetoed with one vote</h3><p>Direct access in China, local execution and billing model are hard filters — a violation excludes it; “will support it later” does not count.</p></article>
+<article class="next-card"><h3>Don’t pretend to know the unknown</h3><p>When billing model, data-training practice or licence is unknown, mark it “Needs checking” rather than inventing a figure.</p></article>
 </div>
-<p class="decision-disclaimer">This tool won't make procurement decisions for you or give a 'best' ranking. Its value is narrowing 283 files down to 3 candidates you can further check.</p>
+<p class="decision-disclaimer">This tool does not make purchasing decisions or rank a single “best”. Its value is narrowing the profiles to three candidates worth checking further.</p>
 </div>
-</section><script src="/finder-data.js?v=f6e9e3ec6572"></script><script src="/finder.js?v=f7c20861ba83"></script>
+</section><script src="/finder-data.js?v=f42d33aae41e"></script><script src="/finder.js?v=19daebe5184f"></script>
 </main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">

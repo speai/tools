@@ -17,11 +17,11 @@
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="/brand.js?v=0f5068992789"></script>
+<script defer="" src="/brand.js?v=0f5068992789"></script>
 <link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="/site.css?v=5bdb7abd2df2" rel="stylesheet"/>
 <link href="/decision.css?v=834d4402745d" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"AI tool cost table: subscription, API, overage and exclusions","url":"https://tools.specul.com/en/costs/","dateModified":"2026-11-25","description":"Public price snapshots for 19 AI products, plus the five costs most teams miss: seats, model usage, overage, storage and human review."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI tool cost table: subscription, API, overage and exclusions","url":"https://tools.specul.com/en/costs/","dateModified":"2026-11-25","description":"Public price snapshots for 19 AI products, plus the five costs most teams miss: seats, model usage, overage, storage and human review."}</script>
 <meta content="AI tool cost table: subscription, API, overage and exclusions" name="twitter:title"/><meta content="Public price snapshots for 19 AI products, plus the five costs most teams miss: seats, model usage, overage, storage and human review." name="twitter:description"/><link href="https://tools.specul.com/costs/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/costs/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/costs/" hreflang="x-default" rel="alternate"/></head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
@@ -98,226 +98,200 @@
 <main id="main">
 <section class="decision-hero">
 <div class="container">
-<p class="kicker">Total cost sheet</p>
-<h1>First break down the 'monthly fee' into five small bills</h1>
-<p class="lede">Subscription fees are just the first payment. Seats, model calls, excess credits, storage/minutes, and manual review time are where the bill really grows. This table spreads out the visible prices; For invisible ones, write "unverified."</p>
-<div class="decision-meta"><span><b>19</b> Product snapshot</span><span>Price verification <b>2026-11-25</b></span><span class="meta-warn">Not a quote</span></div>
+<p class="kicker">Cost structure &amp; billing units</p>
+<h1>Split the monthly bill into five parts, without tracking prices</h1>
+<p class="lede">AI tool prices change quickly, so this site does not store or compare specific quotes. This page records stable billing models, units of measure, commonly missed costs and a link to each official billing page. Any amount should come from your current contract and the official page.</p>
+<div class="decision-meta"><span><b>19</b> product billing entries</span><span>Checked <b>2026-11-25</b></span><span class="meta-warn">No price figures</span></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">First, a heads-up</p>
-<h2>Five-figure accounts, missing one entry will underestimate</h2>
+<p class="kicker">Start here</p>
+<h2>Five cost buckets; miss one and the estimate is too low</h2>
 <div class="cost-grid">
-<article class="cost-card"><span>01</span><h3>Seat Fee</h3><p>Pricing is per person/month, not by usage. Teams should count active seats first, don’t buy for all members.</p></article>
-<article class="cost-card"><span>02</span><h3>Model/Usage</h3><p>Third-party models, API tokens, AI credits, and per-minute transcription are usually charged separately.</p></article>
-<article class="cost-card"><span>03</span><h3>Overage</h3><p>Unit price beyond the package is often more expensive than the package; first look for the 'overage' line.</p></article>
-<article class="cost-card"><span>04</span><h3>Storage/Retention</h3><p>Storage and retention of meeting recordings, cloud outputs, logs might be separately charged.</p></article>
-<article class="cost-card"><span>05</span><h3>Manual review</h3><p>Mis-transcriptions, wrong quotes, incorrect code edits all need humans to spend extra time; that’s also a cost.</p></article>
+<article class="cost-card"><span>01</span><h3>Seats / subscription</h3><p>Billed per person, month or year. Count active seats first, then check minimum seat counts, annual commitments and admin seats.</p></article>
+<article class="cost-card"><span>02</span><h3>Model / usage</h3><p>Input, output, cache hits, retries, tool calls and third-party model routing may be metered separately. Confirm what the subscription includes and what is billed on top.</p></article>
+<article class="cost-card"><span>03</span><h3>Overage / quotas</h3><p>Overage rules, quota refresh cycles (weekly or monthly), shared team pools and soft/hard limits matter more than the entry tier.</p></article>
+<article class="cost-card"><span>04</span><h3>Storage / retention / export</h3><p>Recordings, generated artefacts, logs, indexes and long retention may be billed separately. Check export formats, deletion and data residency too.</p></article>
+<article class="cost-card"><span>05</span><h3>Human review / exit</h3><p>Transcription, citation and code errors need human review. Training, integration, vendor lock-in and exit costs are part of the total too.</p></article>
 </div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">Subscription snapshot</p>
-<h2>Price tiers that match the public price list</h2>
-<p class="section-desc">Free Tier only lists the amount confirmed on the official page; Prices only list the numbers that can be matched on the official page. Third-party prices are listed separately. Exchange rates, taxes, minimum seats, and annual discounts are not calculated.</p>
-<div class="cost-filters" id="cost-filters">
-<button class="chip is-on" data-c="all" type="button">All</button>
-<button class="chip" data-c="coding" type="button">Programming</button>
-<button class="chip" data-c="research" type="button">Search/Research</button>
-<button class="chip" data-c="office" type="button">Office/Meeting</button>
-<button class="chip" data-c="runner" type="button">Local</button>
-<button class="chip" data-c="chat" type="button">Conversation</button>
-</div>
+<p class="kicker">Business model</p>
+<h2>Business model and official entry only</h2>
+<p class="section-desc">The table records no entry price, discount, free quota or overage rate. To estimate, take current figures from the official billing page and enter them into the cost workbench using one currency and one period.</p>
 <div class="decision-table-wrap"><table class="decision-table cost-table" id="cost-table">
-<thead><tr><th>Product</th><th>Free Tier</th><th>Starting price</th><th>Billing criteria / notes</th><th>Direct connection within China</th><th>Data training / boundaries</th><th>Verified</th></tr></thead>
-<tbody><tr data-cat="audio" data-cn="yes" data-text="otter.ai otter.ai audio">
-<td class="decision-name"><a href="https://tools.specul.com/en/audio/otter.html">Otter.ai</a><br/><span class="cell-sub">Audio</span></td>
-<td>300 minutes/month, 30 minutes per session, 3 file imports</td>
-<td>Starting at $8.33/month (billed annually)</td>
-<td>Basic free 300 minutes/month, 30 minutes per session; Pro $8.33/seat/month (annual) or $16.99 (monthly), 1,200 minutes; Business $19.99 (annual) or $30 (monthly), 6,000 minutes; Enterprise custom.</td>
+<thead><tr><th>Product</th><th>Model</th><th>Direct from mainland China</th><th>Data training / boundary</th><th>Official page</th><th>Checked</th></tr></thead>
+<tbody><tr data-cat="audio" data-text="otter.ai otter.ai audio">
+<td class="decision-name"><a href="https://tools.specul.com/en/audio/otter.html" rel="noopener">Otter.ai</a><br/><span class="cell-sub">Audio</span></td>
+<td>Free + paid tiers</td>
 <td>Yes</td>
 <td>The default training scope is controversial; follow the official privacy policy and account settings, and do not draw conclusions for it.</td>
+<td><a href="https://otter.ai/pricing" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="audio" data-cn="yes" data-text="whisper openai（开源） audio">
-<td class="decision-name"><a href="https://tools.specul.com/en/audio/whisper.html">Whisper</a><br/><span class="cell-sub">Audio</span></td>
-<td>No cloud quota; limited by local computing power/VRAM</td>
-<td>Free (bring your own computing power)</td>
-<td>Code and models are MIT; actual cost is GPU/CPU time and electricity, not subscription fees.</td>
+</tr><tr data-cat="audio" data-text="whisper openai（开源） audio">
+<td class="decision-name"><a href="https://tools.specul.com/en/audio/whisper.html" rel="noopener">Whisper</a><br/><span class="cell-sub">Audio</span></td>
+<td>Open source / self-hosted</td>
 <td>Yes</td>
 <td>Fully local, audio doesn't leave the machine (unless you hook up a cloud service).</td>
+<td><a href="https://github.com/openai/whisper" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="chat" data-cn="no" data-text="chatgpt openai chat">
-<td class="decision-name"><a href="https://tools.specul.com/en/chat/chatgpt.html">ChatGPT</a><br/><span class="cell-sub">Conversation</span></td>
-<td>Has daily message/function limits</td>
-<td>Starting at $20/month</td>
-<td>Free $0; Plus $20/month; Pro $200/month (official pricing page; enterprise/team separate)</td>
+</tr><tr data-cat="chat" data-text="chatgpt openai chat">
+<td class="decision-name"><a href="https://tools.specul.com/en/chat/chatgpt.html" rel="noopener">ChatGPT</a><br/><span class="cell-sub">Conversation</span></td>
+<td>Free + paid tiers</td>
 <td>No</td>
 <td>Terms differ for consumers and enterprises; training toggles follow account settings.</td>
+<td><a href="https://openai.com/chatgpt/pricing/" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="coding" data-cn="yes" data-text="claude code ide 扩展 anthropic coding">
-<td class="decision-name"><a href="https://tools.specul.com/en/coding/claude-code.html">Claude Code IDE Extension</a><br/><span class="cell-sub">Programming</span></td>
-<td>No free tier; Pro starts</td>
-<td>Starting at $20/month</td>
-<td>Claude Pro $20/month ($200/year) includes Claude Code; Max $100, Ultra $200. API billed separately by token.</td>
+</tr><tr data-cat="coding" data-text="claude code ide 扩展 anthropic coding">
+<td class="decision-name"><a href="https://tools.specul.com/en/coding/claude-code.html" rel="noopener">Claude Code IDE Extension</a><br/><span class="cell-sub">Programming</span></td>
+<td>Paid (see official page)</td>
 <td>Yes</td>
 <td>Distinguish by Anthropic consumer/commercial terms; team version requires reading the contract.</td>
+<td><a href="https://claude.com/pricing" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="coding" data-cn="yes" data-text="github copilot github / microsoft coding">
-<td class="decision-name"><a href="https://tools.specul.com/en/coding/copilot.html">GitHub Copilot</a><br/><span class="cell-sub">Programming</span></td>
-<td>2,000 completions/month; Chat/Agent limits separately</td>
-<td>From $10/month</td>
-<td>Free: 2,000 completions per month; Pro $10 (1,000 AI credits); Pro+ $39 (3,900); Max $100 (10,000); Business $19/seat; Enterprise $39/seat. Overage $0.01/credit.</td>
+</tr><tr data-cat="coding" data-text="github copilot github / microsoft coding">
+<td class="decision-name"><a href="https://tools.specul.com/en/coding/copilot.html" rel="noopener">GitHub Copilot</a><br/><span class="cell-sub">Programming</span></td>
+<td>Free + paid tiers</td>
 <td>Yes</td>
 <td>Personal and enterprise data protection differs, check according to GitHub's privacy statement.</td>
+<td><a href="https://docs.github.com/en/copilot/get-started/plans" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="coding" data-cn="yes" data-text="cursor anysphere coding">
-<td class="decision-name"><a href="https://tools.specul.com/en/coding/cursor.html">Cursor</a><br/><span class="cell-sub">Programming</span></td>
-<td>Free tier has limited requests and features; specific limits are based on the official pricing page.</td>
-<td>From $8/month</td>
-<td>Plus $8, Premium $30, Super $100, Ultra $200 (monthly); annual: Plus $80, Premium $300, Super $1,000, Ultra $2,000. Third-party models billed at API list price.</td>
+</tr><tr data-cat="coding" data-text="cursor anysphere coding">
+<td class="decision-name"><a href="https://tools.specul.com/en/coding/cursor.html" rel="noopener">Cursor</a><br/><span class="cell-sub">Programming</span></td>
+<td>Free + paid tiers</td>
 <td>Yes</td>
 <td>Privacy mode can be enabled; default training settings must be checked against team setup and official privacy page.</td>
+<td><a href="https://cursor.com/pricing" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="coding" data-cn="yes" data-text="qoder cn（原通义灵码） 阿里云 coding">
-<td class="decision-name"><a href="https://tools.specul.com/en/coding/qoder-cn.html">Qoder CN (formerly Tongyi Lingma)</a><br/><span class="cell-sub">Programming</span></td>
-<td>There's a free quota; refer to the in-product billing page for details.</td>
-<td>Free tier + paid tiers (prices not verified)</td>
-<td>The official page has both free and paid versions. The specific RMB prices and limits are not found in the reference price list this time, so no numbers are filled.</td>
+</tr><tr data-cat="coding" data-text="qoder cn（原通义灵码） 阿里云 coding">
+<td class="decision-name"><a href="https://tools.specul.com/en/coding/qoder-cn.html" rel="noopener">Qoder CN (formerly Tongyi Lingma)</a><br/><span class="cell-sub">Programming</span></td>
+<td>Free + paid tiers</td>
 <td>Yes</td>
 <td>Domestic product, need to read the privacy policy and team agreement.</td>
+<td><a href="https://qoder.com.cn" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="office" data-cn="unknown" data-text="飞书智能伙伴 飞书 office">
-<td class="decision-name"><a href="https://tools.specul.com/en/office/feishu-ai.html">Feishu Smart Partner</a><br/><span class="cell-sub">Office</span></td>
-<td>Trial version: 2 AI smart summaries per person; 300 minutes of transcription per month via Miaoji.</td>
-<td>From ¥69/month</td>
-<td>AI membership ¥69/month (ASR 3,000 minutes/month); AI Membership Plus ¥138/month (6,000 minutes); Enterprise ¥9,900/year (180,000 points), etc. Meeting minutes consume credits based on individual session length.</td>
-<td>Unverified</td>
+</tr><tr data-cat="office" data-text="飞书智能伙伴 飞书 office">
+<td class="decision-name"><a href="https://tools.specul.com/en/office/feishu-ai.html" rel="noopener">Feishu Smart Partner</a><br/><span class="cell-sub">Office</span></td>
+<td>Free + paid tiers</td>
+<td>See official</td>
 <td>Feishu enterprise data terms and AI service terms apply; domestic product.</td>
+<td><a href="https://www.feishu.cn/service/ai?tab=personal" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="office" data-cn="unknown" data-text="fireflies.ai fireflies.ai office">
-<td class="decision-name"><a href="https://tools.specul.com/en/office/fireflies-ai.html">Fireflies.ai</a><br/><span class="cell-sub">Office</span></td>
-<td>400 minutes/team storage; AI summaries/credits limited</td>
-<td>$10/seat/month and up (billed annually)</td>
-<td>Free $0: unlimited transcription, limited AI summaries, 400 minutes/team storage, 20 AI credits; Pro $10/year or $18/month; Business $19/$29; Enterprise $39/year.</td>
-<td>Unverified</td>
+</tr><tr data-cat="office" data-text="fireflies.ai fireflies.ai office">
+<td class="decision-name"><a href="https://tools.specul.com/en/office/fireflies-ai.html" rel="noopener">Fireflies.ai</a><br/><span class="cell-sub">Office</span></td>
+<td>Free + paid tiers</td>
+<td>See official</td>
 <td>Vendor claims they don’t use customer data for training; official privacy page and contract should be the reference</td>
+<td><a href="https://fireflies.ai/pricing" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="office" data-cn="unknown" data-text="tl;dv tl;dv office">
-<td class="decision-name"><a href="https://tools.specul.com/en/office/tldv.html">tl;dv</a><br/><span class="cell-sub">Office</span></td>
-<td>10 AI summaries/month, 10 Ask AI, 3 months retention</td>
-<td>$18/seat/month and up (billed annually)</td>
-<td>The official blog states Free $0: unlimited recording/transcription, 10 AI sessions/month, 10 Ask AI sessions, 3 months data retention; Pro $18/seat/month (annual) or $29 (monthly); Business $29 (annual) or $39 (monthly); Enterprise customized.</td>
-<td>Unverified</td>
+</tr><tr data-cat="office" data-text="tl;dv tl;dv office">
+<td class="decision-name"><a href="https://tools.specul.com/en/office/tldv.html" rel="noopener">tl;dv</a><br/><span class="cell-sub">Office</span></td>
+<td>Free + paid tiers</td>
+<td>See official</td>
 <td>Official privacy pages should be checked item by item; EU hosting options follow the official guidance.</td>
+<td><a href="https://tldv.io/" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="research" data-cn="yes" data-text="elicit elicit research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/elicit.html">Elicit</a><br/><span class="cell-sub">Search/Research</span></td>
-<td>Free quota depends on the product itself</td>
-<td>Free tier + paid tiers (prices not verified)</td>
-<td>Free and paid plans available; couldn’t find official price lists to quote this time, so not filling in numbers.</td>
+</tr><tr data-cat="research" data-text="elicit elicit research">
+<td class="decision-name"><a href="https://tools.specul.com/en/research/elicit.html" rel="noopener">Elicit</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>Free + paid tiers</td>
 <td>Yes</td>
 <td>According to official privacy/terms</td>
+<td><a href="https://elicit.com/" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="research" data-cn="yes" data-text="kagi kagi research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/kagi.html">Kagi</a><br/><span class="cell-sub">Search/Research</span></td>
-<td>Only 100 trial searches, no long-term free plan</td>
-<td>From $5/month</td>
-<td>Trial 100 searches; Starter $5/month 300 searches; Professional $10/month unlimited; Ultimate $25/month. API Search $12/1,000 requests, Extract $4/1,000 pages.</td>
+</tr><tr data-cat="research" data-text="kagi kagi research">
+<td class="decision-name"><a href="https://tools.specul.com/en/research/kagi.html" rel="noopener">Kagi</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>Paid (see official page)</td>
 <td>Yes</td>
 <td>The official focus is no tracking; third-party AI summaries forwarded on request, details in the privacy page.</td>
+<td><a href="https://kagi.com/pricing" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="research" data-cn="yes" data-text="秘塔 ai 搜索 秘塔科技（上海秘塔网络科技） research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/metaso.html">MiTower AI Search</a><br/><span class="cell-sub">Search/Research</span></td>
-<td>Free quota/usage is subject to in-product limits</td>
-<td>Free + Membership (price not verified)</td>
-<td>There are free tiers and membership/points tiers; we didn’t find an official pricing table to reference this time, so no numbers are included.</td>
+</tr><tr data-cat="research" data-text="秘塔 ai 搜索 秘塔科技（上海秘塔网络科技） research">
+<td class="decision-name"><a href="https://tools.specul.com/en/research/metaso.html" rel="noopener">MiTower AI Search</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>Free + paid tiers</td>
 <td>Yes</td>
 <td>Domestic products require reading the privacy policy; enterprise version terms are separate.</td>
+<td><a href="https://metaso.cn" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="research" data-cn="unknown" data-text="notebooklm google research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/notebooklm.html">NotebookLM</a><br/><span class="cell-sub">Search/Research</span></td>
-<td>Source count/daily Q&amp;A has limits, check the official help page.</td>
-<td>Free (Google account)</td>
-<td>Personal Google accounts work; Workspace/enterprise tiers and limits follow Google official rules, no prices given here.</td>
-<td>Unverified</td>
+</tr><tr data-cat="research" data-text="notebooklm google research">
+<td class="decision-name"><a href="https://tools.specul.com/en/research/notebooklm.html" rel="noopener">NotebookLM</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>Free + paid tiers</td>
+<td>See official</td>
 <td>Google account terms; see enterprise version separately</td>
+<td><a href="https://notebooklm.google.com/" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="research" data-cn="no" data-text="perplexity perplexity ai research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/perplexity.html">Perplexity</a><br/><span class="cell-sub">Search/Research</span></td>
-<td>The free tier has a daily Pro search limit (third-party pricing pages say 3/day, official page not checked line by line).</td>
-<td>Starting at $20/month</td>
-<td>Pro $20/month or $200/year; Max $200/month or $2,000/year; Enterprise Pro $40/seat, Enterprise Max $325/seat; API billed separately.</td>
+</tr><tr data-cat="research" data-text="perplexity perplexity ai research">
+<td class="decision-name"><a href="https://tools.specul.com/en/research/perplexity.html" rel="noopener">Perplexity</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>Free + paid tiers</td>
 <td>No</td>
 <td>Account settings provide a training switch; the default state is not checked line by line on the official page.</td>
+<td><a href="https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="research" data-cn="yes" data-text="天工 ai 搜索 昆仑万维 research">
-<td class="decision-name"><a href="https://tools.specul.com/en/research/tiangong.html">Tiangong AI Search</a><br/><span class="cell-sub">Search/Research</span></td>
-<td>Free quota depends on the product itself</td>
-<td>Free + Membership (price not verified)</td>
-<td>There are free and member tiers; this time we couldn't get an official price list to reference, so no numbers are filled in.</td>
+</tr><tr data-cat="research" data-text="天工 ai 搜索 昆仑万维 research">
+<td class="decision-name"><a href="https://tools.specul.com/en/research/tiangong.html" rel="noopener">Tiangong AI Search</a><br/><span class="cell-sub">Search/Research</span></td>
+<td>Free + paid tiers</td>
 <td>Yes</td>
 <td>Domestic product, need to read privacy policy</td>
+<td><a href="https://www.tiangong.cn" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="runner" data-cn="yes" data-text="llama.cpp ggml-org runner">
-<td class="decision-name"><a href="https://tools.specul.com/en/runner/llama-cpp.html">llama.cpp</a><br/><span class="cell-sub">Local run</span></td>
-<td>No subscription; limited by hardware</td>
-<td>Free (bring your own computing power)</td>
-<td>MIT; cost is hardware and electricity.</td>
+</tr><tr data-cat="runner" data-text="llama.cpp ggml-org runner">
+<td class="decision-name"><a href="https://tools.specul.com/en/runner/llama-cpp.html" rel="noopener">llama.cpp</a><br/><span class="cell-sub">Local run</span></td>
+<td>Open source / self-hosted</td>
 <td>Yes</td>
 <td>Runs locally, data stays on the machine</td>
+<td><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="runner" data-cn="yes" data-text="ollama ollama inc. runner">
-<td class="decision-name"><a href="https://tools.specul.com/en/runner/ollama.html">Ollama</a><br/><span class="cell-sub">Local run</span></td>
-<td>No subscription; limited by hardware</td>
-<td>Free (bring your own computing power)</td>
-<td>MIT; cost is hardware and electricity.</td>
+</tr><tr data-cat="runner" data-text="ollama ollama inc. runner">
+<td class="decision-name"><a href="https://tools.specul.com/en/runner/ollama.html" rel="noopener">Ollama</a><br/><span class="cell-sub">Local run</span></td>
+<td>Open source / self-hosted</td>
 <td>Yes</td>
 <td>Runs locally, data stays on the machine</td>
+<td><a href="https://github.com/ollama/ollama" rel="noopener">Official billing →</a></td>
 <td class="cell-nowrap">2026-11-25</td>
-</tr><tr data-cat="runner" data-cn="yes" data-text="vllm vllm 项目（pytorch 基金会） runner">
-<td class="decision-name"><a href="https://tools.specul.com/en/runner/vllm.html">vLLM</a><br/><span class="cell-sub">Local run</span></td>
-<td>unknown</td>
-<td>Price not verified</td>
-<td>Tool profiles don't include pricing; check official website or contract if you need cost info.</td>
+</tr><tr data-cat="runner" data-text="vllm vllm 项目（pytorch 基金会） runner">
+<td class="decision-name"><a href="https://tools.specul.com/en/runner/vllm.html" rel="noopener">vLLM</a><br/><span class="cell-sub">Local run</span></td>
+<td>See official page</td>
 <td>Yes</td>
 <td>unknown</td>
-<td class="cell-nowrap">—</td>
+<td><a href="https://docs.vllm.ai" rel="noopener">Official billing →</a></td>
+<td class="cell-nowrap">2026-12-19</td>
 </tr></tbody>
 </table></div>
 </div>
 </section>
 <section class="section">
 <div class="container">
-<p class="kicker">Pay per use</p>
-<h2>API and retrieval: The unit price is 'per million tokens / per thousand requests'.</h2>
-<p class="section-desc">The 'unlimited' on the subscription page usually only covers in-product usage; API rates are separate. Below, we only list traceable unit prices; you can manually input them into your calculator.</p>
+<p class="kicker">Units</p>
+<h2>More stable than “expensive”: what is being metered</h2>
 <div class="decision-table-wrap"><table class="decision-table">
-<thead><tr><th>Project</th><th>Unit Price</th><th>Description</th><th>Source</th></tr></thead>
+<thead><tr><th>Dimension</th><th>Typical meter</th><th>Check on the official page</th><th>Common miss</th></tr></thead>
 <tbody>
-<tr><td class="decision-name">Claude Sonnet 5 (Entry Price)</td><td>$2 / $10 per million tokens</td><td>Input / Output; before 2026-08-31; cache write $2.50, cache read $0.20</td><td><a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude Official</a></td></tr>
-<tr><td class="decision-name">Claude Sonnet 5 (Standard Price)</td><td>$3 / $15 per million tokens</td><td>Input / Output; After Beginner Phase</td><td><a href="https://claude.com/pricing" rel="noopener" target="_blank">Claude Official</a></td></tr>
-<tr><td class="decision-name">Kagi API Search</td><td>$12 / 1,000 requests</td><td>Search request; Extract $4 / 1,000 pages</td><td><a href="https://kagi.com/api/pricing" rel="noopener" target="_blank">Kagi Official</a></td></tr>
-<tr><td class="decision-name">Cursor third-party models</td><td>According to API list price</td><td>Not included in Cursor plan quotas; billed according to the model it routes to.</td><td><a href="https://cursor.com/docs/models-and-pricing" rel="noopener" target="_blank">Cursor Official</a></td></tr>
+<tr><td class="decision-name">Model calls</td><td>Separate input, output and cached tokens</td><td>Cache pricing, long-context tiers, batch vs realtime, model-routing surcharges</td><td>Looking at input only; ignoring longer outputs, retries and tool loops</td></tr>
+<tr><td class="decision-name">Seats</td><td>Per seat per month or year; team plans often annual</td><td>Minimum seats, admin billing, annual terms, retention after cancellation</td><td>Buying for everyone while only a few use it heavily</td></tr>
+<tr><td class="decision-name">Credits</td><td>Credits, minutes, pages, generations or concurrency</td><td>Burn rate per action, refresh cycle, shared pool, whether overage blocks service</td><td>Treating credits as interchangeable when actions burn different amounts</td></tr>
+<tr><td class="decision-name">Data &amp; storage</td><td>Recordings, outputs, logs, indexes, retention</td><td>Retention, export formats, deletion window, storage/retrieval fees</td><td>Budgeting generation but not storage, reindexing or export</td></tr>
+<tr><td class="decision-name">Local running</td><td>Hardware amortisation + electricity + maintenance/people</td><td>VRAM and power cap model size; hardware is a one-off cost to amortise</td><td>Treating hardware as free, or ignoring throttling, ops and upgrades</td></tr>
+<tr><td class="decision-name">People &amp; integration</td><td>Review time, training, integration work, exit migration</td><td>Exportability, standard APIs, logs and auditability</td><td>Comparing licence bills only, without review and migration</td></tr>
 </tbody>
 </table></div>
 </div>
 </section>
 <section class="section section-inset">
 <div class="container">
-<p class="kicker">Do my own accounting</p>
-<h2>Subscription or API? First find the break-even point</h2>
-<p class="section-desc">Rough rule: put 'monthly API call fee' and 'seat subscription + overage' in the same table; if the API fee is less than 60% of the subscription, go pay-per-use first; if it’s close or higher, subscription is more convenient. The real balance depends on your usage, cache hit rate, and human review time.</p>
+<p class="kicker">Do your own maths</p>
+<h2>Use your own contract rates in four independent groups</h2>
+<p class="section-desc">The workbench ships no prices. Cloud calls, team fixed costs, local running and per-second video are calculated independently; nothing is added together automatically, and inputs are neither uploaded nor saved.</p>
 <ul class="reading-actions">
-<li><a href="/en/mcp/guides/cost-calculator.html#cost-workbench">Open the cost workstation (API / Team / Local / Video groups).</a></li>
-<li><a href="/en/mcp/guides/cost-calculator.html#cost-breakeven">Use a “local vs API” break-even mini calculator</a></li>
-<li><a href="/en/mcp/guides/cost-control.html">Read the cost control guide: which expenses are often overlooked.</a></li>
+<li><a href="/en/mcp/guides/cost-calculator.html#cost-workbench">Open the cost workbench: enter your own assumptions</a></li>
+<li><a href="/en/mcp/guides/cost-calculator.html#cost-breakeven">Local vs API: payback calculator</a></li>
+<li><a href="/en/mcp/guides/cost-control.html">Read the cost-control guide: commonly missed costs</a></li>
 </ul>
 <div class="gap-box">
-<p class="kicker">Not included</p>
-<h2>This table won’t make the decision for you</h2>
-<p>Taxes, exchange rates, annual payment discounts, minimum seats, enterprise contract prices, actual unit price of model routing, storage/egress fees, network and compliance costs, manual review time — none of these are included in the numbers above. They can make a seemingly cheap option expensive.</p>
+<p class="kicker">Boundary</p>
+<h2>Not a quote sheet, and not a purchasing decision</h2>
+<p>Tax, FX, annual discounts, minimum seats, enterprise contracts, model routing, storage and export, network and compliance costs, and review time must all be checked against your contract and the official billing page. This site does not track prices, to avoid stale figures misleading readers.</p>
 </div>
 </div>
 </section><script src="/costs.js?v=80049e0acf67"></script>
