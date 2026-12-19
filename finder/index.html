@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>AI 选型器：按任务、预算、国内可用与本地运行筛 3 个候选 | 工具</title>
-<meta content="纯前端规则筛选：选任务、预算、国内直连、本地运行与数据敏感度，从 283 个工具档案里收窄到 3 个候选，并说明为什么。" name="description"/>
+<title>AI 选型器：按任务、计费形态、国内可用与本地运行筛 3 个候选 | 工具</title>
+<meta content="纯前端规则筛选：选任务、计费形态、国内直连、本地运行与数据敏感度，从工具档案里收窄到 3 个候选，并说明为什么；不保存或比较具体价格。" name="description"/>
 <link href="https://tools.specul.com/finder/" rel="canonical"/>
 <meta content="website" property="og:type"/>
-<meta content="AI 选型器：按任务、预算、国内可用与本地运行筛 3 个候选 | 工具" property="og:site_name"/>
+<meta content="AI 选型器：按任务、计费形态、国内可用与本地运行筛 3 个候选 | 工具" property="og:site_name"/>
 <meta content="https://tools.specul.com/finder/" property="og:url"/>
-<meta content="AI 选型器：按任务、预算、国内可用与本地运行筛 3 个候选 | 工具" property="og:title"/>
-<meta content="纯前端规则筛选：选任务、预算、国内直连、本地运行与数据敏感度，从 283 个工具档案里收窄到 3 个候选，并说明为什么。" property="og:description"/>
+<meta content="AI 选型器：按任务、计费形态、国内可用与本地运行筛 3 个候选 | 工具" property="og:title"/>
+<meta content="纯前端规则筛选：选任务、计费形态、国内直连、本地运行与数据敏感度，从工具档案里收窄到 3 个候选，并说明为什么；不保存或比较具体价格。" property="og:description"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="#16121f" name="theme-color"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="../brand.js?v=0f5068992789"></script>
+<script defer="" src="../brand.js?v=0f5068992789"></script>
 <link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="../site.css?v=5bdb7abd2df2" rel="stylesheet"/>
 <link href="../decision.css?v=834d4402745d" rel="stylesheet"/>
@@ -101,7 +101,7 @@
 <p class="kicker">AI 选型器</p>
 <h1>说三件事，先排掉一半</h1>
 <p class="lede">选型不是“哪个最强”，是“哪个不违背你的硬条件”。勾任务、预算、国内可用、本地/隐私，下面给 3 个候选和“为什么”。结果由规则算，不联网、不存你的输入。</p>
-<div class="decision-meta"><span><b>287</b> 个工具档案</span><span><b>16</b> 个模型记录</span><span class="meta-warn">规则筛选，不是测评</span></div>
+<div class="decision-meta"><span><b>337</b> 个工具档案</span><span><b>16</b> 个模型记录</span><span class="meta-warn">规则筛选，不是测评</span></div>
 </div>
 </section>
 <section class="section">
@@ -114,12 +114,12 @@
 </div>
 </fieldset>
 <fieldset>
-<legend>2. 你每月能花多少？<span>按公开起步价粗筛</span></legend>
+<legend>2. 接受哪种计费形态？<span>只按商业模式筛，不按具体价格</span></legend>
 <div class="chip-grid">
-<label class="chip-check"><input checked="" name="budget" type="radio" value="free"/><span>只接受免费</span></label>
-<label class="chip-check"><input name="budget" type="radio" value="under50"/><span>≤ $50 / 月</span></label>
-<label class="chip-check"><input name="budget" type="radio" value="under150"/><span>≤ $150 / 月</span></label>
-<label class="chip-check"><input name="budget" type="radio" value="any"/><span>先看能力，不限价</span></label>
+<label class="chip-check"><input checked="" name="model" type="radio" value="any"/><span>不限</span></label>
+<label class="chip-check"><input name="model" type="radio" value="open-source"/><span>开源 / 自备算力</span></label>
+<label class="chip-check"><input name="model" type="radio" value="freemium"/><span>免费增值</span></label>
+<label class="chip-check"><input name="model" type="radio" value="paid"/><span>付费（以官方页为准）</span></label>
 </div>
 </fieldset>
 <fieldset>
@@ -140,7 +140,7 @@
 </fieldset>
 <div class="finder-actions">
 <button class="btn-primary" type="submit">给我 3 个候选</button>
-<p>不会上传任何输入；刷新即清空。结果只是筛选建议，价格/许可仍要回官方页核对。</p>
+<p>不会上传任何输入；刷新即清空。结果只是筛选建议，计费形态与许可仍要回官方页核对；本站不列具体价格。</p>
 </div>
 </form>
 </div>
@@ -154,7 +154,7 @@
 <span aria-live="polite" class="t-xs" id="finder-share-status" role="status"></span>
 </div>
 </div>
-<p class="finder-result-note"><span data-zh="">结果只按你勾的硬条件筛选，不是排名。价格与许可带核验日期；超过 90 天的会标“待复核”。</span><span data-en="">Results are filtered by your hard constraints, not ranked. Prices and licences carry checked dates; anything older than 90 days is marked for review.</span></p>
+<p class="finder-result-note"><span data-zh="">结果只按你勾的硬条件筛选，不是排名。计费形态与许可带核验日期；超过 90 天的会标“待复核”。</span><span data-en="">Results are filtered by your hard constraints, not ranked. Billing model and licences carry checked dates; anything older than 90 days is marked for review.</span></p>
 <div class="finder-results" id="finder-results">
 <p class="finder-empty">先在上面的“要它干什么”里至少选一项。</p>
 </div>
@@ -169,7 +169,7 @@
 <div class="finder-legend">
 <span class="legend-strong">强匹配</span>：任务与硬条件都对上，但没实测。
       <span class="legend-ok">可考虑</span>：主要条件对上，有一项未知。
-      <span class="legend-warn">需确认</span>：价格/许可/数据边界有未知，先问再买。
+      <span class="legend-warn">需确认</span>：计费形态/许可/数据边界有未知，先回官方页核对。
     </div>
 </div>
 </section>
@@ -178,13 +178,13 @@
 <p class="kicker">为什么这样筛</p>
 <h2>规则只有四条，你可以自己复核</h2>
 <div class="next-grid">
-<article class="next-card"><h3>任务优先</h3><p>先看档案里的任务标签；一个工具不干这件事，再便宜也不进结果。</p></article>
-<article class="next-card"><h3>硬条件一票否决</h3><p>国内直连、本地运行、只接受免费——违反就排除，不拿“以后会支持”当理由。</p></article>
-<article class="next-card"><h3>未知不装懂</h3><p>价格/训练口径/许可未知时，结果里标“需确认”，不编一个数字。</p></article>
+<article class="next-card"><h3>任务优先</h3><p>先看档案里的任务标签；一个工具不干这件事，不进结果。</p></article>
+<article class="next-card"><h3>硬条件一票否决</h3><p>国内直连、本地运行、计费形态——违反就排除，不拿“以后会支持”当理由。</p></article>
+<article class="next-card"><h3>未知不装懂</h3><p>计费形态/训练口径/许可未知时，结果里标“需确认”，不编一个数字。</p></article>
 </div>
-<p class="decision-disclaimer">这个工具不替你做采购决定，也不给“最佳”排名。它的价值是把 283 份档案收窄到 3 个可继续核对的候选。</p>
+<p class="decision-disclaimer">这个工具不替你做采购决定，也不给“最佳”排名。它的价值是把工具档案收窄到 3 个可继续核对的候选。</p>
 </div>
-</section><script src="../finder-data.js?v=f6e9e3ec6572"></script><script src="../finder.js?v=f7c20861ba83"></script>
+</section><script src="../finder-data.js?v=f42d33aae41e"></script><script src="../finder.js?v=19daebe5184f"></script>
 </main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
