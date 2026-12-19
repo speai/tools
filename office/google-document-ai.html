@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Google Document AI — Office | 投机取巧</title>
+<meta content="Google Document AI（Google Cloud）：Google Cloud 的文档处理套件，提供 OCR、版面解析、合同与表格抽取及自定义处理器。" name="description"/>
+<link href="https://tools.specul.com/office/google-document-ai.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Google Document AI" property="og:site_name"/>
+<meta content="https://tools.specul.com/office/google-document-ai.html" property="og:url"/>
+<meta content="Google Document AI — Office | 投机取巧" property="og:title"/>
+<meta content="Google Document AI（Google Cloud）：Google Cloud 的文档处理套件，提供 OCR、版面解析、合同与表格抽取及自定义处理器。" property="og:description"/>
+<meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../brand.js?v=0f5068992789"></script>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../site.css?v=5bdb7abd2df2" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Google Document AI","applicationCategory":"DeveloperApplication","sameAs":"https://cloud.google.com/document-ai","description":"Google Document AI（Google Cloud）：Google Cloud 的文档处理套件，提供 OCR、版面解析、合同与表格抽取及自定义处理器。","dateModified":"2026-12-19"}</script>
+<link href="https://tools.specul.com/office/google-document-ai.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/office/google-document-ai.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/office/google-document-ai.html" hreflang="x-default" rel="alternate"/></head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a aria-current="page" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/office/google-document-ai.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container detail">
+<nav aria-label="面包屑" class="crumbs" data-ui-aria-label-en="Breadcrumb" data-ui-aria-label-zh="面包屑">
+<a href="https://tools.specul.com/"><span data-zh="">AI 工具</span><span data-en="">AI Tools</span></a>
+<span aria-current="page">Office</span>
+</nav>
+<a class="back" href="./">← Office</a>
+<div class="detail-head">
+<div aria-hidden="true" class="mark" style="--card-accent:#e0a33a"><span data-zh="">Go</span><span data-en="">GO</span></div>
+<div>
+<h1><span data-zh="">Google Document AI</span><span data-en="">Google Document AI</span></h1>
+<div class="vendor is-caps">Google Cloud</div>
+</div>
+</div>
+<nav aria-label="档案目录" class="panel is-slim" data-ui-aria-label-en="Profile contents" data-ui-aria-label-zh="档案目录"><p><span data-zh="">先看你关心的部分</span><span data-en="">Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></a> · <a href="#dimension-runtime"><span data-zh="">运行位置</span><span data-en="">Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh="">本地文件</span><span data-en="">Local files</span></a> · <a href="#dimension-background"><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></a> · <a href="#dimension-context"><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></a> · <a href="#dimension-permissions"><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></a> · <a href="#dimension-fit"><span data-zh="">适合什么任务</span><span data-en="">Best for</span></a></p></nav>
+<div class="badges">
+<span class="tag on"><span data-zh="">文档 OCR</span><span data-en="">Document OCR</span></span>
+<span class="tag on"><span data-zh="">Google Cloud</span><span data-en="">Google Cloud</span></span>
+<span class="tag on"><span data-zh="">合同</span><span data-en="">Contracts</span></span>
+<span class="tag on"><span data-zh="">表单</span><span data-en="">Forms</span></span>
+<span class="t-state is-warn"><span data-zh="">有未核项</span><span data-en="">Some axes open</span></span>
+<span class="t-state is-ok"><span data-zh="">活跃</span><span data-en="">Active</span></span>
+<span class="badge"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-19</span>
+</div>
+<p class="t-sm"><span data-zh="">两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en="">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
+<section aria-label="决策快照" class="snapshot" data-ui-aria-label-en="Decision snapshot" data-ui-aria-label-zh="决策快照">
+<div class="snap-head">
+<h2><span data-zh="">30 秒判断：它能不能进你的候选名单</span><span data-en="">30-second check: should it make your shortlist?</span></h2>
+</div>
+<div class="snap-grid">
+<div class="snap-item"><span class="snap-k"><span data-zh="">一句话</span><span data-en="">In one line</span></span><p><span data-zh="">Google Cloud 的文档处理套件，提供 OCR、版面解析、合同与表格抽取及自定义处理器。</span><span data-en="">Google Cloud document-processing suite offering OCR, layout parsing, contract and…</span></p></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">怎么用它</span><span data-en="">How you use it</span></span><p><span data-zh="">云端 / API</span><span data-en="">Cloud / API</span> · <span data-zh="">厂商云</span><span data-en="">Vendor cloud</span></p></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">许可 / 商用</span><span data-en="">Licence / commercial use</span></span><p><span data-zh="">商业条款</span><span data-en="">Commercial terms</span></p><small><span data-zh="">商用前读原文，别只看标签</span><span data-en="">Read the original licence before commercial use</span></small></div>
+<div class="snap-item"><span class="snap-k"><span data-zh="">中国大陆</span><span data-en="">Mainland China</span></span><p><span data-zh="">直连未核</span><span data-en="">Not checked</span> · <span data-zh="">备案未核</span><span data-en="">Not checked</span></p></div>
+</div>
+<p class="snap-note"><span data-zh="">这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en="">These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
+</section>
+<div class="panel is-slim">
+<h2 id="known-unknowns"><span data-zh="">未确认的信息</span><span data-en="">Information not confirmed</span></h2>
+<span data-zh="">
+<ul>
+<li>具体底层模型、套餐档位差异与区域可用范围</li>
+<li>企业版的数据驻留、保留周期与管理员开关细节</li>
+<li>实际准确率、并发限制与长文档表现（本站不做自测评测）</li>
+<li>具体价格与合同条款（按价格边界口径不落价格数字）</li>
+</ul></span><span data-en="">
+<ul>
+<li>Exact underlying models, plan-tier differences and regional availability</li>
+<li>Enterprise data residency, retention periods and administrator controls</li>
+<li>Real-world accuracy, concurrency limits and long-document behaviour (this site runs no independent benchmarks)</li>
+<li>Specific prices and contract terms (no price figures are recorded under the price-boundary policy)</li>
+</ul></span>
+</div>
+<div class="panel-lead"><span data-zh=""><p>Google Cloud 的文档处理套件，提供 OCR、版面解析、合同与表格抽取及自定义处理器。</p></span><span data-en=""><p><strong>Google Document AI</strong> — Google Cloud document-processing suite offering OCR, layout parsing, contract and form extraction, and custom processors. This profile records officially documented capabilities, boundaries and sources; it does not publish independent test scores.</p></span></div>
+<div class="panel is-slim">
+<h2><span data-zh="">适合与不适合</span><span data-en="">When to use it, when not to</span></h2>
+<span data-zh=""> <div><p>适合：适合已使用 Google Cloud、需要大规模 OCR 与合同/表单结构化抽取的团队。</p></div>
+<div class="warn-p"><p>不适合：不适合要求本地部署或数据不能进入 Google Cloud 的组织。</p></div></span><span data-en=""> <div><p>Fits teams already on Google Cloud needing large-scale OCR and structured contract/form extraction. Not for organisations requiring local deployment or prohibiting data from entering Google Cloud.</p></div></span>
+</div>
+<div class="panel">
+<h2><span data-zh="">中文生态</span><span data-en="">China availability</span> <span class="panel-note"><span data-zh="">国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en="">domestic / direct access / CAC filing · snapshot</span> 2026-12-19</span></h2>
+<dl class="cn-rows">
+<dt><span data-zh="">出品属地</span><span data-en="">Origin</span></dt><dd><span data-zh="">国外出品</span><span data-en="">foreign-made</span>　<span data-zh="">Google Cloud（美国）。</span><span data-en="">Google Cloud (United States).</span></dd>
+<dt><span data-zh="">国内使用</span><span data-en="">Direct access</span></dt><dd><span data-zh="">直连未核验</span><span data-en="">direct unknown</span>　<span data-zh="">本次未做大陆网络直连探测；是否可直连以当地网络与官方入口为准。</span><span data-en="">No mainland-China network probe was run; direct reachability depends on the local network and the official entry point.</span></dd>
+<dt><span data-zh="">备案状态</span><span data-en="">CAC filing</span></dt><dd><span data-zh="">备案未核验</span><span data-en="">filing unknown</span>：<span data-zh="">本次未查询备案或经营许可名单，不据此判断合规义务。</span><span data-en="">No filing registry search was run; this does not determine filing obligations.</span></dd>
+</dl>
+<p class="cn-foot"><span data-zh="">备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en="">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
+</div>
+<div class="block-head">
+<h2 class="t-h2"><span data-zh="">8 个问题，一张表</span><span data-en="">8 questions, one table</span></h2>
+<p class="t-section-lead">8 <span data-zh="">个问题</span><span data-en="">questions</span>, <span data-zh="">与同类对象逐项可比</span><span data-en="">each comparable item by item with its peers</span>.</p>
+</div>
+<dl class="axes">
+<div class="axis" id="dimension-model_access">
+<dt><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></dt>
+<dd><span data-zh=""><p>基于 Google 的 OCR 与文档理解模型，支持处理器版本管理与自定义训练。 本条目只记录公开能力与接入边界，模型版本以官方文档为准。</p></span><span data-en=""><p>Built on Google OCR and document-understanding models, with processor version management and custom training. This entry records only public capabilities and access boundaries; model versions follow official documentation.</p></span></dd>
+</div>
+<div class="axis" id="dimension-runtime">
+<dt><span data-zh="">运行位置</span><span data-en="">Where it runs</span></dt>
+<dd><span data-zh=""><p>Google Cloud 托管 API，部分能力支持区域选择；无纯本地版本。 是否需要企业版、区域可用性或本地部署，按官方文档与合同核对。</p></span><span data-en=""><p>Google Cloud managed API with regional choices for some capabilities; no purely local version. Check official documentation and your contract for enterprise editions, regional availability or local deployment.</p></span></dd>
+</div>
+<div class="axis" id="dimension-local_files">
+<dt><span data-zh="">本地文件</span><span data-en="">Local files</span></dt>
+<dd><span data-zh=""><p>可处理上传文件或连接企业内部数据源；本地文件通常需上传或授权读取。处理前应确认存储位置、保留期限与删除方式，避免违规留存。</p></span><span data-en=""><p>Can process uploaded files or connect to internal data sources; local files usually must be uploaded or read with authorization. Before processing, confirm storage location, retention period and deletion method to avoid improper retention.</p></span></dd>
+</div>
+<div class="axis" id="dimension-background">
+<dt><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></dt>
+<dd><span data-zh=""><p>按任务、会话或工作流触发执行，不是常驻本地的通用代理；长任务需拆分为可复核步骤，并保留人工确认与回退点，避免无人值守下连续写操作。</p></span><span data-en=""><p>Runs when triggered by a task, session or workflow rather than as an always-on local agent; split long jobs into reviewable steps and keep human approval and rollback points so unattended write operations do not run continuously.</p></span></dd>
+</div>
+<div class="axis" id="dimension-tools">
+<dt><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></dt>
+<dd><span data-zh=""><p>与 Cloud Storage、BigQuery、Vertex AI 及 Workflows 集成。 开放接口、连接器与集成范围以官方文档和当前授权为准，接入前先核对权限边界与审计能力。</p></span><span data-en=""><p>Integrates with Cloud Storage, BigQuery, Vertex AI and Workflows. Open interfaces, connectors and integration scope follow official documentation and your current licence; check permission boundaries and audit capabilities before connecting.</p></span></dd>
+</div>
+<div class="axis" id="dimension-context">
+<dt><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></dt>
+<dd><span data-zh=""><p>单文档或批量处理，上下文不跨任务持久化。 跨工作区、跨租户或跨项目访问需单独授权，上线前先确认数据隔离与上下文保留范围。</p></span><span data-en=""><p>Single-document or batch processing; context is not persisted across jobs. Cross-workspace, cross-tenant or cross-project access requires separate authorization; confirm data isolation and context retention before launch.</p></span></dd>
+</div>
+<div class="axis" id="dimension-permissions">
+<dt><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></dt>
+<dd><span data-zh=""><p>按组织角色、数据源权限与许可条款控制访问；上线前核对审计日志、导出范围、敏感数据脱敏与员工告知要求，避免默认管理员可见全部数据。</p></span><span data-en=""><p>Access is controlled by organisational roles, data-source permissions and licence terms; before launch check audit logs, export scope, sensitive-data redaction and employee notice requirements, and avoid making every record visible to admins by default.</p></span></dd>
+</div>
+<div class="axis" id="dimension-fit">
+<dt><span data-zh="">适合什么任务</span><span data-en="">Best for</span></dt>
+<dd><span data-zh=""><p>适合已使用 Google Cloud、需要大规模 OCR 与合同/表单结构化抽取的团队。 不适合：不适合要求本地部署或数据不能进入 Google Cloud 的组织。</p></span><span data-en=""><p>Fits teams already on Google Cloud needing large-scale OCR and structured contract/form extraction. Not for organisations requiring local deployment or prohibiting data from entering Google Cloud.</p></span></dd>
+</div>
+</dl>
+<div class="panel is-slim" id="license">
+<h2><span data-zh="">许可与使用条款</span><span data-en="">Licence and terms of use</span></h2>
+<p><span data-zh="">官方产品页与条款页为准；本条目只记录能力与边界，不复制价格数字或完整合同。</span><span data-en="">See the official product and terms pages; this entry records capabilities and boundaries only, not price figures or the full contract.</span></p>
+</div>
+<nav aria-label="使用排查" class="panel is-slim" data-ui-aria-label-en="Troubleshooting" data-ui-aria-label-zh="使用排查">
+<h2><span data-zh="">使用时遇到问题</span><span data-en="">When something fails</span></h2>
+<p><a href="../mcp/guides/failure-library.html#auth"><span data-zh="">账号与权限</span><span data-en="">Account and permissions</span></a> · <a href="../mcp/guides/failure-library.html#rate-limit"><span data-zh="">限流与重试</span><span data-en="">Rate limits and retries</span></a> · <a href="../mcp/guides/failure-library.html#files"><span data-zh="">文件读取问题</span><span data-en="">File-reading issues</span></a></p>
+</nav>
+<div class="panel warn">
+<h2 class="warn"><span data-zh="">头号误解</span><span data-en="">Top misconception</span></h2>
+<ul>
+<li><span data-zh="">处理器版本升级不回归——抽取字段可能随版本变化。</span><span data-en="">Upgrading processor versions without regression tests — extracted fields can change between versions.</span></li>
+<li><span data-zh="">把 OCR 文本直接当结构化数据——版面与实体关系仍需后处理。</span><span data-en="">Treating OCR text as structured data — layout and entity relations still need post-processing.</span></li>
+<li><span data-zh="">忽略批处理配额与区域限制——大规模任务先做容量测试。</span><span data-en="">Ignoring batch quotas and regional limits — run a capacity test before large jobs.</span></li>
+</ul>
+</div>
+<div class="panel">
+<h2><span data-zh="">证据来源</span><span data-en="">Evidence sources</span></h2>
+<p class="t-sm"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-19，<span data-zh="">内容更新</span><span data-en="">Content updated</span> 2026-12-19。<span data-zh="">只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en="">This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
+<table class="src">
+<thead><tr><th class="w-20"><span data-zh="">类型</span><span data-en="">Type</span></th><th class="w-52"><span data-zh="">名称</span><span data-en="">Name</span></th><th><span data-zh="">链接</span><span data-en="">Link</span></th></tr></thead>
+<tbody>
+<tr><td>official</td><td><span data-zh="">Google Document AI · 官方产品页</span><span data-en="">Google Document AI · official product page</span></td><td><a href="https://cloud.google.com/document-ai" rel="noopener" target="_blank">https://cloud.google.com/document-ai</a></td></tr>
+<tr><td>changelog</td><td><span data-zh="">Google Document AI · 官方更新 / 发布记录</span><span data-en="">Google Document AI · official changelog / updates</span></td><td><a href="https://cloud.google.com/document-ai/docs/release-notes" rel="noopener" target="_blank">https://cloud.google.com/document-ai/docs/release-notes</a></td></tr>
+<tr><td>docs</td><td><span data-zh="">Google Document AI · 官方帮助 / 文档</span><span data-en="">Google Document AI · official help / docs</span></td><td><a href="https://cloud.google.com/document-ai/docs" rel="noopener" target="_blank">https://cloud.google.com/document-ai/docs</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="panel is-slim">
+<h2><span data-zh="">实测记录</span><span data-en="">Test notes</span></h2>
+<span data-zh=""><p><strong>依据：</strong> 2026-12-19 核对官方产品页、帮助文档与更新入口，记录功能范围、数据路径与已知边界；没有登录账号或跑完整任务，也没有复核对价格数字与完整企业合同。页面功能名称以官方当前入口为准。本条目为通用资料整理。</p></span><span data-en=""><p>No login, end-to-end task run, price check or full enterprise contract review was performed for this profile; conclusions cover only officially documented capability and data-path boundaries checked on 2026-12-19.</p></span>
+</div>
+<div class="panel is-slim">
+<h2><span data-zh="">相关条目</span><span data-en="">Related entries</span></h2>
+<ul class="rel-list">
+<li><span class="rel-t"><a href="/office/azure-document-intelligence.html"><span data-zh="">azure-document-intelligence</span><span data-en="">Azure AI Document Intelligence</span></a></span><span class="rel-n"><span data-zh="">相邻场景，按任务与权限边界对照。</span><span data-en="">Adjacent scenario; compare by task and permission boundaries.</span></span></li>
+<li><span class="rel-t"><a href="/office/amazon-textract.html"><span data-zh="">amazon-textract</span><span data-en="">Amazon Textract</span></a></span><span class="rel-n"><span data-zh="">相邻场景，按任务与权限边界对照。</span><span data-en="">Adjacent scenario; compare by task and permission boundaries.</span></span></li>
+<li><span class="rel-t"><a href="/office/docling.html"><span data-zh="">docling</span><span data-en="">Docling</span></a></span><span class="rel-n"><span data-zh="">相邻场景，按任务与权限边界对照。</span><span data-en="">Adjacent scenario; compare by task and permission boundaries.</span></span></li>
+<li><span class="rel-t"><a href="/framework/llamaindex.html"><span data-zh="">LlamaIndex Framework</span><span data-en="">LlamaIndex Framework</span></a></span><span class="rel-n"><span data-zh="">另一层 · 框架与运行时</span><span data-en="">Other layer · Frameworks &amp; runtimes</span></span></li>
+</ul>
+</div>
+<section class="section peer-section" id="peers">
+<div class="container">
+<div class="matrix-head">
+<p class="kicker"><span data-zh="">同类对照</span><span data-en="">Same-category peers</span></p>
+<h2><span data-zh="">先看这三个，再决定要不要往下读</span><span data-en="">Look at these three before reading further</span></h2>
+<p class="section-desc"><span data-zh="">按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en="">Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
+</div>
+<div class="table-wrap">
+<table class="cmp peer-table">
+<thead><tr><th><span data-zh="">对象</span><span data-en="">Object</span></th><th><span data-zh="">跑在哪</span><span data-en="">Where</span></th><th><span data-zh="">许可</span><span data-en="">Licence</span></th><th><span data-zh="">证据 / 状态</span><span data-en="">Evidence / status</span></th><th><span data-zh="">适合做什么</span><span data-en="">What it is for</span></th></tr></thead>
+<tbody><tr><td><a href="./dingtalk-ai.html"><span data-zh="">钉钉 AI 助理</span><span data-en="">DingTalk AI Assistant</span></a></td><td><span data-zh="">云端 / API</span><span data-en="">Cloud / API</span></td><td><span data-zh="">商业条款</span><span data-en="">Commercial terms</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">钉钉 AI 助理是钉钉内的会议纪要、消息总结与流程助手，价值主要在钉钉生态内。</span><span data-en="">DingTalk AI Assistant handles meeting notes, message summaries and workf</span></td></tr><tr><td><a href="./feishu-ai.html"><span data-zh="">飞书智能伙伴</span><span data-en="">Feishu AI</span></a></td><td><span data-zh="">云端 / API</span><span data-en="">Cloud / API</span></td><td><span data-zh="">商业条款</span><span data-en="">Commercial terms</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">飞书智能伙伴把文档、会议、消息与知识库接上 AI，适合已经把协作和知识沉淀放在飞书里的团队。</span><span data-en="">Feishu Intelligent Partner is a docs, meeting and message assistant insi</span></td></tr><tr><td><a href="./fireflies-ai.html"><span data-zh="">Fireflies.ai</span><span data-en="">Fireflies.ai</span></a></td><td><span data-zh="">云端 / API</span><span data-en="">Cloud / API</span></td><td><span data-zh="">商业条款</span><span data-en="">Commercial terms</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">Fireflies.ai 是会议录制、转写与行动项提取工具，适合销售、招聘和项目复盘。</span><span data-en="">Fireflies.ai records and transcribes meetings and extracts action items,</span></td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="section vendor-section" id="vendor">
+<div class="container">
+<div class="vendor-head">
+<p class="kicker"><span data-zh="">同厂牌</span><span data-en="">Same vendor</span></p>
+<h2><span data-zh="">Google Cloud 还有这些</span><span data-en="">More from Google Cloud</span></h2>
+<p class="section-desc"><span data-zh="">同一个厂牌的产品常被切到不同类目；这里一次列全，省得你跨五个站自己拼。</span><span data-en="">One vendor’s products are often split across categories. This list puts them together so you do not have to assemble them across five sites.</span></p>
+</div>
+<ul class="vendor-list"><li><a href="/office/looker-gemini.html"><span class="vp-cat"><span data-zh="">办公与写作</span><span data-en="">Office &amp; writing</span></span><span data-zh="">Looker (with Gemini)</span><span data-en="">Looker (with Gemini)</span></a></li></ul>
+</div>
+</section>
+<p class="fine mt-6">
+<span data-zh="">本页由</span><span data-en="">This page is generated from the</span> <a class="link-brand" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">ai-handbook</a> <span data-zh="">数据层生成（CC BY 4.0）。</span><span data-en="">data layer (CC BY 4.0).</span>
+<span data-zh="">判断标准与方法说明见仓库内</span><span data-en="">For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
+      </p>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a aria-current="page" href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
