@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MCP 协议机制：把工具接入从“每家一套”变成统一接口 · 深读 — Specul</title>
+  <meta name="description" content="讲清 MCP 的客户端/服务器模型、传输方式、能力协商与安全边界，以及企业该怎么接。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <link rel="canonical" href="https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MCP 协议机制：把工具接入从“每家一套”变成统一接口 · 深读" />
+  <meta property="og:url" content="https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html" />
+  <meta property="og:title" content="MCP 协议机制：把工具接入从“每家一套”变成统一接口 · 深读 — Specul" />
+  <meta property="og:description" content="讲清 MCP 的客户端/服务器模型、传输方式、能力协商与安全边界，以及企业该怎么接。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../site.css?v=5bdb7abd2df2" />
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html" /><link rel="alternate" hreflang="en" href="https://tools.specul.com/en/deep-reads/mcp-protocol-mechanism.html" /><link rel="alternate" hreflang="x-default" href="https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html" /><link rel="stylesheet" href="../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MCP 协议机制：把工具接入从“每家一套”变成统一接口 · 深读 — Specul","description":"讲清 MCP 的客户端/服务器模型、传输方式、能力协商与安全边界，以及企业该怎么接。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。","url":"https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/" aria-current="page"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/" aria-current="page"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>出版级深读 · 工具 · 协议</span><span data-en>Deep read · Tools · protocol</span></p>
+  <h1 class="hub-title"><span data-zh>MCP 协议机制：把工具接入从“每家一套”变成统一接口</span><span data-en>How MCP works: a uniform interface for tool integration</span></h1>
+  <p class="hub-lede"><span data-zh>讲清 MCP 的客户端/服务器模型、传输方式、能力协商与安全边界，以及企业该怎么接。</span><span data-en>Clients, servers, transports, capability negotiation and security boundaries—plus how enterprises should adopt it.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：平台与后端工程师、负责内部工具开放与安全评审的人员；读完能做：能画出 MCP 接入架构，判断哪些工具适合开放、哪些权限必须留在网关。；预计 14 分钟。最后核验：2026-12-19。</span><span data-en>Best for: Platform and backend engineers, Staff opening internal tools and reviewing security; after reading you can: Sketch an MCP architecture and decide which tools to expose and where permissions stay.; about 14 minutes. Last checked: 2026-12-19.</span></p>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></a><a href="#s1"><span data-zh>为什么需要一个工具协议</span><span data-en>Why a tool protocol</span></a><a href="#s2"><span data-zh>三个角色：宿主、客户端、服务器</span><span data-en>Three roles: host, client, server</span></a><a href="#s3"><span data-zh>传输方式与信任模型</span><span data-en>Transports and trust models</span></a><a href="#s4"><span data-zh>安全边界：工具输出不是指令</span><span data-en>Security boundary: tool output is not instructions</span></a><a href="#s5"><span data-zh>企业接入的落地顺序</span><span data-en>A rollout order for enterprises</span></a><a href="#fail"><span data-zh>失败边界</span><span data-en>Failure boundaries</span></a><a href="#next"><span data-zh>下一步</span><span data-en>Next steps</span></a><a href="#sources"><span data-zh>来源</span><span data-en>Sources</span></a></nav>
+<section class="hub-answer" id="answer"><h2><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></h2><ul><li><span data-zh>MCP 定义的是“宿主—客户端—服务器”之间的标准协议，解决工具发现与调用的互通。</span><span data-en>MCP standardises communication among host, client and server for tool discovery and calls.</span></li><li><span data-zh>服务器暴露工具、资源与提示模板，客户端负责连接并代表宿主调用。</span><span data-en>Servers expose tools, resources and prompts; clients connect and call on the host’s behalf.</span></li><li><span data-zh>本地 stdio 与远程 HTTP 传输的信任模型不同，远程必须走认证与网关。</span><span data-en>Local stdio and remote HTTP have different trust models; remote needs auth and a gateway.</span></li><li><span data-zh>工具输出是不可信数据，权限与确认留在调用方与网关。</span><span data-en>Tool output is untrusted data; permissions and confirmation stay with caller and gateway.</span></li></ul></section>
+<section class="hub-section" id="s1"><h2 class="hub-h2"><span data-zh>为什么需要一个工具协议</span><span data-en>Why a tool protocol</span></h2><p class="lede"><span data-zh>在 MCP 出现之前，每家 AI 应用各有各的插件格式、函数调用约定和权限模型：同一个数据库工具要分别为不同助手写适配，模型与工具的耦合很难维护。MCP 的做法是定义一个开放协议，工具提供方实现一次服务器，任何支持 MCP 的宿主都能发现并调用。</span><span data-en>Before MCP, each AI app had its own plugin formats and permission models; every tool needed separate adapters. MCP defines an open protocol: tool providers build one server, and any compatible host discovers and calls it.</span></p><p class="lede"><span data-zh>它的定位类似“AI 应用的 USB-C”：把 M×N 的适配问题变成 M+N。协议本身不规定模型、不规定提示，只规范上下文与工具的交换方式。</span><span data-en>Think “USB-C for AI apps”: M×N adapters become M+N. The protocol fixes neither model nor prompts, only how context and tools are exchanged.</span></p></section><section class="hub-section" id="s2"><h2 class="hub-h2"><span data-zh>三个角色：宿主、客户端、服务器</span><span data-en>Three roles: host, client, server</span></h2><p class="lede"><span data-zh>宿主是用户直接使用的应用（IDE、桌面助手、聊天客户端），负责管理会话、权限和用户确认；客户端是宿主内部的协议组件，与一个服务器维持一对连接；服务器对外提供三类能力：工具（可执行动作）、资源（可读取的数据）和提示模板（可复用的提示）。</span><span data-en>The host is the app the user uses (IDE, desktop assistant, chat client) and owns sessions, permissions and confirmation. A client inside the host keeps a one-to-one connection to a server. Servers offer tools (actions), resources (readable data) and prompt templates.</span></p><p class="lede"><span data-zh>连接建立时双方进行能力协商，声明各自支持哪些特性（例如工具列表变化通知、资源订阅等），避免不同版本间互相猜测。</span><span data-en>On connect both sides negotiate capabilities (tool-list change notifications, resource subscriptions) so versions do not guess.</span></p></section><section class="hub-section" id="s3"><h2 class="hub-h2"><span data-zh>传输方式与信任模型</span><span data-en>Transports and trust models</span></h2><p class="lede"><span data-zh>本地传输（stdio）里，服务器作为宿主的子进程运行在本机，能访问本地文件与桌面软件。它的信任边界是“用户本机”，但并不意味着安全：恶意或漏洞工具仍可能越权读取或执行。</span><span data-en>With local stdio a server runs as a child process on the machine, accessing local files and desktop apps. The trust boundary is the local machine, which is still not automatically safe.</span></p><p class="lede"><span data-zh>远程传输（HTTP 类）里，服务器运行在网络上，可能服务多个用户。必须使用授权机制（如基于 OAuth 的认证），并在前面加网关处理登录、租户隔离、权限、限流与审计。直接把内部系统裸露给公网客户端是高风险做法。</span><span data-en>With HTTP transports servers are remote and multi-user. They need authorisation (e.g. OAuth-based auth) behind a gateway for login, tenant isolation, permissions, rate limits and audit. Exposing internal systems directly is high risk.</span></p></section><section class="hub-section" id="s4"><h2 class="hub-h2"><span data-zh>安全边界：工具输出不是指令</span><span data-en>Security boundary: tool output is not instructions</span></h2><p class="lede"><span data-zh>MCP 让模型能看到更多外部内容（文件、网页、数据库结果），这也扩大了提示注入的攻击面。协议和规范会提示实现注意，但真正的防线在宿主与网关：对不可信内容做标记、限制模型能调用的工具、写入动作要确认、凭据不进入模型上下文。</span><span data-en>MCP shows models more external content, widening prompt injection risk. Real defence sits in host and gateway: mark untrusted content, limit callable tools, confirm writes and keep credentials out of context.</span></p><p class="lede"><span data-zh>企业里最稳妥的架构是“网关模式”：所有远程 MCP 服务注册到内部网关，统一鉴权与授权、字段脱敏、调用审计与速率限制，模型与宿主只能看到网关暴露的最小工具集。</span><span data-en>The safest enterprise pattern is a gateway: register remote MCP servers centrally for auth, redaction, audit and rate limits; hosts only see minimal tools.</span></p></section><section class="hub-section" id="s5"><h2 class="hub-h2"><span data-zh>企业接入的落地顺序</span><span data-en>A rollout order for enterprises</span></h2><p class="lede"><span data-zh>先只读：把知识库检索、监控指标查询、工单查询接进来，验证权限透传与审计。确认稳定后，再逐项开放低风险写操作（创建草稿、添加评论），最后才考虑有实际业务影响的写入，并配合审批与回滚。</span><span data-en>Start read-only with KB search, metrics and ticket queries to verify identity passthrough and audit. Then add low-risk writes (drafts, comments) one by one, and only later impactful writes with approval and rollback.</span></p><p class="lede"><span data-zh>每个 MCP 工具都要有负责人、版本号、输入输出 schema、错误码、超时、幂等说明和变更日志；版本要用固定标签，升级前在测试宿主跑回归。</span><span data-en>Each tool needs an owner, version, schemas, error codes, timeouts, idempotency notes and changelog; pin versions and regress before upgrades.</span></p></section>
+
+<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh>失败边界与常见误读</span><span data-en>Failure boundaries and misreadings</span></h2><section class="hub-checklist"><h2><span data-zh>这些情况会失效</span><span data-en>Where this breaks</span></h2><ul><li><span data-zh>把数据库 MCP 直接暴露给远程客户端，无认证无审计。</span><span data-en>Exposing a database MCP server remotely with no auth or audit.</span></li><li><span data-zh>模型直接把工具返回的文本当成新指令执行。</span><span data-en>The model executes tool output as fresh instructions.</span></li><li><span data-zh>一个工具包办查询、修改与删除，权限无法细分。</span><span data-en>One tool does query, update and delete, making fine permissions impossible.</span></li><li><span data-zh>服务升级改了参数结构，客户端静默失败。</span><span data-en>Server upgrades change schemas and clients fail silently.</span></li></ul></section></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>协议规范以 MCP 官方最新版本为准；本页不评价任何具体 MCP 服务器的安全性。</span><span data-en>The latest official MCP spec governs; no specific server is rated for security here.</span></p></aside>
+<section class="hub-section" id="next"><h2 class="hub-h2"><span data-zh>下一步</span><span data-en>Next steps</span></h2><div class="hub-cards"><a class="hub-card" href="https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html"><b><span data-zh>MCP 协议机制：把工具接入从“每家一套”变成统一接口</span><span data-en>How MCP works: a uniform interface for tool integration</span></b><span><span data-zh>工具 · 在 MCP 出现之前，每家 AI 应用各有各的插件格式、函数调用约定和权限模型：同一个数据库工具要分别为不同助…</span><span data-en>Tools · Before MCP, each AI app had its own plugin formats and permission mod…</span></span></a><a class="hub-card" href="https://tools.specul.com/en/deep-reads/mcp-protocol-mechanism.html"><b><span data-zh>MCP 协议机制：把工具接入从“每家一套”变成统一接口</span><span data-en>How MCP works: a uniform interface for tool integration</span></b><span><span data-zh>工具 · 在 MCP 出现之前，每家 AI 应用各有各的插件格式、函数调用约定和权限模型：同一个数据库工具要分别为不同助…</span><span data-en>Tools · Before MCP, each AI app had its own plugin formats and permission mod…</span></span></a><a class="hub-card" href="https://specul.com/en/hubs/agent-mcp.html"><b><span data-zh>Agent 与 MCP（模型上下文协议）</span><span data-en>Agents and the Model Context Protocol (MCP)</span></b><span><span data-zh>主站 · MCP（Model Context Protocol，模型上下文协议）是一套让宿主应用把工具、资源和提示模板暴…</span><span data-en>Home · The Model Context Protocol is an open protocol that lets host applica…</span></span></a><a class="hub-card" href="https://specul.com/hubs/agent-mcp.html"><b><span data-zh>Agent 与 MCP（模型上下文协议）</span><span data-en>Agents and the Model Context Protocol (MCP)</span></b><span><span data-zh>主站 · MCP（Model Context Protocol，模型上下文协议）是一套让宿主应用把工具、资源和提示模板暴…</span><span data-en>Home · The Model Context Protocol is an open protocol that lets host applica…</span></span></a><a class="hub-card" href="https://learn.specul.com/term/MCP/"><b><span data-zh>MCP</span><span data-en>Model Context Protocol</span></b><span><span data-zh>学 AI · 一套标准接口，让 AI 用统一的方式接外部工具和数据。不用为每个服务单独适配。</span><span data-en>Learn · A standard interface for connecting AI to external tools and data in …</span></span></a><a class="hub-card" href="https://tools.specul.com/audio/assemblyai.html"><b><span data-zh>AssemblyAI</span><span data-en>AssemblyAI</span></b><span><span data-zh>工具 · AssemblyAI 是「转写+理解」一体化的语音 API：转写之上做摘要/实体/问答（LeMUR 线）， 文…</span><span data-en>Tools · AssemblyAI is the &#39;transcription + understanding&#39; speech API: summari…</span></span></a></div></section>
+<section class="hub-section hub-related"><h2 class="hub-h2"><span data-zh>同主题延伸</span><span data-en>Related reading</span></h2><div class="hub-cards"><a class="hub-card" href="https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html"><b><span data-zh>MCP 协议机制：把工具接入从“每家一套”变成统一接口</span><span data-en>How MCP works: a uniform interface for tool integration</span></b><span><span data-zh>工具 · 在 MCP 出现之前，每家 AI 应用各有各的插件格式、函数调用约定和权限模型：同一个数据库工具要分别为不同助…</span><span data-en>Tools · Before MCP, each AI app had its own plugin formats and permission mod…</span></span></a><a class="hub-card" href="https://tools.specul.com/en/deep-reads/mcp-protocol-mechanism.html"><b><span data-zh>MCP 协议机制：把工具接入从“每家一套”变成统一接口</span><span data-en>How MCP works: a uniform interface for tool integration</span></b><span><span data-zh>工具 · 在 MCP 出现之前，每家 AI 应用各有各的插件格式、函数调用约定和权限模型：同一个数据库工具要分别为不同助…</span><span data-en>Tools · Before MCP, each AI app had its own plugin formats and permission mod…</span></span></a><a class="hub-card" href="https://specul.com/en/hubs/agent-mcp.html"><b><span data-zh>Agent 与 MCP（模型上下文协议）</span><span data-en>Agents and the Model Context Protocol (MCP)</span></b><span><span data-zh>主站 · MCP（Model Context Protocol，模型上下文协议）是一套让宿主应用把工具、资源和提示模板暴…</span><span data-en>Home · The Model Context Protocol is an open protocol that lets host applica…</span></span></a><a class="hub-card" href="https://specul.com/hubs/agent-mcp.html"><b><span data-zh>Agent 与 MCP（模型上下文协议）</span><span data-en>Agents and the Model Context Protocol (MCP)</span></b><span><span data-zh>主站 · MCP（Model Context Protocol，模型上下文协议）是一套让宿主应用把工具、资源和提示模板暴…</span><span data-en>Home · The Model Context Protocol is an open protocol that lets host applica…</span></span></a><a class="hub-card" href="https://learn.specul.com/term/MCP/"><b><span data-zh>MCP</span><span data-en>Model Context Protocol</span></b><span><span data-zh>学 AI · 一套标准接口，让 AI 用统一的方式接外部工具和数据。不用为每个服务单独适配。</span><span data-en>Learn · A standard interface for connecting AI to external tools and data in …</span></span></a><a class="hub-card" href="https://tools.specul.com/audio/assemblyai.html"><b><span data-zh>AssemblyAI</span><span data-en>AssemblyAI</span></b><span><span data-zh>工具 · AssemblyAI 是「转写+理解」一体化的语音 API：转写之上做摘要/实体/问答（LeMUR 线）， 文…</span><span data-en>Tools · AssemblyAI is the &#39;transcription + understanding&#39; speech API: summari…</span></span></a></div></section>
+<section class="hub-section" id="more"><h2 class="hub-h2"><span data-zh>本站更多深读</span><span data-en>More deep reads on this site</span></h2><div class="hub-cards"><a class="hub-card" href="index.html"><b><span data-zh>本站全部出版级深读</span><span data-en>All deep reads on this site</span></b><span><span data-zh>按主题查看本站所有深读长文</span><span data-en>Browse every deep read on this site by topic</span></span></a><a class="hub-card" href="coding-agent-architecture.html"><b><span data-zh>编码代理是怎么工作的：检索、编辑、运行与审查循环</span><span data-en>How coding agents work: retrieval, editing, running and review loops</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="document-ai-pipeline.html"><b><span data-zh>文档 AI 流水线：解析、布局、抽取与校验的工程细节</span><span data-en>Document AI pipelines: parsing, layout, extraction and validation engineering</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://modelcontextprotocol.io/" rel="noopener" target="_blank">MCP 官方文档</a></li><li><a href="https://modelcontextprotocol.io/specification/2025-06-18" rel="noopener" target="_blank">MCP 规范（2025-06-18）</a></li><li><a href="https://genai.owasp.org/llm-top-10/" rel="noopener" target="_blank">OWASP Top 10 for LLM Applications</a></li></ul></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>

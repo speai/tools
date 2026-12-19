@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>文档 AI 流水线：解析、布局、抽取与校验的工程细节 · 深读 — Specul</title>
+  <meta name="description" content="为什么文档抽取项目一半时间花在解析与校验上，而不是模型上。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <link rel="canonical" href="https://tools.specul.com/deep-reads/document-ai-pipeline.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="文档 AI 流水线：解析、布局、抽取与校验的工程细节 · 深读" />
+  <meta property="og:url" content="https://tools.specul.com/deep-reads/document-ai-pipeline.html" />
+  <meta property="og:title" content="文档 AI 流水线：解析、布局、抽取与校验的工程细节 · 深读 — Specul" />
+  <meta property="og:description" content="为什么文档抽取项目一半时间花在解析与校验上，而不是模型上。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../site.css?v=5bdb7abd2df2" />
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.specul.com/deep-reads/document-ai-pipeline.html" /><link rel="alternate" hreflang="en" href="https://tools.specul.com/en/deep-reads/document-ai-pipeline.html" /><link rel="alternate" hreflang="x-default" href="https://tools.specul.com/deep-reads/document-ai-pipeline.html" /><link rel="stylesheet" href="../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"文档 AI 流水线：解析、布局、抽取与校验的工程细节 · 深读 — Specul","description":"为什么文档抽取项目一半时间花在解析与校验上，而不是模型上。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。","url":"https://tools.specul.com/deep-reads/document-ai-pipeline.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/" aria-current="page"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/" aria-current="page"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>出版级深读 · 工具 · 文档 AI</span><span data-en>Deep read · Tools · document AI</span></p>
+  <h1 class="hub-title"><span data-zh>文档 AI 流水线：解析、布局、抽取与校验的工程细节</span><span data-en>Document AI pipelines: parsing, layout, extraction and validation engineering</span></h1>
+  <p class="hub-lede"><span data-zh>为什么文档抽取项目一半时间花在解析与校验上，而不是模型上。</span><span data-en>Why half of a document extraction project goes into parsing and validation, not the model.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：财务、运营与法务数字化团队、开发票据、合同、报表处理系统的工程师；读完能做：能设计一条带原文坐标、字段校验与人工复核队列的抽取流水线。；预计 14 分钟。最后核验：2026-12-19。</span><span data-en>Best for: Finance, operations and legal digitalisation teams, Engineers building invoice, contract and report pipelines; after reading you can: Design an extraction pipeline with source coordinates, field validation and a human review queue.; about 14 minutes. Last checked: 2026-12-19.</span></p>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></a><a href="#s1"><span data-zh>流水线的五个阶段</span><span data-en>Five stages of the pipeline</span></a><a href="#s2"><span data-zh>解析与版面：保留结构比拿到文字更重要</span><span data-en>Parsing and layout: structure matters more than text</span></a><a href="#s3"><span data-zh>字段抽取：规则、模型与混合</span><span data-en>Field extraction: rules, models and hybrids</span></a><a href="#s4"><span data-zh>校验：让错误在进入业务系统前暴露</span><span data-en>Validation: surfacing errors before business systems</span></a><a href="#s5"><span data-zh>人工复核与置信度路由</span><span data-en>Human review and confidence routing</span></a><a href="#s6"><span data-zh>验收怎么做</span><span data-en>How to accept</span></a><a href="#fail"><span data-zh>失败边界</span><span data-en>Failure boundaries</span></a><a href="#next"><span data-zh>下一步</span><span data-en>Next steps</span></a><a href="#sources"><span data-zh>来源</span><span data-en>Sources</span></a></nav>
+<section class="hub-answer" id="answer"><h2><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></h2><ul><li><span data-zh>解析质量决定上限，模型只负责在干净结构上填字段。</span><span data-en>Parsing quality sets the ceiling; models fill fields over clean structure.</span></li><li><span data-zh>输出必须带原文坐标与置信度，低置信度进复核。</span><span data-en>Outputs need source coordinates and confidence; low confidence goes to review.</span></li><li><span data-zh>字段级校验规则（合计、日期、编号）能拦住大部分错误。</span><span data-en>Field-level validation catches most errors.</span></li><li><span data-zh>上线后要监控准确率漂移，版式变化是最大变量。</span><span data-en>Monitor accuracy drift; layout changes are the biggest variable.</span></li></ul></section>
+<section class="hub-section" id="s1"><h2 class="hub-h2"><span data-zh>流水线的五个阶段</span><span data-en>Five stages of the pipeline</span></h2><p class="lede"><span data-zh>一条完整的文档处理流水线包括：文档预处理（去噪、纠偏、分页）、版面分析（识别文本块、表格、图片、标题）、文字识别（OCR 或原生文本提取）、字段抽取（规则或模型）、校验与分发（规则校验、人工复核、写入业务系统）。</span><span data-en>A complete pipeline includes preprocessing (denoise, deskew, split pages), layout analysis (text blocks, tables, images, headings), OCR or native text extraction, field extraction (rules or models) and validation/distribution (rules, human review, write-back).</span></p><p class="lede"><span data-zh>很多团队把注意力全放在第四步“换更强的模型”，但前三步的输出质量决定了模型能看到什么。表格被拍平成乱序字符，再强的模型也只能猜。</span><span data-en>Teams often focus on swapping models at stage four, yet stages one to three decide what the model sees. Flattened tables force any model to guess.</span></p></section><section class="hub-section" id="s2"><h2 class="hub-h2"><span data-zh>解析与版面：保留结构比拿到文字更重要</span><span data-en>Parsing and layout: structure matters more than text</span></h2><p class="lede"><span data-zh>解析的目标不是“把字读出来”，而是保留结构：标题层级、段落边界、表格的行列与合并单元格、列表、脚注、页码、坐标框。这些结构决定了后续能否把字段与原文位置对应起来。</span><span data-en>Parsing should preserve structure—headings, paragraph boundaries, table rows, columns and merged cells, lists, footnotes, pages, bounding boxes—so fields can map to source positions.</span></p><p class="lede"><span data-zh>对扫描件先做版面分析再按区域 OCR，比对整页 OCR 效果更好；对横跨多页的表格，需要按表头与列坐标重建，并抽样核对跨页行是否错位。常见开源工具如 Apache Tika、PyMuPDF 负责文本与版面提取，扫描件可用 OCR 引擎补充。</span><span data-en>For scans, run layout analysis then OCR per region, better than whole-page OCR; rebuild multi-page tables from headers and column coordinates and sample page breaks. Open tools such as Apache Tika and PyMuPDF extract text and layout, with OCR engines for scans.</span></p></section><section class="hub-section" id="s3"><h2 class="hub-h2"><span data-zh>字段抽取：规则、模型与混合</span><span data-en>Field extraction: rules, models and hybrids</span></h2><p class="lede"><span data-zh>版式固定的文档（标准发票、税务表、固定表单）用坐标模板加正则往往稳定且易于解释；版式多变、长文本或跨页语义（合同条款、报告结论）更适合视觉语言模型或文本模型抽取。</span><span data-en>Fixed layouts (standard invoices, tax forms) work well with coordinate templates and regex—stable and explainable. Variable layouts, long text or cross-page semantics (contract clauses, report findings) suit vision-language or text models.</span></p><p class="lede"><span data-zh>混合方案通常最划算：规则先匹配，匹配不上再调用模型；模型输出走与规则相同的校验和复核队列。这样既控制了调用量，也保证无论哪条路径结果都经过同一套把关。</span><span data-en>Hybrids are usually best: rules first, model fallback, with identical validation and review for both paths—controlling calls and keeping one gate.</span></p></section><section class="hub-section" id="s4"><h2 class="hub-h2"><span data-zh>校验：让错误在进入业务系统前暴露</span><span data-en>Validation: surfacing errors before business systems</span></h2><p class="lede"><span data-zh>字段级校验包括：类型与格式（日期、金额、税号）、逻辑关系（行合计等于总额、日期先后、起止日期）、跨文档一致性（与订单或历史记录比对）、以及必填与空值区分。校验不通过的单据不应直接入账或入库。</span><span data-en>Field checks include types and formats (dates, amounts, tax IDs), logic (line totals equal the sum, date order), cross-document consistency (against orders or history) and required versus null. Failed checks must not post directly.</span></p><p class="lede"><span data-zh>对模型抽取结果，还要做“证据校验”：每个字段必须附原文片段与坐标；找不到证据的字段标为“未找到”而不是让模型猜。这能显著减少编造字段值的情况。</span><span data-en>For model output add evidence checks: each field must carry a source snippet and coordinates; fields without evidence are marked “not found” rather than guessed.</span></p></section><section class="hub-section" id="s5"><h2 class="hub-h2"><span data-zh>人工复核与置信度路由</span><span data-en>Human review and confidence routing</span></h2><p class="lede"><span data-zh>完全自动化的文档流水线很少一开始就可靠。实际做法是设置信度阈值：高置信度自动通过并定期抽检，低置信度或校验失败的进入人工复核队列，复核结果回流为改进样本。复核界面上应并排显示原文区域与抽取结果，让人几秒内完成核对。</span><span data-en>Fully automatic pipelines are rarely reliable at first. Use confidence thresholds: high-confidence items pass with periodic sampling; low-confidence or failed items enter human review, whose corrections feed improvements. Review UIs show source region beside extracted values.</span></p><p class="lede"><span data-zh>运行监控要按供应商、文档类型与日期切片看准确率。新的版式、新的发票模板或扫描质量下降，都会让某个切片突然变差；这时应触发告警并暂时提高人工复核比例。</span><span data-en>Monitor accuracy by vendor, document type and date. New layouts or weaker scans cause sudden drops; alert and temporarily raise the review share.</span></p></section><section class="hub-section" id="s6"><h2 class="hub-h2"><span data-zh>验收怎么做</span><span data-en>How to accept</span></h2><p class="lede"><span data-zh>从真实业务中抽样覆盖不同来源、版式与质量的文档，建立字段级标注集；提前定义每类字段可接受的错误率与必填准确率，以及“高置信度自动通过”的样本抽检合格线。上线后用同一套测试集做回归，比较规则、模型与混合方案。</span><span data-en>Sample real documents across sources, layouts and quality to build a field-level labelled set; define acceptable error rates and mandatory-field accuracy and a pass line for auto-approved samples. Regress the same set after launch.</span></p></section>
+
+<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh>失败边界与常见误读</span><span data-en>Failure boundaries and misreadings</span></h2><section class="hub-checklist"><h2><span data-zh>这些情况会失效</span><span data-en>Where this breaks</span></h2><ul><li><span data-zh>把整页 OCR 文本直接丢给模型，表格列全部错位。</span><span data-en>Dumping whole-page OCR into a model and scrambling table columns.</span></li><li><span data-zh>模型输出没有原文坐标，出错后无法定位原因。</span><span data-en>Model output lacks source coordinates, so errors cannot be traced.</span></li><li><span data-zh>低置信度也自动通过，月底对账才发现差十几条。</span><span data-en>Auto-passing low confidence and finding discrepancies at month-end.</span></li><li><span data-zh>版式更新后没有监控切片，准确率下降数周无人知晓。</span><span data-en>No sliced monitoring, so a layout update degrades accuracy unnoticed.</span></li></ul></section></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>本页不承诺任何 OCR 或模型的准确率，也不推荐特定商业服务；涉及财务、合同或监管用途须按行业审计要求由责任人复核。</span><span data-en>No accuracy guarantee or vendor recommendation; finance, contract and regulatory uses need owner review under audit rules.</span></p></aside>
+<section class="hub-section" id="next"><h2 class="hub-h2"><span data-zh>下一步</span><span data-en>Next steps</span></h2><div class="hub-cards"><a class="hub-card" href="https://tools.specul.com/deep-reads/document-ai-pipeline.html"><b><span data-zh>文档 AI 流水线：解析、布局、抽取与校验的工程细节</span><span data-en>Document AI pipelines: parsing, layout, extraction and validation engineering</span></b><span><span data-zh>工具 · 一条完整的文档处理流水线包括：文档预处理（去噪、纠偏、分页）、版面分析（识别文本块、表格、图片、标题）、文字识…</span><span data-en>Tools · A complete pipeline includes preprocessing (denoise, deskew, split pa…</span></span></a><a class="hub-card" href="https://tools.specul.com/en/deep-reads/document-ai-pipeline.html"><b><span data-zh>文档 AI 流水线：解析、布局、抽取与校验的工程细节</span><span data-en>Document AI pipelines: parsing, layout, extraction and validation engineering</span></b><span><span data-zh>工具 · 一条完整的文档处理流水线包括：文档预处理（去噪、纠偏、分页）、版面分析（识别文本块、表格、图片、标题）、文字识…</span><span data-en>Tools · A complete pipeline includes preprocessing (denoise, deskew, split pa…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/prompt-case-pdf-table-extract.html"><b><span data-zh>PDF 表格抽取</span><span data-en>Extract PDF tables</span></b><span><span data-zh>工具 · 给定表格文本与字段 schema，输出 rows 并标注无法确认的单元格。</span><span data-en>Tools · Given table text and a field schema, output rows and mark cells that …</span></span></a><a class="hub-card" href="https://learn.specul.com/course/structured-output-engineering/"><b><span data-zh>结构化输出工程：schema、校验、修复</span><span data-en>Structured output engineering: schema, validation, repair</span></b><span><span data-zh>学 AI · 让模型输出机器可解析的结构。这一课讲结构化输出工程：散文与 JSON 的区别（程序直接取字段）、schema …</span><span data-en>Learn · Making model output machine-parseable structures. This lesson covers …</span></span></a><a class="hub-card" href="https://specul.com/en/playbooks/document-extraction.html"><b><span data-zh>文档抽取与表格化流程</span><span data-en>Document extraction and tabulation workflow</span></b><span><span data-zh>主站 · 任务方案页 · 决策与落地</span><span data-en>Home · Task playbook · decisions and delivery</span></span></a><a class="hub-card" href="https://specul.com/playbooks/document-extraction.html"><b><span data-zh>文档抽取与表格化流程</span><span data-en>Document extraction and tabulation workflow</span></b><span><span data-zh>主站 · 任务方案页 · 决策与落地</span><span data-en>Home · Task playbook · decisions and delivery</span></span></a></div></section>
+<section class="hub-section hub-related"><h2 class="hub-h2"><span data-zh>同主题延伸</span><span data-en>Related reading</span></h2><div class="hub-cards"><a class="hub-card" href="https://tools.specul.com/deep-reads/document-ai-pipeline.html"><b><span data-zh>文档 AI 流水线：解析、布局、抽取与校验的工程细节</span><span data-en>Document AI pipelines: parsing, layout, extraction and validation engineering</span></b><span><span data-zh>工具 · 一条完整的文档处理流水线包括：文档预处理（去噪、纠偏、分页）、版面分析（识别文本块、表格、图片、标题）、文字识…</span><span data-en>Tools · A complete pipeline includes preprocessing (denoise, deskew, split pa…</span></span></a><a class="hub-card" href="https://tools.specul.com/en/deep-reads/document-ai-pipeline.html"><b><span data-zh>文档 AI 流水线：解析、布局、抽取与校验的工程细节</span><span data-en>Document AI pipelines: parsing, layout, extraction and validation engineering</span></b><span><span data-zh>工具 · 一条完整的文档处理流水线包括：文档预处理（去噪、纠偏、分页）、版面分析（识别文本块、表格、图片、标题）、文字识…</span><span data-en>Tools · A complete pipeline includes preprocessing (denoise, deskew, split pa…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/prompt-case-pdf-table-extract.html"><b><span data-zh>PDF 表格抽取</span><span data-en>Extract PDF tables</span></b><span><span data-zh>工具 · 给定表格文本与字段 schema，输出 rows 并标注无法确认的单元格。</span><span data-en>Tools · Given table text and a field schema, output rows and mark cells that …</span></span></a><a class="hub-card" href="https://learn.specul.com/course/structured-output-engineering/"><b><span data-zh>结构化输出工程：schema、校验、修复</span><span data-en>Structured output engineering: schema, validation, repair</span></b><span><span data-zh>学 AI · 让模型输出机器可解析的结构。这一课讲结构化输出工程：散文与 JSON 的区别（程序直接取字段）、schema …</span><span data-en>Learn · Making model output machine-parseable structures. This lesson covers …</span></span></a><a class="hub-card" href="https://specul.com/en/playbooks/document-extraction.html"><b><span data-zh>文档抽取与表格化流程</span><span data-en>Document extraction and tabulation workflow</span></b><span><span data-zh>主站 · 任务方案页 · 决策与落地</span><span data-en>Home · Task playbook · decisions and delivery</span></span></a><a class="hub-card" href="https://specul.com/playbooks/document-extraction.html"><b><span data-zh>文档抽取与表格化流程</span><span data-en>Document extraction and tabulation workflow</span></b><span><span data-zh>主站 · 任务方案页 · 决策与落地</span><span data-en>Home · Task playbook · decisions and delivery</span></span></a></div></section>
+<section class="hub-section" id="more"><h2 class="hub-h2"><span data-zh>本站更多深读</span><span data-en>More deep reads on this site</span></h2><div class="hub-cards"><a class="hub-card" href="index.html"><b><span data-zh>本站全部出版级深读</span><span data-en>All deep reads on this site</span></b><span><span data-zh>按主题查看本站所有深读长文</span><span data-en>Browse every deep read on this site by topic</span></span></a><a class="hub-card" href="coding-agent-architecture.html"><b><span data-zh>编码代理是怎么工作的：检索、编辑、运行与审查循环</span><span data-en>How coding agents work: retrieval, editing, running and review loops</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a><a class="hub-card" href="mcp-protocol-mechanism.html"><b><span data-zh>MCP 协议机制：把工具接入从“每家一套”变成统一接口</span><span data-en>How MCP works: a uniform interface for tool integration</span></b><span><span data-zh>深读 · 约 14 分钟</span><span data-en>Deep read · about 14 minutes</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://github.com/apache/tika" rel="noopener" target="_blank">Apache Tika</a></li><li><a href="https://pymupdf.readthedocs.io/" rel="noopener" target="_blank">PyMuPDF 文档</a></li><li><a href="https://github.com/tesseract-ocr/tesseract" rel="noopener" target="_blank">Tesseract OCR</a></li><li><a href="https://json-schema.org/" rel="noopener" target="_blank">JSON Schema 规范</a></li></ul></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>
