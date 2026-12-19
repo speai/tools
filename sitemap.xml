@@ -121,57 +121,107 @@
   <url><loc>https://tools.specul.com/audio/yogurt.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/</loc><priority>0.9</priority></url>
   <url><loc>https://tools.specul.com/research/andi.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/research/connected-papers.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/consensus.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/devv.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/elicit.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/research/futurehouse.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/genspark.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/kagi.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/metaso.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/notebooklm.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/perplexity.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/research/research-rabbit.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/research/scispace.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/research/semantic-scholar.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/tiangong.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/research/undermind.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/research/you-com.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/</loc><priority>0.9</priority></url>
   <url><loc>https://tools.specul.com/office/adobe-acrobat-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/airtable-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/amazon-textract.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/azure-document-intelligence.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/beautiful-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/canva-magic-studio.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/coda-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/databricks-assistant.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/deepl-pro.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/dingtalk-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/docling.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/feishu-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/fireflies-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/gamma.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/glean.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/google-document-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/google-workspace-gemini.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/grammarly.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/hex-magic.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/julius-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/llamaparse.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/looker-gemini.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/metabase-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/microsoft-365-copilot.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/mindee.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/miro-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/nanonets.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/notion-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/power-bi-copilot.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/reducto.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/rossum-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/sigma-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/snowflake-cortex.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/tableau-pulse.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/tencent-docs-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/thoughtspot-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/tldv.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/office/unstructured-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/office/wps-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/</loc><priority>0.9</priority></url>
   <url><loc>https://tools.specul.com/automation/activepieces.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/ada-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/agentforce.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/apollo-io.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/autogpt.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/bedrock-agents.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/botpress.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/copilot-studio.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/coze.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/dify.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/dynamics-365-copilot.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/fastgpt.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/flowise.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/freshworks-freddy.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/gong-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/gumloop.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/hubspot-breeze.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/intercom-fin.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/klaviyo-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/kore-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/langflow.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/lindy.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/make.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/maxkb.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/n8n.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/netsuite-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/odoo-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/opal.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/pipedream.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/power-automate.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/relevance-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/salesforce-einstein.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/sap-joule.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/servicenow-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/sierra-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/smythos.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/tray-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/vertex-agent-builder.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/voiceflow.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/workato.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/yellow-ai.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/automation/zapier.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/zendesk-ai.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/automation/zoho-zia.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/framework/</loc><priority>0.9</priority></url>
   <url><loc>https://tools.specul.com/framework/ag2.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/framework/agentscope.html</loc><priority>0.7</priority></url>
@@ -253,10 +303,12 @@
   <url><loc>https://tools.specul.com/mcp/zapier-mcp.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/academic-research-tools.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/agent-memory.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/agent-workflow-decomposition.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/api-vs-local.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/changes-2026-q3-q4.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/chat-selection.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/checklist-procurement-access.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/choose-tool-by-team-constraints.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/cn-availability.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/compare-agent-frameworks.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/compare-browser-agents.html</loc><priority>0.7</priority></url>
@@ -267,11 +319,15 @@
   <url><loc>https://tools.specul.com/mcp/guides/compare-research-tools.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/cost-calculator.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/cost-control.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/customer-service-ai-qa.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/data-analysis-tool-stack.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/doc-extraction-pipeline.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/evaluation.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/exercise-builder.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/exercise-creator.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/exercise-manager.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/failure-library.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/failure-retry-rollback.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/guardrails.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/how-to-build-a-minimal-eval-pipeline.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/how-to-estimate-compliance-cost.html</loc><priority>0.7</priority></url>
@@ -281,7 +337,11 @@
   <url><loc>https://tools.specul.com/mcp/guides/how-to-read-a-third-party-safety-report.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/how-to-vet-an-ai-vendor-questionnaire.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/how-to-wire-evals-into-release.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/human-review-points.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/industry-tool-compliance.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/mcp-tool-integration.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/media-selection.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/office-ai-rollout.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/orchestration.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/planning.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/playbook-60s-video.html</loc><priority>0.7</priority></url>
@@ -324,7 +384,11 @@
   <url><loc>https://tools.specul.com/mcp/guides/prompt-guide-iteration.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/prompt-guide-safety.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/prompt-guide-structured-output.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/sales-ai-evidence.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/selftest-20.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/tool-data-boundaries.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/tool-permissions-audit.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tools.specul.com/mcp/guides/tool-tco-structure.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/toolkit-agent-ops.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/toolkit-prompt-context.html</loc><priority>0.7</priority></url>
   <url><loc>https://tools.specul.com/mcp/guides/toolkit-rights-cost.html</loc><priority>0.7</priority></url>
@@ -391,11 +455,6 @@
   <url><loc>https://tools.specul.com/collection-annotation.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/2026.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/en/2026.html</loc><priority>0.6</priority></url>
-  <url><loc>https://tools.specul.com/en/prompts/</loc><priority>0.6</priority></url>
-  <url><loc>https://tools.specul.com/en/skills/build-test.html</loc><priority>0.6</priority></url>
-  <url><loc>https://tools.specul.com/en/skills/</loc><priority>0.6</priority></url>
-  <url><loc>https://tools.specul.com/en/skills/review.html</loc><priority>0.6</priority></url>
-  <url><loc>https://tools.specul.com/en/skills/structure.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/prompts/</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/skills/build-test.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/skills/</loc><priority>0.6</priority></url>
@@ -422,30 +481,50 @@
   <url><loc>https://tools.specul.com/en/audio/wispr-flow.html</loc></url>
   <url><loc>https://tools.specul.com/en/audio/yogurt.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/activepieces.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/ada-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/agentforce.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/apollo-io.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/autogpt.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/bedrock-agents.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/botpress.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/copilot-studio.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/coze.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/dify.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/dynamics-365-copilot.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/fastgpt.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/flowise.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/freshworks-freddy.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/gong-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/gumloop.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/hubspot-breeze.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/intercom-fin.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/klaviyo-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/kore-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/langflow.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/lindy.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/make.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/maxkb.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/n8n.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/netsuite-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/odoo-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/opal.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/pipedream.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/power-automate.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/relevance-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/salesforce-einstein.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/sap-joule.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/servicenow-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/sierra-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/smythos.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/tray-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/vertex-agent-builder.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/voiceflow.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/workato.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/yellow-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/zapier.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/zendesk-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/automation/zoho-zia.html</loc></url>
   <url><loc>https://tools.specul.com/en/chat/chatglm-chat.html</loc></url>
   <url><loc>https://tools.specul.com/en/chat/chatgpt.html</loc></url>
   <url><loc>https://tools.specul.com/en/chat/claude-chat.html</loc></url>
@@ -605,10 +684,12 @@
   <url><loc>https://tools.specul.com/en/mcp/grafana-mcp.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/academic-research-tools.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/agent-memory.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/agent-workflow-decomposition.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/api-vs-local.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/changes-2026-q3-q4.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/chat-selection.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/checklist-procurement-access.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/choose-tool-by-team-constraints.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/cn-availability.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/compare-agent-frameworks.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/compare-browser-agents.html</loc></url>
@@ -619,11 +700,15 @@
   <url><loc>https://tools.specul.com/en/mcp/guides/compare-research-tools.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/cost-calculator.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/cost-control.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/customer-service-ai-qa.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/data-analysis-tool-stack.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/doc-extraction-pipeline.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/evaluation.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/exercise-builder.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/exercise-creator.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/exercise-manager.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/failure-library.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/failure-retry-rollback.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/guardrails.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/how-to-build-a-minimal-eval-pipeline.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/how-to-estimate-compliance-cost.html</loc></url>
@@ -633,7 +718,11 @@
   <url><loc>https://tools.specul.com/en/mcp/guides/how-to-read-a-third-party-safety-report.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/how-to-vet-an-ai-vendor-questionnaire.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/how-to-wire-evals-into-release.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/human-review-points.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/industry-tool-compliance.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/mcp-tool-integration.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/media-selection.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/office-ai-rollout.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/orchestration.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/planning.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/playbook-60s-video.html</loc></url>
@@ -676,7 +765,11 @@
   <url><loc>https://tools.specul.com/en/mcp/guides/prompt-guide-iteration.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/prompt-guide-safety.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/prompt-guide-structured-output.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/sales-ai-evidence.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/selftest-20.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/tool-data-boundaries.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/tool-permissions-audit.html</loc></url>
+  <url><loc>https://tools.specul.com/en/mcp/guides/tool-tco-structure.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/toolkit-agent-ops.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/toolkit-prompt-context.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/guides/toolkit-rights-cost.html</loc></url>
@@ -699,32 +792,62 @@
   <url><loc>https://tools.specul.com/en/mcp/time.html</loc></url>
   <url><loc>https://tools.specul.com/en/mcp/zapier-mcp.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/adobe-acrobat-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/airtable-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/amazon-textract.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/azure-document-intelligence.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/beautiful-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/canva-magic-studio.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/coda-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/databricks-assistant.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/deepl-pro.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/dingtalk-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/docling.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/feishu-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/fireflies-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/gamma.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/glean.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/google-document-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/google-workspace-gemini.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/grammarly.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/hex-magic.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/</loc></url>
+  <url><loc>https://tools.specul.com/en/office/julius-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/llamaparse.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/looker-gemini.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/metabase-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/microsoft-365-copilot.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/mindee.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/miro-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/nanonets.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/notion-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/power-bi-copilot.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/reducto.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/rossum-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/sigma-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/snowflake-cortex.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/tableau-pulse.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/tencent-docs-ai.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/thoughtspot-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/tldv.html</loc></url>
+  <url><loc>https://tools.specul.com/en/office/unstructured-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/office/wps-ai.html</loc></url>
   <url><loc>https://tools.specul.com/en/research/andi.html</loc></url>
+  <url><loc>https://tools.specul.com/en/research/connected-papers.html</loc></url>
   <url><loc>https://tools.specul.com/en/research/consensus.html</loc></url>
   <url><loc>https://tools.specul.com/en/research/devv.html</loc></url>
   <url><loc>https://tools.specul.com/en/research/elicit.html</loc></url>
+  <url><loc>https://tools.specul.com/en/research/futurehouse.html</loc></url>
   <url><loc>https://tools.specul.com/en/research/genspark.html</loc></url>
   <url><loc>https://tools.specul.com/en/research/</loc></url>
   <url><loc>https://tools.specul.com/en/research/kagi.html</loc></url>
   <url><loc>https://tools.specul.com/en/research/metaso.html</loc></url>
   <url><loc>https://tools.specul.com/en/research/notebooklm.html</loc></url>
   <url><loc>https://tools.specul.com/en/research/perplexity.html</loc></url>
+  <url><loc>https://tools.specul.com/en/research/research-rabbit.html</loc></url>
+  <url><loc>https://tools.specul.com/en/research/scispace.html</loc></url>
+  <url><loc>https://tools.specul.com/en/research/semantic-scholar.html</loc></url>
   <url><loc>https://tools.specul.com/en/research/tiangong.html</loc></url>
+  <url><loc>https://tools.specul.com/en/research/undermind.html</loc></url>
   <url><loc>https://tools.specul.com/en/research/you-com.html</loc></url>
   <url><loc>https://tools.specul.com/en/runner/docker-model-runner.html</loc></url>
   <url><loc>https://tools.specul.com/en/runner/exllamav3.html</loc></url>
@@ -792,10 +915,10 @@
   <url><loc>https://tools.specul.com/en/video/vidu.html</loc></url>
   <url><loc>https://tools.specul.com/deep-reads/coding-agent-architecture.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
   <url><loc>https://tools.specul.com/deep-reads/document-ai-pipeline.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/deep-reads/</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
   <url><loc>https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
   <url><loc>https://tools.specul.com/en/deep-reads/coding-agent-architecture.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
   <url><loc>https://tools.specul.com/en/deep-reads/document-ai-pipeline.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-  <url><loc>https://tools.specul.com/en/deep-reads/mcp-protocol-mechanism.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-  <url><loc>https://tools.specul.com/deep-reads/</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
   <url><loc>https://tools.specul.com/en/deep-reads/</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/en/deep-reads/mcp-protocol-mechanism.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
 </urlset>
