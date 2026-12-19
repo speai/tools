@@ -122,30 +122,11 @@
   form.addEventListener('input', () => { render(); syncShareUrl(); });
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('reset', () => setTimeout(() => {
-    const preset = document.querySelector('#cost-preset');
-    if (preset) preset.value = '';
     render();
     renderBreakEven();
     syncShareUrl(true);
   },0));
 
-  const preset = document.querySelector('#cost-preset');
-  if (preset) {
-    preset.addEventListener('change', () => {
-      const values = preset.value === 'claude-intro'
-        ? {inputRate:2, outputRate:10, cachedRate:0.20}
-        : preset.value === 'claude-standard'
-          ? {inputRate:3, outputRate:15, cachedRate:0.30}
-          : null;
-      if (!values) return;
-      for (const [name, n] of Object.entries(values)) {
-        const input = form.querySelector(`input[name="${name}"]`);
-        if (input) input.value = String(n);
-      }
-      render();
-      syncShareUrl();
-    });
-  }
 
   function renderBreakEven() {
     const output = document.querySelector('#be-result');
@@ -200,7 +181,7 @@
   document.querySelector('#cost-export').addEventListener('click', () => {
     render();
     renderBreakEven();
-    const snapshot = {source:location.href,created:new Date().toISOString(),currency:'user-supplied; one currency throughout',tax:'excluded',preset:preset?.value || '',assumptions:dataSnapshot(),groups:Object.fromEntries(state),breakeven:document.querySelector('#be-result')?.textContent || ''};
+    const snapshot = {source:location.href,created:new Date().toISOString(),currency:'user-supplied; one currency throughout',tax:'excluded',assumptions:dataSnapshot(),groups:Object.fromEntries(state),breakeven:document.querySelector('#be-result')?.textContent || ''};
     const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));
     const link = document.createElement('a');link.href=url;link.download='specul-cost-assumptions.json';link.click();setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
