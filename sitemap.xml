@@ -454,7 +454,15 @@
   <url><loc>https://tools.specul.com/collection-3d.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/collection-annotation.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/2026.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/deep-reads/coding-agent-architecture.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/deep-reads/document-ai-pipeline.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/deep-reads/</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/en/2026.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/deep-reads/coding-agent-architecture.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/deep-reads/document-ai-pipeline.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/deep-reads/</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/deep-reads/mcp-protocol-mechanism.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/prompts/</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/skills/build-test.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/skills/</loc><priority>0.6</priority></url>
@@ -913,12 +921,4 @@
   <url><loc>https://tools.specul.com/en/video/synthesia.html</loc></url>
   <url><loc>https://tools.specul.com/en/video/veo.html</loc></url>
   <url><loc>https://tools.specul.com/en/video/vidu.html</loc></url>
-  <url><loc>https://tools.specul.com/deep-reads/coding-agent-architecture.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-  <url><loc>https://tools.specul.com/deep-reads/document-ai-pipeline.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-  <url><loc>https://tools.specul.com/deep-reads/</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-  <url><loc>https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-  <url><loc>https://tools.specul.com/en/deep-reads/coding-agent-architecture.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-  <url><loc>https://tools.specul.com/en/deep-reads/document-ai-pipeline.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-  <url><loc>https://tools.specul.com/en/deep-reads/</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-  <url><loc>https://tools.specul.com/en/deep-reads/mcp-protocol-mechanism.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
 </urlset>
