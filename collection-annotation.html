@@ -23,13 +23,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"数据标注：先定评测，再定标注格式 · 工具集合","description":"标注不是「把框画完」。先写清这条数据要喂给哪个评测或训练任务，再决定标什么、谁复核、争议怎么处理。图像、视频、3D 与文本的标注工具不同，但质量流程相同：指南、预标、抽检、仲裁与版本。","url":"https://tools.specul.com/collection-annotation.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
 <link href="https://tools.specul.com/collection-annotation.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/collection-annotation.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/collection-annotation.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="brand-compat.css?v=67b460933ebc"/>
 </head>
-<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
-     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
-     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
-     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
-     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
-     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
-     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <header class="site-header">
