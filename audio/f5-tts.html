@@ -26,13 +26,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"F5-TTS","applicationCategory":"DeveloperApplication","sameAs":"https://github.com/SWivid/F5-TTS","description":"F5-TTS（SWivid / 上交 X-LANCE 等（开源））：F5-TTS：中国学术团队（上交 X-LANCE 等）的开源 flow-matching TTS 模型：（MIT。★15,487最近推送 2026-10-23 当日在册）。下载权重本机跑，中英文 zero-shot 克隆是主打用法，无官方托管服务。","dateModified":"2026-10-30"}</script>
 <link href="https://tools.specul.com/audio/f5-tts.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/audio/f5-tts.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/audio/f5-tts.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
 </head>
-<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
-     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
-     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
-     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
-     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
-     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
-     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <header class="site-header">
