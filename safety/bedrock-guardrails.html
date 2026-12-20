@@ -20,11 +20,12 @@
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../brand.js?v=0f5068992789"></script>
-<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="../site.css?v=5bdb7abd2df2" rel="stylesheet"/>
+<script defer="" src="../brand.js?v=b5b4ab3c7f9b"></script>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../site.css?v=8da0a89ec366" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Amazon Bedrock Guardrails","applicationCategory":"DeveloperApplication","url":"https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html","sameAs":"https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html","description":"Amazon Bedrock Guardrails（Amazon Web Services）：它是挂在推理调用上的策略层，也能脱离模型单独评内容。 官方文档把两种用法分开写。 一种是调模型时带上 guardrail ID 与版本， 另一种是 ApplyGuardrail。 不启动模型调用，直接把内容送进护栏评。","dateModified":"2026-11-06"}</script>
-<link href="https://tools.specul.com/safety/bedrock-guardrails.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/safety/bedrock-guardrails.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/safety/bedrock-guardrails.html" hreflang="x-default" rel="alternate"/></head>
+<link href="https://tools.specul.com/safety/bedrock-guardrails.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/safety/bedrock-guardrails.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/safety/bedrock-guardrails.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
