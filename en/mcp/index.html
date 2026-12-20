@@ -24,7 +24,8 @@
 <link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="/site.css?v=5bdb7abd2df2" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"MCP tools","description":"The permission scope, transport and output usability of MCP servers. Admission criteria: released as an installable MCP server, has an official…","url":"https://tools.specul.com/en/mcp/","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"},"about":[{"@type":"SoftwareApplication","name":"1Password Environments MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Atlassian Remote MCP Server（Jira/Confluence）","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Brave Search MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Browserbase MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Chrome DevTools MCP","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Cloudflare MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Context7","applicationCategory":"DeveloperApplication","url":"https://github.com/upstash/context7"},{"@type":"SoftwareApplication","name":"Datadog MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Everything MCP Server","applicationCategory":"DeveloperApplication","url":"https://github.com/modelcontextprotocol/servers/tree/main/src/everything"},{"@type":"SoftwareApplication","name":"Exa MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Fetch MCP Server","applicationCategory":"DeveloperApplication","url":"https://github.com/modelcontextprotocol/servers/tree/main/src/fetch"},{"@type":"SoftwareApplication","name":"Figma MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Filesystem MCP Server","applicationCategory":"DeveloperApplication","url":"https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem"},{"@type":"SoftwareApplication","name":"Firecrawl MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Git MCP Server","applicationCategory":"DeveloperApplication","url":"https://github.com/modelcontextprotocol/servers/tree/main/src/git"},{"@type":"SoftwareApplication","name":"GitHub MCP Server","applicationCategory":"DeveloperApplication","url":"https://github.com/github/github-mcp-server"},{"@type":"SoftwareApplication","name":"Grafana MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Intercom MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Linear MCP","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Knowledge Graph Memory Server","applicationCategory":"DeveloperApplication","url":"https://www.npmjs.com/package/@modelcontextprotocol/server-memory"},{"@type":"SoftwareApplication","name":"MongoDB MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Neon MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Notion MCP","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Playwright MCP Server","applicationCategory":"DeveloperApplication","url":"https://github.com/microsoft/playwright-mcp"},{"@type":"SoftwareApplication","name":"Sentry MCP / Toolkit","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Sequential Thinking MCP Server","applicationCategory":"DeveloperApplication","url":"https://www.npmjs.com/package/@modelcontextprotocol/server-sequential-thinking"},{"@type":"SoftwareApplication","name":"Serena","applicationCategory":"DeveloperApplication","url":"https://oraios.github.io/serena"},{"@type":"SoftwareApplication","name":"Shopify Dev MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Slack MCP Server","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Stripe Agent Toolkit / MCP","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Supabase MCP","applicationCategory":"DeveloperApplication"},{"@type":"SoftwareApplication","name":"Time MCP Server","applicationCategory":"DeveloperApplication","url":"https://github.com/modelcontextprotocol/servers/tree/main/src/time"},{"@type":"SoftwareApplication","name":"Zapier MCP","applicationCategory":"DeveloperApplication"}]}</script>
-<meta content="MCP tools" name="twitter:title"/><meta content="The permission scope, transport and output usability of MCP servers. Admission criteria: released as an installable MCP server, has an official…" name="twitter:description"/><link href="https://tools.specul.com/mcp/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/" hreflang="x-default" rel="alternate"/></head>
+<meta content="MCP tools" name="twitter:title"/><meta content="The permission scope, transport and output usability of MCP servers. Admission criteria: released as an installable MCP server, has an official…" name="twitter:description"/><link href="https://tools.specul.com/mcp/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="/mcp/lazy-list.css?v=461656db8e43" />
+</head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
@@ -263,257 +264,12 @@
 <h3>Chat assistants: ChatGPT vs Gemini vs Claude vs Copilot</h3>
 <p class="t-guidelead">Filter by data terms, research line, ecosystem lock-in and mainland reachability, then pick one primary assistant and one backup by scenario.</p>
 </a>
-<a class="t-guidecard" href="/en/mcp/guides/compare-coding-agents.html">
-<span class="t-guidespan">Planning</span>
-<h3>Coding agents: terminal vs IDE vs cloud</h3>
-<p class="t-guidelead">Fix the execution surface first (terminal, IDE, cloud), then compare permission models, background continuation and repo context; each candidate gets its conditions and one line on when to pick another.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/compare-local-runners.html">
-<span class="t-guidespan">Planning</span>
-<h3>Local runners: Ollama vs LM Studio vs llama.cpp vs vLLM</h3>
-<p class="t-guidelead">Choose by hardware, quantization format, concurrency and serving needs; desktop GUI, single-machine scripting and production serving are three different routes.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/compare-media-tools.html">
-<span class="t-guidespan">Planning</span>
-<h3>Image and video pipelines</h3>
-<p class="t-guidelead">Split image and video into two chains, then choose by input modality, rights terms and workflow position; each candidate gets its conditions and an alternative.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/compare-research-tools.html">
-<span class="t-guidespan">Planning</span>
-<h3>Research tools compared</h3>
-<p class="t-guidelead">Choose by search depth, source transparency, source grounding and citation management; search engines, source-set Q&amp;A and literature extraction are three different jobs.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/cost-calculator.html">
-<span class="t-guidespan">Cost control</span>
-<h3>Cost formulas: cloud, agents, local and video</h3>
-<p class="t-guidelead">No price figures, only four reproducible formulas and conventions — tokens, seats, local power, video seconds — each with an official pricing pointer.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/cost-control.html">
-<span class="t-guidespan">Cost control</span>
-<h3>Cost control for agents</h3>
-<p class="t-guidelead">Where the money goes and how to curb it: token accounting, prefix caching, context bloat, and step caps — mechanisms only, no prices.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/customer-service-ai-qa.html">
-<span class="t-guidespan">Evaluation</span>
-<h3>QA checklist for customer-service AI</h3>
-<p class="t-guidelead">Do not judge support AI by resolution rate alone: track answer accuracy, unauthorised promises, privacy, escalation smoothness and satisfaction through sampled audits rather than one vendor dashboard metric.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/data-analysis-tool-stack.html">
-<span class="t-guidespan">Office &amp; writing</span>
-<h3>Choosing data analysis and BI tools</h3>
-<p class="t-guidelead">Separate five layers — access, modelling, visualisation, conversational analysis and data science — then choose by warehouse, governance maturity and user role; do not replace a semantic layer with chat.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/doc-extraction-pipeline.html">
-<span class="t-guidespan">Office &amp; writing</span>
-<h3>Accepting a document extraction pipeline</h3>
-<p class="t-guidelead">Parsing sets the ceiling. Build a 100-page sample of real documents, score text, tables, layout and scan quality, then decide OCR, layout models and human review.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/evaluation.html">
-<span class="t-guidespan">Evaluation</span>
-<h3>Evaluating agents</h3>
-<p class="t-guidelead">No evaluation, no iteration — offline regression testing, live monitoring, and the pitfalls of evaluators themselves.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/exercise-builder.html">
-<span class="t-guidespan">Planning</span>
-<h3>Exercise: cited answers from 10 source pages</h3>
-<p class="t-guidelead">A self-contained RAG exercise: use 10 site pages as a corpus and produce 10 answers, a citation table, an evaluation sheet and a failure log, with a rubric and a model-answer outline.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/exercise-creator.html">
-<span class="t-guidespan">Planning</span>
-<h3>Exercise: three assets from one official source</h3>
-<p class="t-guidelead">Take one official product page and produce a short post, an image prompt and a 30-second script, plus a five-claim fact table and two rejected claims; the rubric checks citations, boundaries and consistency.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/exercise-manager.html">
-<span class="t-guidespan">Planning</span>
-<h3>Exercise: a one-page vendor decision memo</h3>
-<p class="t-guidelead">Compare API usage with self-hosting on three cost dimensions and deliver a one-page decision memo, a score sheet, five due-diligence questions and an exit plan; the rubric checks conventions, reproducibility and exit paths.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/failure-library.html">
-<span class="t-guidespan">Planning</span>
-<h3>Troubleshooting and ten evidence misreads</h3>
-<p class="t-guidelead">Diagnose authentication, rate limits, memory, latency, tool inputs, JSON, retrieval and file issues, with ten evidence misreads and a troubleshooting record.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/failure-retry-rollback.html">
-<span class="t-guidespan">Multi-agent orchestration</span>
-<h3>Failure retry and rollback</h3>
-<p class="t-guidelead">Classify failures before retrying: back off on transient network or rate errors, surface argument and permission errors, make writes idempotent and reversible, and stop to a human when budget runs out.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/guardrails.html">
-<span class="t-guidespan">Guardrails &amp; safety</span>
-<h3>Guardrails for agents</h3>
-<p class="t-guidelead">Input, output, and tool-level defenses, tripwires that halt on trigger, and the cost trade-off between parallel and blocking checks.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/how-to-build-a-minimal-eval-pipeline.html">
-<span class="t-guidespan">Evaluation</span>
-<h3>How to build a minimal evaluation pipeline</h3>
-<p class="t-guidelead">Five parts — sample set, batch run, graders, records and comparison — enough for one afternoon, extend only when it pays off.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/how-to-estimate-compliance-cost.html">
-<span class="t-guidespan">Cost control</span>
-<h3>How to estimate compliance effort</h3>
-<p class="t-guidelead">Break compliance into countable work items — gap analysis, evidence production, review rounds and upkeep cycles — then apply your own unit rates.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/how-to-map-a-data-flow.html">
-<span class="t-guidespan">Guardrails &amp; safety</span>
-<h3>How to map a data flow</h3>
-<p class="t-guidelead">One pass should show where each field originates, who processes it, where it is stored and when it is deleted — turning "data stays in our domain" into a checkable diagram and table.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/how-to-pick-guardrails.html">
-<span class="t-guidespan">Guardrails &amp; safety</span>
-<h3>How to pick guardrails for an agent</h3>
-<p class="t-guidelead">Split checks across input, output, tool and dialog-policy layers, then use false-block and miss counts to decide where each check belongs and what it inspects.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/how-to-prepare-a-red-team.html">
-<span class="t-guidespan">Guardrails &amp; safety</span>
-<h3>How to prepare a red-team session</h3>
-<p class="t-guidelead">Fix scope, harm list and record format first, let a team probe separately, then turn findings into measurable risk items instead of reading one session as proof of safety.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/how-to-read-a-third-party-safety-report.html">
-<span class="t-guidespan">Guardrails &amp; safety</span>
-<h3>How to read a third-party safety report</h3>
-<p class="t-guidelead">Read external safety reports along subject, version, task definition and claim boundary, turning "it passed" into "what passed, under which conditions".</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/how-to-vet-an-ai-vendor-questionnaire.html">
-<span class="t-guidespan">Guardrails &amp; safety</span>
-<h3>How to vet an AI vendor questionnaire</h3>
-<p class="t-guidelead">Every answer must be pointable to a document: six question groups, a three-way verdict, exceptions moved into the contract annex. Verbal promises count as unknown.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/how-to-wire-evals-into-release.html">
-<span class="t-guidespan">Evaluation</span>
-<h3>How to wire evaluations into release</h3>
-<p class="t-guidelead">A passing pipeline does not by itself stop a bad release. This guide covers where to gate, how to fail, which exceptions get signed off, and how to roll back.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/human-review-points.html">
-<span class="t-guidespan">Planning</span>
-<h3>Designing human review points</h3>
-<p class="t-guidelead">Human review is not approving every step: place a few effective checks before high-risk, low-confidence and irreversible actions, and cover the rest with automated checks and staged rollout.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/industry-tool-compliance.html">
-<span class="t-guidespan">Guardrails &amp; safety</span>
-<h3>Industry tools and the boundary of professional advice</h3>
-<p class="t-guidelead">AI tools in health, law, finance, HR and education are for information organisation and assistance only, never a substitute for licensed judgement; state scope, human review and disclaimers, and keep evidence.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/mcp-tool-integration.html">
-<span class="t-guidespan">Multi-agent orchestration</span>
-<h3>MCP tool integration checklist</h3>
-<p class="t-guidelead">MCP lets models discover and call external tools, but first verify tool descriptions, scopes, untrusted outputs and observability; start with read-only tools and only then add writes.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/media-selection.html">
-<span class="t-guidespan">Planning</span>
-<h3>How to choose image, video and audio tools</h3>
-<p class="t-guidelead">Screen for commercial licensing first, then input/output and edit chains, local vs cloud, Chinese and regional access; finally estimate cost by volume.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/office-ai-rollout.html">
-<span class="t-guidespan">Office &amp; writing</span>
-<h3>A 30-day office AI rollout</h3>
-<p class="t-guidelead">Pilot one real process: week 1 pick the task and data boundary, week 2 accept 10 tasks, week 3 add permissions and templates, week 4 expand carefully with exit criteria.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/orchestration.html">
-<span class="t-guidespan">Multi-agent orchestration</span>
-<h3>Multi-agent orchestration</h3>
-<p class="t-guidelead">How multiple agents divide work, hand off, and merge results — and when not to go multi-agent at all.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/planning.html">
-<span class="t-guidespan">Planning</span>
-<h3>Planning for agents</h3>
-<p class="t-guidelead">Plan first or decide as you go — how to choose a planning pattern, and why plans fail.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/playbook-60s-video.html">
-<span class="t-guidespan">Planning</span>
-<h3>Playbook: producing a 60-second product video</h3>
-<p class="t-guidelead">Five stages — script, storyboard, generation, editing and rights logging — with per-clip limits, a cost formula, failure modes and a delivery checklist.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/playbook-document-review.html">
-<span class="t-guidespan">Planning</span>
-<h3>Playbook: review document changes with evidence</h3>
-<p class="t-guidelead">Use two fictional policy versions to check unit changes, negated conditions and internal conflicts; deliver located questions rather than an assumed approved rewrite.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/playbook-fix-a-bug.html">
-<span class="t-guidespan">Planning</span>
-<h3>Playbook: fixing a real bug with a coding agent</h3>
-<p class="t-guidelead">A six-step flow from repo context and reproduction through planning, editing and testing to review, with permission settings, a cost formula, failure modes and an acceptance list.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/playbook-local-model.html">
-<span class="t-guidespan">Planning</span>
-<h3>Playbook: running a model on your own machine</h3>
-<p class="t-guidelead">Five steps — VRAM, quantization tier, runtime, evaluation, monitoring — with a size formula, the quantization index, failure modes and an acceptance list.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/playbook-meeting-notes.html">
-<span class="t-guidespan">Planning</span>
-<h3>Playbook: meeting audio to notes and actions</h3>
-<p class="t-guidelead">Use synthetic audio to check names, negation, dates, decisions and proposals; preserve replay locations and leave unassigned owners/deadlines unresolved.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/playbook-pdf-table.html">
-<span class="t-guidespan">Planning</span>
-<h3>Playbook: turn a PDF or scan into a checkable table</h3>
-<p class="t-guidelead">Distinguish text from image input, retain page and row evidence, and check blanks, leading zeros and amounts. Includes designed references, not OCR results.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/playbook-research-brief.html">
-<span class="t-guidespan">Planning</span>
-<h3>Playbook: producing a checkable research brief</h3>
-<p class="t-guidelead">Five steps — question, search, sources, synthesis, review — with a source and date on every claim, plus tool roles, failure modes and an acceptance list.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/playbook-service-agent.html">
-<span class="t-guidespan">Planning</span>
-<h3>Playbook: building and shipping a customer-service agent</h3>
-<p class="t-guidelead">Six stages — intents, knowledge base, tools, guardrails, evaluation, launch — with ecosystem lock-in, licensing, human fallback, an acceptance list and failure modes.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/playbook-table-merge.html">
-<span class="t-guidespan">Planning</span>
-<h3>Playbook: merge tables while preserving conflicts</h3>
-<p class="t-guidelead">Practice text keys, duplicates, conflicting amounts, ambiguous dates and unmatched records; deliver clean data, exceptions and reproducible checks.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/playbook-team-90days.html">
-<span class="t-guidespan">Planning</span>
-<h3>A 90-day team rollout playbook</h3>
-<p class="t-guidelead">A 0–30, 31–60, 61–90 rollout with goals, actions, acceptance points and owners per phase; the permission matrix and audit items follow vendor admin documentation rather than slogans.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/sales-ai-evidence.html">
-<span class="t-guidespan">Evaluation</span>
-<h3>How to verify sales AI results</h3>
-<p class="t-guidelead">Separate activity from outcomes when verifying sales AI: first check accuracy, outreach compliance and CRM data quality, then use a control group for meeting and conversion changes.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/selftest-20.html">
-<span class="t-guidespan">Planning</span>
-<h3>20-question self-test: fundamentals and evaluation</h3>
-<p class="t-guidelead">Twenty questions on fundamentals, evaluation and selection, with answer points and review links. Exercise scores do not establish deployment or teaching competence.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/tool-data-boundaries.html">
-<span class="t-guidespan">Guardrails &amp; safety</span>
-<h3>Data boundaries when connecting tools</h3>
-<p class="t-guidelead">Before connecting a tool, draw data classes, flows and retention on one page: what may reach a third-party model, what stays inside, and what must be masked or aggregated; every tool follows the same boundaries.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/tool-permissions-audit.html">
-<span class="t-guidespan">Guardrails &amp; safety</span>
-<h3>Permissions and audit for AI tools</h3>
-<p class="t-guidelead">Permission design for AI tools follows least privilege, role separation and traceable writes; before launch confirm who can view, change and export, and how long logs are kept.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/tool-tco-structure.html">
-<span class="t-guidespan">Cost control</span>
-<h3>How to structure tool total cost of ownership (structure only)</h3>
-<p class="t-guidelead">This site records no price figures, but compares cost structure: subscription or usage, integration and migration, training, governance and audit, operations and exit — estimated as ranges from annual volume.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/toolkit-agent-ops.html">
-<span class="t-guidespan">Planning</span>
-<h3>Toolkit: agent ops checklists</h3>
-<p class="t-guidelead">Four copyable text blocks: an evaluation rubric, a four-layer guardrail checklist, a service acceptance sheet and an incident review checklist.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/toolkit-prompt-context.html">
-<span class="t-guidespan">Planning</span>
-<h3>Toolkit: prompt and context</h3>
-<p class="t-guidelead">Four copyable text blocks: a prompt structure, a context budget table, a RAG chunking/reranking checklist and a model selection worksheet.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/toolkit-rights-cost.html">
-<span class="t-guidespan">Planning</span>
-<h3>Toolkit: rights and cost</h3>
-<p class="t-guidelead">Four copyable text blocks: an agent permission matrix, a model licence checklist, a video rights log and a cost formula template.</p>
-</a>
-<a class="t-guidecard" href="/en/mcp/guides/toolkit-worksheets.html">
-<span class="t-guidespan">Planning</span>
-<h3>Toolkit: four worksheets</h3>
-<p class="t-guidelead">Four copyable checklists: project kickoff, pre-publish, model migration assessment and data-leak path review.</p>
-</a>
-</div>
+        </div>
+        <div class="spec-lazy" data-lazy-list data-lazy-key="all" data-global="__SPECUL_LAZY_LIST" data-src="guides-lazy-data.js?v=fc2b42d4099d" data-batch="25" data-total="62">
+          <button type="button" class="spec-lazy-btn" data-lazy-btn hidden><span data-zh>展开其余 <span data-lazy-rem>50</span> 篇指南</span><span data-en>Show <span data-lazy-rem>50</span> more guides</span></button>
+          <p class="spec-lazy-status" data-lazy-status aria-live="polite"></p>
+          <noscript><div class="spec-lazy-noscript"><p><strong>50 more methodology guides</strong> (enable JavaScript to expand the full cards; compact list below):</p><ul class="spec-lazy-list"><li><a href="/en/mcp/guides/compare-coding-agents.html">Coding agents: terminal vs IDE vs cloud</a></li><li><a href="/en/mcp/guides/compare-local-runners.html">Local runners: Ollama vs LM Studio vs llama.cpp vs vLLM</a></li><li><a href="/en/mcp/guides/compare-media-tools.html">Image and video pipelines</a></li><li><a href="/en/mcp/guides/compare-research-tools.html">Research tools compared</a></li><li><a href="/en/mcp/guides/cost-calculator.html">Cost formulas: cloud, agents, local and video</a></li><li><a href="/en/mcp/guides/cost-control.html">Cost control for agents</a></li><li><a href="/en/mcp/guides/customer-service-ai-qa.html">QA checklist for customer-service AI</a></li><li><a href="/en/mcp/guides/data-analysis-tool-stack.html">Choosing data analysis and BI tools</a></li><li><a href="/en/mcp/guides/doc-extraction-pipeline.html">Accepting a document extraction pipeline</a></li><li><a href="/en/mcp/guides/evaluation.html">Evaluating agents</a></li><li><a href="/en/mcp/guides/exercise-builder.html">Exercise: cited answers from 10 source pages</a></li><li><a href="/en/mcp/guides/exercise-creator.html">Exercise: three assets from one official source</a></li><li><a href="/en/mcp/guides/exercise-manager.html">Exercise: a one-page vendor decision memo</a></li><li><a href="/en/mcp/guides/failure-library.html">Troubleshooting and ten evidence misreads</a></li><li><a href="/en/mcp/guides/failure-retry-rollback.html">Failure retry and rollback</a></li><li><a href="/en/mcp/guides/guardrails.html">Guardrails for agents</a></li><li><a href="/en/mcp/guides/how-to-build-a-minimal-eval-pipeline.html">How to build a minimal evaluation pipeline</a></li><li><a href="/en/mcp/guides/how-to-estimate-compliance-cost.html">How to estimate compliance effort</a></li><li><a href="/en/mcp/guides/how-to-map-a-data-flow.html">How to map a data flow</a></li><li><a href="/en/mcp/guides/how-to-pick-guardrails.html">How to pick guardrails for an agent</a></li><li><a href="/en/mcp/guides/how-to-prepare-a-red-team.html">How to prepare a red-team session</a></li><li><a href="/en/mcp/guides/how-to-read-a-third-party-safety-report.html">How to read a third-party safety report</a></li><li><a href="/en/mcp/guides/how-to-vet-an-ai-vendor-questionnaire.html">How to vet an AI vendor questionnaire</a></li><li><a href="/en/mcp/guides/how-to-wire-evals-into-release.html">How to wire evaluations into release</a></li><li><a href="/en/mcp/guides/human-review-points.html">Designing human review points</a></li><li><a href="/en/mcp/guides/industry-tool-compliance.html">Industry tools and the boundary of professional advice</a></li><li><a href="/en/mcp/guides/mcp-tool-integration.html">MCP tool integration checklist</a></li><li><a href="/en/mcp/guides/media-selection.html">How to choose image, video and audio tools</a></li><li><a href="/en/mcp/guides/office-ai-rollout.html">A 30-day office AI rollout</a></li><li><a href="/en/mcp/guides/orchestration.html">Multi-agent orchestration</a></li><li><a href="/en/mcp/guides/planning.html">Planning for agents</a></li><li><a href="/en/mcp/guides/playbook-60s-video.html">Playbook: producing a 60-second product video</a></li><li><a href="/en/mcp/guides/playbook-document-review.html">Playbook: review document changes with evidence</a></li><li><a href="/en/mcp/guides/playbook-fix-a-bug.html">Playbook: fixing a real bug with a coding agent</a></li><li><a href="/en/mcp/guides/playbook-local-model.html">Playbook: running a model on your own machine</a></li><li><a href="/en/mcp/guides/playbook-meeting-notes.html">Playbook: meeting audio to notes and actions</a></li><li><a href="/en/mcp/guides/playbook-pdf-table.html">Playbook: turn a PDF or scan into a checkable table</a></li><li><a href="/en/mcp/guides/playbook-research-brief.html">Playbook: producing a checkable research brief</a></li><li><a href="/en/mcp/guides/playbook-service-agent.html">Playbook: building and shipping a customer-service agent</a></li><li><a href="/en/mcp/guides/playbook-table-merge.html">Playbook: merge tables while preserving conflicts</a></li><li><a href="/en/mcp/guides/playbook-team-90days.html">A 90-day team rollout playbook</a></li><li><a href="/en/mcp/guides/sales-ai-evidence.html">How to verify sales AI results</a></li><li><a href="/en/mcp/guides/selftest-20.html">20-question self-test: fundamentals and evaluation</a></li><li><a href="/en/mcp/guides/tool-data-boundaries.html">Data boundaries when connecting tools</a></li><li><a href="/en/mcp/guides/tool-permissions-audit.html">Permissions and audit for AI tools</a></li><li><a href="/en/mcp/guides/tool-tco-structure.html">How to structure tool total cost of ownership (structure only)</a></li><li><a href="/en/mcp/guides/toolkit-agent-ops.html">Toolkit: agent ops checklists</a></li><li><a href="/en/mcp/guides/toolkit-prompt-context.html">Toolkit: prompt and context</a></li><li><a href="/en/mcp/guides/toolkit-rights-cost.html">Toolkit: rights and cost</a></li><li><a href="/en/mcp/guides/toolkit-worksheets.html">Toolkit: four worksheets</a></li></ul></div></noscript>
+        </div>
 <h3>Prompt guide <span class="fam-n">6</span></h3>
 <div class="grid">
 <a class="t-guidecard" href="/en/mcp/guides/prompt-guide-anatomy.html">
@@ -1449,5 +1205,6 @@ We chose to leave a blank rather than fill in "supported" — the cost of an err
 <a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
 <a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
 </nav>
+<script src="/mcp/lazy-list.js?v=3c72320d17e7" defer></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+/* Specul 通用折叠列表样式（2026-12-20 Core-2）—— 供 lazy-list.js 配套使用，色值全部取全站 token。 */
+.spec-lazy{margin:14px 0 2px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.spec-lazy-btn{cursor:pointer;font:inherit;font-size:13px;line-height:1.4;padding:8px 14px;border:1px solid var(--line,#d0d7de);border-radius:999px;background:var(--bg-panel,transparent);color:var(--ink,inherit);transition:border-color .15s,color .15s}
+.spec-lazy-btn:hover{border-color:var(--cyan,#22d3c5);color:var(--cyan,#22d3c5)}
+.spec-lazy-btn:focus-visible{outline:2px solid var(--cyan,#22d3c5);outline-offset:2px}
+.spec-lazy-btn[disabled]{opacity:.6;cursor:wait}
+.spec-lazy-btn[hidden]{display:none}
+.spec-lazy-status{margin:0;font-size:12px;line-height:1.5;color:var(--ink-mid,inherit)}
+.spec-lazy-status:empty{display:none}
+.spec-lazy-anchors[hidden]{display:none}
+.spec-lazy-noscript{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--ink-mid,inherit)}
+.spec-lazy-list{margin:6px 0 0;padding-left:18px;columns:2;column-gap:24px}
+.spec-lazy-list li{break-inside:avoid;margin:0 0 4px}
+@media(max-width:700px){.spec-lazy-list{columns:1}}
