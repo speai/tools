@@ -29,7 +29,7 @@
    六站主标下边距实测各不相同（0 / 4.8 / 8 / 10 / 12 / 13.8 / 20px），
    h1 属骨架，间距也该由 brand.css 一处决定。 */
 .lede {
-  color: var(--ink-mid); font-size: 17px; max-width: var(--measure-wide); margin: 0;
+  color: var(--ink-mid); font-size: var(--lede); max-width: var(--measure-wide); margin: 0;
 }
 .hero-meta {
   display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5);
@@ -83,7 +83,7 @@
   flex-shrink: 0;
   display: inline-grid; place-items: center;
   width: 18px; height: 18px; border-radius: 50%;
-  font-size: 11px; font-weight: 700; line-height: 1;
+  font-size: var(--fs-2xs); font-weight: 700; line-height: 1;
   color: var(--accent, var(--brand));
   border: 1px solid color-mix(in srgb, var(--accent, var(--brand)) 42%, transparent);
   background: color-mix(in srgb, var(--accent, var(--brand)) 11%, transparent);
@@ -118,17 +118,8 @@
   .guide-n { display: none; }  /* 序号已由列表序号表达，去掉圆圈省出整行宽度 */
 }
 
-/* 站点强调色 · agent Agent — 蓝（工程、编排）
-   2026-10-03：原先只加在产物 site.css 上，重建就丢 → 必须写进真相源。
-   暗色蓝配深色前景 7.6:1；亮色蓝配白字 5.1:1。 */
-html:not([data-theme="light"]) {
-  --brand: #8b7cf8; --brand-on:#fff;
-  --brand-soft:rgba(139, 124, 248, .14); --brand-line:rgba(139, 124, 248, .34);
-}
-html[data-theme="light"] {
-  --brand: #6d4fd6; --brand-on:#fff;
-  --brand-soft:rgba(109, 79, 214, .08); --brand-line:rgba(109, 79, 214, .28);
-}
+/* 站点强调色继承 brand.css 的 --brand / --brand-on / --brand-soft / --brand-line；
+   两套主题的唯一来源为 _sites/_core/brand-src/01-tokens.css，不再在站级 CSS 重复。 */
 
 /* ── harness 站的family 分组 ────────────────────────────────────────────────
    validate 把 family 定为必填枚举，注释写明「决定首页矩阵怎么分组」。
@@ -185,7 +176,7 @@ html[data-theme="light"] {
 .status-mark {
   width: 24px; height: 24px; border-radius: 50%;
   display: grid; place-items: center;
-  font-size: 13px; font-weight: 700;
+  font-size: var(--fs-micro); font-weight: 700;
   color: var(--accent, var(--brand));
   border: 1px solid color-mix(in srgb, var(--accent, var(--brand)) 45%, transparent);
   background: color-mix(in srgb, var(--accent, var(--brand)) 12%, transparent);
@@ -248,7 +239,7 @@ h4.sub-h {
 .mark {
   width: 38px; height: 38px; flex-shrink: 0;
   display: grid; place-items: center;
-  font-size: 15px; font-weight: 700; letter-spacing: -.01em;
+  font-size: var(--fs-xs); font-weight: 700; letter-spacing: -.01em;
   border-radius:var(--r-sm);
   /* B5（2026-10-09）：字色改用**中性 ink**，品牌色只留在底色与描边上。
      为什么不能直接用品牌色当字色（两次都试过，都不成立）：
@@ -397,7 +388,7 @@ table.src a:hover { text-decoration: underline; }
 .td-mark {
   display: inline-grid; place-items: center;
   width: 22px; height: 22px; border-radius:var(--r-sm);
-  font-size: 11px; font-weight: 700; vertical-align: -5px; margin-right: 8px;
+  font-size: var(--fs-2xs); font-weight: 700; vertical-align: -5px; margin-right: 8px;
   color: var(--ink);
   /* 同 .mark：中性字色 + 品牌色底，理由见那里。 */
   background: color-mix(in srgb, var(--card-accent, var(--accent, var(--brand))) 16%, transparent);
@@ -516,7 +507,7 @@ th.w-28 { width: 112px; } th.w-52 { width: 208px; }
 @media (max-width: 760px) {
   .detail-head { flex-direction: column; gap: var(--sp-2); align-items: stretch; }
 }
-.detail-head .mark { width: 52px; height: 52px; font-size: 20px; border-radius:var(--r); background: color-mix(in srgb, var(--card-accent, var(--brand)) 18%, var(--surface, #fff)); border: 1px solid var(--line); }
+.detail-head .mark { width: 52px; height: 52px; font-size: var(--fs-lg); border-radius:var(--r); background: color-mix(in srgb, var(--card-accent, var(--brand)) 18%, var(--bg-raise)); border: 1px solid var(--line); }
 .detail-head h1 {
   /* 2026-10-03：原 --fs-2xl(30px) → 实测详情页 h1 仅 30px，而首页 66px，差 2.2 倍。
      这条规则特异性 (0,1,1) 高于 brand.css 的裸 h1，所以必须在这里改才生效。 */
@@ -637,40 +628,21 @@ dl.cn-rows { margin: 0; }
  * 现在 markup 传的是 `var(--pa-coding)` 这类 token，两套主题各有一份值。
  * 亮色值取的是共享 `--brand` / `--c-form` / `--c-use` 的亮色档（同一色相、已按 4.5:1 算过）。
  * v8 T7：token 名随分区改名（agents→coding / harness→framework / tools→mcp）。 */
+/* 分区强调色：只做语义别名，数值全部继承 01-tokens.css 的主题色板。
+   var() 在计算值阶段按当前主题解析，因此无需再写一份 [data-theme="light"] 覆盖。 */
 :root {
-  --pa-coding: #8b7cf8;
-  /* v6：底色改亮后（共享层采用首页暖紫 #221c34），蓝色的对比掉到 4.45:1，微调到 4.51。 */
-  --pa-framework: #3d83f6;
-  --pa-mcp: #22d3c5;
-  /* v8 T30：其余 7 个大类的 token（深色态 = 各大类 accent 直用，
-   * 它们都是亮色，对深色底 ≥4.5:1；runner 的灰蓝也够）。 */
-  --pa-chat: #f5c542;
-  --pa-image: #f472b6;
-  --pa-video: #fb923c;
-  --pa-audio: #34d399;
-  --pa-research: #38bdf8;
-  --pa-office: #e0a33a;
-  --pa-automation: #a3e635;
-  --pa-runner: #9db0c6;
-  /* 2026-11-06：第 11 大类 safety（红调，深色态对暖紫底 5.60:1）。 */
-  --pa-safety: #f26d6d;
-}
-[data-theme="light"] {
-  --pa-coding: #6d4fd6;
-  --pa-framework: #1f6fc4;
-  --pa-mcp: #0b7c72;
-  /* 浅色态全部压深到 ≥4.5:1（同色相取深档；gold/orange/lime 这类亮色
-   * 在浅底上必须大幅压深，否则就是 2:1 的装饰色而不是可读文字色）。 */
-  --pa-chat: #8a6a00;
-  --pa-image: #b62a6e;
-  --pa-video: #b04a12;
-  --pa-audio: #0c7a52;
-  --pa-research: #0a66a6;
-  --pa-office: #8a5a00;
-  --pa-automation: #4d7c0f;
-  --pa-runner: #55657a;
-  /* 2026-11-06：safety 浅色态取同色相深档（#9c2b2b 对浅底 7.20:1）。 */
-  --pa-safety: #9c2b2b;
+  --pa-coding: var(--brand);
+  --pa-framework: var(--c-form);
+  --pa-mcp: var(--c-use);
+  --pa-chat: var(--c-quant);
+  --pa-image: var(--cat-rose-ink);
+  --pa-video: var(--c-class);
+  --pa-audio: var(--c-state);
+  --pa-research: var(--cat-blue-ink);
+  --pa-office: var(--cat-amber-ink);
+  --pa-automation: var(--cat-lime-ink);
+  --pa-runner: var(--ink-dim);
+  --pa-safety: var(--stop);
 }
 .part-bar a span {
   font-size: var(--fs-micro); line-height: 1.5; color: var(--ink-faint);
@@ -741,14 +713,14 @@ dl.cn-rows { margin: 0; }
    两张表是 3~4 列网格，320px 下不处理就会把整页撑出横向滚动。 */
 .ws-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 10px}
 .ws-table{min-width:520px;border-collapse:collapse;width:100%}
-.ws-table th,.ws-table td{border:1px solid var(--line,#2a3140);padding:6px;text-align:left;vertical-align:top}
+.ws-table th,.ws-table td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
 .ws-cell,.ws-note{width:100%;min-width:80px;box-sizing:border-box}
 .ws-note{display:block;margin-top:4px}
 .ws-list{padding-left:20px;margin:0 0 12px}
 .ws-item{margin:0 0 10px;overflow-wrap:anywhere}
 .ws-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .ws-out{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
-@media (max-width:520px){.ws-table{min-width:460px;font-size:14px}}
+@media (max-width:520px){.ws-table{min-width:460px;font-size:var(--fs-caption)}}
 
 /* ═══ 2026-11-21 · 人话层：先讲清替谁干活，再让人挑 ═══
    这一组样式只服务 tools 站的三类新页面：类目人话卡、首页决策条 / 任务矩阵、
@@ -914,24 +886,24 @@ dl.cn-rows { margin: 0; }
 .cat-job b { color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* 任务矩阵里的真实空白：说清楚，而不是让读者以为页面坏了 */
-.tm-empty { display: inline-block; margin-left: var(--sp-1); padding: 0 6px; border-radius: 4px; background: var(--warn-soft, #f3eee6); color: var(--warn-ink, #8a5a2b); font-size: var(--fs-micro); font-weight: 400; }
+.tm-empty { display: inline-block; margin-left: var(--sp-1); padding: 0 6px; border-radius: 4px; background: var(--warn-soft); color: var(--warn-ink); font-size: var(--fs-micro); font-weight: 400; }
 
 /* 手机上的任务矩阵：不横滑，每件事只给最相关 3 个类目 */
 .tm-mobile { display: none; }
 @media (max-width: 719px) {
   .matrix-wrap { display: none; }
-  .tm-mobile { display: block; border: 1px solid var(--line); border-radius: var(--r-card, 14px); overflow: hidden; background: var(--surface, #fff); }
-  .tm-mobile-head { margin: 0; padding: 14px 16px; background: var(--surface-2, #f6f4fb); color: var(--ink-2, #555); font-size: var(--fs-small); line-height: 1.6; }
+  .tm-mobile { display: block; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bg-raise); }
+  .tm-mobile-head { margin: 0; padding: 14px 16px; background: var(--bg-inset); color: var(--ink-mid); font-size: var(--fs-caption); line-height: 1.6; }
   .tm-mrow { display: flex; gap: var(--sp-3); padding: 12px 16px; border-top: 1px solid var(--line); align-items: flex-start; }
   .tm-mjob { flex: 0 0 38%; font-weight: 600; color: var(--ink); text-decoration: none; line-height: 1.45; }
   .tm-mjob:hover { text-decoration: underline; }
   .tm-mlist { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-  .tm-mlist a { display: inline-flex; gap: 5px; align-items: baseline; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2, #f6f4fb); color: var(--ink-2, #555); font-size: var(--fs-small); text-decoration: none; line-height: 1.35; }
+  .tm-mlist a { display: inline-flex; gap: 5px; align-items: baseline; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-inset); color: var(--ink-mid); font-size: var(--fs-caption); text-decoration: none; line-height: 1.35; }
   .tm-mlist a b { color: var(--ink); font-weight: 500; }
-  .tm-mlist a span { color: var(--brand, #6a4cff); font-weight: 700; font-size: var(--fs-micro); }
-  .tm-mnone { color: var(--muted); font-size: var(--fs-small); line-height: 1.5; }
+  .tm-mlist a span { color: var(--brand); font-weight: 700; font-size: var(--fs-micro); }
+  .tm-mnone { color: var(--muted); font-size: var(--fs-caption); line-height: 1.5; }
   .tm-empty { display: none; }
 }
 
 /* 类目页「大家拿它干什么」标题：别落回浏览器默认 18.72px 的 h3 */
-.job-panel-head h3 { margin: 0; font-size: var(--fs-md, 18px); font-weight: 650; line-height: 1.35; }
+.job-panel-head h3 { margin: 0; font-size: var(--fs-md); font-weight: 650; line-height: 1.35; }
