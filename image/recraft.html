@@ -20,11 +20,12 @@
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../brand.js?v=0f5068992789"></script>
-<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="../site.css?v=5bdb7abd2df2" rel="stylesheet"/>
+<script defer="" src="../brand.js?v=b5b4ab3c7f9b"></script>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../site.css?v=8da0a89ec366" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Recraft","applicationCategory":"DeveloperApplication","sameAs":"https://www.recraft.ai","description":"Recraft（Recraft）：Recraft 是设计向图像台里罕见的「矢量原生」：真 SVG 输出、brand kit 品牌一致性与图内文字精确定位。 免费档作品公开且不可商用是它最关键的档位硬线。","dateModified":"2026-10-22"}</script>
-<link href="https://tools.specul.com/image/recraft.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/image/recraft.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/image/recraft.html" hreflang="x-default" rel="alternate"/></head>
+<link href="https://tools.specul.com/image/recraft.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/image/recraft.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/image/recraft.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
      而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
