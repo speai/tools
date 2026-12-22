@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Google Antigravity — Coding | 投机取巧</title>
-<meta content="Google Antigravity（Google）：Google Antigravity 是 Google 的 agent-first 开发平台：桌面指挥中心/CLI/IDE 扩展/Python SDK四面共用一套 harness。 命令执行策略与工作区边界是官方显式给的三档控制面。" name="description"/>
+<meta content="Google Antigravity（Google）：Google Antigravity 是 Google 的 agent-first 开发平台：桌面指挥中心 / Android 与 iOS 移动端（2026-12-21 公测）/ CLI / IDE 扩展 / Python SDK 五个面共用一套 harnes…" name="description"/>
 <link href="https://tools.specul.com/coding/google-antigravity.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Google Antigravity" property="og:site_name"/>
 <meta content="https://tools.specul.com/coding/google-antigravity.html" property="og:url"/>
 <meta content="Google Antigravity — Coding | 投机取巧" property="og:title"/>
-<meta content="Google Antigravity（Google）：Google Antigravity 是 Google 的 agent-first 开发平台：桌面指挥中心/CLI/IDE 扩展/Python SDK四面共用一套 harness。 命令执行策略与工作区边界是官方显式给的三档控制面。" property="og:description"/>
+<meta content="Google Antigravity（Google）：Google Antigravity 是 Google 的 agent-first 开发平台：桌面指挥中心 / Android 与 iOS 移动端（2026-12-21 公测）/ CLI / IDE 扩展 / Python SDK 五个面共用一套 harnes…" property="og:description"/>
 <meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -23,7 +23,7 @@
 <script defer="" src="../brand.js?v=b5b4ab3c7f9b"></script>
 <link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
 <link href="../site.css?v=8da0a89ec366" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Google Antigravity","applicationCategory":"DeveloperApplication","sameAs":"https://antigravity.google","description":"Google Antigravity（Google）：Google Antigravity 是 Google 的 agent-first 开发平台：桌面指挥中心/CLI/IDE 扩展/Python SDK四面共用一套 harness。 命令执行策略与工作区边界是官方显式给的三档控制面。","dateModified":"2026-10-30"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Google Antigravity","applicationCategory":"DeveloperApplication","sameAs":"https://antigravity.google","description":"Google Antigravity（Google）：Google Antigravity 是 Google 的 agent-first 开发平台：桌面指挥中心 / Android 与 iOS 移动端（2026-12-21 公测）/ CLI / IDE 扩展 / Python SDK 五个面共用一套 harnes…","dateModified":"2026-12-22"}</script>
 <link href="https://tools.specul.com/coding/google-antigravity.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/coding/google-antigravity.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/coding/google-antigravity.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
@@ -109,6 +109,7 @@
 <div class="badges">
 <span class="tag on"><span data-zh="">免费</span><span data-en="">Free</span></span>
 <span class="tag on"><span data-zh="">桌面指挥中心</span><span data-en="">Desktop command centre</span></span>
+<span class="tag on"><span data-zh="">移动端</span><span data-en="">移动端</span></span>
 <span class="tag on"><span data-zh="">CLI</span><span data-en="">CLI</span></span>
 <span class="tag on"><span data-zh="">IDE扩展</span><span data-en="">IDE extension</span></span>
 <span class="tag on"><span data-zh="">SDK</span><span data-en="">SDK</span></span>
@@ -116,7 +117,7 @@
 <span class="tag on"><span data-zh="">严格模式</span><span data-en="">Strict mode</span></span>
 <span class="t-state is-ok"><span data-zh="">8 项已核</span><span data-en="">8 axes checked</span></span>
 <span class="t-state is-ok"><span data-zh="">活跃</span><span data-en="">Active</span></span>
-<span class="badge"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-10-30</span>
+<span class="badge"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-22</span>
 </div>
 <p class="t-sm"><span data-zh="">两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en="">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
 <section aria-label="决策快照" class="snapshot" data-ui-aria-label-en="Decision snapshot" data-ui-aria-label-zh="决策快照">
@@ -139,19 +140,21 @@
 <li>免费/付费边界与配额细节（D9：价格数字不采；能力边界本档不逐条展开）</li>
 <li>跨会话记忆产品化程度（知识项机制细节本档不逐条展开）</li>
 <li>定时任务的执行位置（本机 vs 云，官方产品页不列）</li>
+<li>远程 agent 的执行环境规格与配额细节（官方只称 Google 托管的隔离环境）</li>
 </ul></span><span data-en="">
 <ul>
 <li>MCP support status (official docs navigation does not list it)</li>
 <li>Free/paid boundaries and quota details (D9: price figures not collected; capability boundaries kept at official category level)</li>
 <li>How productized cross-session memory is (knowledge-item mechanism details kept at official category level)</li>
 <li>Where scheduled tasks execute (local vs cloud; outside the official product pages)</li>
+<li>Execution-environment specs and quota details for remote agents (the official announcement only says Google-managed isolated environments)</li>
 </ul></span>
 </div>
-<div class="panel-lead"><span data-zh=""><p><strong>Google Antigravity 是 Google 的 agent-first 开发平台</strong>：桌面指挥中心/CLI/IDE 扩展/Python SDK四面共用一套 harness。</p>
-<p>命令执行策略与工作区边界是官方显式给的三档控制面。</p></span><span data-en=""><p><strong>Google Antigravity is Google's agent-first development platform</strong>: desktop command center / CLI / IDE extensions / Python SDK — four surfaces on one harness, with command-execution policy and workspace boundaries as three explicit control switches in the official docs.</p></span></div>
+<div class="panel-lead"><span data-zh=""><p><strong>Google Antigravity 是 Google 的 agent-first 开发平台</strong>：桌面指挥中心 / Android 与 iOS 移动端（2026-12-21 公测）/ CLI / IDE 扩展 / Python SDK 五个面共用一套 harness。</p>
+<p>命令执行策略与工作区边界是官方显式给的三档控制面。</p></span><span data-en=""><p><strong>Google Antigravity is Google's agent-first development platform</strong>: desktop command center / Android &amp; iOS mobile apps (public preview, 21 Dec 2026) / CLI / IDE extensions / Python SDK — five surfaces on one harness, with command-execution policy and workspace boundaries as three explicit control switches in the official docs.</p></span></div>
 <div class="panel is-slim">
 <h2><span data-zh="">适合与不适合</span><span data-en="">When to use it, when not to</span></h2>
-<span data-zh=""> <div><p>适合：Google 系模型+多面协同。定时任务与后台子 agent。执行策略显式可调。 不适合：大陆直连场景（主域直连 000）、要产物脱离 Google 账号。</p></div></span><span data-en=""> <div><p>Fits: Google-family models plus multi-surface coordination (desktop command center / terminal / IDE extensions / SDK on one harness), scheduled tasks and background subagents, teams wanting explicit command-execution policies. Not a fit: mainland direct access (main domain measures 000 direct); artifacts living outside the Google account system.</p></div></span>
+<span data-zh=""> <div><p>适合：Google 系模型+多面协同（桌面 / 移动端 / CLI / IDE 扩展 / SDK）。定时任务、后台子 agent 与手机远控 / 远程 agent。执行策略显式可调。 不适合：大陆直连场景（主域直连 000）、要产物脱离 Google 账号、需要 Gemini Enterprise 或身处 EEA / 英国 / 瑞士（移动端公测不覆盖）。</p></div></span><span data-en=""> <div><p>Fits: Google-family models plus multi-surface coordination (desktop, Android/iOS mobile apps, terminal, IDE extensions and SDK on one harness), scheduled tasks, background subagents and phone remote control / remote agents, teams wanting explicit command-execution policies. Not a fit: mainland direct access (main domain measures 000 direct); wanting artifacts outside a Google account; needing a Gemini Enterprise account or being in the EEA, UK or Switzerland (not covered by the mobile preview).</p></div></span>
 </div>
 <div class="panel">
 <h2><span data-zh="">中文生态</span><span data-en="">China availability</span> <span class="panel-note"><span data-zh="">国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en="">domestic / direct access / CAC filing · snapshot</span> 2026-10-21</span></h2>
@@ -174,7 +177,7 @@
 </div>
 <div class="axis" id="dimension-runtime">
 <dt><span data-zh="">运行位置</span><span data-en="">Where it runs</span></dt>
-<dd><span data-zh=""><p><strong>依据：</strong> 四个官方面（overview 页原文口径）：Antigravity App（桌面端，v2.5+，从 Agent Manager 演进的 独立指挥中心）、Antigravity CLI（终端客户端，本地 shell/远程云环境/SSH 都能跑）、 Editor extensions（5 个 IDE 的扩展）、Antigravity SDK（Python 编程运行时）。 App/CLI/IDE 扩展的执行都在你本机环境。SDK 是「几行 Python 跑 agent harness」。</p></span><span data-en=""><p><strong>Four official surfaces</strong> (overview page wording): Antigravity App (desktop, v2.5+, a standalone command center evolved from the Agent Manager), Antigravity CLI (a terminal client that runs on local shell / remote cloud environments / SSH), Editor extensions (extensions for 5 IDEs), Antigravity SDK (a Python programming runtime). App/CLI/IDE-extension execution all happen in your local environment; the SDK is "run an agent harness in a few lines of Python".</p></span></dd>
+<dd><span data-zh=""><p><strong>依据：</strong> 五个官方面（overview 页与 2026-12-21 移动端公告）：Antigravity App（桌面端，v2.5+，从 Agent Manager 演进的独立指挥中心）、Antigravity Mobile（Android / iOS 原生应用，2026-12-21 公测：远程 agent 跑 Google 托管隔离环境，Remote Control 经加密连接操控 macOS / Windows / Linux 的桌面端或 CLI）、Antigravity CLI（终端客户端，本地 shell / 远程云环境 / SSH 都能跑）、Editor extensions（5 个 IDE 的扩展）、Antigravity SDK（Python 编程运行时）。桌面 App / CLI / IDE 扩展的执行都在你本机环境；远程 agent 跑 Google 托管环境；SDK 是「几行 Python 跑 agent harness」。</p></span><span data-en=""><p><strong>Five official surfaces</strong> (overview page and the 21 Dec 2026 mobile announcement): Antigravity App (desktop, v2.5+, a standalone command center evolved from the Agent Manager), Antigravity Mobile (native Android / iOS apps, public preview 21 Dec 2026: remote agents run in Google-managed isolated environments while Remote Control steers the macOS / Windows / Linux desktop app or CLI over an encrypted connection), Antigravity CLI (a terminal client that runs on local shell / remote cloud environments / SSH), Editor extensions (extensions for 5 IDEs), Antigravity SDK (a Python programming runtime). Desktop App / CLI / IDE-extension execution happens in your local environment; remote agents run in Google-managed environments; the SDK is "run an agent harness in a few lines of Python".</p></span></dd>
 </div>
 <div class="axis" id="dimension-local_files">
 <dt><span data-zh="">本地文件</span><span data-en="">Local files</span></dt>
@@ -184,7 +187,8 @@
 <div class="axis" id="dimension-background">
 <dt><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></dt>
 <dd><span data-zh=""><p>官方叙事同时覆盖同步 pair-programming 与异步后台 agent。App 支持按项目归档对话。定时任务 scheduled messages/tasks 可自动处理日常工作。</p>
-<p>CLI 可调度后台子 agent。</p></span><span data-en=""><p><strong>The official narrative covers both synchronous pair-programming and asynchronous background agents</strong>: the App supports archiving conversations per project and scheduled messages/tasks that handle routine work automatically; the CLI can schedule background subagents.</p></span></dd>
+<p>移动端（Android / iOS，2026-12-21 公测）提供统一仪表盘（Needs you / 运行中 / 后台完成）与原生推送，推送只在 agent 被阻塞或完成时触发；可派发远程 agent（Google 托管隔离环境，无需笔记本）或用 Remote Control 操控工作站上的桌面端 / CLI。</p>
+<p>CLI 可调度后台子 agent。</p></span><span data-en=""><p><strong>The official narrative covers synchronous pair-programming, asynchronous background agents and mobile mission control</strong>: the App supports archiving conversations per project and scheduled messages/tasks that handle routine work automatically. The mobile apps (Android / iOS, public preview 21 Dec 2026) add a unified dashboard (Needs you / active / finished in the background) and native push notifications that fire only when an agent is blocked or done; they can launch remote agents in Google-managed isolated environments without a laptop or use Remote Control against the desktop app / CLI on your workstation. The CLI can schedule background subagents.</p></span></dd>
 </div>
 <div class="axis" id="dimension-tools">
 <dt><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></dt>
@@ -198,13 +202,13 @@
 <div class="axis" id="dimension-permissions">
 <dt><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></dt>
 <dd><span data-zh=""><p>官方 settings 文档给出三层控制面。终端命令可自动执行。模式有请求审查，或始终继续加可配白/黑名单。非工作区文件访问开关默认关。严格模式会限制外部资源与敏感操作。</p>
-<p>账号走 Google 体系。</p></span><span data-en=""><p><strong>The official settings docs give a three-layer control surface</strong>: terminal-command auto-execution (request review vs always continue + configurable allow/deny lists), the non-workspace file access toggle (off by default), and strict mode (restricts external resources and sensitive operations). Accounts go through the Google system.</p></span></dd>
+<p>手机端可看语法高亮 diff、文件改动与测试结果，并批准或拒绝终端命令。账号走 Google 体系。</p></span><span data-en=""><p><strong>The official settings docs give a three-layer control surface</strong>: terminal-command auto-execution (request review vs always continue + configurable allow/deny lists), the non-workspace file access toggle (off by default), and strict mode (restricts external resources and sensitive operations). On the phone you can view syntax-highlighted diffs, file changes and test results, and approve or deny terminal commands. Accounts go through the Google system.</p></span></dd>
 </div>
 <div class="axis" id="dimension-fit">
 <dt><span data-zh="">适合什么任务</span><span data-en="">Best for</span></dt>
-<dd><span data-zh=""><p>适合：要 Google 系模型加多面协同。桌面指挥中心、终端、IDE 扩展与 SDK 共用同一 harness。 要定时任务与后台子 agent。要「命令执行策略」显式可调的团队。</p>
-<p>不适合：大陆直连场景（主域直连不稳）、要把产物放非 Google 账号体系的。</p></span><span data-en=""><p>Good fit: wanting Google-family models plus multi-surface coordination (desktop command center / terminal / IDE extensions / SDK on one harness), scheduled tasks and background subagents, teams wanting an explicitly tunable "command execution policy".</p>
-<p>Not a fit: mainland direct-connection scenarios (the main domain's direct connection is unstable), wanting artifacts kept outside the Google account system.</p></span></dd>
+<dd><span data-zh=""><p>适合：要 Google 系模型加多面协同。桌面、Android / iOS 移动端、CLI、IDE 扩展与 SDK 共用同一 harness。要定时任务、后台子 agent 与手机远控 / 远程 agent。要「命令执行策略」显式可调的团队。</p>
+<p>不适合：大陆直连场景（主域直连不稳）、要把产物放非 Google 账号体系的；需要 Gemini Enterprise 账号或身处 EEA / 英国 / 瑞士的（移动端公测不覆盖）。</p></span><span data-en=""><p>Good fit: wanting Google-family models plus multi-surface coordination (desktop, Android/iOS mobile apps, terminal, IDE extensions and SDK on one harness), scheduled tasks, background subagents and phone remote control / remote agents, teams wanting an explicitly tunable "command execution policy".</p>
+<p>Not a fit: mainland direct-connection scenarios (the main domain's direct connection is unstable), wanting artifacts kept outside the Google account system, or needing a Gemini Enterprise account / being in the EEA, UK or Switzerland (not covered by the mobile preview).</p></span></dd>
 </div>
 </dl>
 <nav aria-label="使用排查" class="panel is-slim" data-ui-aria-label-en="Troubleshooting" data-ui-aria-label-zh="使用排查">
@@ -214,14 +218,16 @@
 <div class="panel warn">
 <h2 class="warn"><span data-zh="">头号误解</span><span data-en="">Top misconception</span></h2>
 <ul>
-<li><span data-zh="">四个面（App/CLI/IDE 扩展/SDK）是同一 harness 的不同入口，不是四个独立产品。别按 Gemini Code Assist 或 Firebase Studio 的旧认知套它（官方文档有 Firebase Studio 迁移页，那条线并入本平台叙事）</span><span data-en="">The four surfaces (App/CLI/IDE extensions/SDK) are one harness with four entry points, not four separate products — don't map old Gemini Code Assist or Firebase Studio notions onto it (the official docs carry a Firebase Studio migration page; that line folds into this platform's narrative)</span></li>
+<li><span data-zh="">五个面（桌面 App / Android·iOS 移动端 / CLI / IDE 扩展 / SDK）是同一 harness 的不同入口，不是五个独立产品。别按 Gemini Code Assist 或 Firebase Studio 的旧认知套它（官方文档有 Firebase Studio 迁移页，那条线并入本平台叙事）</span><span data-en="">The five surfaces (desktop App / Android &amp; iOS mobile apps / CLI / IDE extensions / SDK) are one harness with five entry points, not five separate products — don't map old Gemini Code Assist or Firebase Studio notions onto it (the official docs carry a Firebase Studio migration page; that line folds into this platform's narrative)</span></li>
 <li><span data-zh="">「始终继续」模式=agent 自动执行 shell 命令（官方原文标注自主性高、风险高）。默认是请求审查，别顺手改完就忘</span><span data-en="">'Always continue' mode = the agent auto-executes shell commands (official wording flags it: high autonomy, high risk) — the default is review-on-request; don't flip the switch and forget</span></li>
 <li><span data-zh="">模型选择器截图里的清单是界面快照，不是承诺——第三方模型可用性随官方上架变化</span><span data-en="">The model list visible in the overview page's selector screenshot is an interface snapshot, not a promise — third-party model availability changes with official listings</span></li>
+<li><span data-zh="">移动端公测不含 EEA、英国、瑞士；个人 Gmail 或符合条件的 Workspace 账号可用，Gemini Enterprise 不适用</span><span data-en="">The mobile public preview excludes the EEA, UK and Switzerland; a personal Gmail account or an eligible Workspace account works, while Gemini Enterprise is not eligible</span></li>
+<li><span data-zh="">远程 agent 跑在 Google 托管的隔离环境，不等于 Remote Control——后者只是用手机经加密连接操作你工作站上的桌面端 / CLI；别把两种路径的权限边界混为一谈</span><span data-en="">Remote agents run in Google-managed isolated environments and are not the same as Remote Control — the latter only lets the phone steer the desktop app or CLI on your workstation over an encrypted connection; keep the two permission boundaries apart</span></li>
 </ul>
 </div>
 <div class="panel">
 <h2><span data-zh="">证据来源</span><span data-en="">Evidence sources</span></h2>
-<p class="t-sm"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-10-30，<span data-zh="">内容更新</span><span data-en="">Content updated</span> 2026-10-21。<span data-zh="">只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en="">This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
+<p class="t-sm"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-12-22，<span data-zh="">内容更新</span><span data-en="">Content updated</span> 2026-12-22。<span data-zh="">只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en="">This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
 <table class="src">
 <thead><tr><th class="w-20"><span data-zh="">类型</span><span data-en="">Type</span></th><th class="w-52"><span data-zh="">名称</span><span data-en="">Name</span></th><th><span data-zh="">链接</span><span data-en="">Link</span></th></tr></thead>
 <tbody>
@@ -229,6 +235,7 @@
 <tr><td>official</td><td><span data-zh="">Antigravity Docs · Choose your Antigravity（四面对照/模型选择器界面）</span><span data-en="">Antigravity Docs · Choose your Antigravity (four-surface comparison / model picker UI)</span></td><td><a href="https://antigravity.google/docs/overview" rel="noopener" target="_blank">https://antigravity.google/docs/overview</a></td></tr>
 <tr><td>official</td><td><span data-zh="">Antigravity Docs · 设置（命令执行/工作区边界/严格模式）</span><span data-en="">Antigravity Docs · Settings (command execution / workspace boundary / strict mode)</span></td><td><a href="https://antigravity.google/docs/settings" rel="noopener" target="_blank">https://antigravity.google/docs/settings</a></td></tr>
 <tr><td>changelog</td><td><span data-zh="">Antigravity Docs · Release Notes（changelog）</span><span data-en="">Antigravity Docs · Release Notes (changelog)</span></td><td><a href="https://antigravity.google/docs/release-notes" rel="noopener" target="_blank">https://antigravity.google/docs/release-notes</a></td></tr>
+<tr><td>official</td><td><span data-zh="">Antigravity 官方博客 · Introducing Google Antigravity on Android and iOS（2026-12-21，移动端公测）</span><span data-en="">Google Antigravity blog · Introducing Google Antigravity on Android and iOS (2026-12-21, mobile public preview)</span></td><td><a href="https://antigravity.google/blog/antigravity-mobile/" rel="noopener" target="_blank">https://antigravity.google/blog/antigravity-mobile/</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -244,7 +251,7 @@
 <h2><span data-zh="">相关条目</span><span data-en="">Related entries</span></h2>
 <ul class="rel-list">
 <li><span class="rel-t"><a href="./gemini-cli.html"><span data-zh="">Gemini CLI</span><span data-en="">Gemini CLI</span></a></span><span class="rel-n"><span data-zh="">同厂终端 agent 前代线：Antigravity CLI 与它的关系官方官方页面不列。</span><span data-en="">Same vendor's terminal-agent predecessor line: the relationship between Antigravity CLI and it is not declared page by page by the official.</span></span></li>
-<li><span class="rel-t"><a href="./jules.html"><span data-zh="">Jules</span><span data-en="">Jules</span></a></span><span class="rel-n"><span data-zh="">同厂云异步线：Jules 在云 VM 跑，Antigravity 四面都在你本机。</span><span data-en="">Same vendor's cloud async line: Jules runs in cloud VMs; all four Antigravity surfaces run on your machine.</span></span></li>
+<li><span class="rel-t"><a href="./jules.html"><span data-zh="">Jules</span><span data-en="">Jules</span></a></span><span class="rel-n"><span data-zh="">同厂云异步线：Jules 在云 VM 跑；Antigravity 桌面 / CLI / IDE 扩展默认在本机，2026-12-21 起另有移动端远程 agent 跑 Google 托管环境。</span><span data-en="">Same vendor's cloud async line: Jules runs in cloud VMs; Antigravity desktop / CLI / IDE extensions default to your machine, and since 21 Dec 2026 mobile remote agents run in Google-managed environments.</span></span></li>
 <li><span class="rel-t"><a href="/mcp/chrome-devtools-mcp.html"><span data-zh="">Chrome DevTools MCP</span><span data-en="">Chrome DevTools MCP</span></a></span><span class="rel-n"><span data-zh="">另一层 · MCP 工具</span><span data-en="">Other layer · MCP tools</span></span></li>
 </ul>
 </div>

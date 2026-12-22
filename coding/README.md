@@ -42,7 +42,7 @@
 | [Devin](./devin.html) | 厂商云形态 | Cognition | verified | 2026-10-30 |
 | [Droid](./factory-droid.html) | CLI 形态 | Factory AI | verified | 2026-10-23 |
 | [Gemini CLI](./gemini-cli.html) | CLI 形态 | Google | verified | 2026-10-23 |
-| [Google Antigravity](./google-antigravity.html) | IDE 形态 | Google | verified | 2026-10-30 |
+| [Google Antigravity](./google-antigravity.html) | IDE 形态 | Google | verified | 2026-12-22 |
 | [Goose](./goose.html) | CLI 形态 | Agentic AI Foundation | verified | 2026-10-23 |
 | [xAI Grok Bot](./grok-bot.html) | 厂商云形态 | xAI | verified | 2026-11-11 |
 | [Jules](./jules.html) | 厂商云形态 | Google | verified | 2026-10-23 |

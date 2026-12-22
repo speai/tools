@@ -23,7 +23,7 @@
 <script defer="" src="/brand.js?v=b5b4ab3c7f9b"></script>
 <link href="/brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
 <link href="/site.css?v=8da0a89ec366" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Google Antigravity | Tools","applicationCategory":"DeveloperApplication","sameAs":"https://antigravity.google","description":"Google Antigravity is Google","dateModified":"2026-10-30"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Google Antigravity | Tools","applicationCategory":"DeveloperApplication","sameAs":"https://antigravity.google","description":"Google Antigravity is Google","dateModified":"2026-12-22"}</script>
 <meta content="Google Antigravity | Tools" name="twitter:title"/><meta content="Google Antigravity is Google's agent-first development platform: desktop command…" name="twitter:description"/><link href="https://tools.specul.com/coding/google-antigravity.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/coding/google-antigravity.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/coding/google-antigravity.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=67b460933ebc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
@@ -109,6 +109,7 @@
 <div class="badges">
 <span class="tag on">Free</span>
 <span class="tag on">Desktop command centre</span>
+<span class="tag on">移动端</span>
 <span class="tag on">CLI</span>
 <span class="tag on">IDE extension</span>
 <span class="tag on">SDK</span>
@@ -116,7 +117,7 @@
 <span class="tag on">Strict mode</span>
 <span class="t-state is-ok">8 axes checked</span>
 <span class="t-state is-ok">Active</span>
-<span class="badge">Checked 2026-10-30</span>
+<span class="badge">Checked 2026-12-22</span>
 </div>
 <p class="t-sm">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</p>
 <section aria-label="Decision snapshot" class="snapshot">
@@ -138,12 +139,13 @@
 <li>Free/paid boundaries and quota details (D9: price figures not collected; capability boundaries kept at official category level)</li>
 <li>How productized cross-session memory is (knowledge-item mechanism details kept at official category level)</li>
 <li>Where scheduled tasks execute (local vs cloud; outside the official product pages)</li>
+<li>Execution-environment specs and quota details for remote agents (the official announcement only says Google-managed isolated environments)</li>
 </ul>
 </div>
-<div class="panel-lead"><p><strong>Google Antigravity is Google's agent-first development platform</strong>: desktop command center / CLI / IDE extensions / Python SDK — four surfaces on one harness, with command-execution policy and workspace boundaries as three explicit control switches in the official docs.</p></div>
+<div class="panel-lead"><p><strong>Google Antigravity is Google's agent-first development platform</strong>: desktop command center / Android &amp; iOS mobile apps (public preview, 21 Dec 2026) / CLI / IDE extensions / Python SDK — five surfaces on one harness, with command-execution policy and workspace boundaries as three explicit control switches in the official docs.</p></div>
 <div class="panel is-slim">
 <h2>When to use it, when not to</h2>
-<div><p>Fits: Google-family models plus multi-surface coordination (desktop command center / terminal / IDE extensions / SDK on one harness), scheduled tasks and background subagents, teams wanting explicit command-execution policies. Not a fit: mainland direct access (main domain measures 000 direct); artifacts living outside the Google account system.</p></div>
+<div><p>Fits: Google-family models plus multi-surface coordination (desktop, Android/iOS mobile apps, terminal, IDE extensions and SDK on one harness), scheduled tasks, background subagents and phone remote control / remote agents, teams wanting explicit command-execution policies. Not a fit: mainland direct access (main domain measures 000 direct); wanting artifacts outside a Google account; needing a Gemini Enterprise account or being in the EEA, UK or Switzerland (not covered by the mobile preview).</p></div>
 </div>
 <div class="panel">
 <h2>China availability <span class="panel-note">domestic / direct access / CAC filing · snapshot 2026-10-21</span></h2>
@@ -165,7 +167,7 @@
 </div>
 <div class="axis" id="dimension-runtime">
 <dt>Where it runs</dt>
-<dd><p><strong>Four official surfaces</strong> (overview page wording): Antigravity App (desktop, v2.5+, a standalone command center evolved from the Agent Manager), Antigravity CLI (a terminal client that runs on local shell / remote cloud environments / SSH), Editor extensions (extensions for 5 IDEs), Antigravity SDK (a Python programming runtime). App/CLI/IDE-extension execution all happen in your local environment; the SDK is "run an agent harness in a few lines of Python".</p></dd>
+<dd><p><strong>Five official surfaces</strong> (overview page and the 21 Dec 2026 mobile announcement): Antigravity App (desktop, v2.5+, a standalone command center evolved from the Agent Manager), Antigravity Mobile (native Android / iOS apps, public preview 21 Dec 2026: remote agents run in Google-managed isolated environments while Remote Control steers the macOS / Windows / Linux desktop app or CLI over an encrypted connection), Antigravity CLI (a terminal client that runs on local shell / remote cloud environments / SSH), Editor extensions (extensions for 5 IDEs), Antigravity SDK (a Python programming runtime). Desktop App / CLI / IDE-extension execution happens in your local environment; remote agents run in Google-managed environments; the SDK is "run an agent harness in a few lines of Python".</p></dd>
 </div>
 <div class="axis" id="dimension-local_files">
 <dt>Local files</dt>
@@ -173,7 +175,7 @@
 </div>
 <div class="axis" id="dimension-background">
 <dt>Tasks after shutdown</dt>
-<dd><p><strong>The official narrative covers both synchronous pair-programming and asynchronous background agents</strong>: the App supports archiving conversations per project and scheduled messages/tasks that handle routine work automatically; the CLI can schedule background subagents.</p></dd>
+<dd><p><strong>The official narrative covers synchronous pair-programming, asynchronous background agents and mobile mission control</strong>: the App supports archiving conversations per project and scheduled messages/tasks that handle routine work automatically. The mobile apps (Android / iOS, public preview 21 Dec 2026) add a unified dashboard (Needs you / active / finished in the background) and native push notifications that fire only when an agent is blocked or done; they can launch remote agents in Google-managed isolated environments without a laptop or use Remote Control against the desktop app / CLI on your workstation. The CLI can schedule background subagents.</p></dd>
 </div>
 <div class="axis" id="dimension-tools">
 <dt>Tools &amp; extensions</dt>
@@ -185,12 +187,12 @@
 </div>
 <div class="axis" id="dimension-permissions">
 <dt>Permissions &amp; limits</dt>
-<dd><p><strong>The official settings docs give a three-layer control surface</strong>: terminal-command auto-execution (request review vs always continue + configurable allow/deny lists), the non-workspace file access toggle (off by default), and strict mode (restricts external resources and sensitive operations). Accounts go through the Google system.</p></dd>
+<dd><p><strong>The official settings docs give a three-layer control surface</strong>: terminal-command auto-execution (request review vs always continue + configurable allow/deny lists), the non-workspace file access toggle (off by default), and strict mode (restricts external resources and sensitive operations). On the phone you can view syntax-highlighted diffs, file changes and test results, and approve or deny terminal commands. Accounts go through the Google system.</p></dd>
 </div>
 <div class="axis" id="dimension-fit">
 <dt>Best for</dt>
-<dd><p>Good fit: wanting Google-family models plus multi-surface coordination (desktop command center / terminal / IDE extensions / SDK on one harness), scheduled tasks and background subagents, teams wanting an explicitly tunable "command execution policy".</p>
-<p>Not a fit: mainland direct-connection scenarios (the main domain's direct connection is unstable), wanting artifacts kept outside the Google account system.</p></dd>
+<dd><p>Good fit: wanting Google-family models plus multi-surface coordination (desktop, Android/iOS mobile apps, terminal, IDE extensions and SDK on one harness), scheduled tasks, background subagents and phone remote control / remote agents, teams wanting an explicitly tunable "command execution policy".</p>
+<p>Not a fit: mainland direct-connection scenarios (the main domain's direct connection is unstable), wanting artifacts kept outside the Google account system, or needing a Gemini Enterprise account / being in the EEA, UK or Switzerland (not covered by the mobile preview).</p></dd>
 </div>
 </dl>
 <nav aria-label="Troubleshooting" class="panel is-slim">
@@ -200,14 +202,16 @@
 <div class="panel warn">
 <h2 class="warn">Top misconception</h2>
 <ul>
-<li>The four surfaces (App/CLI/IDE extensions/SDK) are one harness with four entry points, not four separate products — don't map old Gemini Code Assist or Firebase Studio notions onto it (the official docs carry a Firebase Studio migration page; that line folds into this platform's narrative)</li>
+<li>The five surfaces (desktop App / Android &amp; iOS mobile apps / CLI / IDE extensions / SDK) are one harness with five entry points, not five separate products — don't map old Gemini Code Assist or Firebase Studio notions onto it (the official docs carry a Firebase Studio migration page; that line folds into this platform's narrative)</li>
 <li>'Always continue' mode = the agent auto-executes shell commands (official wording flags it: high autonomy, high risk) — the default is review-on-request; don't flip the switch and forget</li>
 <li>The model list visible in the overview page's selector screenshot is an interface snapshot, not a promise — third-party model availability changes with official listings</li>
+<li>The mobile public preview excludes the EEA, UK and Switzerland; a personal Gmail account or an eligible Workspace account works, while Gemini Enterprise is not eligible</li>
+<li>Remote agents run in Google-managed isolated environments and are not the same as Remote Control — the latter only lets the phone steer the desktop app or CLI on your workstation over an encrypted connection; keep the two permission boundaries apart</li>
 </ul>
 </div>
 <div class="panel">
 <h2>Evidence sources</h2>
-<p class="t-sm">Checked 2026-10-30，Content updated 2026-10-21。This is the date of the entry, not a claim that every field was rechecked that day.</p>
+<p class="t-sm">Checked 2026-12-22，Content updated 2026-12-22。This is the date of the entry, not a claim that every field was rechecked that day.</p>
 <table class="src">
 <thead><tr><th class="w-20">Type</th><th class="w-52">Name</th><th>Link</th></tr></thead>
 <tbody>
@@ -215,6 +219,7 @@
 <tr><td>official</td><td>Antigravity Docs · Choose your Antigravity (four-surface comparison / model picker UI)</td><td><a href="https://antigravity.google/docs/overview" rel="noopener" target="_blank">https://antigravity.google/docs/overview</a></td></tr>
 <tr><td>official</td><td>Antigravity Docs · Settings (command execution / workspace boundary / strict mode)</td><td><a href="https://antigravity.google/docs/settings" rel="noopener" target="_blank">https://antigravity.google/docs/settings</a></td></tr>
 <tr><td>changelog</td><td>Antigravity Docs · Release Notes (changelog)</td><td><a href="https://antigravity.google/docs/release-notes" rel="noopener" target="_blank">https://antigravity.google/docs/release-notes</a></td></tr>
+<tr><td>official</td><td>Google Antigravity blog · Introducing Google Antigravity on Android and iOS (2026-12-21, mobile public preview)</td><td><a href="https://antigravity.google/blog/antigravity-mobile/" rel="noopener" target="_blank">https://antigravity.google/blog/antigravity-mobile/</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -228,7 +233,7 @@
 <h2>Related entries</h2>
 <ul class="rel-list">
 <li><span class="rel-t"><a href="/en/coding/gemini-cli.html">Gemini CLI</a></span><span class="rel-n">Same vendor's terminal-agent predecessor line: the relationship between Antigravity CLI and it is not declared page by page by the official.</span></li>
-<li><span class="rel-t"><a href="/en/coding/jules.html">Jules</a></span><span class="rel-n">Same vendor's cloud async line: Jules runs in cloud VMs; all four Antigravity surfaces run on your machine.</span></li>
+<li><span class="rel-t"><a href="/en/coding/jules.html">Jules</a></span><span class="rel-n">Same vendor's cloud async line: Jules runs in cloud VMs; Antigravity desktop / CLI / IDE extensions default to your machine, and since 21 Dec 2026 mobile remote agents run in Google-managed environments.</span></li>
 <li><span class="rel-t"><a href="/en/mcp/chrome-devtools-mcp.html">Chrome DevTools MCP</a></span><span class="rel-n">Other layer · MCP tools</span></li>
 </ul>
 </div>
