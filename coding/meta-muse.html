@@ -1,544 +1,580 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Meta Muse — Coding | 投机取巧</title>
-<meta content="Meta Muse（Meta）：用独立 agent 承担审批的设计。Muse Secure VM 上跑着两个系统级隔离的东西：干活的 Muse，和否决它的 Sentinel。" name="description"/>
-<link href="https://tools.specul.com/coding/meta-muse.html" rel="canonical"/>
-<meta content="website" property="og:type"/>
-<meta content="Meta Muse" property="og:site_name"/>
-<meta content="https://tools.specul.com/coding/meta-muse.html" property="og:url"/>
-<meta content="Meta Muse — Coding | 投机取巧" property="og:title"/>
-<meta content="Meta Muse（Meta）：用独立 agent 承担审批的设计。Muse Secure VM 上跑着两个系统级隔离的东西：干活的 Muse，和否决它的 Sentinel。" property="og:description"/>
-<meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
-<meta content="1200" property="og:image:width"/>
-<meta content="630" property="og:image:height"/>
-<meta content="zh_CN" property="og:locale"/>
-<meta content="en_US" property="og:locale:alternate"/>
-<meta content="#16121f" name="theme-color"/>
-<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
-<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../brand.js?v=b5b4ab3c7f9b"></script>
-<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
-<link href="../site.css?v=8da0a89ec366" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Meta Muse","applicationCategory":"DeveloperApplication","url":"https://about.fb.com/news/2026/09/introducing-muse/","sameAs":"https://about.fb.com/news/2026/09/introducing-muse/","description":"Meta Muse（Meta）：用独立 agent 承担审批的设计。Muse Secure VM 上跑着两个系统级隔离的东西：干活的 Muse，和否决它的 Sentinel。","dateModified":"2026-10-23"}</script>
-<link href="https://tools.specul.com/coding/meta-muse.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/coding/meta-muse.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/coding/meta-muse.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Meta Muse — Coding | 投机取巧</title>
+  <meta name="description" content="Meta Muse（Meta）：用独立 agent 承担审批的设计。Muse Secure VM 上跑着两个系统级隔离的东西：干活的 Muse，和否决它的 Sentinel。" />
+  <link rel="canonical" href="https://tools.specul.com/coding/meta-muse.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Meta Muse" />
+  <meta property="og:url" content="https://tools.specul.com/coding/meta-muse.html" />
+  <meta property="og:title" content="Meta Muse — Coding | 投机取巧" />
+  <meta property="og:description" content="Meta Muse（Meta）：用独立 agent 承担审批的设计。Muse Secure VM 上跑着两个系统级隔离的东西：干活的 Muse，和否决它的 Sentinel。" />
+  <meta property="og:image" content="https://specul.com/home-shots/og-home.jpg?v=20261123d" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+  <link rel="stylesheet" href="../brand.css?v=b5b4ab3c7f9b" />
+  <link rel="stylesheet" href="../site.css?v=8da0a89ec366" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Meta Muse","applicationCategory":"DeveloperApplication","url":"https://about.fb.com/news/2026/09/introducing-muse/","sameAs":"https://about.fb.com/news/2026/09/introducing-muse/","description":"Meta Muse（Meta）：用独立 agent 承担审批的设计。Muse Secure VM 上跑着两个系统级隔离的东西：干活的 Muse，和否决它的 Sentinel。","dateModified":"2026-12-24"}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
-<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
-<header class="site-header">
-<div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
-<span aria-hidden="true" class="brand-dot"></span>
-<span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
-</span>
-</a>
-<nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
-</nav>
-<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/" aria-current="page"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
-<span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="/en/coding/meta-muse.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
-</span>
-<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
-<i></i><i></i><i></i>
-</button>
-</div>
-</header>
-<div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
-<div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
-</div>
-<nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
-</nav>
-<div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
-</div>
-</aside>
-<main id="main">
-<div class="container detail">
-<nav aria-label="面包屑" class="crumbs" data-ui-aria-label-en="Breadcrumb" data-ui-aria-label-zh="面包屑">
-<a href="https://tools.specul.com/"><span data-zh="">AI 工具</span><span data-en="">AI Tools</span></a>
-<span aria-current="page">Coding</span>
-</nav>
-<a class="back" href="./">← Coding</a>
-<div class="detail-head">
-<div aria-hidden="true" class="mark" style='--card-accent:"#0866FF"'><span data-zh="">MU</span><span data-en="">ME</span></div>
-<div>
-<h1><span data-zh="">Meta Muse</span><span data-en="">Meta Muse</span></h1>
-<div class="vendor is-caps">Meta</div>
-</div>
-</div>
-<nav aria-label="档案目录" class="panel is-slim" data-ui-aria-label-en="Profile contents" data-ui-aria-label-zh="档案目录"><p><span data-zh="">先看你关心的部分</span><span data-en="">Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></a> · <a href="#dimension-runtime"><span data-zh="">运行位置</span><span data-en="">Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh="">本地文件</span><span data-en="">Local files</span></a> · <a href="#dimension-background"><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></a> · <a href="#dimension-context"><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></a> · <a href="#dimension-permissions"><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></a> · <a href="#dimension-fit"><span data-zh="">适合什么任务</span><span data-en="">Best for</span></a></p></nav>
-<div class="badges">
-<span class="tag on"><span data-zh="">编码agent</span><span data-en="">Coding agent</span></span>
-<span class="tag on"><span data-zh="">云端</span><span data-en="">Cloud</span></span>
-<span class="tag on"><span data-zh="">厂商云</span><span data-en="">Vendor cloud</span></span>
-<span class="tag on"><span data-zh="">常驻</span><span data-en="">Always-on</span></span>
-<span class="tag on"><span data-zh="">审批</span><span data-en="">Approval</span></span>
-<span class="tag on"><span data-zh="">记忆</span><span data-en="">Memory</span></span>
-<span class="tag on"><span data-zh="">支付</span><span data-en="">Payments</span></span>
-<span class="tag on"><span data-zh="">免费档</span><span data-en="">Free tier</span></span>
-<span class="t-state is-ok"><span data-zh="">8 项已核</span><span data-en="">8 axes checked</span></span>
-<span class="t-state is-ok"><span data-zh="">活跃</span><span data-en="">Active</span></span>
-<span class="badge"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-10-23</span>
-</div>
-<p class="t-sm"><span data-zh="">两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en="">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
-<section aria-label="决策快照" class="snapshot" data-ui-aria-label-en="Decision snapshot" data-ui-aria-label-zh="决策快照">
-<div class="snap-head">
-<h2><span data-zh="">30 秒判断：它能不能进你的候选名单</span><span data-en="">30-second check: should it make your shortlist?</span></h2>
-</div>
-<div class="snap-grid">
-<div class="snap-item"><span class="snap-k"><span data-zh="">一句话</span><span data-en="">In one line</span></span><p><span data-zh="">用独立 agent 承担审批的设计。Muse Secure VM 上跑着两个系统级隔离的东西：干活的 Muse，和否决它的 Sentinel。</span><span data-en="">A design with a separate agent handling approval — two system-isolated things run on…</span></p></div>
-<div class="snap-item"><span class="snap-k"><span data-zh="">怎么用它</span><span data-en="">How you use it</span></span><p><span data-zh="">云端 / API</span><span data-en="">Cloud / API</span> · <span data-zh="">厂商云</span><span data-en="">Vendor cloud</span></p></div>
-<div class="snap-item"><span class="snap-k"><span data-zh="">许可 / 商用</span><span data-en="">Licence / commercial use</span></span><p><span data-zh="">未核</span><span data-en="">Not checked</span></p><small><span data-zh="">商用前读原文，别只看标签</span><span data-en="">Read the original licence before commercial use</span></small></div>
-<div class="snap-item"><span class="snap-k"><span data-zh="">中国大陆</span><span data-en="">Mainland China</span></span><p><span data-zh="">大陆可直连</span><span data-en="">Direct in mainland</span> · <span data-zh="">未见于备案</span><span data-en="">Not in filing list</span></p></div>
-</div>
-<p class="snap-note"><span data-zh="">这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en="">These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
-</section>
-<div class="panel is-slim">
-<h2 id="known-unknowns"><span data-zh="">未确认的信息</span><span data-en="">Information not confirmed</span></h2>
-<span data-zh="">
-<ul>
-<li>上下文窗口大小（官方无任何数字）</li>
-<li>Sentinel 的判定标准与误判处理</li>
-<li>Confidential VM 的上线时间与形态</li>
-<li>VM 备份的保留时长，及其与删除语义的相互作用</li>
-<li>非美国地区的可用性与功能差异</li>
-<li>免费档「most of what people need」的边界在哪</li>
-</ul></span><span data-en="">
-<ul>
-<li>Context-window size (no official numbers at all)</li>
-<li>Sentinel decision criteria and misjudgment handling</li>
-<li>Launch timing and form of the Confidential VM</li>
-<li>VM backup retention duration, and its interplay with deletion semantics</li>
-<li>Availability and feature differences outside the US</li>
-<li>Where the boundary of the free tier's "most of what people need" lies</li>
-</ul></span>
-</div>
-<div class="panel-lead"><span data-zh=""><p><strong>用独立 agent 承担审批的设计</strong>。Muse Secure VM 上跑着两个系统级隔离的东西：干活的 Muse，和否决它的 Sentinel。</p></span><span data-en=""><p><strong>A design with a separate agent handling approval</strong> — two system-isolated things run on the Muse Secure VM: Muse doing the work, and Sentinel able to veto it.</p></span></div>
-<div class="panel is-slim">
-<h2><span data-zh="">适合与不适合</span><span data-en="">When to use it, when not to</span></h2>
-<span data-zh=""> <div><p><strong>适合</strong>（官方口径）：日常事务 + 更长目标，发邮件订旅行这类不需要学习成本的事。 官方强调「no learning curve」，这是它与另两家定位最不一样的地方。</p></div>
-<div class="warn-p"><p><strong>不适合</strong>： 要读写本地项目文件的人（不是同一种东西）； 首发就要用的人（官方写 rolling out in the US； AI glasses 形态「coming soon」）； 需要「连 Meta 都读不到」保证的人（<strong>Confidential VM 未上线</strong>）。</p></div></span><span data-en=""> <div><p><strong>Fits</strong> (official positioning): everyday tasks plus longer goals — booking travel by email and similar work with no learning cost. The official emphasis on "no learning curve" is what most distinguishes it from the other two.</p></div>
-<div class="warn-p"><p><strong>Not a fit for</strong>: people who need to read or write local project files (not the same category of thing); anyone needing it at launch (officially rolling out in the US; the AI glasses form is "coming soon"); people who need a guarantee that "not even Meta can read it" (<strong>the Confidential VM is not shipped</strong>).</p></div></span>
-</div>
-<div class="panel">
-<h2><span data-zh="">中文生态</span><span data-en="">China availability</span> <span class="panel-note"><span data-zh="">国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en="">domestic / direct access / CAC filing · snapshot</span> 2026-10-23</span></h2>
-<dl class="cn-rows">
-<dt><span data-zh="">出品属地</span><span data-en="">Origin</span></dt><dd><span data-zh="">国外出品</span><span data-en="">foreign-made</span>　<span data-zh="">国外主体（网信办公示名单未见对应备案主体）。</span><span data-en="">foreign entity (no matching filing entity in the CAC registry).</span></dd>
-<dt><span data-zh="">国内使用</span><span data-en="">Direct access</span></dt><dd><span data-zh="">大陆可直连</span><span data-en="">direct OK</span>　<span data-zh="">官方新闻页 about.fb.com 直连实测 200；产品入口在 Meta 系应用内，未单独实测。</span><span data-en="">the official news page about.fb.com measured 200 direct; the product ships inside Meta apps, which were not probed separately.</span></dd>
-<dt><span data-zh="">备案状态</span><span data-en="">CAC filing</span></dt><dd><span data-zh="">未见于备案名单</span><span data-en="">not in filing list</span>：<span data-zh="">未见于网信办公示名单（2026-10-20 检索 13 批附件，https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm）；该产品未面向大陆公众提供服务，备案不适用。</span><span data-en="">not in the CAC public registry (13 batch attachments searched 2026-10-20, https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm); the product does not serve the mainland public, so filing does not apply.</span></dd>
-</dl>
-<p class="cn-foot"><span data-zh="">备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en="">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
-</div>
-<div class="block-head">
-<h2 class="t-h2"><span data-zh="">8 个问题，一张表</span><span data-en="">8 questions, one table</span></h2>
-<p class="t-section-lead">8 <span data-zh="">个问题</span><span data-en="">questions</span>, <span data-zh="">与同类对象逐项可比</span><span data-en="">each comparable item by item with its peers</span>.</p>
-</div>
-<dl class="axes">
-<div class="axis" id="dimension-model_access">
-<dt><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></dt>
-<dd><span data-zh=""><p><strong>模型是厂商指定的</strong> —— <strong>官方原文</strong>："powered by Muse Spark, Meta's most capable model to date, built for real-world agentic work like this"。</p>
-<p>Muse Spark 是 Meta 另有的模型名（Meta Careers 页把 <strong>官方原文</strong>："Muse Spark · natively multimodal reasoning, visual chain of thought and multi-agent orchestration" 列为独立条目）。</p>
-<p><strong>没有模型选择入口。</strong> 同一模型名还出现在 AI 眼镜的更新说明里 （Muse Spark on Meta Ray-Ban Display），是跨形态复用的。</p></span><span data-en=""><p><strong>The model is vendor-assigned</strong> — <strong>official wording</strong>: "powered by Muse Spark, Meta's most capable model to date, built for real-world agentic work like this".</p>
-<p>Muse Spark is a separate Meta model name (the Meta Careers page lists <strong>official wording</strong>: "Muse Spark · natively multimodal reasoning, visual chain of thought and multi-agent orchestration" as its own entry).</p>
-<p><strong>There is no model-selection entry point.</strong> The same model name also appears in AI-glasses release notes (Muse Spark on Meta Ray-Ban Display) — it is reused across form factors.</p></span></dd>
-</div>
-<div class="axis" id="dimension-runtime">
-<dt><span data-zh="">运行位置</span><span data-en="">Where it runs</span></dt>
-<dd><span data-zh=""><p><strong>形态的答案就是本产品</strong>：官方原文 Muse 跑在 <strong>Muse Secure VM</strong> 上， 官方形容为 <strong>官方原文</strong>："a dedicated, virtual machine (VM) that houses both the agent and a person's data"，并且 <strong>官方原文</strong>："Every Muse user’s VM is isolated so no one else’s agent can access it"（见帮助中心页）。</p>
-<p><strong>接入口径与本地 agent 不同</strong>：官方强调 <strong>官方原文</strong>："talking to it works just like messaging another person, in the Muse app or directly in WhatsApp"—— <strong>WhatsApp 是入口之一</strong>，这是它与另两家的明显差异。</p>
-<p>发布渠道：iOS / Android / muse.ai，美国先行，官方称 <strong>官方原文</strong>："coming soon to AI glasses"。</p></span><span data-en=""><p><strong>The answer to "what form is it" is the product itself</strong>: the official wording says Muse runs on a <strong>Muse Secure VM</strong>, described officially as <strong>official wording</strong>: "a dedicated, virtual machine (VM) that houses both the agent and a person's data", and <strong>official wording</strong>: "Every Muse user's VM is isolated so no one else's agent can access it" (see the Help Centre page).</p>
-<p><strong>The entry-point story differs from local agents</strong>: the official pages stress <strong>official wording</strong>: "talking to it works just like messaging another person, in the Muse app or directly in WhatsApp" — <strong>WhatsApp is one of the entry points</strong>, a clear difference from the other two vendors.</p>
-<p>Launch channels: iOS / Android / muse.ai, US first, officially <strong>official wording</strong>: "coming soon to AI glasses".</p></span></dd>
-</div>
-<div class="axis" id="dimension-local_files">
-<dt><span data-zh="">本地文件</span><span data-en="">Local files</span></dt>
-<dd><span data-zh=""><p><strong>它不是为读写你本机文件设计的</strong>，官方全文未提及本地文件系统。</p>
-<p>数据都在 Muse Secure VM 里。</p>
-<p>官方另有一句针对 app 连接的数据最小化承诺（帮助中心页）： <strong>「例如，连接你的邮件允许 Muse 搜索你的邮件」「但除非你要求，否则它不会下载你的整个收件箱」</strong>。</p>
-<p><strong>这一句是官方在数据面给出的具体边界，值得单独记。</strong></p></span><span data-en=""><p><strong>It is not designed to read or write files on your machine</strong>; the official text never mentions the local file system.</p>
-<p>All data lives in the Muse Secure VM.</p>
-<p>The official pages add a data-minimization promise for app connections (Help Centre page): <strong>"For example, connecting your email allows Muse to search your email"</strong> <strong>"but it won't download your whole inbox (unless you tell it to)"</strong>.</p>
-<p><strong>This sentence is a concrete boundary the official pages give on the data side, worth noting separately.</strong></p></span></dd>
-</div>
-<div class="axis" id="dimension-background">
-<dt><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></dt>
-<dd><span data-zh=""><p><strong>官方明确写了关闭应用后的行为</strong>，这一句比「常驻」更具体： <strong>官方原文</strong>："For tasks that take more time, Muse keeps working after people close the app, and comes back when something changes or when it needs approval, like before it sends an email or makes a purchase"。</p>
-<p>即<strong>后台持续 + 遇审批才回来</strong>。</p>
-<p><strong>「回来」的触发条件官方列了三类</strong>（帮助中心审批页）：</p>
-<ul><li>任务有进展（状态栏实时显示「Is working」/「Making something」/「Is updating memory」）</li><li>到了定时任务或提醒的时间（助手图标内 <strong>Upcoming</strong> 列出 scheduled tasks 与 reminders，且每个 scheduled task 可单独设审批）</li><li>以及需要你批准的那一刻</li></ul>
-<p>另有一处官方原句用了「proactively」： <strong>官方原文</strong>："a personal AI agent that proactively helps with people's goals and suggests ideas" 以及能 <strong>官方原文</strong>："make suggestions unprompted"。</p>
-<p><strong>触发源不止你发指令</strong> —— 帮助中心 Connector 页写了反向推送： <strong>官方原文</strong>："Some Connectors can also share information proactively with Muse. For example, calendar Connectors can update Muse automatically when there are changes in your schedule"，且<strong>这类 Connector 会在连接前标明</strong>。</p>
-<p><strong>后台自主时是只读还是读写？本条给的是机制而非原句</strong>（2026-10-03 补齐）。 默认权限档下 <strong>官方原文</strong>："your Muse will ask for permission before every write action and important read actions" 而 Connector 页写默认态是 <strong>官方原文</strong>："Muse will not take <strong>many important actions</strong>, like sending an email, without your approval"（注意是 many，不是 every）。</p>
-<p>两句合起来的后果是明确的：<strong>后台期间读操作照常跑，任何写操作都必须回前台等批准</strong> —— 这正好对上发布页那句 <strong>官方原文</strong>："comes back ... when it needs approval, like before it sends an email or makes a purchase"。</p>
-<p><strong>这不是官方那句「后台是只读」的原文，是从两处权限条款推出的机制结论</strong>， 与Dot 官方明写只读不同，<strong>不要当成同一句话引用</strong>。</p></span><span data-en=""><p><strong>The official pages state the after-close behavior explicitly</strong>, more concrete than just "always on": <strong>official wording</strong>: "For tasks that take more time, Muse keeps working after people close the app, and comes back when something changes or when it needs approval, like before it sends an email or makes a purchase".</p>
-<p>i.e. <strong>continuous background work + callbacks only for approvals</strong>.</p>
-<p><strong>The "come back" triggers are listed officially in three classes</strong> (Help Centre approval page):</p>
-<ul><li>Task progress (status bar shows "Is working" / "Making something" / "Is updating memory" live)</li><li>Scheduled tasks or reminders coming due (inside the assistant icon, <strong>Upcoming</strong> lists scheduled tasks and reminders, and each scheduled task can have its own approval setting)</li><li>And the moment your approval is needed</li></ul>
-<p>One official sentence uses "proactively": <strong>official wording</strong>: "a personal AI agent that proactively helps with people's goals and suggests ideas" and it can <strong>official wording</strong>: "make suggestions unprompted".</p>
-<p><strong>The trigger source is not only your commands</strong> — the Help Centre Connector page describes reverse pushes: <strong>official wording</strong>: "Some Connectors can also share information proactively with Muse. For example, calendar Connectors can update Muse automatically when there are changes in your schedule", and <strong>such Connectors are flagged before connection</strong>.</p>
-<p><strong>Read-only or read-write during autonomous background work? This entry gives a mechanism, not an original sentence</strong> (supplemented 2026-10-03). Under the default permission tier <strong>official wording</strong>: "your Muse will ask for permission before every write action and important read actions" while the Connector page says the default state is <strong>official wording</strong>: "Muse will not take <strong>many important actions</strong>, like sending an email, without your approval" (note: many, not every).</p>
-<p>The combined consequence is clear: <strong>during background work reads keep running as usual, and any write must come back to the foreground and wait for approval</strong> — which matches the launch page's <strong>official wording</strong>: "comes back ... when it needs approval, like before it sends an email or makes a purchase".</p>
-<p><strong>This is not an official sentence saying "background is read-only"; it is a mechanism conclusion derived from two permission clauses</strong>, and unlike Dot where read-only is stated outright, <strong>do not quote them as the same sentence</strong>.</p></span></dd>
-</div>
-<div class="axis" id="dimension-tools">
-<dt><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></dt>
-<dd><span data-zh=""><p><strong>支付工具是最独特的一项，官方点名了合作方</strong>： <strong>官方原文</strong>："Muse can checkout with Link built by Stripe, and it is the first AI agent covered by Link's purchase protections"，包含物损坏/丢失免费保障、 价格下降保护、无手续费退货、合资格购买的退货保证。</p>
-<p>官方说明机制：<strong>官方原文</strong>："Link's wallet for agents generates a one-time-use card so your real card details stay hidden"。</p>
-<p>Shop Pay <strong>官方原文</strong>："coming soon"，另有 1Password 支持（同样是复用你已有的登录）。</p>
-<p>浏览器能力官方写明：<strong>官方原文</strong>："It can open a browser, fill out forms, and negotiate on their behalf"。</p></span><span data-en=""><p><strong>The payment tool is the most distinctive item, and the official pages name the partner</strong>: <strong>official wording</strong>: "Muse can checkout with Link built by Stripe, and it is the first AI agent covered by Link's purchase protections", including free coverage for damaged or lost items, price-drop protection, no-fee returns, and a return guarantee on eligible purchases.</p>
-<p>The mechanism per the official pages: <strong>official wording</strong>: "Link's wallet for agents generates a one-time-use card so your real card details stay hidden".</p>
-<p>Shop Pay <strong>official wording</strong>: "coming soon", plus 1Password support (also reusing logins you already have).</p>
-<p>Browser capability is stated officially: <strong>official wording</strong>: "It can open a browser, fill out forms, and negotiate on their behalf".</p></span></dd>
-</div>
-<div class="axis" id="dimension-context">
-<dt><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></dt>
-<dd><span data-zh=""><p><strong>记忆机制是官方卖点之一</strong>： <strong>官方原文</strong>："Muse also remembers what matters to a person, so it can make suggestions unprompted and act on details that person only mentioned once"</p>
-<p>官方举的例子很具体（把 Instagram 存的菜谱 reel 变成购物清单、 记住朋友饮食禁忌后再发邀请）。</p>
-<p>帮助中心另有一句把记忆的<strong>来源</strong>说清了： <strong>官方原文</strong>："Muse is designed to remember context from your conversations, so you can refer back to things you've discussed before"</p>
-<p>——即对话本身是记忆的一等来源，不只是你显式要求记住的东西。</p>
-<p><strong>存储形态官方写了是可查的文件，不是黑盒</strong>： <strong>官方原文</strong>："You can find out what Muse remembers about you at any time by asking directly, or by viewing files like your MEMORY.md"。</p>
-<p>forget skill 的机制也写明了，顺便带一个<strong>官方自带的限定词</strong>： <strong>官方原文</strong>："Forgetting works by asking Muse to look for information about a specific person, topic or matter in its memories and supporting files and remove it <strong>to the best of its ability</strong>"</p>
-<p><strong>「尽其所能」不是保证抹净</strong>，这个 hedge 值得单独记。</p>
-<p><strong>删除侧也有官方机制</strong>： <strong>官方原文</strong>："You can delete any message you send to Muse, Side Chats with Muse, and files in your virtual machine"</p>
-<p>支持重置，也支持忘掉特定主题（forget skill）。</p>
-<p>官方也提醒残留： <strong>官方原文</strong>："Muse may still remember information it learned from what you deleted"</p>
-<p><strong>这条限定值得记，删除不等于抹掉已学到的。</strong></p>
-<p><strong>残留不止删除这一条路径（2026-10-03 补）</strong>。断开 Connector 也不清记忆。 <strong>官方原文</strong>："Information that Muse previously used to perform tasks with that Connector might still remain in Muse's memories and your conversation history"。</p>
-<p><strong>对比之下 reset 才是硬边界</strong>： <strong>官方原文</strong>："Resetting Muse permanently deletes all information, chat history, files and active tasks. <strong>This cannot be undone.</strong>"</p>
-<p>⚠ <strong>上下文窗口大小官方没有公布</strong>，未见任何官方数字。</p>
-<p>另有一处工程细节官方提到但未展开：VM <strong>官方原文</strong>："maintains backups to help protect your agent's history from data loss"</p>
-<p>——<strong>有备份机制，但备份保留多久、与删除语义怎么 interplay，两页都没写。</strong></p></span><span data-en=""><p><strong>The memory mechanism is one of the official selling points</strong>: <strong>official wording</strong>: "Muse also remembers what matters to a person, so it can make suggestions unprompted and act on details that person only mentioned once"</p>
-<p>The official examples are concrete (turning a recipe reel saved on Instagram into a shopping list, re-sending an invitation after remembering a friend's dietary restrictions).</p>
-<p>The Help Centre adds a sentence pinning down the <strong>source</strong> of memory: <strong>official wording</strong>: "Muse is designed to remember context from your conversations, so you can refer back to things you've discussed before"</p>
-<p>— i.e. conversations themselves are a first-class memory source, not only things you explicitly ask it to remember.</p>
-<p><strong>The storage form is written officially as inspectable files, not a black box</strong>: <strong>official wording</strong>: "You can find out what Muse remembers about you at any time by asking directly, or by viewing files like your MEMORY.md".</p>
-<p>The forget skill mechanism is also spelled out, with an <strong>official hedge</strong> attached: <strong>official wording</strong>: "Forgetting works by asking Muse to look for information about a specific person, topic or matter in its memories and supporting files and remove it <strong>to the best of its ability</strong>"</p>
-<p><strong>"To the best of its ability" is not a guarantee of complete erasure</strong>, and this hedge deserves separate note.</p>
-<p><strong>The deletion side also has official mechanisms</strong>: <strong>official wording</strong>: "You can delete any message you send to Muse, Side Chats with Muse, and files in your virtual machine"</p>
-<p>Reset is supported, as is forgetting a specific topic (forget skill).</p>
-<p>The official pages also warn about residue: <strong>official wording</strong>: "Muse may still remember information it learned from what you deleted"</p>
-<p><strong>This qualifier is worth noting: deletion does not erase what was already learned.</strong></p>
-<p><strong>Residue has more than the deletion path (supplemented 2026-10-03)</strong>. Disconnecting a Connector does not clear memory either. <strong>official wording</strong>: "Information that Muse previously used to perform tasks with that Connector might still remain in Muse's memories and your conversation history".</p>
-<p><strong>By contrast, reset is the hard boundary</strong>: <strong>official wording</strong>: "Resetting Muse permanently deletes all information, chat history, files and active tasks. <strong>This cannot be undone.</strong>"</p>
-<p>⚠ <strong>The context-window size is not published officially</strong>; no official number has been seen.</p>
-<p>One engineering detail is mentioned but not expanded: the VM <strong>official wording</strong>: "maintains backups to help protect your agent's history from data loss"</p>
-<p>— <strong>a backup mechanism exists, but neither page says how long backups are kept or how they interplay with deletion semantics.</strong></p></span></dd>
-</div>
-<div class="axis" id="dimension-permissions">
-<dt><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></dt>
-<dd><span data-zh=""><p><strong>本条最独特的设计：独立 Sentinel agent 做审批。</strong></p>
-<p><strong>官方原文</strong>："A separate Sentinel agent runs on that same machine, kept apart from Muse at the system level. Nothing Muse does reaches the internet unless the Sentinel approves it, and it asks the person for permission when needed"</p>
-<p><strong>即审批不由 Muse 自己判断，而是与它系统级隔离的另一个 agent 判断。</strong></p>
-<p>这与 Dot 的「自动审核」在实现层不同（Dot 未说明审核器是否独立）。</p>
-<p>其余：敏感动作前询问（发邮件、购买）； <strong>官方原文</strong>："Muse shows people a complete audit trail of everything it has done and plans to do" （<strong>审计面比 Dot 的活动视图更宽 —— 含「计划要做的事」</strong>）；</p>
-<p>用户自行选 app 与权限粒度： <strong>官方原文</strong>："for things like email, people choose what Muse can do, whether it reads their mail or can also send on their behalf"；</p>
-<p><strong>凭据隔离</strong>： <strong>官方原文</strong>："Muse has no visibility into people's passwords or payment methods. Any credentials a person shares with Muse go into secure storage"， 且 <strong>官方原文</strong>："Muse also cannot see passwords a person types into the browser themselves"；</p>
-<p>帮助中心把机制写得更细：用凭据前会过三道检查（连的是不是预期服务、 是不是你授权的、你有没有给过这类动作的许可）；</p>
-<p><strong>训练开关</strong>： <strong>官方原文</strong>："People can also opt out of their interactions being used to train Meta's AI models" （帮助中心页补充：设置默认开，可随时改，改动也适用于历史交互； 开启时仍会移除姓名/邮箱/电话/SSN 等部分身份信息，并与账号脱钩）；</p>
-<p><strong>不与广告系统共享</strong>。Muse 官方两处都写了不把对话或 VM 数据给 Meta 广告系统。 帮助中心页补充：即使 Accounts Center 里绑了其他 Meta 产品也一样。</p>
-<p><strong>⚠ 官方自己承认 prompt injection 未解决（2026-10-03 补，一手措辞）</strong>： <strong>官方原文</strong>（四句连引）："Websites, emails, files and connected services can contain instructions intended to manipulate an AI agent." "This is sometimes called a prompt injection attack." "Muse uses multiple protections to help detect and resist these attempts." "These include model training, automated detection systems, and limits on the information and services Muse can access during a task."</p>
-<p><strong>关键一句</strong>： <strong>官方原文</strong>："Important permission and security checks operate separately from the AI model, meaning that they don't rely only on Muse recognizing that an instruction may be malicious."</p>
-<p>——<strong>官方承认「模型自己认出恶意指令」不足以兜底</strong>。这与 Sentinel 的设计动机一致。</p>
-<p>官方也照例写了 <strong>官方原文</strong>："No automated system is perfect"，并要求用户自行复核活动。</p>
-<p><strong>⚠ Custom Connector 是官方自己标出的风险口（2026-10-03 补）</strong>： 用户可让 Muse 现造一个连接器，官方随即给出警告： <strong>官方原文</strong>："Meta doesn't review custom connectors or how they use your information, so grant access with caution and review the provider's privacy policies."</p>
-<p>——<strong>这是官方承认存在审查盲区</strong>，评估第三方接入时必须算进去。</p>
-<p>反向的权限收敛也有官方条款： <strong>官方原文</strong>："Many Connectors can also be set up so that Muse is only able to retrieve data, but not take actions (like sending a calendar invite)"</p>
-<p>——<strong>读-only 连接器是官方提供的降权手段。</strong></p>
-<p>⚠ 帮助中心页有一处<strong>尚未实现的承诺</strong>：Muse Confidential VM。 官方写 <strong>官方原文</strong>："In the future / Later this year"， 即<strong>整台 VM 用只有用户持有的密钥加密、连 Meta 都读不了</strong>，<strong>当前不可用</strong>。</p></span><span data-en=""><p><strong>This entry's most distinctive design: an independent Sentinel agent performs approvals.</strong></p>
-<p><strong>official wording</strong>: "A separate Sentinel agent runs on that same machine, kept apart from Muse at the system level. Nothing Muse does reaches the internet unless the Sentinel approves it, and it asks the person for permission when needed"</p>
-<p><strong>i.e. approval is not judged by Muse itself but by another agent system-level isolated from it.</strong></p>
-<p>This differs in implementation from Dot's "auto-review" (Dot never states whether its reviewer is independent).</p>
-<p>The rest: asking before sensitive actions (sending email, purchases); <strong>official wording</strong>: "Muse shows people a complete audit trail of everything it has done and plans to do" (<strong>the audit surface is broader than Dot's activity view — it includes "plans to do"</strong>);</p>
-<p>users choose apps and permission granularity themselves: <strong>official wording</strong>: "for things like email, people choose what Muse can do, whether it reads their mail or can also send on their behalf";</p>
-<p><strong>credential isolation</strong>: <strong>official wording</strong>: "Muse has no visibility into people's passwords or payment methods. Any credentials a person shares with Muse go into secure storage", and <strong>official wording</strong>: "Muse also cannot see passwords a person types into the browser themselves";</p>
-<p>the Help Centre details the mechanism: three checks before using credentials (whether the service is the expected one, whether you authorized it, whether you granted permission for this kind of action);</p>
-<p><strong>training toggle</strong>: <strong>official wording</strong>: "People can also opt out of their interactions being used to train Meta's AI models" (the Help Centre page adds: on by default, changeable anytime, and changes also apply to historical interactions; when on, some identifying information such as names/emails/phones/SSNs is still removed and decoupled from the account);</p>
-<p><strong>not shared with the ads system</strong>. Both official Muse statements say conversations and VM data do not go to Meta's ads system. The Help Centre page adds: the same holds even if other Meta products are linked in Accounts Center.</p>
-<p><strong>⚠ The official pages themselves admit prompt injection is unsolved (supplemented 2026-10-03, first-hand wording)</strong>: <strong>official wording</strong> (four sentences quoted together): "Websites, emails, files and connected services can contain instructions intended to manipulate an AI agent." "This is sometimes called a prompt injection attack." "Muse uses multiple protections to help detect and resist these attempts." "These include model training, automated detection systems, and limits on the information and services Muse can access during a task."</p>
-<p><strong>The key sentence</strong>: <strong>official wording</strong>: "Important permission and security checks operate separately from the AI model, meaning that they don't rely only on Muse recognizing that an instruction may be malicious."</p>
-<p>— <strong>the official pages admit "the model itself recognizing a malicious instruction" is not enough as a backstop</strong>. This matches the Sentinel design motivation.</p>
-<p>The official pages also state, as expected, <strong>official wording</strong>: "No automated system is perfect", and ask users to review activity themselves.</p>
-<p><strong>⚠ Custom Connectors are a risk opening flagged by the official pages themselves (supplemented 2026-10-03)</strong>: users can have Muse build a connector on the spot, and the official pages immediately warn: <strong>official wording</strong>: "Meta doesn't review custom connectors or how they use your information, so grant access with caution and review the provider's privacy policies."</p>
-<p>— <strong>this is an official admission of a review blind spot</strong>, which must be counted when evaluating third-party integrations.</p>
-<p>Permission convergence in the other direction also has official clauses: <strong>official wording</strong>: "Many Connectors can also be set up so that Muse is only able to retrieve data, but not take actions (like sending a calendar invite)"</p>
-<p>— <strong>read-only connectors are an official de-escalation option.</strong></p>
-<p>⚠ The Help Centre page contains one <strong>not-yet-implemented promise</strong>: Muse Confidential VM. The official wording says <strong>official wording</strong>: "In the future / Later this year", i.e. <strong>the whole VM encrypted with a key only the user holds, unreadable even to Meta</strong> — <strong>currently unavailable</strong>.</p></span></dd>
-</div>
-<div class="axis" id="dimension-fit">
-<dt><span data-zh="">适合什么任务</span><span data-en="">Best for</span></dt>
-<dd><span data-zh=""><p>官方定位是 <strong>官方原文</strong>："for billions of people worldwide, so there's no learning curve"， 并明确点名场景：发邮件、订旅行这类日常事务， 以及更大的目标（卖车卖更高、压低账单、随生活变化调训练计划）。</p>
-<p><strong>不适合</strong>：要读写本地项目文件的人（能力圈完全不同）； 在欧盟/英国等地区首发就要用的人（官方写 <strong>官方原文</strong>："rolling out in the US"）； 需要 Confidential VM 那种「连厂商都读不到」保证的人（<strong>尚未实现</strong>）。</p></span><span data-en=""><p>The official positioning is <strong>official wording</strong>: "for billions of people worldwide, so there's no learning curve", and the named scenarios are concrete: everyday errands like sending email and booking travel, plus bigger goals (selling a car for more, lowering bills, adjusting training plans as life changes).</p>
-<p><strong>Does not fit</strong>: people who need local project-file read/write (a completely different capability circle); people in the EU/UK etc. who need it at launch (official wording says <strong>official wording</strong>: "rolling out in the US"); people needing a Confidential-VM-grade "even the vendor cannot read it" guarantee (<strong>not yet implemented</strong>).</p></span></dd>
-</div>
-</dl>
-<nav aria-label="使用排查" class="panel is-slim" data-ui-aria-label-en="Troubleshooting" data-ui-aria-label-zh="使用排查">
-<h2><span data-zh="">使用时遇到问题</span><span data-en="">When something fails</span></h2>
-<p><a href="../mcp/guides/failure-library.html#auth"><span data-zh="">身份与权限</span><span data-en="">Authentication and permissions</span></a> · <a href="../mcp/guides/failure-library.html#tool-input"><span data-zh="">工具输入错误</span><span data-en="">Invalid tool inputs</span></a> · <a href="../mcp/guides/failure-library.html#json"><span data-zh="">输出格式错误</span><span data-en="">Invalid output format</span></a></p>
-</nav>
-<div class="panel warn">
-<h2 class="warn"><span data-zh="">头号误解</span><span data-en="">Top misconception</span></h2>
-<ul>
-<li><span data-zh="">把 Confidential VM 当成现成特性 —— 官方写 Later this year，尚未上线</span><span data-en="">Treating Confidential VM as a shipping feature — the official docs say Later this year; it is not live</span></li>
-<li><span data-zh="">把 Sentinel 当成「Muse 自己会先问一下」 —— 它是系统级隔离的独立 agent</span><span data-en="">Treating Sentinel as "Muse asking first" — it is a separately isolated system agent</span></li>
-<li><span data-zh="">以为删消息就等于抹掉了记忆 —— 官方明说可能仍记得已学到的内容</span><span data-en="">Assuming deleting a message erases the memory — the official docs say it may still recall what it learned</span></li>
-<li><span data-zh="">以为「free for most」等于全功能免费 —— 边界未量化</span><span data-en="">Reading "free for most" as free for everything — the boundary is not quantified and subscription pricing was not verified</span></li>
-<li><span data-zh="">把 Muse 的后台权限说成「官方写了只读」 —— 官方给的是机制（写操作必审批），不是只读原句</span><span data-en="">Describing Muse's background permission as "the docs say read-only" — what they give is a mechanism (writes must be approved), not a read-only statement</span></li>
-<li><span data-zh="">以为断开 Connector 就清掉了相关记忆 —— 官方写明might still remain</span><span data-en="">Assuming disconnecting a Connector clears the related memory — the docs say it might still remain</span></li>
-<li><span data-zh="">以为 forget skill 是保证抹净 —— 官方措辞是 to the best of its ability</span><span data-en="">Assuming forget skill guarantees erasure — the wording is "to the best of its ability"</span></li>
-</ul>
-</div>
-<div class="panel">
-<h2><span data-zh="">证据来源</span><span data-en="">Evidence sources</span></h2>
-<p class="t-sm"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-10-23，<span data-zh="">内容更新</span><span data-en="">Content updated</span> 2026-10-03。<span data-zh="">只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en="">This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
-<table class="src">
-<thead><tr><th class="w-20"><span data-zh="">类型</span><span data-en="">Type</span></th><th class="w-52"><span data-zh="">名称</span><span data-en="">Name</span></th><th><span data-zh="">链接</span><span data-en="">Link</span></th></tr></thead>
-<tbody>
-<tr><td>official</td><td><span data-zh="">Meta · Introducing Muse: The World's First Personal AI Agent Built for Everyone（官方 Newsroom 发布页，2026-09-08，正文 7,655 字逐节取）</span><span data-en="">Meta · Introducing Muse: The World's First Personal AI Agent Built for Everyone (official Newsroom launch page, 2026-09-08, body of 7,655 words captured section by section)</span></td><td><a href="https://about.fb.com/news/2026/09/introducing-muse/" rel="noopener" target="_blank">https://about.fb.com/news/2026/09/introducing-muse/</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">Meta Help Centre · How Muse handles your privacy, safety and security（VM 隔离 / Sentinel / Secure Credentials / 训练开关 / 审计 / prompt injection 官方自认 / 删除与forget 语义）</span><span data-en="">Meta Help Centre · How Muse handles your privacy, safety and security (VM isolation / Sentinel / Secure Credentials / training toggle / audit / official prompt-injection admission / deletion and forget semantics)</span></td><td><a href="https://www.meta.com/help/1047255454427887/" rel="noopener" target="_blank">https://www.meta.com/help/1047255454427887/</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">Meta Help Centre · How Muse works with your guidance and approval（read vs write actions 定义 / 两档权限设置 / 五个审批选项 / Activity log / Upcoming / 可逆性）</span><span data-en="">Meta Help Centre · How Muse works with your guidance and approval (read vs write action definitions / two permission tiers / five approval options / Activity log / Upcoming / reversibility)</span></td><td><a href="https://meta.com/help/1385290430137537/" rel="noopener" target="_blank">https://meta.com/help/1385290430137537/</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">Meta Help Centre · How Muse works with Connectors（Connector 机制 / 只读连接器 / 自定义连接器的官方警告 / 断开后记忆残留）</span><span data-en="">Meta Help Centre · How Muse works with Connectors (Connector mechanism / read-only connectors / official warning on custom connectors / memory residue after disconnect)</span></td><td><a href="https://meta.com/help/1687253048996149/" rel="noopener" target="_blank">https://meta.com/help/1687253048996149/</a></td></tr>
-<tr><td>changelog</td><td><span data-zh="">Meta · Meta AI glasses release notes（Muse Spark 跨形态复用、上市地区）</span><span data-en="">Meta · Meta AI glasses release notes (Muse Spark cross-form reuse, launch regions)</span></td><td><a href="https://meta.com/help/1809764829519902/" rel="noopener" target="_blank">https://meta.com/help/1809764829519902/</a></td></tr>
-</tbody>
-</table>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">实测记录</span><span data-en="">Test notes</span></h2>
-<span data-zh=""><p>本档未跑端到端编码任务；能力结论来自官方文档，编码向测量协议见 <a href="https://github.com/speculcom/ai-handbook/blob/main/tools/protocols/coding/_protocol.md" rel="noopener" target="_blank">protocols/coding/_protocol.md</a>。</p>
-<p><strong>实测建议</strong>：与 OpenAI Dot 做<strong>同题对照</strong>才有意义 —— 两者同期发布、定位相近。差异集中在 <code>permissions</code>（Sentinel vs 自动审核） 与 <code>context</code>（是否默认开训练）。</p>
-<p>这两项都不需要跑基准，只需要读设置页 + 观察行为， 但<strong>要付费订阅才能测</strong>（Muse 目前美国首发）。</p></span><span data-en=""><p>This site has not completed measured runs. The test protocol is at <a href="https://github.com/speculcom/ai-handbook/blob/main/tools/protocols/coding/_protocol.md" rel="noopener" target="_blank">protocols/coding/_protocol.md</a>.</p>
-<p><strong>Suggested measurement</strong>: a <strong>same-topic contrast with OpenAI Dot</strong> is the only meaningful design — both launched the same period with close positioning. The differences concentrate in <code>permissions</code> (Sentinel vs auto-review) and <code>context</code> (whether training is on by default).</p>
-<p>Neither needs benchmarks, just reading settings pages + observing behavior, but <strong>measurement requires a paid subscription</strong> (Muse currently launches in the US).</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">与 Dot 的关键设计差异（两份同期档案，最值得对照的地方）</span><span data-en="">Key design differences from Dot (two same-period dossiers, the most worthwhile contrast)</span></h2>
-<span data-zh=""><div class="tbl-wrap"><table><thead><tr><th></th><th>OpenAI Dot</th><th>Meta Muse</th></tr></thead><tbody><tr><td>谁做审批</td><td>「自动审核」，<strong>未说明审核器是否独立</strong></td><td><strong>独立的 Sentinel agent</strong>，系统级与 Muse 隔离</td></tr><tr><td>审批写得多严</td><td>「更改密码等特定敏感任务始终需要由你亲自完成」</td><td>「Nothing Muse does reaches the internet unless the Sentinel approves it」</td></tr><tr><td>审计面</td><td>活动视图看进度</td><td>「complete audit trail of everything it has done <strong>and plans to do</strong>」</td></tr><tr><td>凭据</td><td>用已存密码，不向模型暴露</td><td>Secure Credentials Store，且看不到用户自己敲的密码</td></tr><tr><td>接入口</td><td>ChatGPT / Slack / Teams / 短信（iMessage/RCS beta）</td><td><strong>WhatsApp</strong>（像给人发消息一样）</td></tr><tr><td>能不能付款</td><td>官方未在发布页写</td><td><strong>能</strong>，Stripe Link，含购买保障</td></tr><tr><td>训练开关</td><td>个人套餐自选</td><td>帮助中心写「默认开，可关，改动也适用历史交互」</td></tr><tr><td>后台自主的权限</td><td><strong>官方明确只读</strong></td><td><strong>写操作必回前台审批</strong>（由默认档「every write action 需许可」推出，官方无「后台只读」原句）</td></tr></tbody></table></div>
-<p><strong>最后一行值得单独强调</strong>：Dot 官方<strong>明写</strong>只读，Muse 官方<strong>没有</strong>那句原话。 本次补核验后Muse 拿到的是<strong>机制层结论</strong>（默认权限档要求每个写操作都许可， 所以后台期间写操作必须回前台等批准），<strong>不是「后台是只读」的原文</strong>。 两者强度不同，引用时不要混用—— 这条边界仍要守住。</p></span><span data-en=""><div class="tbl-wrap"><table><thead><tr><th></th><th>OpenAI Dot</th><th>Meta Muse</th></tr></thead><tbody><tr><td>Who approves</td><td>"auto-review", <strong>independence of the reviewer not stated</strong></td><td><strong>independent Sentinel agent</strong>, system-level isolation from Muse</td></tr><tr><td>How strict is approval</td><td>"certain sensitive tasks like changing passwords always require you personally" (translated)</td><td>"Nothing Muse does reaches the internet unless the Sentinel approves it"</td></tr><tr><td>Audit surface</td><td>activity view for progress</td><td>"complete audit trail of everything it has done <strong>and plans to do</strong>"</td></tr><tr><td>Credentials</td><td>uses stored passwords, not exposed to the model</td><td>Secure Credentials Store, and it cannot see passwords the user types</td></tr><tr><td>Entry points</td><td>ChatGPT / Slack / Teams / text (iMessage/RCS beta)</td><td><strong>WhatsApp</strong> (like messaging another person)</td></tr><tr><td>Can it pay</td><td>not written on the launch page</td><td><strong>yes</strong>, Stripe Link, with purchase protections</td></tr><tr><td>Training toggle</td><td>personal plans choose</td><td>Help Centre: "on by default, can be turned off, changes also apply to history" (translated)</td></tr><tr><td>Background autonomy permissions</td><td><strong>officially stated read-only</strong></td><td><strong>writes must return to the foreground for approval</strong> (derived from the default tier's "every write action needs permission"; no official "background is read-only" sentence)</td></tr></tbody></table></div>
-<p><strong>The last row deserves separate emphasis</strong>: Dot's official pages <strong>explicitly state</strong> read-only; Muse's do <strong>not</strong> have that sentence. After this supplemental verification, Muse yields a <strong>mechanism-level conclusion</strong> (the default permission tier requires permission for every write action, so during background work writes must come back to the foreground and wait for approval), <strong>not an original "background is read-only" sentence</strong>. The two differ in strength; do not mix them when quoting — this boundary must still be held.</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">Sentinel：一个独立的否决层</span><span data-en="">Sentinel: an independent veto layer</span></h2>
-<span data-zh=""><pre class="code"><code>A separate Sentinel agent runs on that same machine, kept apart from Muse
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/" aria-current="page"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+    <div class="container detail">
+      <nav class="crumbs" aria-label="面包屑" data-ui-aria-label-zh="面包屑" data-ui-aria-label-en="Breadcrumb">
+        <a href="https://tools.specul.com/"><span data-zh>AI 工具</span><span data-en>AI Tools</span></a>
+        <span aria-current="page">Coding</span>
+      </nav>
+      <a class="back" href="./">← Coding</a>
+
+      <div class="detail-head">
+        <div class="mark" style="--card-accent:&quot;#0866FF&quot;" aria-hidden="true"><span data-zh>MU</span><span data-en>ME</span></div>
+        <div>
+          <h1><span data-zh>Meta Muse</span><span data-en>Meta Muse</span></h1>
+          <div class="vendor is-caps">Meta</div>
+        </div>
+      </div>
+
+      <nav class="panel is-slim" aria-label="档案目录" data-ui-aria-label-zh="档案目录" data-ui-aria-label-en="Profile contents"><p><span data-zh>先看你关心的部分</span><span data-en>Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></a> · <a href="#dimension-runtime"><span data-zh>运行位置</span><span data-en>Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh>本地文件</span><span data-en>Local files</span></a> · <a href="#dimension-background"><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></a> · <a href="#dimension-context"><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></a> · <a href="#dimension-permissions"><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></a> · <a href="#dimension-fit"><span data-zh>适合什么任务</span><span data-en>Best for</span></a></p></nav>
+      <div class="badges">
+        <span class="tag on"><span data-zh>编码agent</span><span data-en>Coding agent</span></span>
+        <span class="tag on"><span data-zh>云端</span><span data-en>Cloud</span></span>
+        <span class="tag on"><span data-zh>厂商云</span><span data-en>Vendor cloud</span></span>
+        <span class="tag on"><span data-zh>常驻</span><span data-en>Always-on</span></span>
+        <span class="tag on"><span data-zh>审批</span><span data-en>Approval</span></span>
+        <span class="tag on"><span data-zh>记忆</span><span data-en>Memory</span></span>
+        <span class="tag on"><span data-zh>支付</span><span data-en>Payments</span></span>
+        <span class="tag on"><span data-zh>免费档</span><span data-en>Free tier</span></span>
+        <span class="t-state is-ok"><span data-zh>8 项已核</span><span data-en>8 axes checked</span></span>
+        <span class="t-state is-ok"><span data-zh>活跃</span><span data-en>Active</span></span>
+        <span class="badge"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-24</span>
+      </div>
+
+      <p class="t-sm"><span data-zh>两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en>Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
+      <section class="snapshot" aria-label="决策快照" data-ui-aria-label-zh="决策快照" data-ui-aria-label-en="Decision snapshot">
+      <div class="snap-head">
+        <h2><span data-zh>30 秒判断：它能不能进你的候选名单</span><span data-en>30-second check: should it make your shortlist?</span></h2>
+        
+      </div>
+      <div class="snap-grid">
+        <div class="snap-item"><span class="snap-k"><span data-zh>一句话</span><span data-en>In one line</span></span><p><span data-zh>用独立 agent 承担审批的设计。Muse Secure VM 上跑着两个系统级隔离的东西：干活的 Muse，和否决它的 Sentinel。</span><span data-en>A design with a separate agent handling approval — two system-isolated things run on…</span></p></div>
+        <div class="snap-item"><span class="snap-k"><span data-zh>怎么用它</span><span data-en>How you use it</span></span><p><span data-zh>云端 / API</span><span data-en>Cloud / API</span> · <span data-zh>厂商云</span><span data-en>Vendor cloud</span></p></div>
+        <div class="snap-item"><span class="snap-k"><span data-zh>许可 / 商用</span><span data-en>Licence / commercial use</span></span><p><span data-zh>未核</span><span data-en>Not checked</span></p><small><span data-zh>商用前读原文，别只看标签</span><span data-en>Read the original licence before commercial use</span></small></div>
+        <div class="snap-item"><span class="snap-k"><span data-zh>中国大陆</span><span data-en>Mainland China</span></span><p><span data-zh>大陆可直连</span><span data-en>Direct in mainland</span> · <span data-zh>未见于备案</span><span data-en>Not in filing list</span></p></div>
+      </div>
+      <p class="snap-note"><span data-zh>这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en>These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
+    </section>
+            <div class="panel is-slim">
+        <h2 id="known-unknowns"><span data-zh>未确认的信息</span><span data-en>Information not confirmed</span></h2>
+        <span data-zh>
+        <ul>
+          <li>上下文窗口大小（官方无任何数字）</li>
+          <li>Sentinel 的判定标准与误判处理</li>
+          <li>Confidential VM 的上线时间与形态</li>
+          <li>VM 备份的保留时长，及其与删除语义的相互作用</li>
+          <li>非美国地区的可用性与功能差异</li>
+          <li>免费档「most of what people need」的边界在哪</li>
+        </ul></span><span data-en>
+        <ul>
+          <li>Context-window size (no official numbers at all)</li>
+          <li>Sentinel decision criteria and misjudgment handling</li>
+          <li>Launch timing and form of the Confidential VM</li>
+          <li>VM backup retention duration, and its interplay with deletion semantics</li>
+          <li>Availability and feature differences outside the US</li>
+          <li>Where the boundary of the free tier&#39;s &quot;most of what people need&quot; lies</li>
+        </ul></span>
+      </div>
+
+
+            
+      <div class="panel-lead"><span data-zh><p><strong>用独立 agent 承担审批的设计</strong>。Muse Secure VM 上跑着两个系统级隔离的东西：干活的 Muse，和否决它的 Sentinel。</p></span><span data-en><p><strong>A design with a separate agent handling approval</strong> — two system-isolated things run on the Muse Secure VM: Muse doing the work, and Sentinel able to veto it.</p></span></div>
+
+            <div class="panel is-slim">
+        <h2><span data-zh>适合与不适合</span><span data-en>When to use it, when not to</span></h2>
+<span data-zh>        <div><p><strong>适合</strong>（官方口径）：日常事务 + 更长目标，发邮件订旅行这类不需要学习成本的事。 官方强调「no learning curve」，这是它与另两家定位最不一样的地方。</p></div>
+        <div class="warn-p"><p><strong>不适合</strong>： 要读写本地项目文件的人（不是同一种东西）； 首发就要用的人（官方写 rolling out in the US； AI glasses 形态「coming soon」）； 需要「连 Meta 都读不到」保证的人（<strong>Confidential VM 未上线</strong>）。</p></div></span><span data-en>        <div><p><strong>Fits</strong> (official positioning): everyday tasks plus longer goals — booking travel by email and similar work with no learning cost. The official emphasis on &quot;no learning curve&quot; is what most distinguishes it from the other two.</p></div>
+        <div class="warn-p"><p><strong>Not a fit for</strong>: people who need to read or write local project files (not the same category of thing); anyone needing it at launch (officially rolling out in the US; the AI glasses form is &quot;coming soon&quot;); people who need a guarantee that &quot;not even Meta can read it&quot; (<strong>the Confidential VM is not shipped</strong>).</p></div></span>
+      </div>
+
+            <div class="panel">
+        <h2><span data-zh>中文生态</span><span data-en>China availability</span> <span class="panel-note"><span data-zh>国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en>domestic / direct access / CAC filing · snapshot</span> 2026-10-23</span></h2>
+        <dl class="cn-rows">
+          <dt><span data-zh>出品属地</span><span data-en>Origin</span></dt><dd><span data-zh>国外出品</span><span data-en>foreign-made</span>　<span data-zh>国外主体（网信办公示名单未见对应备案主体）。</span><span data-en>foreign entity (no matching filing entity in the CAC registry).</span></dd>
+          <dt><span data-zh>国内使用</span><span data-en>Direct access</span></dt><dd><span data-zh>大陆可直连</span><span data-en>direct OK</span>　<span data-zh>官方新闻页 about.fb.com 直连实测 200；产品入口在 Meta 系应用内，未单独实测。</span><span data-en>the official news page about.fb.com measured 200 direct; the product ships inside Meta apps, which were not probed separately.</span></dd>
+          <dt><span data-zh>备案状态</span><span data-en>CAC filing</span></dt><dd><span data-zh>未见于备案名单</span><span data-en>not in filing list</span>：<span data-zh>未见于网信办公示名单（2026-10-20 检索 13 批附件，https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm）；该产品未面向大陆公众提供服务，备案不适用。</span><span data-en>not in the CAC public registry (13 batch attachments searched 2026-10-20, https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm); the product does not serve the mainland public, so filing does not apply.</span></dd>
+        </dl>
+        <p class="cn-foot"><span data-zh>备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en>Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
+      </div>
+
+
+      <div class="block-head">
+        <h2 class="t-h2"><span data-zh>8 个问题，一张表</span><span data-en>8 questions, one table</span></h2>
+        <p class="t-section-lead">8 <span data-zh>个问题</span><span data-en>questions</span>, <span data-zh>与同类对象逐项可比</span><span data-en>each comparable item by item with its peers</span>.</p>
+      </div>
+      <dl class="axes">
+        <div class="axis" id="dimension-model_access">
+          <dt><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></dt>
+          <dd><span data-zh><p><strong>模型是厂商指定的</strong> —— <strong>官方原文</strong>：&quot;powered by Muse Spark, Meta&#39;s most capable model to date, built for real-world agentic work like this&quot;。</p>
+            <p>Muse Spark 是 Meta 另有的模型名（Meta Careers 页把 <strong>官方原文</strong>：&quot;Muse Spark · natively multimodal reasoning, visual chain of thought and multi-agent orchestration&quot; 列为独立条目）。</p>
+            <p><strong>没有模型选择入口。</strong> 同一模型名还出现在 AI 眼镜的更新说明里 （Muse Spark on Meta Ray-Ban Display），是跨形态复用的。</p></span><span data-en><p><strong>The model is vendor-assigned</strong> — <strong>official wording</strong>: &quot;powered by Muse Spark, Meta&#39;s most capable model to date, built for real-world agentic work like this&quot;.</p>
+            <p>Muse Spark is a separate Meta model name (the Meta Careers page lists <strong>official wording</strong>: &quot;Muse Spark · natively multimodal reasoning, visual chain of thought and multi-agent orchestration&quot; as its own entry).</p>
+            <p><strong>There is no model-selection entry point.</strong> The same model name also appears in AI-glasses release notes (Muse Spark on Meta Ray-Ban Display) — it is reused across form factors.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-runtime">
+          <dt><span data-zh>运行位置</span><span data-en>Where it runs</span></dt>
+          <dd><span data-zh><p><strong>形态的答案就是本产品</strong>：官方原文 Muse 跑在 <strong>Muse Secure VM</strong> 上， 官方形容为 <strong>官方原文</strong>：&quot;a dedicated, virtual machine (VM) that houses both the agent and a person&#39;s data&quot;，并且 <strong>官方原文</strong>：&quot;Every Muse user’s VM is isolated so no one else’s agent can access it&quot;（见帮助中心页）。</p>
+            <p><strong>接入口径与本地 agent 不同</strong>：官方强调 <strong>官方原文</strong>：&quot;talking to it works just like messaging another person, in the Muse app or directly in WhatsApp&quot;—— <strong>WhatsApp 是入口之一</strong>，这是它与另两家的明显差异。</p>
+            <p>发布渠道：iOS / Android / muse.ai，美国先行，官方称 <strong>官方原文</strong>：&quot;coming soon to AI glasses&quot;。</p></span><span data-en><p><strong>The answer to &quot;what form is it&quot; is the product itself</strong>: the official wording says Muse runs on a <strong>Muse Secure VM</strong>, described officially as <strong>official wording</strong>: &quot;a dedicated, virtual machine (VM) that houses both the agent and a person&#39;s data&quot;, and <strong>official wording</strong>: &quot;Every Muse user&#39;s VM is isolated so no one else&#39;s agent can access it&quot; (see the Help Centre page).</p>
+            <p><strong>The entry-point story differs from local agents</strong>: the official pages stress <strong>official wording</strong>: &quot;talking to it works just like messaging another person, in the Muse app or directly in WhatsApp&quot; — <strong>WhatsApp is one of the entry points</strong>, a clear difference from the other two vendors.</p>
+            <p>Launch channels: iOS / Android / muse.ai, US first, officially <strong>official wording</strong>: &quot;coming soon to AI glasses&quot;.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-local_files">
+          <dt><span data-zh>本地文件</span><span data-en>Local files</span></dt>
+          <dd><span data-zh><p><strong>它不是为读写你本机文件设计的</strong>，官方全文未提及本地文件系统。</p>
+            <p>数据都在 Muse Secure VM 里。</p>
+            <p>官方另有一句针对 app 连接的数据最小化承诺（帮助中心页）： <strong>「例如，连接你的邮件允许 Muse 搜索你的邮件」「但除非你要求，否则它不会下载你的整个收件箱」</strong>。</p>
+            <p><strong>这一句是官方在数据面给出的具体边界，值得单独记。</strong></p></span><span data-en><p><strong>It is not designed to read or write files on your machine</strong>; the official text never mentions the local file system.</p>
+            <p>All data lives in the Muse Secure VM.</p>
+            <p>The official pages add a data-minimization promise for app connections (Help Centre page): <strong>&quot;For example, connecting your email allows Muse to search your email&quot;</strong> <strong>&quot;but it won&#39;t download your whole inbox (unless you tell it to)&quot;</strong>.</p>
+            <p><strong>This sentence is a concrete boundary the official pages give on the data side, worth noting separately.</strong></p></span></dd>
+        </div>
+        <div class="axis" id="dimension-background">
+          <dt><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></dt>
+          <dd><span data-zh><p><strong>官方明确写了关闭应用后的行为</strong>，这一句比「常驻」更具体： <strong>官方原文</strong>：&quot;For tasks that take more time, Muse keeps working after people close the app, and comes back when something changes or when it needs approval, like before it sends an email or makes a purchase&quot;。</p>
+            <p>即<strong>后台持续 + 遇审批才回来</strong>。</p>
+            <p><strong>「回来」的触发条件官方列了三类</strong>（帮助中心审批页）：</p>
+            <ul><li>任务有进展（状态栏实时显示「Is working」/「Making something」/「Is updating memory」）</li><li>到了定时任务或提醒的时间（助手图标内 <strong>Upcoming</strong> 列出 scheduled tasks 与 reminders，且每个 scheduled task 可单独设审批）</li><li>以及需要你批准的那一刻</li></ul>
+            <p>另有一处官方原句用了「proactively」： <strong>官方原文</strong>：&quot;a personal AI agent that proactively helps with people&#39;s goals and suggests ideas&quot; 以及能 <strong>官方原文</strong>：&quot;make suggestions unprompted&quot;。</p>
+            <p><strong>触发源不止你发指令</strong> —— 帮助中心 Connector 页写了反向推送： <strong>官方原文</strong>：&quot;Some Connectors can also share information proactively with Muse. For example, calendar Connectors can update Muse automatically when there are changes in your schedule&quot;，且<strong>这类 Connector 会在连接前标明</strong>。</p>
+            <p><strong>后台自主时是只读还是读写？本条给的是机制而非原句</strong>（2026-10-03 补齐）。 默认权限档下 <strong>官方原文</strong>：&quot;your Muse will ask for permission before every write action and important read actions&quot; 而 Connector 页写默认态是 <strong>官方原文</strong>：&quot;Muse will not take <strong>many important actions</strong>, like sending an email, without your approval&quot;（注意是 many，不是 every）。</p>
+            <p>两句合起来的后果是明确的：<strong>后台期间读操作照常跑，任何写操作都必须回前台等批准</strong> —— 这正好对上发布页那句 <strong>官方原文</strong>：&quot;comes back ... when it needs approval, like before it sends an email or makes a purchase&quot;。</p>
+            <p><strong>这不是官方那句「后台是只读」的原文，是从两处权限条款推出的机制结论</strong>， 与Dot 官方明写只读不同，<strong>不要当成同一句话引用</strong>。</p></span><span data-en><p><strong>The official pages state the after-close behavior explicitly</strong>, more concrete than just &quot;always on&quot;: <strong>official wording</strong>: &quot;For tasks that take more time, Muse keeps working after people close the app, and comes back when something changes or when it needs approval, like before it sends an email or makes a purchase&quot;.</p>
+            <p>i.e. <strong>continuous background work + callbacks only for approvals</strong>.</p>
+            <p><strong>The &quot;come back&quot; triggers are listed officially in three classes</strong> (Help Centre approval page):</p>
+            <ul><li>Task progress (status bar shows &quot;Is working&quot; / &quot;Making something&quot; / &quot;Is updating memory&quot; live)</li><li>Scheduled tasks or reminders coming due (inside the assistant icon, <strong>Upcoming</strong> lists scheduled tasks and reminders, and each scheduled task can have its own approval setting)</li><li>And the moment your approval is needed</li></ul>
+            <p>One official sentence uses &quot;proactively&quot;: <strong>official wording</strong>: &quot;a personal AI agent that proactively helps with people&#39;s goals and suggests ideas&quot; and it can <strong>official wording</strong>: &quot;make suggestions unprompted&quot;.</p>
+            <p><strong>The trigger source is not only your commands</strong> — the Help Centre Connector page describes reverse pushes: <strong>official wording</strong>: &quot;Some Connectors can also share information proactively with Muse. For example, calendar Connectors can update Muse automatically when there are changes in your schedule&quot;, and <strong>such Connectors are flagged before connection</strong>.</p>
+            <p><strong>Read-only or read-write during autonomous background work? This entry gives a mechanism, not an original sentence</strong> (supplemented 2026-10-03). Under the default permission tier <strong>official wording</strong>: &quot;your Muse will ask for permission before every write action and important read actions&quot; while the Connector page says the default state is <strong>official wording</strong>: &quot;Muse will not take <strong>many important actions</strong>, like sending an email, without your approval&quot; (note: many, not every).</p>
+            <p>The combined consequence is clear: <strong>during background work reads keep running as usual, and any write must come back to the foreground and wait for approval</strong> — which matches the launch page&#39;s <strong>official wording</strong>: &quot;comes back ... when it needs approval, like before it sends an email or makes a purchase&quot;.</p>
+            <p><strong>This is not an official sentence saying &quot;background is read-only&quot;; it is a mechanism conclusion derived from two permission clauses</strong>, and unlike Dot where read-only is stated outright, <strong>do not quote them as the same sentence</strong>.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-tools">
+          <dt><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></dt>
+          <dd><span data-zh><p><strong>支付工具是最独特的一项，官方点名了合作方</strong>： <strong>官方原文</strong>：&quot;Muse can checkout with Link built by Stripe, and it is the first AI agent covered by Link&#39;s purchase protections&quot;，包含物损坏/丢失免费保障、 价格下降保护、无手续费退货、合资格购买的退货保证。</p>
+            <p>官方说明机制：<strong>官方原文</strong>：&quot;Link&#39;s wallet for agents generates a one-time-use card so your real card details stay hidden&quot;。</p>
+            <p>Shop Pay <strong>官方原文</strong>：&quot;coming soon&quot;，另有 1Password 支持（同样是复用你已有的登录）。</p>
+            <p>浏览器能力官方写明：<strong>官方原文</strong>：&quot;It can open a browser, fill out forms, and negotiate on their behalf&quot;。</p></span><span data-en><p><strong>The payment tool is the most distinctive item, and the official pages name the partner</strong>: <strong>official wording</strong>: &quot;Muse can checkout with Link built by Stripe, and it is the first AI agent covered by Link&#39;s purchase protections&quot;, including free coverage for damaged or lost items, price-drop protection, no-fee returns, and a return guarantee on eligible purchases.</p>
+            <p>The mechanism per the official pages: <strong>official wording</strong>: &quot;Link&#39;s wallet for agents generates a one-time-use card so your real card details stay hidden&quot;.</p>
+            <p>Shop Pay <strong>official wording</strong>: &quot;coming soon&quot;, plus 1Password support (also reusing logins you already have).</p>
+            <p>Browser capability is stated officially: <strong>official wording</strong>: &quot;It can open a browser, fill out forms, and negotiate on their behalf&quot;.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-context">
+          <dt><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></dt>
+          <dd><span data-zh><p><strong>记忆机制是官方卖点之一</strong>： <strong>官方原文</strong>：&quot;Muse also remembers what matters to a person, so it can make suggestions unprompted and act on details that person only mentioned once&quot;</p>
+            <p>官方举的例子很具体（把 Instagram 存的菜谱 reel 变成购物清单、 记住朋友饮食禁忌后再发邀请）。</p>
+            <p>帮助中心另有一句把记忆的<strong>来源</strong>说清了： <strong>官方原文</strong>：&quot;Muse is designed to remember context from your conversations, so you can refer back to things you&#39;ve discussed before&quot;</p>
+            <p>——即对话本身是记忆的一等来源，不只是你显式要求记住的东西。</p>
+            <p><strong>存储形态官方写了是可查的文件，不是黑盒</strong>： <strong>官方原文</strong>：&quot;You can find out what Muse remembers about you at any time by asking directly, or by viewing files like your MEMORY.md&quot;。</p>
+            <p>forget skill 的机制也写明了，顺便带一个<strong>官方自带的限定词</strong>： <strong>官方原文</strong>：&quot;Forgetting works by asking Muse to look for information about a specific person, topic or matter in its memories and supporting files and remove it <strong>to the best of its ability</strong>&quot;</p>
+            <p><strong>「尽其所能」不是保证抹净</strong>，这个 hedge 值得单独记。</p>
+            <p><strong>删除侧也有官方机制</strong>： <strong>官方原文</strong>：&quot;You can delete any message you send to Muse, Side Chats with Muse, and files in your virtual machine&quot;</p>
+            <p>支持重置，也支持忘掉特定主题（forget skill）。</p>
+            <p>官方也提醒残留： <strong>官方原文</strong>：&quot;Muse may still remember information it learned from what you deleted&quot;</p>
+            <p><strong>这条限定值得记，删除不等于抹掉已学到的。</strong></p>
+            <p><strong>残留不止删除这一条路径（2026-10-03 补）</strong>。断开 Connector 也不清记忆。 <strong>官方原文</strong>：&quot;Information that Muse previously used to perform tasks with that Connector might still remain in Muse&#39;s memories and your conversation history&quot;。</p>
+            <p><strong>对比之下 reset 才是硬边界</strong>： <strong>官方原文</strong>：&quot;Resetting Muse permanently deletes all information, chat history, files and active tasks. <strong>This cannot be undone.</strong>&quot;</p>
+            <p>⚠ <strong>上下文窗口大小官方没有公布</strong>，未见任何官方数字。</p>
+            <p>另有一处工程细节官方提到但未展开：VM <strong>官方原文</strong>：&quot;maintains backups to help protect your agent&#39;s history from data loss&quot;</p>
+            <p>——<strong>有备份机制，但备份保留多久、与删除语义怎么 interplay，两页都没写。</strong></p></span><span data-en><p><strong>The memory mechanism is one of the official selling points</strong>: <strong>official wording</strong>: &quot;Muse also remembers what matters to a person, so it can make suggestions unprompted and act on details that person only mentioned once&quot;</p>
+            <p>The official examples are concrete (turning a recipe reel saved on Instagram into a shopping list, re-sending an invitation after remembering a friend&#39;s dietary restrictions).</p>
+            <p>The Help Centre adds a sentence pinning down the <strong>source</strong> of memory: <strong>official wording</strong>: &quot;Muse is designed to remember context from your conversations, so you can refer back to things you&#39;ve discussed before&quot;</p>
+            <p>— i.e. conversations themselves are a first-class memory source, not only things you explicitly ask it to remember.</p>
+            <p><strong>The storage form is written officially as inspectable files, not a black box</strong>: <strong>official wording</strong>: &quot;You can find out what Muse remembers about you at any time by asking directly, or by viewing files like your MEMORY.md&quot;.</p>
+            <p>The forget skill mechanism is also spelled out, with an <strong>official hedge</strong> attached: <strong>official wording</strong>: &quot;Forgetting works by asking Muse to look for information about a specific person, topic or matter in its memories and supporting files and remove it <strong>to the best of its ability</strong>&quot;</p>
+            <p><strong>&quot;To the best of its ability&quot; is not a guarantee of complete erasure</strong>, and this hedge deserves separate note.</p>
+            <p><strong>The deletion side also has official mechanisms</strong>: <strong>official wording</strong>: &quot;You can delete any message you send to Muse, Side Chats with Muse, and files in your virtual machine&quot;</p>
+            <p>Reset is supported, as is forgetting a specific topic (forget skill).</p>
+            <p>The official pages also warn about residue: <strong>official wording</strong>: &quot;Muse may still remember information it learned from what you deleted&quot;</p>
+            <p><strong>This qualifier is worth noting: deletion does not erase what was already learned.</strong></p>
+            <p><strong>Residue has more than the deletion path (supplemented 2026-10-03)</strong>. Disconnecting a Connector does not clear memory either. <strong>official wording</strong>: &quot;Information that Muse previously used to perform tasks with that Connector might still remain in Muse&#39;s memories and your conversation history&quot;.</p>
+            <p><strong>By contrast, reset is the hard boundary</strong>: <strong>official wording</strong>: &quot;Resetting Muse permanently deletes all information, chat history, files and active tasks. <strong>This cannot be undone.</strong>&quot;</p>
+            <p>⚠ <strong>The context-window size is not published officially</strong>; no official number has been seen.</p>
+            <p>One engineering detail is mentioned but not expanded: the VM <strong>official wording</strong>: &quot;maintains backups to help protect your agent&#39;s history from data loss&quot;</p>
+            <p>— <strong>a backup mechanism exists, but neither page says how long backups are kept or how they interplay with deletion semantics.</strong></p></span></dd>
+        </div>
+        <div class="axis" id="dimension-permissions">
+          <dt><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></dt>
+          <dd><span data-zh><p><strong>本条最独特的设计：独立 Sentinel agent 做审批。</strong></p>
+            <p><strong>官方原文</strong>：&quot;A separate Sentinel agent runs on that same machine, kept apart from Muse at the system level. Nothing Muse does reaches the internet unless the Sentinel approves it, and it asks the person for permission when needed&quot;</p>
+            <p><strong>即审批不由 Muse 自己判断，而是与它系统级隔离的另一个 agent 判断。</strong></p>
+            <p>这与 Dot 的「自动审核」在实现层不同（Dot 未说明审核器是否独立）。</p>
+            <p>其余：敏感动作前询问（发邮件、购买）； <strong>官方原文</strong>：&quot;Muse shows people a complete audit trail of everything it has done and plans to do&quot; （<strong>审计面比 Dot 的活动视图更宽 —— 含「计划要做的事」</strong>）；</p>
+            <p>用户自行选 app 与权限粒度： <strong>官方原文</strong>：&quot;for things like email, people choose what Muse can do, whether it reads their mail or can also send on their behalf&quot;；</p>
+            <p><strong>凭据隔离</strong>： <strong>官方原文</strong>：&quot;Muse has no visibility into people&#39;s passwords or payment methods. Any credentials a person shares with Muse go into secure storage&quot;， 且 <strong>官方原文</strong>：&quot;Muse also cannot see passwords a person types into the browser themselves&quot;；</p>
+            <p>帮助中心把机制写得更细：用凭据前会过三道检查（连的是不是预期服务、 是不是你授权的、你有没有给过这类动作的许可）；</p>
+            <p><strong>训练开关</strong>： <strong>官方原文</strong>：&quot;People can also opt out of their interactions being used to train Meta&#39;s AI models&quot; （帮助中心页补充：设置默认开，可随时改，改动也适用于历史交互； 开启时仍会移除姓名/邮箱/电话/SSN 等部分身份信息，并与账号脱钩）；</p>
+            <p><strong>不与广告系统共享</strong>。Muse 官方两处都写了不把对话或 VM 数据给 Meta 广告系统。 帮助中心页补充：即使 Accounts Center 里绑了其他 Meta 产品也一样。</p>
+            <p><strong>⚠ 官方自己承认 prompt injection 未解决（2026-10-03 补，一手措辞）</strong>： <strong>官方原文</strong>（四句连引）：&quot;Websites, emails, files and connected services can contain instructions intended to manipulate an AI agent.&quot; &quot;This is sometimes called a prompt injection attack.&quot; &quot;Muse uses multiple protections to help detect and resist these attempts.&quot; &quot;These include model training, automated detection systems, and limits on the information and services Muse can access during a task.&quot;</p>
+            <p><strong>关键一句</strong>： <strong>官方原文</strong>：&quot;Important permission and security checks operate separately from the AI model, meaning that they don&#39;t rely only on Muse recognizing that an instruction may be malicious.&quot;</p>
+            <p>——<strong>官方承认「模型自己认出恶意指令」不足以兜底</strong>。这与 Sentinel 的设计动机一致。</p>
+            <p>官方也照例写了 <strong>官方原文</strong>：&quot;No automated system is perfect&quot;，并要求用户自行复核活动。</p>
+            <p><strong>⚠ Custom Connector 是官方自己标出的风险口（2026-10-03 补）</strong>： 用户可让 Muse 现造一个连接器，官方随即给出警告： <strong>官方原文</strong>：&quot;Meta doesn&#39;t review custom connectors or how they use your information, so grant access with caution and review the provider&#39;s privacy policies.&quot;</p>
+            <p>——<strong>这是官方承认存在审查盲区</strong>，评估第三方接入时必须算进去。</p>
+            <p>反向的权限收敛也有官方条款： <strong>官方原文</strong>：&quot;Many Connectors can also be set up so that Muse is only able to retrieve data, but not take actions (like sending a calendar invite)&quot;</p>
+            <p>——<strong>读-only 连接器是官方提供的降权手段。</strong></p>
+            <p>⚠ 帮助中心页有一处<strong>尚未实现的承诺</strong>：Muse Confidential VM。 官方写 <strong>官方原文</strong>：&quot;In the future / Later this year&quot;， 即<strong>整台 VM 用只有用户持有的密钥加密、连 Meta 都读不了</strong>，<strong>当前不可用</strong>。</p></span><span data-en><p><strong>This entry&#39;s most distinctive design: an independent Sentinel agent performs approvals.</strong></p>
+            <p><strong>official wording</strong>: &quot;A separate Sentinel agent runs on that same machine, kept apart from Muse at the system level. Nothing Muse does reaches the internet unless the Sentinel approves it, and it asks the person for permission when needed&quot;</p>
+            <p><strong>i.e. approval is not judged by Muse itself but by another agent system-level isolated from it.</strong></p>
+            <p>This differs in implementation from Dot&#39;s &quot;auto-review&quot; (Dot never states whether its reviewer is independent).</p>
+            <p>The rest: asking before sensitive actions (sending email, purchases); <strong>official wording</strong>: &quot;Muse shows people a complete audit trail of everything it has done and plans to do&quot; (<strong>the audit surface is broader than Dot&#39;s activity view — it includes &quot;plans to do&quot;</strong>);</p>
+            <p>users choose apps and permission granularity themselves: <strong>official wording</strong>: &quot;for things like email, people choose what Muse can do, whether it reads their mail or can also send on their behalf&quot;;</p>
+            <p><strong>credential isolation</strong>: <strong>official wording</strong>: &quot;Muse has no visibility into people&#39;s passwords or payment methods. Any credentials a person shares with Muse go into secure storage&quot;, and <strong>official wording</strong>: &quot;Muse also cannot see passwords a person types into the browser themselves&quot;;</p>
+            <p>the Help Centre details the mechanism: three checks before using credentials (whether the service is the expected one, whether you authorized it, whether you granted permission for this kind of action);</p>
+            <p><strong>training toggle</strong>: <strong>official wording</strong>: &quot;People can also opt out of their interactions being used to train Meta&#39;s AI models&quot; (the Help Centre page adds: on by default, changeable anytime, and changes also apply to historical interactions; when on, some identifying information such as names/emails/phones/SSNs is still removed and decoupled from the account);</p>
+            <p><strong>not shared with the ads system</strong>. Both official Muse statements say conversations and VM data do not go to Meta&#39;s ads system. The Help Centre page adds: the same holds even if other Meta products are linked in Accounts Center.</p>
+            <p><strong>⚠ The official pages themselves admit prompt injection is unsolved (supplemented 2026-10-03, first-hand wording)</strong>: <strong>official wording</strong> (four sentences quoted together): &quot;Websites, emails, files and connected services can contain instructions intended to manipulate an AI agent.&quot; &quot;This is sometimes called a prompt injection attack.&quot; &quot;Muse uses multiple protections to help detect and resist these attempts.&quot; &quot;These include model training, automated detection systems, and limits on the information and services Muse can access during a task.&quot;</p>
+            <p><strong>The key sentence</strong>: <strong>official wording</strong>: &quot;Important permission and security checks operate separately from the AI model, meaning that they don&#39;t rely only on Muse recognizing that an instruction may be malicious.&quot;</p>
+            <p>— <strong>the official pages admit &quot;the model itself recognizing a malicious instruction&quot; is not enough as a backstop</strong>. This matches the Sentinel design motivation.</p>
+            <p>The official pages also state, as expected, <strong>official wording</strong>: &quot;No automated system is perfect&quot;, and ask users to review activity themselves.</p>
+            <p><strong>⚠ Custom Connectors are a risk opening flagged by the official pages themselves (supplemented 2026-10-03)</strong>: users can have Muse build a connector on the spot, and the official pages immediately warn: <strong>official wording</strong>: &quot;Meta doesn&#39;t review custom connectors or how they use your information, so grant access with caution and review the provider&#39;s privacy policies.&quot;</p>
+            <p>— <strong>this is an official admission of a review blind spot</strong>, which must be counted when evaluating third-party integrations.</p>
+            <p>Permission convergence in the other direction also has official clauses: <strong>official wording</strong>: &quot;Many Connectors can also be set up so that Muse is only able to retrieve data, but not take actions (like sending a calendar invite)&quot;</p>
+            <p>— <strong>read-only connectors are an official de-escalation option.</strong></p>
+            <p>⚠ The Help Centre page contains one <strong>not-yet-implemented promise</strong>: Muse Confidential VM. The official wording says <strong>official wording</strong>: &quot;In the future / Later this year&quot;, i.e. <strong>the whole VM encrypted with a key only the user holds, unreadable even to Meta</strong> — <strong>currently unavailable</strong>.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-fit">
+          <dt><span data-zh>适合什么任务</span><span data-en>Best for</span></dt>
+          <dd><span data-zh><p>官方定位是 <strong>官方原文</strong>：&quot;for billions of people worldwide, so there&#39;s no learning curve&quot;， 并明确点名场景：发邮件、订旅行这类日常事务， 以及更大的目标（卖车卖更高、压低账单、随生活变化调训练计划）。</p>
+            <p><strong>不适合</strong>：要读写本地项目文件的人（能力圈完全不同）； 在欧盟/英国等地区首发就要用的人（官方写 <strong>官方原文</strong>：&quot;rolling out in the US&quot;）； 需要 Confidential VM 那种「连厂商都读不到」保证的人（<strong>尚未实现</strong>）。</p></span><span data-en><p>The official positioning is <strong>official wording</strong>: &quot;for billions of people worldwide, so there&#39;s no learning curve&quot;, and the named scenarios are concrete: everyday errands like sending email and booking travel, plus bigger goals (selling a car for more, lowering bills, adjusting training plans as life changes).</p>
+            <p><strong>Does not fit</strong>: people who need local project-file read/write (a completely different capability circle); people in the EU/UK etc. who need it at launch (official wording says <strong>official wording</strong>: &quot;rolling out in the US&quot;); people needing a Confidential-VM-grade &quot;even the vendor cannot read it&quot; guarantee (<strong>not yet implemented</strong>).</p></span></dd>
+        </div>
+      </dl>
+
+      
+
+      <nav class="panel is-slim" aria-label="使用排查" data-ui-aria-label-zh="使用排查" data-ui-aria-label-en="Troubleshooting">
+        <h2><span data-zh>使用时遇到问题</span><span data-en>When something fails</span></h2>
+        <p><a href="../mcp/guides/failure-library.html#auth"><span data-zh>身份与权限</span><span data-en>Authentication and permissions</span></a> · <a href="../mcp/guides/failure-library.html#tool-input"><span data-zh>工具输入错误</span><span data-en>Invalid tool inputs</span></a> · <a href="../mcp/guides/failure-library.html#json"><span data-zh>输出格式错误</span><span data-en>Invalid output format</span></a></p>
+      </nav>
+
+            <div class="panel warn">
+        <h2 class="warn"><span data-zh>头号误解</span><span data-en>Top misconception</span></h2>
+        <ul>
+
+          <li><span data-zh>把 Confidential VM 当成现成特性 —— 官方写 Later this year，尚未上线</span><span data-en>Treating Confidential VM as a shipping feature — the official docs say Later this year; it is not live</span></li>
+          <li><span data-zh>把 Sentinel 当成「Muse 自己会先问一下」 —— 它是系统级隔离的独立 agent</span><span data-en>Treating Sentinel as &quot;Muse asking first&quot; — it is a separately isolated system agent</span></li>
+          <li><span data-zh>以为删消息就等于抹掉了记忆 —— 官方明说可能仍记得已学到的内容</span><span data-en>Assuming deleting a message erases the memory — the official docs say it may still recall what it learned</span></li>
+          <li><span data-zh>以为「free for most」等于全功能免费 —— 边界未量化</span><span data-en>Reading &quot;free for most&quot; as free for everything — the boundary is not quantified and subscription pricing was not verified</span></li>
+          <li><span data-zh>把 Muse 的后台权限说成「官方写了只读」 —— 官方给的是机制（写操作必审批），不是只读原句</span><span data-en>Describing Muse&#39;s background permission as &quot;the docs say read-only&quot; — what they give is a mechanism (writes must be approved), not a read-only statement</span></li>
+          <li><span data-zh>以为断开 Connector 就清掉了相关记忆 —— 官方写明might still remain</span><span data-en>Assuming disconnecting a Connector clears the related memory — the docs say it might still remain</span></li>
+          <li><span data-zh>以为 forget skill 是保证抹净 —— 官方措辞是 to the best of its ability</span><span data-en>Assuming forget skill guarantees erasure — the wording is &quot;to the best of its ability&quot;</span></li>
+        </ul>
+      </div>
+
+
+
+
+      <div class="panel">
+        <h2><span data-zh>证据来源</span><span data-en>Evidence sources</span></h2>
+        <p class="t-sm"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-24，<span data-zh>内容更新</span><span data-en>Content updated</span> 2026-12-24。<span data-zh>只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en>This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
+        <table class="src">
+          <thead><tr><th class="w-20"><span data-zh>类型</span><span data-en>Type</span></th><th class="w-52"><span data-zh>名称</span><span data-en>Name</span></th><th><span data-zh>链接</span><span data-en>Link</span></th></tr></thead>
+          <tbody>
+            <tr><td>official</td><td><span data-zh>Meta · Introducing Muse: The World&#39;s First Personal AI Agent Built for Everyone（官方 Newsroom 发布页，2026-09-08，正文 7,655 字逐节取）</span><span data-en>Meta · Introducing Muse: The World&#39;s First Personal AI Agent Built for Everyone (official Newsroom launch page, 2026-09-08, body of 7,655 words captured section by section)</span></td><td><a href="https://about.fb.com/news/2026/09/introducing-muse/" target="_blank" rel="noopener">https://about.fb.com/news/2026/09/introducing-muse/</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>Meta Help Centre · How Muse handles your privacy, safety and security（VM 隔离 / Sentinel / Secure Credentials / 训练开关 / 审计 / prompt injection 官方自认 / 删除与forget 语义）</span><span data-en>Meta Help Centre · How Muse handles your privacy, safety and security (VM isolation / Sentinel / Secure Credentials / training toggle / audit / official prompt-injection admission / deletion and forget semantics)</span></td><td><a href="https://www.meta.com/help/1047255454427887/" target="_blank" rel="noopener">https://www.meta.com/help/1047255454427887/</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>Meta Help Centre · How Muse works with your guidance and approval（read vs write actions 定义 / 两档权限设置 / 五个审批选项 / Activity log / Upcoming / 可逆性）</span><span data-en>Meta Help Centre · How Muse works with your guidance and approval (read vs write action definitions / two permission tiers / five approval options / Activity log / Upcoming / reversibility)</span></td><td><a href="https://meta.com/help/1385290430137537/" target="_blank" rel="noopener">https://meta.com/help/1385290430137537/</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>Meta Help Centre · How Muse works with Connectors（Connector 机制 / 只读连接器 / 自定义连接器的官方警告 / 断开后记忆残留）</span><span data-en>Meta Help Centre · How Muse works with Connectors (Connector mechanism / read-only connectors / official warning on custom connectors / memory residue after disconnect)</span></td><td><a href="https://meta.com/help/1687253048996149/" target="_blank" rel="noopener">https://meta.com/help/1687253048996149/</a></td></tr>
+            <tr><td>changelog</td><td><span data-zh>Meta · Meta AI glasses release notes（Muse Spark 跨形态复用、上市地区）</span><span data-en>Meta · Meta AI glasses release notes (Muse Spark cross-form reuse, launch regions)</span></td><td><a href="https://meta.com/help/1809764829519902/" target="_blank" rel="noopener">https://meta.com/help/1809764829519902/</a></td></tr>
+            <tr><td>official</td><td><span data-zh>Meta · Muse Network: connect your Muses and get more done together（官方发布，2026-12-21）</span><span data-en>Meta · Muse Network: connect your Muses and get more done together (official launch, 21 December 2026)</span></td><td><a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/" target="_blank" rel="noopener">https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/</a></td></tr>
+            <tr><td>press</td><td><span data-zh>TechRepublic · Meta Muse Network report（2026-12-21）</span><span data-en>TechRepublic · Meta Muse Network report (21 December 2026)</span></td><td><a href="https://www.techrepublic.com/article/news-meta-muse-network-ai-agents/" target="_blank" rel="noopener">https://www.techrepublic.com/article/news-meta-muse-network-ai-agents/</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+            <div class="panel is-slim">
+        <h2><span data-zh>实测记录</span><span data-en>Test notes</span></h2>
+        <span data-zh><p>本档未跑端到端编码任务；能力结论来自官方文档，编码向测量协议见 <a href="https://github.com/speculcom/ai-handbook/blob/main/tools/protocols/coding/_protocol.md" target="_blank" rel="noopener">protocols/coding/_protocol.md</a>。</p>
+            <p><strong>实测建议</strong>：与 OpenAI Dot 做<strong>同题对照</strong>才有意义 —— 两者同期发布、定位相近。差异集中在 <code>permissions</code>（Sentinel vs 自动审核） 与 <code>context</code>（是否默认开训练）。</p>
+            <p>这两项都不需要跑基准，只需要读设置页 + 观察行为， 但<strong>要付费订阅才能测</strong>（Muse 目前美国首发）。</p></span><span data-en><p>This site has not completed measured runs. The test protocol is at <a href="https://github.com/speculcom/ai-handbook/blob/main/tools/protocols/coding/_protocol.md" target="_blank" rel="noopener">protocols/coding/_protocol.md</a>.</p>
+            <p><strong>Suggested measurement</strong>: a <strong>same-topic contrast with OpenAI Dot</strong> is the only meaningful design — both launched the same period with close positioning. The differences concentrate in <code>permissions</code> (Sentinel vs auto-review) and <code>context</code> (whether training is on by default).</p>
+            <p>Neither needs benchmarks, just reading settings pages + observing behavior, but <strong>measurement requires a paid subscription</strong> (Muse currently launches in the US).</p></span>
+      </div>
+
+
+            <div class="panel is-slim">
+        <h2><span data-zh>与 Dot 的关键设计差异（两份同期档案，最值得对照的地方）</span><span data-en>Key design differences from Dot (two same-period dossiers, the most worthwhile contrast)</span></h2>
+        <span data-zh><div class="tbl-wrap"><table><thead><tr><th></th><th>OpenAI Dot</th><th>Meta Muse</th></tr></thead><tbody><tr><td>谁做审批</td><td>「自动审核」，<strong>未说明审核器是否独立</strong></td><td><strong>独立的 Sentinel agent</strong>，系统级与 Muse 隔离</td></tr><tr><td>审批写得多严</td><td>「更改密码等特定敏感任务始终需要由你亲自完成」</td><td>「Nothing Muse does reaches the internet unless the Sentinel approves it」</td></tr><tr><td>审计面</td><td>活动视图看进度</td><td>「complete audit trail of everything it has done <strong>and plans to do</strong>」</td></tr><tr><td>凭据</td><td>用已存密码，不向模型暴露</td><td>Secure Credentials Store，且看不到用户自己敲的密码</td></tr><tr><td>接入口</td><td>ChatGPT / Slack / Teams / 短信（iMessage/RCS beta）</td><td><strong>WhatsApp</strong>（像给人发消息一样）</td></tr><tr><td>能不能付款</td><td>官方未在发布页写</td><td><strong>能</strong>，Stripe Link，含购买保障</td></tr><tr><td>训练开关</td><td>个人套餐自选</td><td>帮助中心写「默认开，可关，改动也适用历史交互」</td></tr><tr><td>后台自主的权限</td><td><strong>官方明确只读</strong></td><td><strong>写操作必回前台审批</strong>（由默认档「every write action 需许可」推出，官方无「后台只读」原句）</td></tr></tbody></table></div>
+            <p><strong>最后一行值得单独强调</strong>：Dot 官方<strong>明写</strong>只读，Muse 官方<strong>没有</strong>那句原话。 本次补核验后Muse 拿到的是<strong>机制层结论</strong>（默认权限档要求每个写操作都许可， 所以后台期间写操作必须回前台等批准），<strong>不是「后台是只读」的原文</strong>。 两者强度不同，引用时不要混用—— 这条边界仍要守住。</p></span><span data-en><div class="tbl-wrap"><table><thead><tr><th></th><th>OpenAI Dot</th><th>Meta Muse</th></tr></thead><tbody><tr><td>Who approves</td><td>&quot;auto-review&quot;, <strong>independence of the reviewer not stated</strong></td><td><strong>independent Sentinel agent</strong>, system-level isolation from Muse</td></tr><tr><td>How strict is approval</td><td>&quot;certain sensitive tasks like changing passwords always require you personally&quot; (translated)</td><td>&quot;Nothing Muse does reaches the internet unless the Sentinel approves it&quot;</td></tr><tr><td>Audit surface</td><td>activity view for progress</td><td>&quot;complete audit trail of everything it has done <strong>and plans to do</strong>&quot;</td></tr><tr><td>Credentials</td><td>uses stored passwords, not exposed to the model</td><td>Secure Credentials Store, and it cannot see passwords the user types</td></tr><tr><td>Entry points</td><td>ChatGPT / Slack / Teams / text (iMessage/RCS beta)</td><td><strong>WhatsApp</strong> (like messaging another person)</td></tr><tr><td>Can it pay</td><td>not written on the launch page</td><td><strong>yes</strong>, Stripe Link, with purchase protections</td></tr><tr><td>Training toggle</td><td>personal plans choose</td><td>Help Centre: &quot;on by default, can be turned off, changes also apply to history&quot; (translated)</td></tr><tr><td>Background autonomy permissions</td><td><strong>officially stated read-only</strong></td><td><strong>writes must return to the foreground for approval</strong> (derived from the default tier&#39;s &quot;every write action needs permission&quot;; no official &quot;background is read-only&quot; sentence)</td></tr></tbody></table></div>
+            <p><strong>The last row deserves separate emphasis</strong>: Dot&#39;s official pages <strong>explicitly state</strong> read-only; Muse&#39;s do <strong>not</strong> have that sentence. After this supplemental verification, Muse yields a <strong>mechanism-level conclusion</strong> (the default permission tier requires permission for every write action, so during background work writes must come back to the foreground and wait for approval), <strong>not an original &quot;background is read-only&quot; sentence</strong>. The two differ in strength; do not mix them when quoting — this boundary must still be held.</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>Sentinel：一个独立的否决层</span><span data-en>Sentinel: an independent veto layer</span></h2>
+        <span data-zh><pre class="code"><code>A separate Sentinel agent runs on that same machine, kept apart from Muse
 at the system level. Nothing Muse does reaches the internet unless the
 Sentinel approves it, and it asks the person for permission when needed.</code></pre>
-<p><strong>这句话的分量在于「kept apart at the system level」</strong> —— 不是提示词层面的约束（「请先检查是否合规」）， 是系统层隔离的另一个进程/agent。</p>
-<p>含义：<strong>Muse 自己不能给自己放行。</strong> 这与「靠模型自觉判断该不该问」是两种强度完全不同的设计。</p></span><span data-en=""><pre class="code"><code>A separate Sentinel agent runs on that same machine, kept apart from Muse
+            <p><strong>这句话的分量在于「kept apart at the system level」</strong> —— 不是提示词层面的约束（「请先检查是否合规」）， 是系统层隔离的另一个进程/agent。</p>
+            <p>含义：<strong>Muse 自己不能给自己放行。</strong> 这与「靠模型自觉判断该不该问」是两种强度完全不同的设计。</p></span><span data-en><pre class="code"><code>A separate Sentinel agent runs on that same machine, kept apart from Muse
 at the system level. Nothing Muse does reaches the internet unless the
 Sentinel approves it, and it asks the person for permission when needed.</code></pre>
-<p><strong>The weight of this sentence lies in "kept apart at the system level"</strong> — not a prompt-level constraint ("please check compliance first"), but another process/agent isolated at the system layer.</p>
-<p>Implication: <strong>Muse cannot grant itself a pass.</strong> This is a design of completely different strength from "relying on the model's own judgment about whether to ask".</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">审计面比 Dot 更宽：含「打算做什么」</span><span data-en="">A broader audit surface than Dot: includes "plans to do"</span></h2>
-<span data-zh=""><pre class="code"><code>Muse shows people a complete audit trail of everything it has done
+            <p><strong>The weight of this sentence lies in &quot;kept apart at the system level&quot;</strong> — not a prompt-level constraint (&quot;please check compliance first&quot;), but another process/agent isolated at the system layer.</p>
+            <p>Implication: <strong>Muse cannot grant itself a pass.</strong> This is a design of completely different strength from &quot;relying on the model&#39;s own judgment about whether to ask&quot;.</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>审计面比 Dot 更宽：含「打算做什么」</span><span data-en>A broader audit surface than Dot: includes &quot;plans to do&quot;</span></h2>
+        <span data-zh><pre class="code"><code>Muse shows people a complete audit trail of everything it has done
 and plans to do.</code></pre>
-<p><strong>注意 <code>and plans to do</code></strong> —— 审的不只是已发生的动作，还包括计划中的动作。 这比「事后看日志」早一步介入（用户能在它动手前看到它打算动手）。</p></span><span data-en=""><pre class="code"><code>Muse shows people a complete audit trail of everything it has done
+            <p><strong>注意 <code>and plans to do</code></strong> —— 审的不只是已发生的动作，还包括计划中的动作。 这比「事后看日志」早一步介入（用户能在它动手前看到它打算动手）。</p></span><span data-en><pre class="code"><code>Muse shows people a complete audit trail of everything it has done
 and plans to do.</code></pre>
-<p><strong>Note <code>and plans to do</code></strong> — what is audited is not only actions that happened but planned actions too. This intervenes one step earlier than "reading logs after the fact" (the user can see what it plans to do before it acts).</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">删除不等于抹掉（官方自己提醒的）</span><span data-en="">Deletion is not erasure (as the official pages themselves warn)</span></h2>
-<span data-zh=""><pre class="code"><code>You can delete any message you send to Muse, Side Chats with Muse,
+            <p><strong>Note <code>and plans to do</code></strong> — what is audited is not only actions that happened but planned actions too. This intervenes one step earlier than &quot;reading logs after the fact&quot; (the user can see what it plans to do before it acts).</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>删除不等于抹掉（官方自己提醒的）</span><span data-en>Deletion is not erasure (as the official pages themselves warn)</span></h2>
+        <span data-zh><pre class="code"><code>You can delete any message you send to Muse, Side Chats with Muse,
 and files in your virtual machine.
 ...
 After you delete something from Muse, Muse may still remember information
 it learned from what you deleted.</code></pre>
-<p>官方提供 forget skill（让它忘掉某个主题/某人/某次交互）， 并可查看 <code>MEMORY.md</code> 看它记住了什么。</p>
-<p><strong>但删除后「仍可能记得」这句是官方主动写的</strong> —— 这意味着<strong>数据删除权与模型记忆是两条线</strong>，前者不自动覆盖后者。 做合规评估时这一点必须单独看。</p></span><span data-en=""><pre class="code"><code>You can delete any message you send to Muse, Side Chats with Muse,
+            <p>官方提供 forget skill（让它忘掉某个主题/某人/某次交互）， 并可查看 <code>MEMORY.md</code> 看它记住了什么。</p>
+            <p><strong>但删除后「仍可能记得」这句是官方主动写的</strong> —— 这意味着<strong>数据删除权与模型记忆是两条线</strong>，前者不自动覆盖后者。 做合规评估时这一点必须单独看。</p></span><span data-en><pre class="code"><code>You can delete any message you send to Muse, Side Chats with Muse,
 and files in your virtual machine.
 ...
 After you delete something from Muse, Muse may still remember information
 it learned from what you deleted.</code></pre>
-<p>The official pages provide the forget skill (asking it to forget a topic/person/interaction), and you can inspect <code>MEMORY.md</code> to see what it remembers.</p>
-<p><strong>But the "may still remember after deletion" sentence is written by the official pages themselves</strong> — meaning <strong>data deletion rights and model memory are two separate lines</strong>; the former does not automatically cover the latter. This must be examined separately in compliance assessments.</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">Confidential VM：写下来了，但还没上线</span><span data-en="">Confidential VM: written down, but not shipped yet</span></h2>
-<span data-zh=""><pre class="code"><code>Later this year, Meta will introduce Muse Confidential VM, where the whole VM,
-including a person's data and conversations with Muse, is encrypted with a key
+            <p>The official pages provide the forget skill (asking it to forget a topic/person/interaction), and you can inspect <code>MEMORY.md</code> to see what it remembers.</p>
+            <p><strong>But the &quot;may still remember after deletion&quot; sentence is written by the official pages themselves</strong> — meaning <strong>data deletion rights and model memory are two separate lines</strong>; the former does not automatically cover the latter. This must be examined separately in compliance assessments.</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>Confidential VM：写下来了，但还没上线</span><span data-en>Confidential VM: written down, but not shipped yet</span></h2>
+        <span data-zh><pre class="code"><code>Later this year, Meta will introduce Muse Confidential VM, where the whole VM,
+including a person&#39;s data and conversations with Muse, is encrypted with a key
 only they hold, so not even Meta can access it.</code></pre>
-<p><strong>官方措辞是 Later this year / In the future —— 当前不可用。</strong></p>
-<p>这一条如果被当成现成特性写进选型结论，就是把承诺当事实。 本档明确标注：未实现。</p></span><span data-en=""><pre class="code"><code>Later this year, Meta will introduce Muse Confidential VM, where the whole VM,
-including a person's data and conversations with Muse, is encrypted with a key
+            <p><strong>官方措辞是 Later this year / In the future —— 当前不可用。</strong></p>
+            <p>这一条如果被当成现成特性写进选型结论，就是把承诺当事实。 本档明确标注：未实现。</p></span><span data-en><pre class="code"><code>Later this year, Meta will introduce Muse Confidential VM, where the whole VM,
+including a person&#39;s data and conversations with Muse, is encrypted with a key
 only they hold, so not even Meta can access it.</code></pre>
-<p><strong>The official wording is Later this year / In the future — currently unavailable.</strong></p>
-<p>If this were written into a selection conclusion as an existing feature, that would be treating a promise as fact. This site marks it clearly: not implemented.</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">支付：唯一一家官方点名支付合作方的</span><span data-en="">Payments: the only one whose official pages name a payment partner</span></h2>
-<span data-zh=""><pre class="code"><code>Muse can checkout with Link built by Stripe, and it is the first AI agent
-covered by Link's purchase protections: free coverage for damaged or lost items,
+            <p><strong>The official wording is Later this year / In the future — currently unavailable.</strong></p>
+            <p>If this were written into a selection conclusion as an existing feature, that would be treating a promise as fact. This site marks it clearly: not implemented.</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>支付：唯一一家官方点名支付合作方的</span><span data-en>Payments: the only one whose official pages name a payment partner</span></h2>
+        <span data-zh><pre class="code"><code>Muse can checkout with Link built by Stripe, and it is the first AI agent
+covered by Link&#39;s purchase protections: free coverage for damaged or lost items,
 price drops, no-fee returns, and a return guarantee on eligible purchases.
-Link's wallet for agents generates a one-time-use card so your real card details
+Link&#39;s wallet for agents generates a one-time-use card so your real card details
 stay hidden.</code></pre>
-<p>机制值得记：<strong>一次性卡 + 代用户结账</strong>，所以真实卡号不暴露。 Shop Pay coming soon，另有 1Password 支持（同样是复用已有登录）。</p>
-<p><strong>对比另两家</strong>：Dot 与 Grok Bot 的官方发布页都没提agent 能直接付款。 这是三家里唯一一个有官方支付路径说明的。</p></span><span data-en=""><pre class="code"><code>Muse can checkout with Link built by Stripe, and it is the first AI agent
-covered by Link's purchase protections: free coverage for damaged or lost items,
+            <p>机制值得记：<strong>一次性卡 + 代用户结账</strong>，所以真实卡号不暴露。 Shop Pay coming soon，另有 1Password 支持（同样是复用已有登录）。</p>
+            <p><strong>对比另两家</strong>：Dot 与 Grok Bot 的官方发布页都没提agent 能直接付款。 这是三家里唯一一个有官方支付路径说明的。</p></span><span data-en><pre class="code"><code>Muse can checkout with Link built by Stripe, and it is the first AI agent
+covered by Link&#39;s purchase protections: free coverage for damaged or lost items,
 price drops, no-fee returns, and a return guarantee on eligible purchases.
-Link's wallet for agents generates a one-time-use card so your real card details
+Link&#39;s wallet for agents generates a one-time-use card so your real card details
 stay hidden.</code></pre>
-<p>The mechanism is worth noting: <strong>one-time-use card + checkout on the user's behalf</strong>, so real card numbers stay hidden. Shop Pay coming soon, plus 1Password support (also reusing existing logins).</p>
-<p><strong>Compared with the other two</strong>: neither Dot's nor Grok Bot's official launch pages mention the agent paying directly. This is the only one of the three with an official payment-path statement.</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">与数据面的具体边界</span><span data-en="">Concrete boundaries on the data side</span></h2>
-<span data-zh=""><p>帮助中心页有一句很具体的承诺，值得抄下来：</p>
-<pre class="code"><code>For example, connecting your email allows Muse to search your email,
-but it won't download your whole inbox (unless you tell it to).</code></pre>
-<p><strong>「连了邮件不等于把整个收件箱搬走」</strong> —— 这是官方给的最小权限范例。</p>
-<p>另外两处明确承诺：</p>
-<ul><li>不与 Meta 广告系统共享对话或 VM 数据（<strong>即使 Accounts Center 绑了其他 Meta 产品</strong>）</li><li>Secure Credentials Store：凭据进保管处，Muse 能用但看不到； 且<strong>用户在浏览器里自己敲的密码它也看不到</strong></li></ul></span><span data-en=""><p>The Help Centre page has a very concrete promise worth copying down:</p>
-<pre class="code"><code>For example, connecting your email allows Muse to search your email,
-but it won't download your whole inbox (unless you tell it to).</code></pre>
-<p><strong>"Connecting email does not mean hauling away the whole inbox"</strong> — this is the official least-privilege example.</p>
-<p>Two more explicit promises:</p>
-<ul><li>Conversations and VM data are not shared with Meta's ads system (<strong>even when other Meta products are linked in Accounts Center</strong>)</li><li>Secure Credentials Store: credentials go into the vault, usable by Muse but invisible to it; and <strong>it cannot see passwords the user types into the browser themselves</strong></li></ul></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">采集限制</span><span data-en="">Collection limitations</span></h2>
-<span data-zh=""><div class="tbl-wrap"><table><thead><tr><th>页面</th><th>状态</th></tr></thead><tbody><tr><td>Meta Newsroom 发布页</td><td>✅ Playwright 取到 7,655 字，九维度均从正文取证</td></tr><tr><td>Help Centre · privacy/safety/security</td><td>✅ <strong>2026-10-03 取到整页正文</strong>（约 2,400 词），<code>permissions</code> / <code>context</code> 引用已逐字复核</td></tr><tr><td>Help Centre · guidance and approval</td><td>✅ <strong>2026-10-03 取到整页正文</strong>（约 1,500 词），审批档位 / 审批选项 / 可逆性出自此页</td></tr><tr><td>Help Centre · how Muse works with Connectors</td><td>✅ <strong>2026-10-03 取到整页正文</strong>（约 900 词），自定义连接器风险出自此页</td></tr><tr><td>Meta AI glasses release notes</td><td>注意： 仅用于确认 Muse Spark 跨形态复用与地区表述</td></tr><tr><td>Meta Careers（Muse Spark 技术描述）</td><td>注意： 仅取到摘要</td></tr></tbody></table></div>
-<p><strong>注意： 一处取证方式不一致，如实记录</strong>： 三页 Help Centre 均为<strong>检索接口返回的整页正文</strong>。<code>WebFetch</code> 直抓 meta.com 在本机仍失败。 正文完整、可逐字引用，但<strong>不是本机渲染抓出来的</strong>—— 若要用于正式对外引用，应再复核一次。</p>
-<p><strong>confidence 仍为 partial，但原因已经换了两条</strong>： 补核验前是因为<strong>「Help Centre 直抓超时、只拿到检索摘要」</strong>； 补完后三页正文齐了，剩下的是<strong>官方压根没公布的数据</strong>—— 上下文窗口大小、Sentinel 判定标准。</p></span><span data-en=""><div class="tbl-wrap"><table><thead><tr><th>Page</th><th>Status</th></tr></thead><tbody><tr><td>Meta Newsroom launch page</td><td>✅ Playwright captured 7,655 words; all nine dimensions evidenced from the body</td></tr><tr><td>Help Centre · privacy/safety/security</td><td>✅ <strong>full page body captured 2026-10-03</strong> (~2,400 words); <code>permissions</code> / <code>context</code> quotes re-verified verbatim</td></tr><tr><td>Help Centre · guidance and approval</td><td>✅ <strong>full page body captured 2026-10-03</strong> (~1,500 words); approval tiers / options / reversibility come from this page</td></tr><tr><td>Help Centre · how Muse works with Connectors</td><td>✅ <strong>full page body captured 2026-10-03</strong> (~900 words); custom-connector risk comes from this page</td></tr><tr><td>Meta AI glasses release notes</td><td>⚠️ used only to confirm Muse Spark cross-form reuse and regional statements</td></tr><tr><td>Meta Careers (Muse Spark technical description)</td><td>⚠️ summary only captured</td></tr></tbody></table></div>
-<p><strong>⚠️ One inconsistency in evidence method, recorded honestly</strong>: all three Help Centre pages are <strong>full page bodies returned by the search interface</strong>. Direct <code>WebFetch</code> of meta.com still fails from this machine. The bodies are complete and quotable verbatim, but <strong>were not rendered and captured locally</strong> — for formal external citation they should be re-verified once more.</p>
-<p><strong>Confidence remains partial, but the reasons have changed twice</strong>: before the supplement it was because <strong>"Help Centre direct capture timed out, only search summaries obtained"</strong>; after the supplement all three bodies are in, and what remains is <strong>data the vendor simply has not published</strong> — context-window size, Sentinel decision criteria.</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">三个值得单独记的官方自认风险</span><span data-en="">Three official self-acknowledged risks worth noting separately</span></h2>
-<span data-zh=""><p>这次补核验最重要的收获，是<strong>官方自己承认的三处限制</strong>：</p>
-<div class="tbl-wrap"><table><thead><tr><th>官方原话</th><th>含义</th></tr></thead><tbody><tr><td>「No automated system is perfect」</td><td>官方不承诺审批层无误判</td></tr><tr><td>「they don't rely only on Muse recognizing that an instruction may be malicious」</td><td><strong>官方承认模型自己判断不足以兜底</strong></td></tr><tr><td>「Meta doesn't review custom connectors or how they use your information」</td><td><strong>官方承认自定义连接器存在审查盲区</strong></td></tr></tbody></table></div>
-<p>第二条与 Sentinel 的设计互为印证：<strong>审批之所以要放在模型之外， 是因为官方自己认为「模型认得出恶意指令」这件事不可靠。</strong></p></span><span data-en=""><p>The biggest gain from this supplemental verification is not what was filled in but <strong>three limitations the official pages themselves admit</strong>:</p>
-<div class="tbl-wrap"><table><thead><tr><th>Official wording</th><th>Implication</th></tr></thead><tbody><tr><td>"No automated system is perfect"</td><td>the official pages do not promise the approval layer is free of misjudgment</td></tr><tr><td>"they don't rely only on Muse recognizing that an instruction may be malicious"</td><td><strong>official admission that the model judging alone is not enough as a backstop</strong></td></tr><tr><td>"Meta doesn't review custom connectors or how they use your information"</td><td><strong>official admission of a review blind spot for custom connectors</strong></td></tr></tbody></table></div>
-<p>The second sentence corroborates the Sentinel design: <strong>approval is placed outside the model precisely because the official pages themselves consider "the model can recognize malicious instructions" unreliable.</strong></p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">残留记忆有四条路径，只有 reset 是硬边界</span><span data-en="">Residual memory has four paths; only reset is a hard boundary</span></h2>
-<span data-zh=""><p>之前只记了「删了仍可能记得」。这次拿到第二条 —— <strong>断开 Connector 也不清记忆</strong>：</p>
-<pre class="code"><code>Information that Muse previously used to perform tasks with that Connector
-might still remain in Muse's memories and your conversation history.</code></pre>
-<div class="tbl-wrap"><table><thead><tr><th>操作</th><th>清什么</th><th>官方口径</th></tr></thead><tbody><tr><td>删消息 / Side Chats / VM 文件</td><td>该次交互与文件</td><td>「may still remember information it learned from what you deleted」</td></tr><tr><td>forget skill</td><td>指定人 / 主题 / 事项</td><td>「remove it <strong>to the best of its ability</strong>」（尽力，非保证）</td></tr><tr><td>断开 Connector</td><td>停止数据交换</td><td>「might still remain in Muse's memories」</td></tr><tr><td><strong>reset</strong></td><td>全部信息、对话历史、文件、活动任务</td><td>「<strong>This cannot be undone.</strong>」</td></tr></tbody></table></div>
-<p><strong>做数据删除评估时这一点必须单独看</strong>：官方措辞里前三条都留了余地， 只有 reset 是确定性的。</p></span><span data-en=""><p>Previously only "may still remember after deletion" was recorded. The 2026-10-08 check adds the second path — <strong>disconnecting a Connector does not clear memory either</strong>:</p>
-<pre class="code"><code>Information that Muse previously used to perform tasks with that Connector
-might still remain in Muse's memories and your conversation history.</code></pre>
-<div class="tbl-wrap"><table><thead><tr><th>Operation</th><th>What it clears</th><th>Official wording</th></tr></thead><tbody><tr><td>Delete messages / Side Chats / VM files</td><td>that interaction and files</td><td>"may still remember information it learned from what you deleted"</td></tr><tr><td>forget skill</td><td>a specified person / topic / matter</td><td>"remove it <strong>to the best of its ability</strong>" (best effort, not a guarantee)</td></tr><tr><td>Disconnect a Connector</td><td>stops data exchange</td><td>"might still remain in Muse's memories"</td></tr><tr><td><strong>reset</strong></td><td>all information, chat history, files, active tasks</td><td>"<strong>This cannot be undone.</strong>"</td></tr></tbody></table></div>
-<p><strong>This must be examined separately in data-deletion assessments</strong>: in the official wording the first three all leave room; only reset is deterministic.</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">相关条目</span><span data-en="">Related entries</span></h2>
-<ul class="rel-list">
-<li><span class="rel-t"><a href="./openai-dot.html"><span data-zh="">OpenAI Dot</span><span data-en="">OpenAI Dot</span></a></span><span class="rel-n"><span data-zh=""><strong>同期发布，必读对照</strong>（审批层设计不同）</span><span data-en=""><strong>released the same period, must-read contrast</strong> (different approval-layer designs)</span></span></li>
-<li><span class="rel-t"><a href="./grok-bot.html"><span data-zh="">xAI Grok Bot</span><span data-en="">xAI Grok Bot</span></a></span><span class="rel-n"><span data-zh="">同期发布，第三家</span><span data-en="">released the same period, the third vendor</span></span></li>
-<li><span class="rel-t"><a href="./codex-ide.html"><span data-zh="">Codex</span><span data-en="">Codex (IDE extension)</span></a></span><span class="rel-n"><span data-zh="">本地 CLI 形态的对照项（机器归你）</span><span data-en="">the local-CLI contrast (the machine is yours)</span></span></li>
-<li><span class="rel-t"><a href="/framework/crewai.html"><span data-zh="">CrewAI</span><span data-en="">CrewAI</span></a></span><span class="rel-n"><span data-zh="">另一层 · 框架与运行时</span><span data-en="">Other layer · Frameworks &amp; runtimes</span></span></li>
-</ul>
-</div>
-<section class="section peer-section" id="peers">
-<div class="container">
-<div class="matrix-head">
-<p class="kicker"><span data-zh="">同类对照</span><span data-en="">Same-category peers</span></p>
-<h2><span data-zh="">先看这三个，再决定要不要往下读</span><span data-en="">Look at these three before reading further</span></h2>
-<p class="section-desc"><span data-zh="">按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en="">Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
-</div>
-<div class="table-wrap">
-<table class="cmp peer-table">
-<thead><tr><th><span data-zh="">对象</span><span data-en="">Object</span></th><th><span data-zh="">跑在哪</span><span data-en="">Where</span></th><th><span data-zh="">许可</span><span data-en="">Licence</span></th><th><span data-zh="">证据 / 状态</span><span data-en="">Evidence / status</span></th><th><span data-zh="">适合做什么</span><span data-en="">What it is for</span></th></tr></thead>
-<tbody><tr><td><a href="./augment-code.html"><span data-zh="">Augment Code</span><span data-en="">Augment Code</span></a></td><td><span data-zh="">云端 / API</span><span data-en="">Cloud / API</span></td><td><span data-zh="">未核</span><span data-en="">Not checked</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">Augment Code：企业级「软件工厂」平台。Cosmos 把规划、实现、评审、反馈连成可重复的 agent</span><span data-en="">Augment Code is the enterprise 'software factory' platform: Cosmos turns</span></td></tr><tr><td><a href="./grok-bot.html"><span data-zh="">xAI Grok Bot</span><span data-en="">xAI Grok Bot</span></a></td><td><span data-zh="">云端 / API</span><span data-en="">Cloud / API</span></td><td><span data-zh="">未核</span><span data-en="">Not checked</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">官方以具体岗位清单说明用途。</span><span data-en="">The official page explains uses through a list of jobs. It does not disc</span></td></tr><tr><td><a href="./jules.html"><span data-zh="">Jules</span><span data-en="">Jules</span></a></td><td><span data-zh="">云端 / API</span><span data-en="">Cloud / API</span></td><td><span data-zh="">未核</span><span data-en="">Not checked</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">本机什么都不装，任务跑在 Google 的云机器上，做完给你一个 PR。</span><span data-en="">Nothing installs locally: the work runs on a Google Cloud VM and lands a</span></td></tr></tbody>
-</table>
-</div>
-</div>
-</section>
-<section class="section vendor-section" id="vendor">
-<div class="container">
-<div class="vendor-head">
-<p class="kicker"><span data-zh="">同厂牌</span><span data-en="">Same vendor</span></p>
-<h2><span data-zh="">Meta 还有这些</span><span data-en="">More from Meta</span></h2>
-<p class="section-desc"><span data-zh="">同一个厂牌的产品常被切到不同类目；这里一次列全，省得你跨五个站自己拼。</span><span data-en="">One vendor’s products are often split across categories. This list puts them together so you do not have to assemble them across five sites.</span></p>
-</div>
-<ul class="vendor-list"><li><a href="/chat/meta-ai.html"><span class="vp-cat"><span data-zh="">通用对话</span><span data-en="">General chat</span></span><span data-zh="">Meta AI</span><span data-en="">Meta AI</span></a></li></ul>
-</div>
-</section>
-<p class="fine mt-6">
-<span data-zh="">本页由</span><span data-en="">This page is generated from the</span> <a class="link-brand" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">ai-handbook</a> <span data-zh="">数据层生成（CC BY 4.0）。</span><span data-en="">data layer (CC BY 4.0).</span>
-<span data-zh="">判断标准与方法说明见仓库内</span><span data-en="">For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
+            <p>The mechanism is worth noting: <strong>one-time-use card + checkout on the user&#39;s behalf</strong>, so real card numbers stay hidden. Shop Pay coming soon, plus 1Password support (also reusing existing logins).</p>
+            <p><strong>Compared with the other two</strong>: neither Dot&#39;s nor Grok Bot&#39;s official launch pages mention the agent paying directly. This is the only one of the three with an official payment-path statement.</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>与数据面的具体边界</span><span data-en>Concrete boundaries on the data side</span></h2>
+        <span data-zh><p>帮助中心页有一句很具体的承诺，值得抄下来：</p>
+            <pre class="code"><code>For example, connecting your email allows Muse to search your email,
+but it won&#39;t download your whole inbox (unless you tell it to).</code></pre>
+            <p><strong>「连了邮件不等于把整个收件箱搬走」</strong> —— 这是官方给的最小权限范例。</p>
+            <p>另外两处明确承诺：</p>
+            <ul><li>不与 Meta 广告系统共享对话或 VM 数据（<strong>即使 Accounts Center 绑了其他 Meta 产品</strong>）</li><li>Secure Credentials Store：凭据进保管处，Muse 能用但看不到； 且<strong>用户在浏览器里自己敲的密码它也看不到</strong></li></ul></span><span data-en><p>The Help Centre page has a very concrete promise worth copying down:</p>
+            <pre class="code"><code>For example, connecting your email allows Muse to search your email,
+but it won&#39;t download your whole inbox (unless you tell it to).</code></pre>
+            <p><strong>&quot;Connecting email does not mean hauling away the whole inbox&quot;</strong> — this is the official least-privilege example.</p>
+            <p>Two more explicit promises:</p>
+            <ul><li>Conversations and VM data are not shared with Meta&#39;s ads system (<strong>even when other Meta products are linked in Accounts Center</strong>)</li><li>Secure Credentials Store: credentials go into the vault, usable by Muse but invisible to it; and <strong>it cannot see passwords the user types into the browser themselves</strong></li></ul></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>采集限制</span><span data-en>Collection limitations</span></h2>
+        <span data-zh><div class="tbl-wrap"><table><thead><tr><th>页面</th><th>状态</th></tr></thead><tbody><tr><td>Meta Newsroom 发布页</td><td>✅ Playwright 取到 7,655 字，九维度均从正文取证</td></tr><tr><td>Help Centre · privacy/safety/security</td><td>✅ <strong>2026-10-03 取到整页正文</strong>（约 2,400 词），<code>permissions</code> / <code>context</code> 引用已逐字复核</td></tr><tr><td>Help Centre · guidance and approval</td><td>✅ <strong>2026-10-03 取到整页正文</strong>（约 1,500 词），审批档位 / 审批选项 / 可逆性出自此页</td></tr><tr><td>Help Centre · how Muse works with Connectors</td><td>✅ <strong>2026-10-03 取到整页正文</strong>（约 900 词），自定义连接器风险出自此页</td></tr><tr><td>Meta AI glasses release notes</td><td>注意： 仅用于确认 Muse Spark 跨形态复用与地区表述</td></tr><tr><td>Meta Careers（Muse Spark 技术描述）</td><td>注意： 仅取到摘要</td></tr></tbody></table></div>
+            <p><strong>注意： 一处取证方式不一致，如实记录</strong>： 三页 Help Centre 均为<strong>检索接口返回的整页正文</strong>。<code>WebFetch</code> 直抓 meta.com 在本机仍失败。 正文完整、可逐字引用，但<strong>不是本机渲染抓出来的</strong>—— 若要用于正式对外引用，应再复核一次。</p>
+            <p><strong>confidence 仍为 partial，但原因已经换了两条</strong>： 补核验前是因为<strong>「Help Centre 直抓超时、只拿到检索摘要」</strong>； 补完后三页正文齐了，剩下的是<strong>官方压根没公布的数据</strong>—— 上下文窗口大小、Sentinel 判定标准。</p></span><span data-en><div class="tbl-wrap"><table><thead><tr><th>Page</th><th>Status</th></tr></thead><tbody><tr><td>Meta Newsroom launch page</td><td>✅ Playwright captured 7,655 words; all nine dimensions evidenced from the body</td></tr><tr><td>Help Centre · privacy/safety/security</td><td>✅ <strong>full page body captured 2026-10-03</strong> (~2,400 words); <code>permissions</code> / <code>context</code> quotes re-verified verbatim</td></tr><tr><td>Help Centre · guidance and approval</td><td>✅ <strong>full page body captured 2026-10-03</strong> (~1,500 words); approval tiers / options / reversibility come from this page</td></tr><tr><td>Help Centre · how Muse works with Connectors</td><td>✅ <strong>full page body captured 2026-10-03</strong> (~900 words); custom-connector risk comes from this page</td></tr><tr><td>Meta AI glasses release notes</td><td>⚠️ used only to confirm Muse Spark cross-form reuse and regional statements</td></tr><tr><td>Meta Careers (Muse Spark technical description)</td><td>⚠️ summary only captured</td></tr></tbody></table></div>
+            <p><strong>⚠️ One inconsistency in evidence method, recorded honestly</strong>: all three Help Centre pages are <strong>full page bodies returned by the search interface</strong>. Direct <code>WebFetch</code> of meta.com still fails from this machine. The bodies are complete and quotable verbatim, but <strong>were not rendered and captured locally</strong> — for formal external citation they should be re-verified once more.</p>
+            <p><strong>Confidence remains partial, but the reasons have changed twice</strong>: before the supplement it was because <strong>&quot;Help Centre direct capture timed out, only search summaries obtained&quot;</strong>; after the supplement all three bodies are in, and what remains is <strong>data the vendor simply has not published</strong> — context-window size, Sentinel decision criteria.</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>三个值得单独记的官方自认风险</span><span data-en>Three official self-acknowledged risks worth noting separately</span></h2>
+        <span data-zh><p>这次补核验最重要的收获，是<strong>官方自己承认的三处限制</strong>：</p>
+            <div class="tbl-wrap"><table><thead><tr><th>官方原话</th><th>含义</th></tr></thead><tbody><tr><td>「No automated system is perfect」</td><td>官方不承诺审批层无误判</td></tr><tr><td>「they don&#39;t rely only on Muse recognizing that an instruction may be malicious」</td><td><strong>官方承认模型自己判断不足以兜底</strong></td></tr><tr><td>「Meta doesn&#39;t review custom connectors or how they use your information」</td><td><strong>官方承认自定义连接器存在审查盲区</strong></td></tr></tbody></table></div>
+            <p>第二条与 Sentinel 的设计互为印证：<strong>审批之所以要放在模型之外， 是因为官方自己认为「模型认得出恶意指令」这件事不可靠。</strong></p></span><span data-en><p>The biggest gain from this supplemental verification is not what was filled in but <strong>three limitations the official pages themselves admit</strong>:</p>
+            <div class="tbl-wrap"><table><thead><tr><th>Official wording</th><th>Implication</th></tr></thead><tbody><tr><td>&quot;No automated system is perfect&quot;</td><td>the official pages do not promise the approval layer is free of misjudgment</td></tr><tr><td>&quot;they don&#39;t rely only on Muse recognizing that an instruction may be malicious&quot;</td><td><strong>official admission that the model judging alone is not enough as a backstop</strong></td></tr><tr><td>&quot;Meta doesn&#39;t review custom connectors or how they use your information&quot;</td><td><strong>official admission of a review blind spot for custom connectors</strong></td></tr></tbody></table></div>
+            <p>The second sentence corroborates the Sentinel design: <strong>approval is placed outside the model precisely because the official pages themselves consider &quot;the model can recognize malicious instructions&quot; unreliable.</strong></p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>残留记忆有四条路径，只有 reset 是硬边界</span><span data-en>Residual memory has four paths; only reset is a hard boundary</span></h2>
+        <span data-zh><p>之前只记了「删了仍可能记得」。这次拿到第二条 —— <strong>断开 Connector 也不清记忆</strong>：</p>
+            <pre class="code"><code>Information that Muse previously used to perform tasks with that Connector
+might still remain in Muse&#39;s memories and your conversation history.</code></pre>
+            <div class="tbl-wrap"><table><thead><tr><th>操作</th><th>清什么</th><th>官方口径</th></tr></thead><tbody><tr><td>删消息 / Side Chats / VM 文件</td><td>该次交互与文件</td><td>「may still remember information it learned from what you deleted」</td></tr><tr><td>forget skill</td><td>指定人 / 主题 / 事项</td><td>「remove it <strong>to the best of its ability</strong>」（尽力，非保证）</td></tr><tr><td>断开 Connector</td><td>停止数据交换</td><td>「might still remain in Muse&#39;s memories」</td></tr><tr><td><strong>reset</strong></td><td>全部信息、对话历史、文件、活动任务</td><td>「<strong>This cannot be undone.</strong>」</td></tr></tbody></table></div>
+            <p><strong>做数据删除评估时这一点必须单独看</strong>：官方措辞里前三条都留了余地， 只有 reset 是确定性的。</p></span><span data-en><p>Previously only &quot;may still remember after deletion&quot; was recorded. The 2026-10-08 check adds the second path — <strong>disconnecting a Connector does not clear memory either</strong>:</p>
+            <pre class="code"><code>Information that Muse previously used to perform tasks with that Connector
+might still remain in Muse&#39;s memories and your conversation history.</code></pre>
+            <div class="tbl-wrap"><table><thead><tr><th>Operation</th><th>What it clears</th><th>Official wording</th></tr></thead><tbody><tr><td>Delete messages / Side Chats / VM files</td><td>that interaction and files</td><td>&quot;may still remember information it learned from what you deleted&quot;</td></tr><tr><td>forget skill</td><td>a specified person / topic / matter</td><td>&quot;remove it <strong>to the best of its ability</strong>&quot; (best effort, not a guarantee)</td></tr><tr><td>Disconnect a Connector</td><td>stops data exchange</td><td>&quot;might still remain in Muse&#39;s memories&quot;</td></tr><tr><td><strong>reset</strong></td><td>all information, chat history, files, active tasks</td><td>&quot;<strong>This cannot be undone.</strong>&quot;</td></tr></tbody></table></div>
+            <p><strong>This must be examined separately in data-deletion assessments</strong>: in the official wording the first three all leave room; only reset is deterministic.</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>Muse Network 与共享 Spaces（2026-12-21）</span><span data-en>Muse Network and shared Spaces (21 December 2026)</span></h2>
+        <span data-zh><p>Meta 12-21 宣布 Muse Network：用户可在 Muse app 侧边栏打开 Network 标签，或让 Muse 发出邀请；双方批准后，各自的 Muse 建立加密连接，可交换信息、协调日程与分派任务，用户可查看对话并随时撤销访问。Shared Spaces 支持多人与多个 Muse 围绕同一目标协作，访问与分享范围由用户设定。官方称先在美国推出，再扩展到 Muse 可用地区；WhatsApp 集成未给日期。</p>
+            <p>边界：以上来自 Meta 官方博客与公开演示，未独立审计加密实现、权限控制或提示注入风险；未在国行设备实测；不改变前文对 Muse Secure VM、Sentinel 与审批机制的事实描述。</p></span><span data-en><p>Meta announced Muse Network on 21 December: users can open the Network tab in the Muse app sidebar or ask Muse to send an invitation; once both sides approve, their Muse agents establish an encrypted connection to exchange information, coordinate plans and delegate tasks, with the conversation visible and access revocable. Shared Spaces lets multiple people and Muses collaborate around a shared goal, with users setting access and sharing scope. Meta says it starts in the U.S. and expands wherever Muse is available; no date was given for WhatsApp integration.</p>
+            <p>Boundary: details come from Meta’s official blog and public demos; encryption, permission controls and prompt-injection risk were not independently audited; mainland China devices were not tested; the earlier description of Muse Secure VM, Sentinel and approval mechanisms is unchanged.</p></span>
+      </div>
+
+            <div class="panel is-slim">
+        <h2><span data-zh>相关条目</span><span data-en>Related entries</span></h2>
+        <ul class="rel-list">
+          <li><span class="rel-t"><a href="./openai-dot.html"><span data-zh>OpenAI Dot</span><span data-en>OpenAI Dot</span></a></span><span class="rel-n"><span data-zh><strong>同期发布，必读对照</strong>（审批层设计不同）</span><span data-en><strong>released the same period, must-read contrast</strong> (different approval-layer designs)</span></span></li>
+          <li><span class="rel-t"><a href="./grok-bot.html"><span data-zh>xAI Grok Bot</span><span data-en>xAI Grok Bot</span></a></span><span class="rel-n"><span data-zh>同期发布，第三家</span><span data-en>released the same period, the third vendor</span></span></li>
+          <li><span class="rel-t"><a href="./codex-ide.html"><span data-zh>Codex</span><span data-en>Codex (IDE extension)</span></a></span><span class="rel-n"><span data-zh>本地 CLI 形态的对照项（机器归你）</span><span data-en>the local-CLI contrast (the machine is yours)</span></span></li>
+          <li><span class="rel-t"><a href="/framework/crewai.html"><span data-zh>CrewAI</span><span data-en>CrewAI</span></a></span><span class="rel-n"><span data-zh>另一层 · 框架与运行时</span><span data-en>Other layer · Frameworks & runtimes</span></span></li>
+        </ul>
+      </div>
+
+
+      <section class="section peer-section" id="peers">
+      <div class="container">
+        <div class="matrix-head">
+          <p class="kicker"><span data-zh>同类对照</span><span data-en>Same-category peers</span></p>
+          <h2><span data-zh>先看这三个，再决定要不要往下读</span><span data-en>Look at these three before reading further</span></h2>
+          <p class="section-desc"><span data-zh>按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en>Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
+        </div>
+        <div class="table-wrap">
+          <table class="cmp peer-table">
+            <thead><tr><th><span data-zh>对象</span><span data-en>Object</span></th><th><span data-zh>跑在哪</span><span data-en>Where</span></th><th><span data-zh>许可</span><span data-en>Licence</span></th><th><span data-zh>证据 / 状态</span><span data-en>Evidence / status</span></th><th><span data-zh>适合做什么</span><span data-en>What it is for</span></th></tr></thead>
+            <tbody><tr><td><a href="./augment-code.html"><span data-zh>Augment Code</span><span data-en>Augment Code</span></a></td><td><span data-zh>云端 / API</span><span data-en>Cloud / API</span></td><td><span data-zh>未核</span><span data-en>Not checked</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>Augment Code：企业级「软件工厂」平台。Cosmos 把规划、实现、评审、反馈连成可重复的 agent</span><span data-en>Augment Code is the enterprise 'software factory' platform: Cosmos turns</span></td></tr><tr><td><a href="./grok-bot.html"><span data-zh>xAI Grok Bot</span><span data-en>xAI Grok Bot</span></a></td><td><span data-zh>云端 / API</span><span data-en>Cloud / API</span></td><td><span data-zh>未核</span><span data-en>Not checked</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>官方以具体岗位清单说明用途。</span><span data-en>The official page explains uses through a list of jobs. It does not disc</span></td></tr><tr><td><a href="./jules.html"><span data-zh>Jules</span><span data-en>Jules</span></a></td><td><span data-zh>云端 / API</span><span data-en>Cloud / API</span></td><td><span data-zh>未核</span><span data-en>Not checked</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>本机什么都不装，任务跑在 Google 的云机器上，做完给你一个 PR。</span><span data-en>Nothing installs locally: the work runs on a Google Cloud VM and lands a</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+      <section class="section vendor-section" id="vendor">
+      <div class="container">
+        <div class="vendor-head">
+          <p class="kicker"><span data-zh>同厂牌</span><span data-en>Same vendor</span></p>
+          <h2><span data-zh>Meta 还有这些</span><span data-en>More from Meta</span></h2>
+          <p class="section-desc"><span data-zh>同一个厂牌的产品常被切到不同类目；这里一次列全，省得你跨五个站自己拼。</span><span data-en>One vendor’s products are often split across categories. This list puts them together so you do not have to assemble them across five sites.</span></p>
+        </div>
+        <ul class="vendor-list"><li><a href="/chat/meta-ai.html"><span class="vp-cat"><span data-zh>通用对话</span><span data-en>General chat</span></span><span data-zh>Meta AI</span><span data-en>Meta AI</span></a></li></ul>
+        
+      </div>
+    </section>
+
+      <p class="fine mt-6">
+        <span data-zh>本页由</span><span data-en>This page is generated from the</span> <a href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener" class="link-brand">ai-handbook</a> <span data-zh>数据层生成（CC BY 4.0）。</span><span data-en>data layer (CC BY 4.0).</span>
+        <span data-zh>判断标准与方法说明见仓库内</span><span data-en>For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
       </p>
-</div>
-</main>
-<footer class="site-footer foot-single">
-<div class="container foot-line">
-<div class="foot-brand">
-<span class="foot-brand-main">
-<span aria-hidden="true" class="brand-dot"></span>
-<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
-</span>
-<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
-</div>
-<nav aria-label="Footer site links" class="foot-sites">
-<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
-</nav>
-<nav aria-label="Legal and corrections" class="foot-legal">
-<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
-<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
-<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
-</nav>
-</div>
-</footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+    </div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
 </nav>
 </body>
 </html>

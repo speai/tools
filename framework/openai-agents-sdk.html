@@ -1,558 +1,594 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>OpenAI Agents SDK — Frameworks | 投机取巧</title>
-<meta content="OpenAI Agents SDK（OpenAI）：OpenAI Agents SDK 是「primitives-only 的多agent harness」。 官方自述 lightweight yet powerful：filesystem / 规划 / 记忆都不替你决定。" name="description"/>
-<link href="https://tools.specul.com/framework/openai-agents-sdk.html" rel="canonical"/>
-<meta content="website" property="og:type"/>
-<meta content="OpenAI Agents SDK" property="og:site_name"/>
-<meta content="https://tools.specul.com/framework/openai-agents-sdk.html" property="og:url"/>
-<meta content="OpenAI Agents SDK — Frameworks | 投机取巧" property="og:title"/>
-<meta content="OpenAI Agents SDK（OpenAI）：OpenAI Agents SDK 是「primitives-only 的多agent harness」。 官方自述 lightweight yet powerful：filesystem / 规划 / 记忆都不替你决定。" property="og:description"/>
-<meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
-<meta content="1200" property="og:image:width"/>
-<meta content="630" property="og:image:height"/>
-<meta content="zh_CN" property="og:locale"/>
-<meta content="en_US" property="og:locale:alternate"/>
-<meta content="#16121f" name="theme-color"/>
-<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
-<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../brand.js?v=b5b4ab3c7f9b"></script>
-<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
-<link href="../site.css?v=8da0a89ec366" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenAI Agents SDK","applicationCategory":"DeveloperApplication","url":"https://openai.github.io/openai-agents-python/","sameAs":"https://openai.github.io/openai-agents-python/","description":"OpenAI Agents SDK（OpenAI）：OpenAI Agents SDK 是「primitives-only 的多agent harness」。 官方自述 lightweight yet powerful：filesystem / 规划 / 记忆都不替你决定。","dateModified":"2026-10-23"}</script>
-<link href="https://tools.specul.com/framework/openai-agents-sdk.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/framework/openai-agents-sdk.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/framework/openai-agents-sdk.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OpenAI Agents SDK — Frameworks | 投机取巧</title>
+  <meta name="description" content="OpenAI Agents SDK（OpenAI）：OpenAI Agents SDK 是「primitives-only 的多agent harness」。 官方自述 lightweight yet powerful：filesystem / 规划 / 记忆都不替你决定。" />
+  <link rel="canonical" href="https://tools.specul.com/framework/openai-agents-sdk.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OpenAI Agents SDK" />
+  <meta property="og:url" content="https://tools.specul.com/framework/openai-agents-sdk.html" />
+  <meta property="og:title" content="OpenAI Agents SDK — Frameworks | 投机取巧" />
+  <meta property="og:description" content="OpenAI Agents SDK（OpenAI）：OpenAI Agents SDK 是「primitives-only 的多agent harness」。 官方自述 lightweight yet powerful：filesystem / 规划 / 记忆都不替你决定。" />
+  <meta property="og:image" content="https://specul.com/home-shots/og-home.jpg?v=20261123d" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+  <link rel="stylesheet" href="../brand.css?v=b5b4ab3c7f9b" />
+  <link rel="stylesheet" href="../site.css?v=8da0a89ec366" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenAI Agents SDK","applicationCategory":"DeveloperApplication","url":"https://openai.github.io/openai-agents-python/","sameAs":"https://openai.github.io/openai-agents-python/","description":"OpenAI Agents SDK（OpenAI）：OpenAI Agents SDK 是「primitives-only 的多agent harness」。 官方自述 lightweight yet powerful：filesystem / 规划 / 记忆都不替你决定。","dateModified":"2026-12-24"}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
-<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
-<header class="site-header">
-<div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
-<span aria-hidden="true" class="brand-dot"></span>
-<span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
-</span>
-</a>
-<nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
-</nav>
-<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/" aria-current="page"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
-<span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="/en/framework/openai-agents-sdk.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
-</span>
-<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
-<i></i><i></i><i></i>
-</button>
-</div>
-</header>
-<div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
-<div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
-</div>
-<nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
-</nav>
-<div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
-</div>
-</aside>
-<main id="main">
-<div class="container detail">
-<nav aria-label="面包屑" class="crumbs" data-ui-aria-label-en="Breadcrumb" data-ui-aria-label-zh="面包屑">
-<a href="https://tools.specul.com/"><span data-zh="">AI 工具</span><span data-en="">AI Tools</span></a>
-<span aria-current="page">Frameworks</span>
-</nav>
-<a class="back" href="./">← Frameworks</a>
-<div class="detail-head">
-<div aria-hidden="true" class="mark" style='--card-accent:"#10A37F"'><span data-zh="">OA</span><span data-en="">OP</span></div>
-<div>
-<h1><span data-zh="">OpenAI Agents SDK</span><span data-en="">OpenAI Agents SDK</span></h1>
-<div class="vendor is-caps">OpenAI</div>
-</div>
-</div>
-<nav aria-label="档案目录" class="panel is-slim" data-ui-aria-label-en="Profile contents" data-ui-aria-label-zh="档案目录"><p><span data-zh="">先看你关心的部分</span><span data-en="">Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></a> · <a href="#dimension-runtime"><span data-zh="">运行位置</span><span data-en="">Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh="">本地文件</span><span data-en="">Local files</span></a> · <a href="#dimension-background"><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></a> · <a href="#dimension-context"><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></a> · <a href="#dimension-permissions"><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></a> · <a href="#dimension-fit"><span data-zh="">适合什么任务</span><span data-en="">Best for</span></a></p></nav>
-<div class="badges">
-<span class="tag on"><span data-zh="">Python</span><span data-en="">Python</span></span>
-<span class="tag on"><span data-zh="">开源</span><span data-en="">Open source</span></span>
-<span class="tag on"><span data-zh="">MIT</span><span data-en="">MIT</span></span>
-<span class="tag on"><span data-zh="">编程底座</span><span data-en="">Coding framework</span></span>
-<span class="tag on"><span data-zh="">通用harness</span><span data-en="">General-purpose harness</span></span>
-<span class="tag on"><span data-zh="">guardrails</span><span data-en="">guardrails</span></span>
-<span class="tag on"><span data-zh="">MCP</span><span data-en="">MCP</span></span>
-<span class="tag on"><span data-zh="">human-in-the-loop</span><span data-en="">human-in-the-loop</span></span>
-<span class="tag on"><span data-zh="">sandbox</span><span data-en="">sandbox</span></span>
-<span class="t-state is-ok"><span data-zh="">8 项已核</span><span data-en="">8 axes checked</span></span>
-<span class="t-state is-ok"><span data-zh="">活跃</span><span data-en="">Active</span></span>
-<span class="badge"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-10-23</span>
-</div>
-<p class="t-sm"><span data-zh="">两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en="">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
-<section aria-label="决策快照" class="snapshot" data-ui-aria-label-en="Decision snapshot" data-ui-aria-label-zh="决策快照">
-<div class="snap-head">
-<h2><span data-zh="">30 秒判断：它能不能进你的候选名单</span><span data-en="">30-second check: should it make your shortlist?</span></h2>
-</div>
-<div class="snap-grid">
-<div class="snap-item"><span class="snap-k"><span data-zh="">一句话</span><span data-en="">In one line</span></span><p><span data-zh="">OpenAI Agents SDK 是「primitives-only 的多agent harness」。</span><span data-en="">"A primitives-only multi-agent harness" — the official description is "lightweight…</span></p></div>
-<div class="snap-item"><span class="snap-k"><span data-zh="">怎么用它</span><span data-en="">How you use it</span></span><p><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span> · <span data-zh="">框架 / SDK</span><span data-en="">Framework / SDK</span></p></div>
-<div class="snap-item"><span class="snap-k"><span data-zh="">许可 / 商用</span><span data-en="">Licence / commercial use</span></span><p><span data-zh="">开源许可</span><span data-en="">Open licence</span></p><small><span data-zh="">商用前读原文，别只看标签</span><span data-en="">Read the original licence before commercial use</span></small></div>
-<div class="snap-item"><span class="snap-k"><span data-zh="">中国大陆</span><span data-en="">Mainland China</span></span><p><span data-zh="">大陆可直连</span><span data-en="">Direct in mainland</span> · <span data-zh="">未见于备案</span><span data-en="">Not in filing list</span></p></div>
-</div>
-<p class="snap-note"><span data-zh="">这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en="">These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
-</section>
-<div class="panel is-slim">
-<h2 id="known-unknowns"><span data-zh="">未确认的信息</span><span data-en="">Information not confirmed</span></h2>
-<span data-zh="">
-<ul>
-<li>100+ provider 各自的能力对齐度矩阵</li>
-<li>hosted sandbox client 的可用区域、配额与计费方式（报价按本档的报价记录约定本档不采）</li>
-<li>Sessions 后端在多进程/多机下的并发写语义</li>
-<li>litellm / any-llm extra 的实际依赖体积与升级冲突</li>
-</ul></span><span data-en="">
-<ul>
-<li>A capability-alignment matrix across the 100+ providers</li>
-<li>Regions, quotas, and billing of the hosted sandbox client (quotes not recorded per our price-recording policy)</li>
-<li>Concurrent-write semantics of Sessions backends across multi-process/multi-machine</li>
-<li>The real dependency footprint and upgrade conflicts of the litellm / any-llm extras</li>
-</ul></span>
-</div>
-<div class="panel-lead"><span data-zh=""><p><strong>OpenAI Agents SDK 是「primitives-only 的多agent harness」。</strong></p>
-<p>官方自述 lightweight yet powerful：filesystem / 规划 / 记忆都不替你决定。</p></span><span data-en=""><p><strong>"A primitives-only multi-agent harness"</strong> — the official description is "lightweight yet powerful": it hands you the agent-loop primitives and does not decide for you how the filesystem, planning or memory work.</p></span></div>
-<div class="panel is-slim">
-<h2><span data-zh="">适合与不适合</span><span data-en="">When to use it, when not to</span></h2>
-<span data-zh=""> <div><p><strong>适合</strong>：</p></div>
-<div><ul><li>要薄 harness，要内建 guardrails 与 human-in-the-loop。</li><li>要 MCP 一等支持，团队是 Python 栈。</li></ul></div>
-<div class="warn-p"><p><strong>不适合</strong>：</p></div>
-<div><ul><li>要开箱即用的长任务工作区（用 Deep Agents 或走 SandboxAgent 路线）。</li><li>TypeScript 生态（用 openai-agents-js）。</li></ul></div></span><span data-en=""> <div><p><strong>Fits</strong>: you want a thin harness with built-in guardrails / human-in-the-loop, first-class MCP support, and a Python stack. <strong>Not a fit</strong>: a ready-made long-task workspace (use Deep Agents or the SandboxAgent route); a TypeScript ecosystem (use openai-agents-js).</p></div></span>
-</div>
-<div class="panel">
-<h2><span data-zh="">中文生态</span><span data-en="">China availability</span> <span class="panel-note"><span data-zh="">国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en="">domestic / direct access / CAC filing · snapshot</span> 2026-10-23</span></h2>
-<dl class="cn-rows">
-<dt><span data-zh="">出品属地</span><span data-en="">Origin</span></dt><dd><span data-zh="">国外出品</span><span data-en="">foreign-made</span>　<span data-zh="">国外主体（网信办公示名单未见对应备案主体）。</span><span data-en="">foreign entity (no matching filing entity in the CAC registry).</span></dd>
-<dt><span data-zh="">国内使用</span><span data-en="">Direct access</span></dt><dd><span data-zh="">大陆可直连</span><span data-en="">direct OK</span>　<span data-zh="">openai.github.io 直连实测 200；PyPI 实测可达。</span><span data-en="">openai.github.io measured 200 direct; PyPI measured reachable.</span></dd>
-<dt><span data-zh="">备案状态</span><span data-en="">CAC filing</span></dt><dd><span data-zh="">未见于备案名单</span><span data-en="">not in filing list</span>：<span data-zh="">未见于网信办公示名单（2026-10-20 检索 13 批附件，https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm）；该产品未面向大陆公众提供服务，备案不适用。</span><span data-en="">not in the CAC public registry (13 batch attachments searched 2026-10-20, https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm); the product does not serve the mainland public, so filing does not apply.</span></dd>
-</dl>
-<p class="cn-foot"><span data-zh="">备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en="">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
-</div>
-<div class="block-head">
-<h2 class="t-h2"><span data-zh="">8 个问题，一张表</span><span data-en="">8 questions, one table</span></h2>
-<p class="t-section-lead">8 <span data-zh="">个问题</span><span data-en="">questions</span>, <span data-zh="">与同类对象逐项可比</span><span data-en="">each comparable item by item with its peers</span>.</p>
-</div>
-<dl class="axes">
-<div class="axis" id="dimension-model_access">
-<dt><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></dt>
-<dd><span data-zh=""><p><strong>官方自述 provider-agnostic。</strong> 官方的接入口径是一句话： 支持 OpenAI 两套 API，也支持 100+ 其他 LLM。</p>
-<p><strong>官方原文</strong>："It is provider-agnostic, supporting the OpenAI Responses and Chat Completions APIs, as well as <strong>100+ other LLMs</strong>."</p>
-<p>实现路径有两层证据：</p>
-<ul><li>核心依赖是 <code>openai&gt;=3.0.0</code>。</li><li>可选依赖有两个 extra，都是非 OpenAI 路径。</li></ul>
-<p>两个 extra 分别是 <code>litellm</code>（<code>openai-agents[litellm]</code>） 与 <code>any-llm</code>（<code>openai-agents[any-llm]</code>，要求 Python ≥3.11）。</p>
-<p><strong>官方 <code>models</code> 页给出完整接入面（已核验）。</strong> 官方专列 "Non-OpenAI models" 与 "Third-party adapters" 两节。</p>
-<p>两节里的接入点：</p>
-<ul><li><strong>内置 provider 接入点</strong>可指向 OpenAI 兼容端点。</li><li>另有 <strong>Any-LLM / LiteLLM 两个 beta 适配器</strong>。</li></ul>
-<p>内置接入点的官方示例：</p>
-<blockquote><code>MultiProvider(openai_base_url="https://openrouter.ai/api/v1")</code></blockquote>
-<p>适配器的官方示例：</p>
-<blockquote><code>anthropic/claude-3-5-sonnet</code></blockquote>
-<p>LiteLLM 页上的口径是：一个接口接 100+ 模型，也可以用任何 AI 模型。</p>
-<p><strong>官方原文</strong>："allows you to use <strong>100+ models</strong> via a single interface ... use <strong>any AI model</strong> in the Agents SDK"</p>
-<p><strong>换 provider 的改动量 = 换 <code>model</code></strong>（字符串名 / <code>LitellmModel(...)</code> / provider 前缀）。</p>
-<p>⚠ 但官方<strong>没有「零改动」的量化承诺</strong>，各家能力对齐度需实测。</p></span><span data-en=""><p><strong>The official self-description is provider-agnostic.</strong> The official access statement is one sentence: the OpenAI two APIs are supported, and so are 100+ other LLMs.</p>
-<p><strong>Official wording</strong>: "It is provider-agnostic, supporting the OpenAI Responses and Chat Completions APIs, as well as <strong>100+ other LLMs</strong>."</p>
-<p>The implementation path has two layers of evidence:</p>
-<ul><li>The core dependency is <code>openai&gt;=3.0.0</code>.</li><li>There are two optional extras, both non-OpenAI paths.</li></ul>
-<p>The two extras are <code>litellm</code> (<code>openai-agents[litellm]</code>) and <code>any-llm</code> (<code>openai-agents[any-llm]</code>, requires Python ≥3.11).</p>
-<p><strong>The official <code>models</code> page gives the full access surface (verified).</strong> The official docs dedicate "Non-OpenAI models" and "Third-party adapters" sections.</p>
-<p>Access points in those sections:</p>
-<ul><li><strong>Built-in provider access points</strong> can point at OpenAI-compatible endpoints.</li><li>Plus <strong>Any-LLM / LiteLLM beta adapters</strong>.</li></ul>
-<p>Official example of the built-in access point:</p>
-<blockquote><code>MultiProvider(openai_base_url="https://openrouter.ai/api/v1")</code></blockquote>
-<p>Official adapter example:</p>
-<blockquote><code>anthropic/claude-3-5-sonnet</code></blockquote>
-<p>The LiteLLM page's wording: one interface to 100+ models, and any AI model can be used.</p>
-<p><strong>Official wording</strong>: "allows you to use <strong>100+ models</strong> via a single interface ... use <strong>any AI model</strong> in the Agents SDK"</p>
-<p><strong>Switching providers = change the <code>model</code></strong> (a string name / <code>LitellmModel(...)</code> / provider prefix).</p>
-<p>⚠ But the official docs make <strong>no "zero-change" quantitative promise</strong>; per-vendor capability alignment needs testing.</p></span></dd>
-</div>
-<div class="axis" id="dimension-runtime">
-<dt><span data-zh="">运行位置</span><span data-en="">Where it runs</span></dt>
-<dd><span data-zh=""><p><strong>你自己运营进程 —— 它是库，不是服务。</strong></p>
-<p>README 的四种运行方式全部是本地代码调用：</p>
-<ul><li><code>Runner.run_sync</code></li><li><code>RealtimeRunner.run</code></li><li><code>VoicePipeline.run</code></li><li>sandbox client</li></ul>
-<p>唯一例外是 <strong>SandboxAgent 的 hosted sandbox client</strong> —— 官方提到可以用托管沙箱。</p>
-<p>⚠ 但那依赖 OpenAI 侧的容器服务，不是「整个 agent 托管」。</p></span><span data-en=""><p><strong>You run the process yourself — it is a library, not a service.</strong></p>
-<p>All four run modes in the README are local code calls:</p>
-<ul><li><code>Runner.run_sync</code></li><li><code>RealtimeRunner.run</code></li><li><code>VoicePipeline.run</code></li><li>sandbox client</li></ul>
-<p>The only exception is <strong>SandboxAgent's hosted sandbox client</strong> — the official docs mention a hosted sandbox is available.</p>
-<p>⚠ But that depends on OpenAI-side container services; it is not "the whole agent hosted".</p></span></dd>
-</div>
-<div class="axis" id="dimension-local_files">
-<dt><span data-zh="">本地文件</span><span data-en="">Local files</span></dt>
-<dd><span data-zh=""><p><strong>本地文件能力明确存在，但不在默认 agent 里。</strong></p>
-<p>官方为「需要检查文件、跑命令、打补丁，或在长任务间保留工作区状态」 的场景单独提供了 <strong><code>SandboxAgent</code></strong>。</p>
-<p><strong>官方原文</strong>：SandboxAgent 是 preconfigured to work with a container to perform work over long time horizons</p>
-<p>它的 <code>default_manifest</code> 里可以声明 <code>GitRepo(repo=..., ref=...)</code>。</p>
-<p><strong>沙箱客户端分平台</strong>：</p>
-<ul><li><code>UnixLocalSandboxClient</code> —— macOS / Linux。</li><li>Windows 须用 <code>DockerSandboxClient</code>（需 <code>openai-agents[docker]</code> extra）。</li><li>Windows 也可用 hosted sandbox client。</li></ul>
-<p>⚠ <strong>这条是本档选型时的实用信息：Windows 用户不能直接用本地 Unix 沙箱路径。</strong></p></span><span data-en=""><p><strong>Local-file capability explicitly exists, but not in the default agent.</strong></p>
-<p>For scenarios that "need to inspect files, run commands, apply patches, or preserve workspace state across longer tasks" the official docs provide <strong><code>SandboxAgent</code></strong> separately.</p>
-<p><strong>Official wording</strong>: SandboxAgent is preconfigured to work with a container to perform work over long time horizons</p>
-<p>Its <code>default_manifest</code> can declare <code>GitRepo(repo=..., ref=...)</code>.</p>
-<p><strong>Sandbox clients split by platform</strong>:</p>
-<ul><li><code>UnixLocalSandboxClient</code> — macOS / Linux.</li><li>Windows must use <code>DockerSandboxClient</code> (requires the <code>openai-agents[docker]</code> extra).</li><li>Windows can also use the hosted sandbox client.</li></ul>
-<p>⚠ <strong>A practical selection note: Windows users cannot use the local Unix sandbox path directly.</strong></p></span></dd>
-</div>
-<div class="axis" id="dimension-background">
-<dt><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></dt>
-<dd><span data-zh=""><p><strong>自托管 = 关了就停。</strong> README 没有托管执行选项 （Realtime 是长连接，但进程仍在自己手里）。</p>
-<p><strong>断点续跑有官方支撑。</strong> Sessions 章节写明 <strong>官方原文</strong>："Automatic conversation history management across agent runs"。</p>
-<p>可选后端有 SQLite（SQLAlchemy 依赖）与 Redis（<code>openai-agents[redis]</code>）。</p>
-<p>SandboxAgent 的 default_manifest 也面向 <strong>官方原文</strong>："preserve workspace state across longer tasks"。</p></span><span data-en=""><p><strong>Self-hosted = stop it and it's gone.</strong> The README has no hosted execution option (Realtime is a long connection, but the process stays in your hands).</p>
-<p><strong>Resuming after interruption has official support.</strong> The Sessions section states <strong>Official wording</strong>: "Automatic conversation history management across agent runs".</p>
-<p>Optional backends include SQLite (SQLAlchemy dependency) and Redis (<code>openai-agents[redis]</code>).</p>
-<p>SandboxAgent's default_manifest also targets <strong>Official wording</strong>: "preserve workspace state across longer tasks".</p></span></dd>
-</div>
-<div class="axis" id="dimension-tools">
-<dt><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></dt>
-<dd><span data-zh=""><p><strong>工具面是官方列出的四类</strong>：functions、MCP、hosted tools， 以及 <strong>agents as tools</strong>（把别的 agent 当工具调）。</p>
-<p>后两类与 handoffs 并列，都是核心委派机制。</p>
-<p><strong>MCP 是核心依赖，不是可选。</strong> 这一点看 <code>tools</code> 的依赖声明：</p>
-<ul><li><code>mcp&gt;=1.19.0,&lt;3</code> 写在 <code>dependencies</code> 里。</li><li>它不在 optional-dependencies 里，是一等能力。</li></ul>
-<p><strong>Guardrails 可配置。</strong> 官方列「Configurable safety checks for input and output validation」，分 input 与 output 两个方向。</p></span><span data-en=""><p><strong>The tool surface is the four kinds the official docs list</strong>: functions, MCP, hosted tools, and <strong>agents as tools</strong> (calling other agents as tools).</p>
-<p>The latter two sit alongside handoffs as core delegation mechanisms.</p>
-<p><strong>MCP is a core dependency, not optional.</strong> See the dependency declaration:</p>
-<ul><li><code>mcp&gt;=1.19.0,&lt;3</code> is in <code>dependencies</code>.</li><li>It is not in optional-dependencies — a first-class capability.</li></ul>
-<p><strong>Guardrails are configurable.</strong> The official list includes "Configurable safety checks for input and output validation", split into input and output directions.</p></span></dd>
-</div>
-<div class="axis" id="dimension-context">
-<dt><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></dt>
-<dd><span data-zh=""><p><strong>官方原文只有 Sessions。</strong></p>
-<p><strong>官方原文</strong>："Automatic conversation history management across agent runs"</p>
-<p>可选后端有 Redis（<code>openai-agents[redis]</code>） 与 SQLAlchemy（SQLAlchemy + asyncpg 依赖）。</p>
-<p><strong>注意与本档主张的分野。</strong></p>
-<p>Sessions 管的是<strong>会话历史</strong>。</p>
-<p>本档的「状态 ≠ 上下文」主张里，<strong>把大工具输出落盘</strong>这类手段在本 SDK 属用户自建。</p>
-<p>SandboxAgent 的沙箱工作区可以承担这个角色，但官方没有把它宣传成 context 管理层。</p></span><span data-en=""><p><strong>The official wording only has Sessions.</strong></p>
-<p><strong>Official wording</strong>: "Automatic conversation history management across agent runs"</p>
-<p>Optional backends include Redis (<code>openai-agents[redis]</code>) and SQLAlchemy (SQLAlchemy + asyncpg dependencies).</p>
-<p><strong>Note the divergence from our claim.</strong></p>
-<p>Sessions manages <strong>conversation history</strong>.</p>
-<p>In our "state ≠ context" claim, measures like <strong>spilling large tool outputs to disk</strong> are user-built in this SDK.</p>
-<p>SandboxAgent's sandbox workspace can play that role, but the official docs do not market it as a context-management layer.</p></span></dd>
-</div>
-<div class="axis" id="dimension-permissions">
-<dt><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></dt>
-<dd><span data-zh=""><p><strong>内建 Guardrails（输入 + 输出双向校验）+ Human in the loop（工具级审批）。</strong></p>
-<p>这是本档目前见到的<strong>权限面最完整</strong>的内建方案。两句官方原文：</p>
-<p><strong>官方原文</strong>："Configurable safety checks for input and output validation"</p>
-<p><strong>官方原文</strong>："Built-in mechanisms for involving humans across agent runs"</p>
-<p><strong>机制细节已核验</strong>（官方 <code>guardrails</code> 与 <code>human_in_the_loop</code> 专章）。 guardrails 共三类：</p>
-<ul><li><strong>input</strong> —— 只在链条第一个 agent 跑。</li><li><strong>output</strong> —— 只在产出最终输出的 agent 跑。</li><li><strong>tool</strong> —— 包 <code>FunctionTool</code>，执行前后各校验一次，可 skip/replace/raise tripwire。</li></ul>
-<p>第三条的 tripwire 命中即抛异常并<strong>立即中止</strong>。</p>
-<p>input 侧可选 <code>run_in_parallel=False</code>，在 agent 启动前拦截。</p>
-<p><strong>工具级审批</strong>：<code>needs_approval=True|callable</code> 可用在 <code>function_tool</code>、<code>ShellTool</code>、<code>ApplyPatchTool</code>、<code>Agent.as_tool</code>。</p>
-<p>MCP server 用 <code>require_approval</code>。</p>
-<p>审批以 run-wide <code>interruptions</code> 暂停，<code>RunState</code> 可序列化/恢复。 参数无法安全解析时 <strong>fail closed</strong>，<code>always_approve</code> 可固化决策。</p>
-<p>⚠ <strong>边界要说清</strong>：官方<strong>没有</strong>内建文件/网络沙箱。</p>
-<p>guardrails 是<strong>用户可编程的校验钩子</strong>；真正的沙箱边界交宿主机或 SandboxAgent 容器，不在 guardrail 层。</p>
-<p>（已查 guardrails、human_in_the_loop、Sandbox agents 三页。）</p>
-<p>与 Deep Agents 的<strong>「trust the LLM，边界责任交给你」</strong>形成鲜明对照。</p></span><span data-en=""><p><strong>Built-in Guardrails (input + output two-way validation) + Human in the loop (tool-level approval).</strong></p>
-<p>This is the <strong>most complete permissions surface</strong> we have seen built in so far. Two official lines:</p>
-<p><strong>Official wording</strong>: "Configurable safety checks for input and output validation"</p>
-<p><strong>Official wording</strong>: "Built-in mechanisms for involving humans across agent runs"</p>
-<p><strong>Mechanism details verified</strong> (official <code>guardrails</code> and <code>human_in_the_loop</code> chapters). Guardrails come in three kinds:</p>
-<ul><li><strong>input</strong> — runs only on the first agent in the chain.</li><li><strong>output</strong> — runs only on the agent producing the final output.</li><li><strong>tool</strong> — wraps <code>FunctionTool</code>, validates before and after execution; can skip/replace/raise a tripwire.</li></ul>
-<p>The third kind's tripwire throws an exception and <strong>aborts immediately</strong>.</p>
-<p>On the input side, <code>run_in_parallel=False</code> optionally intercepts before the agent starts.</p>
-<p><strong>Tool-level approval</strong>: <code>needs_approval=True|callable</code> works on <code>function_tool</code>, <code>ShellTool</code>, <code>ApplyPatchTool</code>, <code>Agent.as_tool</code>.</p>
-<p>MCP servers use <code>require_approval</code>.</p>
-<p>Approvals pause via run-wide <code>interruptions</code>; <code>RunState</code> is serializable/resumable. When arguments cannot be safely parsed it <strong>fails closed</strong>; <code>always_approve</code> can pin a decision.</p>
-<p>⚠ <strong>State the boundary</strong>: the official docs have <strong>no</strong> built-in file/network sandbox.</p>
-<p>guardrails are <strong>user-programmable validation hooks</strong>; the real sandbox boundary is left to the host machine or the SandboxAgent container, not the guardrail layer.</p>
-<p>(guardrails, human_in_the_loop, and Sandbox agents pages checked.)</p>
-<p>This contrasts sharply with Deep Agents' <strong>"trust the LLM, boundary responsibility is yours"</strong>.</p></span></dd>
-</div>
-<div class="axis" id="dimension-fit">
-<dt><span data-zh="">适合什么任务</span><span data-en="">Best for</span></dt>
-<dd><span data-zh=""><p><strong>适合</strong>：</p>
-<ul><li>想要「薄 harness」，agent loop 原语之外的自己挑。</li><li>需要 guardrails 与 human-in-the-loop 是内建的。</li><li>需要 MCP 一等支持，团队是 Python 栈。</li></ul>
-<p><strong>不适合</strong>：</p>
-<ul><li>想要开箱即用的长任务工作区。</li><li>追求 TypeScript 生态（该用 openai-agents-js）。</li></ul>
-<p>不适合的两条各有替代路线。长任务工作区用 Deep Agents， 或走该 SDK 的 SandboxAgent 路线。</p></span><span data-en=""><p><strong>Fits</strong>:</p>
-<ul><li>You want a "thin harness" and choose everything beyond the agent loop primitives yourself.</li><li>You need guardrails and human-in-the-loop built in.</li><li>You need first-class MCP support and your team is on Python.</li></ul>
-<p><strong>Does not fit</strong>:</p>
-<ul><li>You want a batteries-included long-task workspace.</li><li>You are in the TypeScript ecosystem (use openai-agents-js).</li></ul>
-<p>Both "does not fit" items have alternative routes: for the long-task workspace use Deep Agents, or take this SDK's SandboxAgent route.</p></span></dd>
-</div>
-</dl>
-<div class="panel is-slim" id="license">
-<h2><span data-zh="">许可与使用条款</span><span data-en="">Licence and terms of use</span></h2>
-<p><span data-zh="">MIT</span><span data-en="">MIT</span></p>
-</div>
-<nav aria-label="使用排查" class="panel is-slim" data-ui-aria-label-en="Troubleshooting" data-ui-aria-label-zh="使用排查">
-<h2><span data-zh="">使用时遇到问题</span><span data-en="">When something fails</span></h2>
-<p><a href="../mcp/guides/failure-library.html#auth"><span data-zh="">身份与权限</span><span data-en="">Authentication and permissions</span></a> · <a href="../mcp/guides/failure-library.html#tool-input"><span data-zh="">工具输入错误</span><span data-en="">Invalid tool inputs</span></a> · <a href="../mcp/guides/failure-library.html#json"><span data-zh="">输出格式错误</span><span data-en="">Invalid output format</span></a></p>
-</nav>
-<div class="panel warn">
-<h2 class="warn"><span data-zh="">头号误解</span><span data-en="">Top misconception</span></h2>
-<ul>
-<li><span data-zh="">以为「provider-agnostic」= 换provider 零改动 —— 文档给了 100+ 的承诺但没给量化保证，本档标记为官方文档未单列</span><span data-en="">Reading "provider-agnostic" as "switching providers costs nothing" — the docs promise 100+ without a quantified guarantee; this site marks it unverified</span></li>
-<li><span data-zh="">以为 SandboxAgent 在 Windows 上开箱可用 —— 本地路径只有 <code>UnixLocalSandboxClient</code>（macOS/Linux），Windows 要走 Docker 或 hosted</span><span data-en="">Assuming SandboxAgent works out of the box on Windows — the local path is only <code>UnixLocalSandboxClient</code> (macOS/Linux); Windows needs Docker or hosted</span></li>
-<li><span data-zh="">以为 Guardrails 能当权限护栏用 —— 它是输入/输出校验，不是沙箱边界；两者能解决的风险类型不同</span><span data-en="">Assuming Guardrails work as a permission boundary — they are input/output validation, not a sandbox boundary; they address different risk types</span></li>
-<li><span data-zh="">以为这是 OpenAI 闭源 SDK 的「官方壳」 —— 它本身是 MIT 开源框架，官方明确「committed to continuing to build the Agents SDK as an open source framework」</span><span data-en="">Assuming this is an official shell around OpenAI's closed-source SDK — it is itself an MIT-licensed framework, and the official docs state they are "committed to continuing to build the Agents SDK as an open source framework"</span></li>
-</ul>
-</div>
-<div class="panel">
-<h2><span data-zh="">证据来源</span><span data-en="">Evidence sources</span></h2>
-<p class="t-sm"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-10-23，<span data-zh="">内容更新</span><span data-en="">Content updated</span> 2026-09-30。<span data-zh="">只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en="">This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
-<table class="src">
-<thead><tr><th class="w-20"><span data-zh="">类型</span><span data-en="">Type</span></th><th class="w-52"><span data-zh="">名称</span><span data-en="">Name</span></th><th><span data-zh="">链接</span><span data-en="">Link</span></th></tr></thead>
-<tbody>
-<tr><td>repo</td><td><span data-zh="">OpenAI Agents SDK · 仓库（Python）</span><span data-en="">OpenAI Agents SDK · repository (Python)</span></td><td><a href="https://github.com/openai/openai-agents-python" rel="noopener" target="_blank">https://github.com/openai/openai-agents-python</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">官方文档首页</span><span data-en="">Official docs homepage</span></td><td><a href="https://openai.github.io/openai-agents-python/" rel="noopener" target="_blank">https://openai.github.io/openai-agents-python/</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">Models（provider-agnostic、Non-OpenAI models、Any-LLM / LiteLLM 适配器）</span><span data-en="">Models (provider-agnostic, Non-OpenAI models, Any-LLM / LiteLLM adapters)</span></td><td><a href="https://openai.github.io/openai-agents-python/models/" rel="noopener" target="_blank">https://openai.github.io/openai-agents-python/models/</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">Using any model via LiteLLM（"use any AI model"、100+ models）</span><span data-en="">Using any model via LiteLLM ("use any AI model", 100+ models)</span></td><td><a href="https://openai.github.io/openai-agents-python/models/litellm/" rel="noopener" target="_blank">https://openai.github.io/openai-agents-python/models/litellm/</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">Sandbox agents（官方专章）</span><span data-en="">Sandbox agents (official dedicated chapter)</span></td><td><a href="https://openai.github.io/openai-agents-python/sandbox_agents" rel="noopener" target="_blank">https://openai.github.io/openai-agents-python/sandbox_agents</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">Guardrails（官方专章）</span><span data-en="">Guardrails (official dedicated chapter)</span></td><td><a href="https://openai.github.io/openai-agents-python/guardrails/" rel="noopener" target="_blank">https://openai.github.io/openai-agents-python/guardrails/</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">Human in the loop（官方专章）</span><span data-en="">Human in the loop (official dedicated chapter)</span></td><td><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" rel="noopener" target="_blank">https://openai.github.io/openai-agents-python/human_in_the_loop/</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">Sessions（官方专章）</span><span data-en="">Sessions (official dedicated chapter)</span></td><td><a href="https://openai.github.io/openai-agents-python/sessions/" rel="noopener" target="_blank">https://openai.github.io/openai-agents-python/sessions/</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">Sandbox clients（平台差异与 hosted client）</span><span data-en="">Sandbox clients (platform differences and the hosted client)</span></td><td><a href="https://openai.github.io/openai-agents-python/sandbox/clients/" rel="noopener" target="_blank">https://openai.github.io/openai-agents-python/sandbox/clients/</a></td></tr>
-<tr><td>repo</td><td><span data-zh="">Agents SDK JS/TS（独立仓，MIT，3,935★，滚动核验 2026-10-23）</span><span data-en="">Agents SDK JS/TS (separate repo, MIT, 3,935★, rolling verification 2026-10-23)</span></td><td><a href="https://github.com/openai/openai-agents-js" rel="noopener" target="_blank">https://github.com/openai/openai-agents-js</a></td></tr>
-<tr><td>changelog</td><td><span data-zh="">Releases（0.22.3 @ 2026-09-17）</span><span data-en="">Releases (0.22.3 @ 2026-09-17)</span></td><td><a href="https://github.com/openai/openai-agents-python/releases" rel="noopener" target="_blank">https://github.com/openai/openai-agents-python/releases</a></td></tr>
-</tbody>
-</table>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">实测记录</span><span data-en="">Test notes</span></h2>
-<span data-zh=""><p>本档未跑集成与性能实测；结论只覆盖 API 与官方文档披露的能力面。</p>
-<p><strong>实测建议</strong>（按 harness 分区五维度定制到这个 SDK 的重点）：</p>
-<div class="tbl-wrap"><table><thead><tr><th>#</th><th>测什么</th><th>为什么值得测</th></tr></thead><tbody><tr><td>1</td><td>最小 hello agent 要几个文件、多少行</td><td>官方称 lightweight，要验证「薄」到什么程度</td></tr><tr><td>2</td><td>Guardrails 能不能拦住「读文件」类越权</td><td>官方定位是 input/output 校验，与文件访问权限不是一回事</td></tr><tr><td>3</td><td>SandboxAgent 在 <strong>Windows</strong> 上的最小可用路径</td><td>官方示例是 Unix，Windows 要另走 Docker</td></tr><tr><td>4</td><td>换成 litellm / any-llm 接本地模型要改多少</td><td>官方说 provider-agnostic，验证真实改动量</td></tr><tr><td>5</td><td>Sessions 断掉进程后恢复状态是否完整</td><td>这是本档最关心的「可靠长期运行」</td></tr></tbody></table></div></span><span data-en=""><p>This site has not completed measured runs. The test protocol is at <a href="https://github.com/speculcom/ai-handbook/blob/main/tools/protocols/framework/_protocol.md" rel="noopener" target="_blank">protocols/framework/_protocol.md</a>.</p>
-<p><strong>Suggested runs</strong> (tailored to this SDK within the harness section's five dimensions):</p>
-<div class="tbl-wrap"><table><thead><tr><th>#</th><th>What to test</th><th>Why it is worth testing</th></tr></thead><tbody><tr><td>1</td><td>How many files and lines for a minimal hello agent</td><td>officially called lightweight — verify just how "thin"</td></tr><tr><td>2</td><td>Can Guardrails block an over-reach like "read a file"</td><td>officially positioned as input/output validation, not file-access permission</td></tr><tr><td>3</td><td>Minimal usable path of SandboxAgent on <strong>Windows</strong></td><td>the official example is Unix; Windows needs Docker</td></tr><tr><td>4</td><td>How much changes when switching to litellm / any-llm with a local model</td><td>officially provider-agnostic — verify the real diff size</td></tr><tr><td>5</td><td>After killing the process, does Sessions restore state completely</td><td>our biggest "reliable long-running" concern</td></tr></tbody></table></div></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">provider-agnostic 是官方写在首段的</span><span data-en="">Provider-agnostic is in the official first paragraph</span></h2>
-<span data-zh=""><p>官方首段把这条写在最前面：</p>
-<blockquote>The OpenAI Agents SDK is a lightweight yet powerful framework for building multi-agent workflows.</blockquote>
-<blockquote>It is <strong>provider-agnostic</strong>, supporting the OpenAI Responses and Chat Completions APIs, as well as <strong>100+ other LLMs</strong>.</blockquote>
-<p><strong>这是本档的第一决策点。</strong> 代码层面的证据也一致：</p>
-<ul><li>核心依赖 <code>openai&gt;=3.0.0</code>。</li><li>另有 <code>litellm</code> 与 <code>any-llm</code> 两个可选 extra，作为非 OpenAI 路径。</li></ul>
-<p>⚠ 但要说清边界：<strong>「100+」是官方声明，本档未做端到端实测具体各家 provider 的能力对齐度。</strong></p>
-<p>工具调用、structured output、多模态在各家差异很大。</p></span><span data-en=""><p>The official first paragraph puts this up front:</p>
-<blockquote>The OpenAI Agents SDK is a lightweight yet powerful framework for building multi-agent workflows.</blockquote>
-<blockquote>It is <strong>provider-agnostic</strong>, supporting the OpenAI Responses and Chat Completions APIs, as well as <strong>100+ other LLMs</strong>.</blockquote>
-<p><strong>This is our first decision point.</strong> The code-level evidence agrees:</p>
-<ul><li>Core dependency <code>openai&gt;=3.0.0</code>.</li><li>Two optional extras <code>litellm</code> and <code>any-llm</code>, as non-OpenAI paths.</li></ul>
-<p>⚠ But state the boundary: <strong>"100+" is an official claim; we have not measured the capability alignment of specific providers.</strong></p>
-<p>Tool calling, structured output, and multimodal support vary a lot across vendors.</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">与 Deep Agents 的对照：本档最该给用户看的一张表</span><span data-en="">Versus Deep Agents: the table our readers most need to see</span></h2>
-<span data-zh=""><p>两个都在 Python agent harness 档，风格完全相反：</p>
-<div class="tbl-wrap"><table><thead><tr><th>维度</th><th><strong>OpenAI Agents SDK</strong></th><th><strong>Deep Agents</strong></th></tr></thead><tbody><tr><td>风格</td><td>primitives-only，薄</td><td>batteries-included，厚</td></tr><tr><td>filesystem</td><td>不预置（要自己接，或用 SandboxAgent）</td><td><strong>核心卖点</strong>，可插拔后端</td></tr><tr><td>子代理</td><td>agents as tools / handoffs（需自己建）</td><td><strong>预置</strong> sub-agents</td></tr><tr><td>上下文管理</td><td>只有 Sessions（会话历史）</td><td>summarize + <strong>落盘</strong> + 跨会话记忆</td></tr><tr><td>权限</td><td><strong>内建 guardrails + human-in-the-loop</strong></td><td>官方明说「trust the LLM」，边界归你</td></tr><tr><td>运行形态</td><td>你自己跑（本地/容器/Redis）</td><td>你自己跑</td></tr></tbody></table></div>
-<p><strong>选型口诀</strong>：想要「安全内建」选前者，想要「功能内建」选后者。</p></span><span data-en=""><p>Both sit in the Python agent-harness tier, with completely opposite styles:</p>
-<div class="tbl-wrap"><table><thead><tr><th>Dimension</th><th><strong>OpenAI Agents SDK</strong></th><th><strong>Deep Agents</strong></th></tr></thead><tbody><tr><td>Style</td><td>primitives-only, thin</td><td>batteries-included, thick</td></tr><tr><td>filesystem</td><td>not preset (wire your own, or use SandboxAgent)</td><td><strong>core selling point</strong>, pluggable backends</td></tr><tr><td>subagents</td><td>agents as tools / handoffs (build them yourself)</td><td><strong>preset</strong> sub-agents</td></tr><tr><td>context management</td><td>only Sessions (conversation history)</td><td>summarize + <strong>disk spill</strong> + cross-session memory</td></tr><tr><td>permissions</td><td><strong>built-in guardrails + human-in-the-loop</strong></td><td>officially "trust the LLM"; boundaries are yours</td></tr><tr><td>run form</td><td>you run it (local/container/Redis)</td><td>you run it</td></tr></tbody></table></div>
-<p><strong>Selection rule</strong>: want security built in → the former; want features built in → the latter.</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">SandboxAgent：本地文件能力的官方答案，但有个 Windows 坑</span><span data-en="">SandboxAgent: the official answer for local files — with a Windows pitfall</span></h2>
-<span data-zh=""><p>普通 <code>Agent</code> 不带本地工作区。官方为此单独提供 <strong><code>SandboxAgent</code></strong>：</p>
-<blockquote>Use a <code>SandboxAgent</code> when the agent needs to inspect files, run commands, apply patches, or <strong>preserve workspace state across longer tasks</strong>.</blockquote>
-<p>它的 <code>default_manifest</code> 可以声明要检出的仓库：</p>
-<pre class="code"><code>agent = SandboxAgent(
-    name="Workspace Assistant",
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/" aria-current="page"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+    <div class="container detail">
+      <nav class="crumbs" aria-label="面包屑" data-ui-aria-label-zh="面包屑" data-ui-aria-label-en="Breadcrumb">
+        <a href="https://tools.specul.com/"><span data-zh>AI 工具</span><span data-en>AI Tools</span></a>
+        <span aria-current="page">Frameworks</span>
+      </nav>
+      <a class="back" href="./">← Frameworks</a>
+
+      <div class="detail-head">
+        <div class="mark" style="--card-accent:&quot;#10A37F&quot;" aria-hidden="true"><span data-zh>OA</span><span data-en>OP</span></div>
+        <div>
+          <h1><span data-zh>OpenAI Agents SDK</span><span data-en>OpenAI Agents SDK</span></h1>
+          <div class="vendor is-caps">OpenAI</div>
+        </div>
+      </div>
+
+      <nav class="panel is-slim" aria-label="档案目录" data-ui-aria-label-zh="档案目录" data-ui-aria-label-en="Profile contents"><p><span data-zh>先看你关心的部分</span><span data-en>Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></a> · <a href="#dimension-runtime"><span data-zh>运行位置</span><span data-en>Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh>本地文件</span><span data-en>Local files</span></a> · <a href="#dimension-background"><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></a> · <a href="#dimension-context"><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></a> · <a href="#dimension-permissions"><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></a> · <a href="#dimension-fit"><span data-zh>适合什么任务</span><span data-en>Best for</span></a></p></nav>
+      <div class="badges">
+        <span class="tag on"><span data-zh>Python</span><span data-en>Python</span></span>
+        <span class="tag on"><span data-zh>开源</span><span data-en>Open source</span></span>
+        <span class="tag on"><span data-zh>MIT</span><span data-en>MIT</span></span>
+        <span class="tag on"><span data-zh>编程底座</span><span data-en>Coding framework</span></span>
+        <span class="tag on"><span data-zh>通用harness</span><span data-en>General-purpose harness</span></span>
+        <span class="tag on"><span data-zh>guardrails</span><span data-en>guardrails</span></span>
+        <span class="tag on"><span data-zh>MCP</span><span data-en>MCP</span></span>
+        <span class="tag on"><span data-zh>human-in-the-loop</span><span data-en>human-in-the-loop</span></span>
+        <span class="tag on"><span data-zh>sandbox</span><span data-en>sandbox</span></span>
+        <span class="t-state is-ok"><span data-zh>8 项已核</span><span data-en>8 axes checked</span></span>
+        <span class="t-state is-ok"><span data-zh>活跃</span><span data-en>Active</span></span>
+        <span class="badge"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-24</span>
+      </div>
+
+      <p class="t-sm"><span data-zh>两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en>Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
+      <section class="snapshot" aria-label="决策快照" data-ui-aria-label-zh="决策快照" data-ui-aria-label-en="Decision snapshot">
+      <div class="snap-head">
+        <h2><span data-zh>30 秒判断：它能不能进你的候选名单</span><span data-en>30-second check: should it make your shortlist?</span></h2>
+        
+      </div>
+      <div class="snap-grid">
+        <div class="snap-item"><span class="snap-k"><span data-zh>一句话</span><span data-en>In one line</span></span><p><span data-zh>OpenAI Agents SDK 是「primitives-only 的多agent harness」。</span><span data-en>&quot;A primitives-only multi-agent harness&quot; — the official description is &quot;lightweight…</span></p></div>
+        <div class="snap-item"><span class="snap-k"><span data-zh>怎么用它</span><span data-en>How you use it</span></span><p><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span> · <span data-zh>框架 / SDK</span><span data-en>Framework / SDK</span></p></div>
+        <div class="snap-item"><span class="snap-k"><span data-zh>许可 / 商用</span><span data-en>Licence / commercial use</span></span><p><span data-zh>开源许可</span><span data-en>Open licence</span></p><small><span data-zh>商用前读原文，别只看标签</span><span data-en>Read the original licence before commercial use</span></small></div>
+        <div class="snap-item"><span class="snap-k"><span data-zh>中国大陆</span><span data-en>Mainland China</span></span><p><span data-zh>大陆可直连</span><span data-en>Direct in mainland</span> · <span data-zh>未见于备案</span><span data-en>Not in filing list</span></p></div>
+      </div>
+      <p class="snap-note"><span data-zh>这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en>These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
+    </section>
+            <div class="panel is-slim">
+        <h2 id="known-unknowns"><span data-zh>未确认的信息</span><span data-en>Information not confirmed</span></h2>
+        <span data-zh>
+        <ul>
+          <li>100+ provider 各自的能力对齐度矩阵</li>
+          <li>hosted sandbox client 的可用区域、配额与计费方式（报价按本档的报价记录约定本档不采）</li>
+          <li>Sessions 后端在多进程/多机下的并发写语义</li>
+          <li>litellm / any-llm extra 的实际依赖体积与升级冲突</li>
+        </ul></span><span data-en>
+        <ul>
+          <li>A capability-alignment matrix across the 100+ providers</li>
+          <li>Regions, quotas, and billing of the hosted sandbox client (quotes not recorded per our price-recording policy)</li>
+          <li>Concurrent-write semantics of Sessions backends across multi-process/multi-machine</li>
+          <li>The real dependency footprint and upgrade conflicts of the litellm / any-llm extras</li>
+        </ul></span>
+      </div>
+
+
+            
+      <div class="panel-lead"><span data-zh><p><strong>OpenAI Agents SDK 是「primitives-only 的多agent harness」。</strong></p>
+            <p>官方自述 lightweight yet powerful：filesystem / 规划 / 记忆都不替你决定。</p></span><span data-en><p><strong>&quot;A primitives-only multi-agent harness&quot;</strong> — the official description is &quot;lightweight yet powerful&quot;: it hands you the agent-loop primitives and does not decide for you how the filesystem, planning or memory work.</p></span></div>
+
+            <div class="panel is-slim">
+        <h2><span data-zh>适合与不适合</span><span data-en>When to use it, when not to</span></h2>
+<span data-zh>        <div><p><strong>适合</strong>：</p></div>
+        <div><ul><li>要薄 harness，要内建 guardrails 与 human-in-the-loop。</li><li>要 MCP 一等支持，团队是 Python 栈。</li></ul></div>
+        <div class="warn-p"><p><strong>不适合</strong>：</p></div>
+        <div><ul><li>要开箱即用的长任务工作区（用 Deep Agents 或走 SandboxAgent 路线）。</li><li>TypeScript 生态（用 openai-agents-js）。</li></ul></div></span><span data-en>        <div><p><strong>Fits</strong>: you want a thin harness with built-in guardrails / human-in-the-loop, first-class MCP support, and a Python stack. <strong>Not a fit</strong>: a ready-made long-task workspace (use Deep Agents or the SandboxAgent route); a TypeScript ecosystem (use openai-agents-js).</p></div></span>
+      </div>
+
+            <div class="panel">
+        <h2><span data-zh>中文生态</span><span data-en>China availability</span> <span class="panel-note"><span data-zh>国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en>domestic / direct access / CAC filing · snapshot</span> 2026-10-23</span></h2>
+        <dl class="cn-rows">
+          <dt><span data-zh>出品属地</span><span data-en>Origin</span></dt><dd><span data-zh>国外出品</span><span data-en>foreign-made</span>　<span data-zh>国外主体（网信办公示名单未见对应备案主体）。</span><span data-en>foreign entity (no matching filing entity in the CAC registry).</span></dd>
+          <dt><span data-zh>国内使用</span><span data-en>Direct access</span></dt><dd><span data-zh>大陆可直连</span><span data-en>direct OK</span>　<span data-zh>openai.github.io 直连实测 200；PyPI 实测可达。</span><span data-en>openai.github.io measured 200 direct; PyPI measured reachable.</span></dd>
+          <dt><span data-zh>备案状态</span><span data-en>CAC filing</span></dt><dd><span data-zh>未见于备案名单</span><span data-en>not in filing list</span>：<span data-zh>未见于网信办公示名单（2026-10-20 检索 13 批附件，https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm）；该产品未面向大陆公众提供服务，备案不适用。</span><span data-en>not in the CAC public registry (13 batch attachments searched 2026-10-20, https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm); the product does not serve the mainland public, so filing does not apply.</span></dd>
+        </dl>
+        <p class="cn-foot"><span data-zh>备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en>Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
+      </div>
+
+
+      <div class="block-head">
+        <h2 class="t-h2"><span data-zh>8 个问题，一张表</span><span data-en>8 questions, one table</span></h2>
+        <p class="t-section-lead">8 <span data-zh>个问题</span><span data-en>questions</span>, <span data-zh>与同类对象逐项可比</span><span data-en>each comparable item by item with its peers</span>.</p>
+      </div>
+      <dl class="axes">
+        <div class="axis" id="dimension-model_access">
+          <dt><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></dt>
+          <dd><span data-zh><p><strong>官方自述 provider-agnostic。</strong> 官方的接入口径是一句话： 支持 OpenAI 两套 API，也支持 100+ 其他 LLM。</p>
+            <p><strong>官方原文</strong>：&quot;It is provider-agnostic, supporting the OpenAI Responses and Chat Completions APIs, as well as <strong>100+ other LLMs</strong>.&quot;</p>
+            <p>实现路径有两层证据：</p>
+            <ul><li>核心依赖是 <code>openai&gt;=3.0.0</code>。</li><li>可选依赖有两个 extra，都是非 OpenAI 路径。</li></ul>
+            <p>两个 extra 分别是 <code>litellm</code>（<code>openai-agents[litellm]</code>） 与 <code>any-llm</code>（<code>openai-agents[any-llm]</code>，要求 Python ≥3.11）。</p>
+            <p><strong>官方 <code>models</code> 页给出完整接入面（已核验）。</strong> 官方专列 &quot;Non-OpenAI models&quot; 与 &quot;Third-party adapters&quot; 两节。</p>
+            <p>两节里的接入点：</p>
+            <ul><li><strong>内置 provider 接入点</strong>可指向 OpenAI 兼容端点。</li><li>另有 <strong>Any-LLM / LiteLLM 两个 beta 适配器</strong>。</li></ul>
+            <p>内置接入点的官方示例：</p>
+            <blockquote><code>MultiProvider(openai_base_url=&quot;https://openrouter.ai/api/v1&quot;)</code></blockquote>
+            <p>适配器的官方示例：</p>
+            <blockquote><code>anthropic/claude-3-5-sonnet</code></blockquote>
+            <p>LiteLLM 页上的口径是：一个接口接 100+ 模型，也可以用任何 AI 模型。</p>
+            <p><strong>官方原文</strong>：&quot;allows you to use <strong>100+ models</strong> via a single interface ... use <strong>any AI model</strong> in the Agents SDK&quot;</p>
+            <p><strong>换 provider 的改动量 = 换 <code>model</code></strong>（字符串名 / <code>LitellmModel(...)</code> / provider 前缀）。</p>
+            <p>⚠ 但官方<strong>没有「零改动」的量化承诺</strong>，各家能力对齐度需实测。</p></span><span data-en><p><strong>The official self-description is provider-agnostic.</strong> The official access statement is one sentence: the OpenAI two APIs are supported, and so are 100+ other LLMs.</p>
+            <p><strong>Official wording</strong>: &quot;It is provider-agnostic, supporting the OpenAI Responses and Chat Completions APIs, as well as <strong>100+ other LLMs</strong>.&quot;</p>
+            <p>The implementation path has two layers of evidence:</p>
+            <ul><li>The core dependency is <code>openai&gt;=3.0.0</code>.</li><li>There are two optional extras, both non-OpenAI paths.</li></ul>
+            <p>The two extras are <code>litellm</code> (<code>openai-agents[litellm]</code>) and <code>any-llm</code> (<code>openai-agents[any-llm]</code>, requires Python ≥3.11).</p>
+            <p><strong>The official <code>models</code> page gives the full access surface (verified).</strong> The official docs dedicate &quot;Non-OpenAI models&quot; and &quot;Third-party adapters&quot; sections.</p>
+            <p>Access points in those sections:</p>
+            <ul><li><strong>Built-in provider access points</strong> can point at OpenAI-compatible endpoints.</li><li>Plus <strong>Any-LLM / LiteLLM beta adapters</strong>.</li></ul>
+            <p>Official example of the built-in access point:</p>
+            <blockquote><code>MultiProvider(openai_base_url=&quot;https://openrouter.ai/api/v1&quot;)</code></blockquote>
+            <p>Official adapter example:</p>
+            <blockquote><code>anthropic/claude-3-5-sonnet</code></blockquote>
+            <p>The LiteLLM page&#39;s wording: one interface to 100+ models, and any AI model can be used.</p>
+            <p><strong>Official wording</strong>: &quot;allows you to use <strong>100+ models</strong> via a single interface ... use <strong>any AI model</strong> in the Agents SDK&quot;</p>
+            <p><strong>Switching providers = change the <code>model</code></strong> (a string name / <code>LitellmModel(...)</code> / provider prefix).</p>
+            <p>⚠ But the official docs make <strong>no &quot;zero-change&quot; quantitative promise</strong>; per-vendor capability alignment needs testing.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-runtime">
+          <dt><span data-zh>运行位置</span><span data-en>Where it runs</span></dt>
+          <dd><span data-zh><p><strong>你自己运营进程 —— 它是库，不是服务。</strong></p>
+            <p>README 的四种运行方式全部是本地代码调用：</p>
+            <ul><li><code>Runner.run_sync</code></li><li><code>RealtimeRunner.run</code></li><li><code>VoicePipeline.run</code></li><li>sandbox client</li></ul>
+            <p>唯一例外是 <strong>SandboxAgent 的 hosted sandbox client</strong> —— 官方提到可以用托管沙箱。</p>
+            <p>⚠ 但那依赖 OpenAI 侧的容器服务，不是「整个 agent 托管」。</p></span><span data-en><p><strong>You run the process yourself — it is a library, not a service.</strong></p>
+            <p>All four run modes in the README are local code calls:</p>
+            <ul><li><code>Runner.run_sync</code></li><li><code>RealtimeRunner.run</code></li><li><code>VoicePipeline.run</code></li><li>sandbox client</li></ul>
+            <p>The only exception is <strong>SandboxAgent&#39;s hosted sandbox client</strong> — the official docs mention a hosted sandbox is available.</p>
+            <p>⚠ But that depends on OpenAI-side container services; it is not &quot;the whole agent hosted&quot;.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-local_files">
+          <dt><span data-zh>本地文件</span><span data-en>Local files</span></dt>
+          <dd><span data-zh><p><strong>本地文件能力明确存在，但不在默认 agent 里。</strong></p>
+            <p>官方为「需要检查文件、跑命令、打补丁，或在长任务间保留工作区状态」 的场景单独提供了 <strong><code>SandboxAgent</code></strong>。</p>
+            <p><strong>官方原文</strong>：SandboxAgent 是 preconfigured to work with a container to perform work over long time horizons</p>
+            <p>它的 <code>default_manifest</code> 里可以声明 <code>GitRepo(repo=..., ref=...)</code>。</p>
+            <p><strong>沙箱客户端分平台</strong>：</p>
+            <ul><li><code>UnixLocalSandboxClient</code> —— macOS / Linux。</li><li>Windows 须用 <code>DockerSandboxClient</code>（需 <code>openai-agents[docker]</code> extra）。</li><li>Windows 也可用 hosted sandbox client。</li></ul>
+            <p>⚠ <strong>这条是本档选型时的实用信息：Windows 用户不能直接用本地 Unix 沙箱路径。</strong></p></span><span data-en><p><strong>Local-file capability explicitly exists, but not in the default agent.</strong></p>
+            <p>For scenarios that &quot;need to inspect files, run commands, apply patches, or preserve workspace state across longer tasks&quot; the official docs provide <strong><code>SandboxAgent</code></strong> separately.</p>
+            <p><strong>Official wording</strong>: SandboxAgent is preconfigured to work with a container to perform work over long time horizons</p>
+            <p>Its <code>default_manifest</code> can declare <code>GitRepo(repo=..., ref=...)</code>.</p>
+            <p><strong>Sandbox clients split by platform</strong>:</p>
+            <ul><li><code>UnixLocalSandboxClient</code> — macOS / Linux.</li><li>Windows must use <code>DockerSandboxClient</code> (requires the <code>openai-agents[docker]</code> extra).</li><li>Windows can also use the hosted sandbox client.</li></ul>
+            <p>⚠ <strong>A practical selection note: Windows users cannot use the local Unix sandbox path directly.</strong></p></span></dd>
+        </div>
+        <div class="axis" id="dimension-background">
+          <dt><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></dt>
+          <dd><span data-zh><p><strong>自托管 = 关了就停。</strong> README 没有托管执行选项 （Realtime 是长连接，但进程仍在自己手里）。</p>
+            <p><strong>断点续跑有官方支撑。</strong> Sessions 章节写明 <strong>官方原文</strong>：&quot;Automatic conversation history management across agent runs&quot;。</p>
+            <p>可选后端有 SQLite（SQLAlchemy 依赖）与 Redis（<code>openai-agents[redis]</code>）。</p>
+            <p>SandboxAgent 的 default_manifest 也面向 <strong>官方原文</strong>：&quot;preserve workspace state across longer tasks&quot;。</p></span><span data-en><p><strong>Self-hosted = stop it and it&#39;s gone.</strong> The README has no hosted execution option (Realtime is a long connection, but the process stays in your hands).</p>
+            <p><strong>Resuming after interruption has official support.</strong> The Sessions section states <strong>Official wording</strong>: &quot;Automatic conversation history management across agent runs&quot;.</p>
+            <p>Optional backends include SQLite (SQLAlchemy dependency) and Redis (<code>openai-agents[redis]</code>).</p>
+            <p>SandboxAgent&#39;s default_manifest also targets <strong>Official wording</strong>: &quot;preserve workspace state across longer tasks&quot;.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-tools">
+          <dt><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></dt>
+          <dd><span data-zh><p><strong>工具面是官方列出的四类</strong>：functions、MCP、hosted tools， 以及 <strong>agents as tools</strong>（把别的 agent 当工具调）。</p>
+            <p>后两类与 handoffs 并列，都是核心委派机制。</p>
+            <p><strong>MCP 是核心依赖，不是可选。</strong> 这一点看 <code>tools</code> 的依赖声明：</p>
+            <ul><li><code>mcp&gt;=1.19.0,&lt;3</code> 写在 <code>dependencies</code> 里。</li><li>它不在 optional-dependencies 里，是一等能力。</li></ul>
+            <p><strong>Guardrails 可配置。</strong> 官方列「Configurable safety checks for input and output validation」，分 input 与 output 两个方向。</p></span><span data-en><p><strong>The tool surface is the four kinds the official docs list</strong>: functions, MCP, hosted tools, and <strong>agents as tools</strong> (calling other agents as tools).</p>
+            <p>The latter two sit alongside handoffs as core delegation mechanisms.</p>
+            <p><strong>MCP is a core dependency, not optional.</strong> See the dependency declaration:</p>
+            <ul><li><code>mcp&gt;=1.19.0,&lt;3</code> is in <code>dependencies</code>.</li><li>It is not in optional-dependencies — a first-class capability.</li></ul>
+            <p><strong>Guardrails are configurable.</strong> The official list includes &quot;Configurable safety checks for input and output validation&quot;, split into input and output directions.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-context">
+          <dt><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></dt>
+          <dd><span data-zh><p><strong>官方原文只有 Sessions。</strong></p>
+            <p><strong>官方原文</strong>：&quot;Automatic conversation history management across agent runs&quot;</p>
+            <p>可选后端有 Redis（<code>openai-agents[redis]</code>） 与 SQLAlchemy（SQLAlchemy + asyncpg 依赖）。</p>
+            <p><strong>注意与本档主张的分野。</strong></p>
+            <p>Sessions 管的是<strong>会话历史</strong>。</p>
+            <p>本档的「状态 ≠ 上下文」主张里，<strong>把大工具输出落盘</strong>这类手段在本 SDK 属用户自建。</p>
+            <p>SandboxAgent 的沙箱工作区可以承担这个角色，但官方没有把它宣传成 context 管理层。</p></span><span data-en><p><strong>The official wording only has Sessions.</strong></p>
+            <p><strong>Official wording</strong>: &quot;Automatic conversation history management across agent runs&quot;</p>
+            <p>Optional backends include Redis (<code>openai-agents[redis]</code>) and SQLAlchemy (SQLAlchemy + asyncpg dependencies).</p>
+            <p><strong>Note the divergence from our claim.</strong></p>
+            <p>Sessions manages <strong>conversation history</strong>.</p>
+            <p>In our &quot;state ≠ context&quot; claim, measures like <strong>spilling large tool outputs to disk</strong> are user-built in this SDK.</p>
+            <p>SandboxAgent&#39;s sandbox workspace can play that role, but the official docs do not market it as a context-management layer.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-permissions">
+          <dt><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></dt>
+          <dd><span data-zh><p><strong>内建 Guardrails（输入 + 输出双向校验）+ Human in the loop（工具级审批）。</strong></p>
+            <p>这是本档目前见到的<strong>权限面最完整</strong>的内建方案。两句官方原文：</p>
+            <p><strong>官方原文</strong>：&quot;Configurable safety checks for input and output validation&quot;</p>
+            <p><strong>官方原文</strong>：&quot;Built-in mechanisms for involving humans across agent runs&quot;</p>
+            <p><strong>机制细节已核验</strong>（官方 <code>guardrails</code> 与 <code>human_in_the_loop</code> 专章）。 guardrails 共三类：</p>
+            <ul><li><strong>input</strong> —— 只在链条第一个 agent 跑。</li><li><strong>output</strong> —— 只在产出最终输出的 agent 跑。</li><li><strong>tool</strong> —— 包 <code>FunctionTool</code>，执行前后各校验一次，可 skip/replace/raise tripwire。</li></ul>
+            <p>第三条的 tripwire 命中即抛异常并<strong>立即中止</strong>。</p>
+            <p>input 侧可选 <code>run_in_parallel=False</code>，在 agent 启动前拦截。</p>
+            <p><strong>工具级审批</strong>：<code>needs_approval=True|callable</code> 可用在 <code>function_tool</code>、<code>ShellTool</code>、<code>ApplyPatchTool</code>、<code>Agent.as_tool</code>。</p>
+            <p>MCP server 用 <code>require_approval</code>。</p>
+            <p>审批以 run-wide <code>interruptions</code> 暂停，<code>RunState</code> 可序列化/恢复。 参数无法安全解析时 <strong>fail closed</strong>，<code>always_approve</code> 可固化决策。</p>
+            <p>⚠ <strong>边界要说清</strong>：官方<strong>没有</strong>内建文件/网络沙箱。</p>
+            <p>guardrails 是<strong>用户可编程的校验钩子</strong>；真正的沙箱边界交宿主机或 SandboxAgent 容器，不在 guardrail 层。</p>
+            <p>（已查 guardrails、human_in_the_loop、Sandbox agents 三页。）</p>
+            <p>与 Deep Agents 的<strong>「trust the LLM，边界责任交给你」</strong>形成鲜明对照。</p></span><span data-en><p><strong>Built-in Guardrails (input + output two-way validation) + Human in the loop (tool-level approval).</strong></p>
+            <p>This is the <strong>most complete permissions surface</strong> we have seen built in so far. Two official lines:</p>
+            <p><strong>Official wording</strong>: &quot;Configurable safety checks for input and output validation&quot;</p>
+            <p><strong>Official wording</strong>: &quot;Built-in mechanisms for involving humans across agent runs&quot;</p>
+            <p><strong>Mechanism details verified</strong> (official <code>guardrails</code> and <code>human_in_the_loop</code> chapters). Guardrails come in three kinds:</p>
+            <ul><li><strong>input</strong> — runs only on the first agent in the chain.</li><li><strong>output</strong> — runs only on the agent producing the final output.</li><li><strong>tool</strong> — wraps <code>FunctionTool</code>, validates before and after execution; can skip/replace/raise a tripwire.</li></ul>
+            <p>The third kind&#39;s tripwire throws an exception and <strong>aborts immediately</strong>.</p>
+            <p>On the input side, <code>run_in_parallel=False</code> optionally intercepts before the agent starts.</p>
+            <p><strong>Tool-level approval</strong>: <code>needs_approval=True|callable</code> works on <code>function_tool</code>, <code>ShellTool</code>, <code>ApplyPatchTool</code>, <code>Agent.as_tool</code>.</p>
+            <p>MCP servers use <code>require_approval</code>.</p>
+            <p>Approvals pause via run-wide <code>interruptions</code>; <code>RunState</code> is serializable/resumable. When arguments cannot be safely parsed it <strong>fails closed</strong>; <code>always_approve</code> can pin a decision.</p>
+            <p>⚠ <strong>State the boundary</strong>: the official docs have <strong>no</strong> built-in file/network sandbox.</p>
+            <p>guardrails are <strong>user-programmable validation hooks</strong>; the real sandbox boundary is left to the host machine or the SandboxAgent container, not the guardrail layer.</p>
+            <p>(guardrails, human_in_the_loop, and Sandbox agents pages checked.)</p>
+            <p>This contrasts sharply with Deep Agents&#39; <strong>&quot;trust the LLM, boundary responsibility is yours&quot;</strong>.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-fit">
+          <dt><span data-zh>适合什么任务</span><span data-en>Best for</span></dt>
+          <dd><span data-zh><p><strong>适合</strong>：</p>
+            <ul><li>想要「薄 harness」，agent loop 原语之外的自己挑。</li><li>需要 guardrails 与 human-in-the-loop 是内建的。</li><li>需要 MCP 一等支持，团队是 Python 栈。</li></ul>
+            <p><strong>不适合</strong>：</p>
+            <ul><li>想要开箱即用的长任务工作区。</li><li>追求 TypeScript 生态（该用 openai-agents-js）。</li></ul>
+            <p>不适合的两条各有替代路线。长任务工作区用 Deep Agents， 或走该 SDK 的 SandboxAgent 路线。</p></span><span data-en><p><strong>Fits</strong>:</p>
+            <ul><li>You want a &quot;thin harness&quot; and choose everything beyond the agent loop primitives yourself.</li><li>You need guardrails and human-in-the-loop built in.</li><li>You need first-class MCP support and your team is on Python.</li></ul>
+            <p><strong>Does not fit</strong>:</p>
+            <ul><li>You want a batteries-included long-task workspace.</li><li>You are in the TypeScript ecosystem (use openai-agents-js).</li></ul>
+            <p>Both &quot;does not fit&quot; items have alternative routes: for the long-task workspace use Deep Agents, or take this SDK&#39;s SandboxAgent route.</p></span></dd>
+        </div>
+      </dl>
+
+            <div class="panel is-slim" id="license">
+        <h2><span data-zh>许可与使用条款</span><span data-en>Licence and terms of use</span></h2>
+        <p><span data-zh>MIT</span><span data-en>MIT</span></p>
+      </div>
+
+
+      <nav class="panel is-slim" aria-label="使用排查" data-ui-aria-label-zh="使用排查" data-ui-aria-label-en="Troubleshooting">
+        <h2><span data-zh>使用时遇到问题</span><span data-en>When something fails</span></h2>
+        <p><a href="../mcp/guides/failure-library.html#auth"><span data-zh>身份与权限</span><span data-en>Authentication and permissions</span></a> · <a href="../mcp/guides/failure-library.html#tool-input"><span data-zh>工具输入错误</span><span data-en>Invalid tool inputs</span></a> · <a href="../mcp/guides/failure-library.html#json"><span data-zh>输出格式错误</span><span data-en>Invalid output format</span></a></p>
+      </nav>
+
+            <div class="panel warn">
+        <h2 class="warn"><span data-zh>头号误解</span><span data-en>Top misconception</span></h2>
+        <ul>
+
+          <li><span data-zh>以为「provider-agnostic」= 换provider 零改动 —— 文档给了 100+ 的承诺但没给量化保证，本档标记为官方文档未单列</span><span data-en>Reading &quot;provider-agnostic&quot; as &quot;switching providers costs nothing&quot; — the docs promise 100+ without a quantified guarantee; this site marks it unverified</span></li>
+          <li><span data-zh>以为 SandboxAgent 在 Windows 上开箱可用 —— 本地路径只有 <code>UnixLocalSandboxClient</code>（macOS/Linux），Windows 要走 Docker 或 hosted</span><span data-en>Assuming SandboxAgent works out of the box on Windows — the local path is only <code>UnixLocalSandboxClient</code> (macOS/Linux); Windows needs Docker or hosted</span></li>
+          <li><span data-zh>以为 Guardrails 能当权限护栏用 —— 它是输入/输出校验，不是沙箱边界；两者能解决的风险类型不同</span><span data-en>Assuming Guardrails work as a permission boundary — they are input/output validation, not a sandbox boundary; they address different risk types</span></li>
+          <li><span data-zh>以为这是 OpenAI 闭源 SDK 的「官方壳」 —— 它本身是 MIT 开源框架，官方明确「committed to continuing to build the Agents SDK as an open source framework」</span><span data-en>Assuming this is an official shell around OpenAI&#39;s closed-source SDK — it is itself an MIT-licensed framework, and the official docs state they are &quot;committed to continuing to build the Agents SDK as an open source framework&quot;</span></li>
+        </ul>
+      </div>
+
+
+
+
+      <div class="panel">
+        <h2><span data-zh>证据来源</span><span data-en>Evidence sources</span></h2>
+        <p class="t-sm"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-24，<span data-zh>内容更新</span><span data-en>Content updated</span> 2026-12-24。<span data-zh>只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en>This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
+        <table class="src">
+          <thead><tr><th class="w-20"><span data-zh>类型</span><span data-en>Type</span></th><th class="w-52"><span data-zh>名称</span><span data-en>Name</span></th><th><span data-zh>链接</span><span data-en>Link</span></th></tr></thead>
+          <tbody>
+            <tr><td>repo</td><td><span data-zh>OpenAI Agents SDK · 仓库（Python）</span><span data-en>OpenAI Agents SDK · repository (Python)</span></td><td><a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noopener">https://github.com/openai/openai-agents-python</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>官方文档首页</span><span data-en>Official docs homepage</span></td><td><a href="https://openai.github.io/openai-agents-python/" target="_blank" rel="noopener">https://openai.github.io/openai-agents-python/</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>Models（provider-agnostic、Non-OpenAI models、Any-LLM / LiteLLM 适配器）</span><span data-en>Models (provider-agnostic, Non-OpenAI models, Any-LLM / LiteLLM adapters)</span></td><td><a href="https://openai.github.io/openai-agents-python/models/" target="_blank" rel="noopener">https://openai.github.io/openai-agents-python/models/</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>Using any model via LiteLLM（&quot;use any AI model&quot;、100+ models）</span><span data-en>Using any model via LiteLLM (&quot;use any AI model&quot;, 100+ models)</span></td><td><a href="https://openai.github.io/openai-agents-python/models/litellm/" target="_blank" rel="noopener">https://openai.github.io/openai-agents-python/models/litellm/</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>Sandbox agents（官方专章）</span><span data-en>Sandbox agents (official dedicated chapter)</span></td><td><a href="https://openai.github.io/openai-agents-python/sandbox_agents" target="_blank" rel="noopener">https://openai.github.io/openai-agents-python/sandbox_agents</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>Guardrails（官方专章）</span><span data-en>Guardrails (official dedicated chapter)</span></td><td><a href="https://openai.github.io/openai-agents-python/guardrails/" target="_blank" rel="noopener">https://openai.github.io/openai-agents-python/guardrails/</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>Human in the loop（官方专章）</span><span data-en>Human in the loop (official dedicated chapter)</span></td><td><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener">https://openai.github.io/openai-agents-python/human_in_the_loop/</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>Sessions（官方专章）</span><span data-en>Sessions (official dedicated chapter)</span></td><td><a href="https://openai.github.io/openai-agents-python/sessions/" target="_blank" rel="noopener">https://openai.github.io/openai-agents-python/sessions/</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>Sandbox clients（平台差异与 hosted client）</span><span data-en>Sandbox clients (platform differences and the hosted client)</span></td><td><a href="https://openai.github.io/openai-agents-python/sandbox/clients/" target="_blank" rel="noopener">https://openai.github.io/openai-agents-python/sandbox/clients/</a></td></tr>
+            <tr><td>repo</td><td><span data-zh>Agents SDK JS/TS（独立仓，MIT，3,935★，滚动核验 2026-10-23）</span><span data-en>Agents SDK JS/TS (separate repo, MIT, 3,935★, rolling verification 2026-10-23)</span></td><td><a href="https://github.com/openai/openai-agents-js" target="_blank" rel="noopener">https://github.com/openai/openai-agents-js</a></td></tr>
+            <tr><td>changelog</td><td><span data-zh>Releases（0.29.0 @ 2026-12-21；含 A2A executor 与协作取消）</span><span data-en>Releases (0.29.0 @ 21 December 2026; includes A2A executor and cooperative cancellation)</span></td><td><a href="https://github.com/openai/openai-agents-python/releases" target="_blank" rel="noopener">https://github.com/openai/openai-agents-python/releases</a></td></tr>
+            <tr><td>changelog</td><td><span data-zh>v0.29.0 / A2A 服务端执行器（A2AExecutor、openai-agents[a2a]、协作取消）</span><span data-en>v0.29.0 / A2A server executor (A2AExecutor, openai-agents[a2a], cooperative cancellation)</span></td><td><a href="https://github.com/openai/openai-agents-python/releases/tag/v0.29.0" target="_blank" rel="noopener">https://github.com/openai/openai-agents-python/releases/tag/v0.29.0</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>官方文档 · A2A（客户端与服务端执行器、任务级事件、应用负责鉴权与存储）</span><span data-en>Official docs · A2A (client and server executor, task-level events, app-owned auth and storage)</span></td><td><a href="https://openai.github.io/openai-agents-python/a2a/" target="_blank" rel="noopener">https://openai.github.io/openai-agents-python/a2a/</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+            <div class="panel is-slim">
+        <h2><span data-zh>实测记录</span><span data-en>Test notes</span></h2>
+        <span data-zh><p>本档未跑集成与性能实测；结论只覆盖 API 与官方文档披露的能力面。</p>
+            <p><strong>实测建议</strong>（按 harness 分区五维度定制到这个 SDK 的重点）：</p>
+            <div class="tbl-wrap"><table><thead><tr><th>#</th><th>测什么</th><th>为什么值得测</th></tr></thead><tbody><tr><td>1</td><td>最小 hello agent 要几个文件、多少行</td><td>官方称 lightweight，要验证「薄」到什么程度</td></tr><tr><td>2</td><td>Guardrails 能不能拦住「读文件」类越权</td><td>官方定位是 input/output 校验，与文件访问权限不是一回事</td></tr><tr><td>3</td><td>SandboxAgent 在 <strong>Windows</strong> 上的最小可用路径</td><td>官方示例是 Unix，Windows 要另走 Docker</td></tr><tr><td>4</td><td>换成 litellm / any-llm 接本地模型要改多少</td><td>官方说 provider-agnostic，验证真实改动量</td></tr><tr><td>5</td><td>Sessions 断掉进程后恢复状态是否完整</td><td>这是本档最关心的「可靠长期运行」</td></tr></tbody></table></div></span><span data-en><p>This site has not completed measured runs. The test protocol is at <a href="https://github.com/speculcom/ai-handbook/blob/main/tools/protocols/framework/_protocol.md" target="_blank" rel="noopener">protocols/framework/_protocol.md</a>.</p>
+            <p><strong>Suggested runs</strong> (tailored to this SDK within the harness section&#39;s five dimensions):</p>
+            <div class="tbl-wrap"><table><thead><tr><th>#</th><th>What to test</th><th>Why it is worth testing</th></tr></thead><tbody><tr><td>1</td><td>How many files and lines for a minimal hello agent</td><td>officially called lightweight — verify just how &quot;thin&quot;</td></tr><tr><td>2</td><td>Can Guardrails block an over-reach like &quot;read a file&quot;</td><td>officially positioned as input/output validation, not file-access permission</td></tr><tr><td>3</td><td>Minimal usable path of SandboxAgent on <strong>Windows</strong></td><td>the official example is Unix; Windows needs Docker</td></tr><tr><td>4</td><td>How much changes when switching to litellm / any-llm with a local model</td><td>officially provider-agnostic — verify the real diff size</td></tr><tr><td>5</td><td>After killing the process, does Sessions restore state completely</td><td>our biggest &quot;reliable long-running&quot; concern</td></tr></tbody></table></div></span>
+      </div>
+
+
+            <div class="panel is-slim">
+        <h2><span data-zh>provider-agnostic 是官方写在首段的</span><span data-en>Provider-agnostic is in the official first paragraph</span></h2>
+        <span data-zh><p>官方首段把这条写在最前面：</p>
+            <blockquote>The OpenAI Agents SDK is a lightweight yet powerful framework for building multi-agent workflows.</blockquote>
+            <blockquote>It is <strong>provider-agnostic</strong>, supporting the OpenAI Responses and Chat Completions APIs, as well as <strong>100+ other LLMs</strong>.</blockquote>
+            <p><strong>这是本档的第一决策点。</strong> 代码层面的证据也一致：</p>
+            <ul><li>核心依赖 <code>openai&gt;=3.0.0</code>。</li><li>另有 <code>litellm</code> 与 <code>any-llm</code> 两个可选 extra，作为非 OpenAI 路径。</li></ul>
+            <p>⚠ 但要说清边界：<strong>「100+」是官方声明，本档未做端到端实测具体各家 provider 的能力对齐度。</strong></p>
+            <p>工具调用、structured output、多模态在各家差异很大。</p></span><span data-en><p>The official first paragraph puts this up front:</p>
+            <blockquote>The OpenAI Agents SDK is a lightweight yet powerful framework for building multi-agent workflows.</blockquote>
+            <blockquote>It is <strong>provider-agnostic</strong>, supporting the OpenAI Responses and Chat Completions APIs, as well as <strong>100+ other LLMs</strong>.</blockquote>
+            <p><strong>This is our first decision point.</strong> The code-level evidence agrees:</p>
+            <ul><li>Core dependency <code>openai&gt;=3.0.0</code>.</li><li>Two optional extras <code>litellm</code> and <code>any-llm</code>, as non-OpenAI paths.</li></ul>
+            <p>⚠ But state the boundary: <strong>&quot;100+&quot; is an official claim; we have not measured the capability alignment of specific providers.</strong></p>
+            <p>Tool calling, structured output, and multimodal support vary a lot across vendors.</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>与 Deep Agents 的对照：本档最该给用户看的一张表</span><span data-en>Versus Deep Agents: the table our readers most need to see</span></h2>
+        <span data-zh><p>两个都在 Python agent harness 档，风格完全相反：</p>
+            <div class="tbl-wrap"><table><thead><tr><th>维度</th><th><strong>OpenAI Agents SDK</strong></th><th><strong>Deep Agents</strong></th></tr></thead><tbody><tr><td>风格</td><td>primitives-only，薄</td><td>batteries-included，厚</td></tr><tr><td>filesystem</td><td>不预置（要自己接，或用 SandboxAgent）</td><td><strong>核心卖点</strong>，可插拔后端</td></tr><tr><td>子代理</td><td>agents as tools / handoffs（需自己建）</td><td><strong>预置</strong> sub-agents</td></tr><tr><td>上下文管理</td><td>只有 Sessions（会话历史）</td><td>summarize + <strong>落盘</strong> + 跨会话记忆</td></tr><tr><td>权限</td><td><strong>内建 guardrails + human-in-the-loop</strong></td><td>官方明说「trust the LLM」，边界归你</td></tr><tr><td>运行形态</td><td>你自己跑（本地/容器/Redis）</td><td>你自己跑</td></tr></tbody></table></div>
+            <p><strong>选型口诀</strong>：想要「安全内建」选前者，想要「功能内建」选后者。</p></span><span data-en><p>Both sit in the Python agent-harness tier, with completely opposite styles:</p>
+            <div class="tbl-wrap"><table><thead><tr><th>Dimension</th><th><strong>OpenAI Agents SDK</strong></th><th><strong>Deep Agents</strong></th></tr></thead><tbody><tr><td>Style</td><td>primitives-only, thin</td><td>batteries-included, thick</td></tr><tr><td>filesystem</td><td>not preset (wire your own, or use SandboxAgent)</td><td><strong>core selling point</strong>, pluggable backends</td></tr><tr><td>subagents</td><td>agents as tools / handoffs (build them yourself)</td><td><strong>preset</strong> sub-agents</td></tr><tr><td>context management</td><td>only Sessions (conversation history)</td><td>summarize + <strong>disk spill</strong> + cross-session memory</td></tr><tr><td>permissions</td><td><strong>built-in guardrails + human-in-the-loop</strong></td><td>officially &quot;trust the LLM&quot;; boundaries are yours</td></tr><tr><td>run form</td><td>you run it (local/container/Redis)</td><td>you run it</td></tr></tbody></table></div>
+            <p><strong>Selection rule</strong>: want security built in → the former; want features built in → the latter.</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>SandboxAgent：本地文件能力的官方答案，但有个 Windows 坑</span><span data-en>SandboxAgent: the official answer for local files — with a Windows pitfall</span></h2>
+        <span data-zh><p>普通 <code>Agent</code> 不带本地工作区。官方为此单独提供 <strong><code>SandboxAgent</code></strong>：</p>
+            <blockquote>Use a <code>SandboxAgent</code> when the agent needs to inspect files, run commands, apply patches, or <strong>preserve workspace state across longer tasks</strong>.</blockquote>
+            <p>它的 <code>default_manifest</code> 可以声明要检出的仓库：</p>
+            <pre class="code"><code>agent = SandboxAgent(
+    name=&quot;Workspace Assistant&quot;,
     default_manifest=Manifest(
-        entries={"repo": GitRepo(repo="openai/openai-agents-python", ref="main")}
+        entries={&quot;repo&quot;: GitRepo(repo=&quot;openai/openai-agents-python&quot;, ref=&quot;main&quot;)}
     ),
 )</code></pre>
-<p>⚠ <strong>平台差异是选型时必须知道的</strong>：</p>
-<div class="tbl-wrap"><table><thead><tr><th>客户端</th><th>支持平台</th><th>说明</th></tr></thead><tbody><tr><td><code>UnixLocalSandboxClient</code></td><td>macOS / Linux</td><td>README 示例用的就是它</td></tr><tr><td><code>DockerSandboxClient</code></td><td>Windows 等</td><td>需 <code>openai-agents[docker]</code> extra</td></tr><tr><td>hosted sandbox client</td><td>依赖 OpenAI 侧服务</td><td>官方提到可用</td></tr></tbody></table></div>
-<p><strong>Windows 用户不能直接走本地 Unix 沙箱路径。</strong></p></span><span data-en=""><p>A plain <code>Agent</code> carries no local workspace. For this the official docs provide <strong><code>SandboxAgent</code></strong>:</p>
-<blockquote>Use a <code>SandboxAgent</code> when the agent needs to inspect files, run commands, apply patches, or <strong>preserve workspace state across longer tasks</strong>.</blockquote>
-<p>Its <code>default_manifest</code> can declare repositories to check out:</p>
-<pre class="code"><code>agent = SandboxAgent(
-    name="Workspace Assistant",
+            <p>⚠ <strong>平台差异是选型时必须知道的</strong>：</p>
+            <div class="tbl-wrap"><table><thead><tr><th>客户端</th><th>支持平台</th><th>说明</th></tr></thead><tbody><tr><td><code>UnixLocalSandboxClient</code></td><td>macOS / Linux</td><td>README 示例用的就是它</td></tr><tr><td><code>DockerSandboxClient</code></td><td>Windows 等</td><td>需 <code>openai-agents[docker]</code> extra</td></tr><tr><td>hosted sandbox client</td><td>依赖 OpenAI 侧服务</td><td>官方提到可用</td></tr></tbody></table></div>
+            <p><strong>Windows 用户不能直接走本地 Unix 沙箱路径。</strong></p></span><span data-en><p>A plain <code>Agent</code> carries no local workspace. For this the official docs provide <strong><code>SandboxAgent</code></strong>:</p>
+            <blockquote>Use a <code>SandboxAgent</code> when the agent needs to inspect files, run commands, apply patches, or <strong>preserve workspace state across longer tasks</strong>.</blockquote>
+            <p>Its <code>default_manifest</code> can declare repositories to check out:</p>
+            <pre class="code"><code>agent = SandboxAgent(
+    name=&quot;Workspace Assistant&quot;,
     default_manifest=Manifest(
-        entries={"repo": GitRepo(repo="openai/openai-agents-python", ref="main")}
+        entries={&quot;repo&quot;: GitRepo(repo=&quot;openai/openai-agents-python&quot;, ref=&quot;main&quot;)}
     ),
 )</code></pre>
-<p>⚠ <strong>Platform differences are selection-critical</strong>:</p>
-<div class="tbl-wrap"><table><thead><tr><th>Client</th><th>Supported platforms</th><th>Note</th></tr></thead><tbody><tr><td><code>UnixLocalSandboxClient</code></td><td>macOS / Linux</td><td>the README example uses it</td></tr><tr><td><code>DockerSandboxClient</code></td><td>Windows etc.</td><td>requires the <code>openai-agents[docker]</code> extra</td></tr><tr><td>hosted sandbox client</td><td>depends on OpenAI-side services</td><td>officially mentioned as available</td></tr></tbody></table></div>
-<p><strong>Windows users cannot take the local Unix sandbox path directly.</strong></p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">权限面：目前本档见到的最完整内建方案</span><span data-en="">The permissions surface: the most complete built-in scheme we have seen</span></h2>
-<span data-zh=""><div class="tbl-wrap"><table><thead><tr><th>官方提供</th><th>章节</th></tr></thead><tbody><tr><td><strong>Guardrails</strong>（input + output 双向校验）</td><td>「Configurable safety checks for input and output validation」</td></tr><tr><td><strong>Human in the loop</strong>（跨多次运行引入人工）</td><td>「Built-in mechanisms for involving humans across agent runs」</td></tr></tbody></table></div>
-<p><strong>对比 Deep Agents 的官方声明</strong>（原文）：</p>
-<blockquote>Deep Agents follows a "trust the LLM" model... Enforce boundaries at the tool/sandbox level, not by expecting the model to self-police.</blockquote>
-<p><strong>这两句话就是本档「权限归属」这个问题的两种答案</strong>，也是一个真实的选择依据。</p>
-<blockquote><strong>你要内建的输入输出校验，还是你要自己划沙箱边界？</strong></blockquote>
-<p><strong>机制已核验（见 axes.permissions）</strong>：</p>
-<ul><li>guardrails 分 input / output / tool 三类，命中抛 tripwire 中止。</li><li>工具级审批 <code>needs_approval</code> 覆盖 function_tool / ShellTool / ApplyPatchTool / MCP。</li></ul>
-<p>⚠ <strong>边界：官方无内建文件/网络沙箱。</strong></p>
-<p>guardrail 是用户可编程校验钩子。真正的沙箱边界交宿主机或 SandboxAgent 容器。</p></span><span data-en=""><div class="tbl-wrap"><table><thead><tr><th>Officially provided</th><th>Section</th></tr></thead><tbody><tr><td><strong>Guardrails</strong> (input + output two-way validation)</td><td>"Configurable safety checks for input and output validation"</td></tr><tr><td><strong>Human in the loop</strong> (involving humans across runs)</td><td>"Built-in mechanisms for involving humans across agent runs"</td></tr></tbody></table></div>
-<p><strong>Contrast with Deep Agents' official statement</strong> (verbatim):</p>
-<blockquote>Deep Agents follows a "trust the LLM" model... Enforce boundaries at the tool/sandbox level, not by expecting the model to self-police.</blockquote>
-<p><strong>These two sentences are the two answers to our "who owns permissions" question</strong> — and a real selection criterion.</p>
-<blockquote><strong>Do you want built-in input/output validation, or do you want to draw the sandbox boundary yourself?</strong></blockquote>
-<p><strong>Mechanism verified (see axes.permissions)</strong>:</p>
-<ul><li>guardrails split into input / output / tool, with a tripwire abort on hit.</li><li>Tool-level approval <code>needs_approval</code> covers function_tool / ShellTool / ApplyPatchTool / MCP.</li></ul>
-<p>⚠ <strong>Boundary: no built-in file/network sandbox officially.</strong></p>
-<p>A guardrail is a user-programmable validation hook. The real sandbox boundary is left to the host machine or the SandboxAgent container.</p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">「状态 ≠ 上下文」在这两个 SDK 里的不同答案</span><span data-en="">"State ≠ context": the two SDKs answer differently</span></h2>
-<span data-zh=""><div class="tbl-wrap"><table><thead><tr><th></th><th>OpenAI Agents SDK</th><th>Deep Agents</th></tr></thead><tbody><tr><td>会话历史</td><td>Sessions（Redis / SQLAlchemy 后端）</td><td>persistent memory（pluggable state and store）</td></tr><tr><td>长上下文</td><td><strong>无官方 context management 层</strong></td><td>summarize long threads</td></tr><tr><td>大输出落盘</td><td><strong>无官方宣称</strong>（SandboxAgent 的工作区可承担）</td><td><strong>offload tool outputs to disk</strong></td></tr></tbody></table></div>
-<p>本档主张「持久化 ≠ 压缩」时，<strong>Deep Agents 是有官方落盘手段的那一方</strong>。</p>
-<p>⚠ 但要注意：SandboxAgent 的工作区保留（preserve workspace state） 实际上也是一种持久化。</p>
-<p>只是官方没把它归类成 context management。</p>
-<p><strong>这是本档的判断，不是官方表述，已标注为推断。</strong></p></span><span data-en=""><div class="tbl-wrap"><table><thead><tr><th></th><th>OpenAI Agents SDK</th><th>Deep Agents</th></tr></thead><tbody><tr><td>Conversation history</td><td>Sessions (Redis / SQLAlchemy backends)</td><td>persistent memory (pluggable state and store)</td></tr><tr><td>Long context</td><td><strong>no official context-management layer</strong></td><td>summarize long threads</td></tr><tr><td>Large-output disk spill</td><td><strong>no official claim</strong> (SandboxAgent's workspace can serve the role)</td><td><strong>offload tool outputs to disk</strong></td></tr></tbody></table></div>
-<p>When we argue "persistence ≠ compression", <strong>Deep Agents is the side with official disk-spill mechanisms</strong>.</p>
-<p>⚠ But note: SandboxAgent's workspace preservation (preserve workspace state) is itself a form of persistence.</p>
-<p>The official docs just don't classify it as context management.</p>
-<p><strong>This is our judgment, not an official statement — marked as inference.</strong></p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">MCP 是一等能力，不是可选插件</span><span data-en="">MCP is a first-class capability, not an optional plugin</span></h2>
-<span data-zh=""><p><code>pyproject.toml</code> 里 <code>mcp&gt;=1.19.0,&lt;3</code> 在 <strong><code>dependencies</code></strong>，而非 <code>optional-dependencies</code>。</p>
-<p>官方 README 把 MCP 与 functions、hosted tools 并列为工具类型。</p>
-<p><strong>在这套 SDK 里接 MCP server 不需要额外装东西。</strong></p></span><span data-en=""><p>In <code>pyproject.toml</code>, <code>mcp&gt;=1.19.0,&lt;3</code> sits in <strong><code>dependencies</code></strong>, not <code>optional-dependencies</code>.</p>
-<p>The official README lists MCP alongside functions and hosted tools as tool types.</p>
-<p><strong>In this SDK, connecting an MCP server requires installing nothing extra.</strong></p></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">附：JS/TS 版是独立仓，本档不单独收录</span><span data-en="">Appendix: the JS/TS version is a separate repo, not listed separately by us</span></h2>
-<span data-zh=""><p>README 里明确指向 <code>openai/openai-agents-js</code>（滚动核验 2026-10-23：MIT，3,935★，活跃）。</p>
-<blockquote>⚠ <strong>本档不把它作为独立对象收录</strong>：同一产品的第二语言实现， 与本档「一个对象 = 一套决策依据」的粒度不符（同 Deep Agents Code 的处理法）。 记录在此是因为选型时需要知道「Python 版之外还有 JS/TS 版」。</blockquote></span><span data-en=""><p>The README explicitly points to <code>openai/openai-agents-js</code> (rolling verification 2026-10-23: MIT, 3,935★, active).</p>
-<blockquote>⚠ <strong>We do not list it as a separate object</strong>: a second-language implementation of the same product does not match our "one object = one decision basis" granularity (same treatment as Deep Agents Code). It is recorded here because selection requires knowing "a JS/TS version exists besides the Python one".</blockquote></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">核验说明</span><span data-en="">Verification notes</span></h2>
-<span data-zh=""><p><code>confidence: verified</code> 的依据（2026-10-03 由 verified 降级）：</p>
-<blockquote><strong>为什么降级</strong>：下方 ❌ 项的主语是<strong>本档的取证缺口</strong>，不是「官方未提供」。 按 v3 铁律「未知就说未知」，这些条目存在时已按官方文档复核，故标为 verified。 主要缺口：100+ provider 的实际能力对齐度（2026-10-08 已补：guardrail 三类机制与工具级审批已核验）。</blockquote>
-<p>✅ 已核验清单：</p>
-<ul><li>仓库存在与星数（30,233 · 滚动核验 2026-10-23）、许可（MIT，经 license API）。</li><li>最近推送（2026-10-22，仍活跃）。</li><li>最新版本 <strong>0.24.0</strong>（releases @ 2026-10-15）。</li><li><code>pyproject.toml</code> 全文关键项（<code>requires-python &gt;=3.10</code>、<code>mcp&gt;=1.19.0,&lt;3</code> 是核心依赖、 litellm/any-llm/sqlalchemy 均为可选 extra）。</li></ul>
-<ul><li>README 全文十项核心概念、四种运行方式代码示例。</li><li>SandboxAgent 段落与平台差异、JS 版仓元数据。</li></ul>
-<p>❌ 官方文档未单列清单：</p>
-<ul><li>100+ provider 的实际能力对齐度。</li><li>hosted sandbox client 的可用性与计费方式（报价按本档的报价记录约定本档不采）。</li><li>Sessions 的具体后端语义。</li><li>Realtime/Voice 路径的成本。</li></ul></span><span data-en=""><p>Basis for <code>confidence: partial</code> (downgraded from verified on 2026-10-03):</p>
-<blockquote><strong>Why downgraded</strong>: the ❌ items below are <strong>our evidence gaps</strong>, not "the official docs don't provide it". Per the v3 rule "say unknown when unknown", marking verified while these exist would be inflated — downgraded to partial. Main gap: the real capability alignment of the 100+ providers (2026-10-08 additions: the three guardrail mechanisms and tool-level approval are verified).</blockquote>
-<p>✅ Verified list:</p>
-<ul><li>Repository existence and star count (30,233 · rolling verification 2026-10-23), license (MIT, via license API).</li><li>Last push (2026-10-22, still active).</li><li>Latest version <strong>0.24.0</strong> (releases @ 2026-10-15).</li><li>Key items of the full <code>pyproject.toml</code> (<code>requires-python &gt;=3.10</code>, <code>mcp&gt;=1.19.0,&lt;3</code> is a core dependency, litellm/any-llm/sqlalchemy all optional extras).</li></ul>
-<ul><li>Full README: ten core concepts, code examples of the four run modes.</li><li>The SandboxAgent section with platform differences, and the JS-version repo metadata.</li></ul>
-<p>❌ Not verified:</p>
-<ul><li>The real capability alignment of the 100+ providers.</li><li>Availability and billing of the hosted sandbox client (quotes not recorded per our price-recording policy).</li><li>The concrete backend semantics of Sessions.</li><li>Costs of the Realtime/Voice paths.</li></ul></span>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">相关条目</span><span data-en="">Related entries</span></h2>
-<ul class="rel-list">
-<li><span class="rel-t"><a href="./deepagents.html"><span data-zh="">Deep Agents</span><span data-en="">Deep Agents</span></a></span><span class="rel-n"><span data-zh=""><strong>本档最值得对照的一对</strong>：Deep Agents 是 batteries-included（含 filesystem + 子代理 + 上下文管理），本 SDK 是 primitives-only。同一决策树的两个分支。</span><span data-en=""><strong>The pair most worth contrasting on our site</strong>: Deep Agents is batteries-included (filesystem + subagents + context management); this SDK is primitives-only. Two branches of the same decision tree.</span></span></li>
-<li><span class="rel-t"><a href="./claude-agent-sdk.html"><span data-zh="">Claude Agent SDK</span><span data-en="">Claude Agent SDK</span></a></span><span class="rel-n"><span data-zh="">同为「编程底座」档，且同样出自模型厂商。OpenAI 侧走 primitives-only + guardrails 内建，Anthropic 侧的主场是 Claude Code。</span><span data-en="">Also in the "coding-base" tier, also from a model vendor. The OpenAI side goes primitives-only + built-in guardrails; the Anthropic side's home turf is Claude Code.</span></span></li>
-<li><span class="rel-t"><a href="./langgraph.html"><span data-zh="">LangGraph</span><span data-en="">LangGraph</span></a></span><span class="rel-n"><span data-zh="">LangGraph 是 graph runtime，OpenAI Agents SDK 是 agent harness —— 可组合（把图当工具/子代理），但层级不同。</span><span data-en="">LangGraph is a graph runtime; the OpenAI Agents SDK is an agent harness — composable (use the graph as a tool/subagent), but at different layers.</span></span></li>
-<li><span class="rel-t"><a href="/coding/codex-cli.html"><span data-zh="">Codex CLI</span><span data-en="">Codex CLI</span></a></span><span class="rel-n"><span data-zh="">另一层 · AI 编程</span><span data-en="">Other layer · AI coding</span></span></li>
-</ul>
-</div>
-<section class="section peer-section" id="peers">
-<div class="container">
-<div class="matrix-head">
-<p class="kicker"><span data-zh="">同类对照</span><span data-en="">Same-category peers</span></p>
-<h2><span data-zh="">先看这三个，再决定要不要往下读</span><span data-en="">Look at these three before reading further</span></h2>
-<p class="section-desc"><span data-zh="">按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en="">Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
-</div>
-<div class="table-wrap">
-<table class="cmp peer-table">
-<thead><tr><th><span data-zh="">对象</span><span data-en="">Object</span></th><th><span data-zh="">跑在哪</span><span data-en="">Where</span></th><th><span data-zh="">许可</span><span data-en="">Licence</span></th><th><span data-zh="">证据 / 状态</span><span data-en="">Evidence / status</span></th><th><span data-zh="">适合做什么</span><span data-en="">What it is for</span></th></tr></thead>
-<tbody><tr><td><a href="./copilotkit.html"><span data-zh="">CopilotKit</span><span data-en="">CopilotKit</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">开源许可</span><span data-en="">Open licence</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">CopilotKit 是把已有 agent 变成用户能用的产品的前端栈：聊天、生成式 UI、共享状态与人工审批都</span><span data-en="">CopilotKit is a frontend stack that puts an existing agent in front of r</span></td></tr><tr><td><a href="./pydantic-ai.html"><span data-zh="">Pydantic AI</span><span data-en="">Pydantic AI</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">开源许可</span><span data-en="">Open licence</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">Pydantic AI 是 Pydantic 出的 Python agent 库。</span><span data-en="">Pydantic AI is the type-safe Python agent loop — official README: "Pydan</span></td></tr><tr><td><a href="./smolagents.html"><span data-zh="">smolagents</span><span data-en="">smolagents</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">开源许可</span><span data-en="">Open licence</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">smolagents 是一个薄 agent 库 —— 它让 agent「用代码思考」。</span><span data-en="">A thin agent library from Hugging Face — it lets agents think in code. I</span></td></tr></tbody>
-</table>
-</div>
-</div>
-</section>
-<section class="section vendor-section" id="vendor">
-<div class="container">
-<div class="vendor-head">
-<p class="kicker"><span data-zh="">同厂牌</span><span data-en="">Same vendor</span></p>
-<h2><span data-zh="">OpenAI 还有这些</span><span data-en="">More from OpenAI</span></h2>
-<p class="section-desc"><span data-zh="">同一个厂牌的产品常被切到不同类目；这里一次列全，省得你跨五个站自己拼。</span><span data-en="">One vendor’s products are often split across categories. This list puts them together so you do not have to assemble them across five sites.</span></p>
-</div>
-<ul class="vendor-list"><li><a href="/audio/whisper.html"><span class="vp-cat"><span data-zh="">音频生成</span><span data-en="">Audio generation</span></span><span data-zh="">Whisper</span><span data-en="">Whisper</span></a></li><li><a href="/chat/chatgpt.html"><span class="vp-cat"><span data-zh="">通用对话</span><span data-en="">General chat</span></span><span data-zh="">ChatGPT</span><span data-en="">ChatGPT</span></a></li><li><a href="/coding/codex-cli.html"><span class="vp-cat"><span data-zh="">AI 编程</span><span data-en="">AI coding</span></span><span data-zh="">Codex CLI</span><span data-en="">Codex CLI</span></a></li><li><a href="/coding/codex-ide.html"><span class="vp-cat"><span data-zh="">AI 编程</span><span data-en="">AI coding</span></span><span data-zh="">Codex IDE 扩展</span><span data-en="">Codex (IDE extension)</span></a></li><li><a href="/coding/openai-dot.html"><span class="vp-cat"><span data-zh="">AI 编程</span><span data-en="">AI coding</span></span><span data-zh="">OpenAI Dot</span><span data-en="">OpenAI Dot</span></a></li><li><a href="/framework/codex-sdk.html"><span class="vp-cat"><span data-zh="">框架与运行时</span><span data-en="">Frameworks &amp; runtimes</span></span><span data-zh="">Codex SDK</span><span data-en="">Codex SDK</span></a></li><li><a href="/safety/openai-evals.html"><span class="vp-cat"><span data-zh="">安全与评测</span><span data-en="">Safety &amp; evaluation</span></span><span data-zh="">OpenAI Evals</span><span data-en="">OpenAI Evals</span></a></li></ul>
-</div>
-</section>
-<p class="fine mt-6">
-<span data-zh="">本页由</span><span data-en="">This page is generated from the</span> <a class="link-brand" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">ai-handbook</a> <span data-zh="">数据层生成（CC BY 4.0）。</span><span data-en="">data layer (CC BY 4.0).</span>
-<span data-zh="">判断标准与方法说明见仓库内</span><span data-en="">For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
+            <p>⚠ <strong>Platform differences are selection-critical</strong>:</p>
+            <div class="tbl-wrap"><table><thead><tr><th>Client</th><th>Supported platforms</th><th>Note</th></tr></thead><tbody><tr><td><code>UnixLocalSandboxClient</code></td><td>macOS / Linux</td><td>the README example uses it</td></tr><tr><td><code>DockerSandboxClient</code></td><td>Windows etc.</td><td>requires the <code>openai-agents[docker]</code> extra</td></tr><tr><td>hosted sandbox client</td><td>depends on OpenAI-side services</td><td>officially mentioned as available</td></tr></tbody></table></div>
+            <p><strong>Windows users cannot take the local Unix sandbox path directly.</strong></p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>权限面：目前本档见到的最完整内建方案</span><span data-en>The permissions surface: the most complete built-in scheme we have seen</span></h2>
+        <span data-zh><div class="tbl-wrap"><table><thead><tr><th>官方提供</th><th>章节</th></tr></thead><tbody><tr><td><strong>Guardrails</strong>（input + output 双向校验）</td><td>「Configurable safety checks for input and output validation」</td></tr><tr><td><strong>Human in the loop</strong>（跨多次运行引入人工）</td><td>「Built-in mechanisms for involving humans across agent runs」</td></tr></tbody></table></div>
+            <p><strong>对比 Deep Agents 的官方声明</strong>（原文）：</p>
+            <blockquote>Deep Agents follows a &quot;trust the LLM&quot; model... Enforce boundaries at the tool/sandbox level, not by expecting the model to self-police.</blockquote>
+            <p><strong>这两句话就是本档「权限归属」这个问题的两种答案</strong>，也是一个真实的选择依据。</p>
+            <blockquote><strong>你要内建的输入输出校验，还是你要自己划沙箱边界？</strong></blockquote>
+            <p><strong>机制已核验（见 axes.permissions）</strong>：</p>
+            <ul><li>guardrails 分 input / output / tool 三类，命中抛 tripwire 中止。</li><li>工具级审批 <code>needs_approval</code> 覆盖 function_tool / ShellTool / ApplyPatchTool / MCP。</li></ul>
+            <p>⚠ <strong>边界：官方无内建文件/网络沙箱。</strong></p>
+            <p>guardrail 是用户可编程校验钩子。真正的沙箱边界交宿主机或 SandboxAgent 容器。</p></span><span data-en><div class="tbl-wrap"><table><thead><tr><th>Officially provided</th><th>Section</th></tr></thead><tbody><tr><td><strong>Guardrails</strong> (input + output two-way validation)</td><td>&quot;Configurable safety checks for input and output validation&quot;</td></tr><tr><td><strong>Human in the loop</strong> (involving humans across runs)</td><td>&quot;Built-in mechanisms for involving humans across agent runs&quot;</td></tr></tbody></table></div>
+            <p><strong>Contrast with Deep Agents&#39; official statement</strong> (verbatim):</p>
+            <blockquote>Deep Agents follows a &quot;trust the LLM&quot; model... Enforce boundaries at the tool/sandbox level, not by expecting the model to self-police.</blockquote>
+            <p><strong>These two sentences are the two answers to our &quot;who owns permissions&quot; question</strong> — and a real selection criterion.</p>
+            <blockquote><strong>Do you want built-in input/output validation, or do you want to draw the sandbox boundary yourself?</strong></blockquote>
+            <p><strong>Mechanism verified (see axes.permissions)</strong>:</p>
+            <ul><li>guardrails split into input / output / tool, with a tripwire abort on hit.</li><li>Tool-level approval <code>needs_approval</code> covers function_tool / ShellTool / ApplyPatchTool / MCP.</li></ul>
+            <p>⚠ <strong>Boundary: no built-in file/network sandbox officially.</strong></p>
+            <p>A guardrail is a user-programmable validation hook. The real sandbox boundary is left to the host machine or the SandboxAgent container.</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>「状态 ≠ 上下文」在这两个 SDK 里的不同答案</span><span data-en>&quot;State ≠ context&quot;: the two SDKs answer differently</span></h2>
+        <span data-zh><div class="tbl-wrap"><table><thead><tr><th></th><th>OpenAI Agents SDK</th><th>Deep Agents</th></tr></thead><tbody><tr><td>会话历史</td><td>Sessions（Redis / SQLAlchemy 后端）</td><td>persistent memory（pluggable state and store）</td></tr><tr><td>长上下文</td><td><strong>无官方 context management 层</strong></td><td>summarize long threads</td></tr><tr><td>大输出落盘</td><td><strong>无官方宣称</strong>（SandboxAgent 的工作区可承担）</td><td><strong>offload tool outputs to disk</strong></td></tr></tbody></table></div>
+            <p>本档主张「持久化 ≠ 压缩」时，<strong>Deep Agents 是有官方落盘手段的那一方</strong>。</p>
+            <p>⚠ 但要注意：SandboxAgent 的工作区保留（preserve workspace state） 实际上也是一种持久化。</p>
+            <p>只是官方没把它归类成 context management。</p>
+            <p><strong>这是本档的判断，不是官方表述，已标注为推断。</strong></p></span><span data-en><div class="tbl-wrap"><table><thead><tr><th></th><th>OpenAI Agents SDK</th><th>Deep Agents</th></tr></thead><tbody><tr><td>Conversation history</td><td>Sessions (Redis / SQLAlchemy backends)</td><td>persistent memory (pluggable state and store)</td></tr><tr><td>Long context</td><td><strong>no official context-management layer</strong></td><td>summarize long threads</td></tr><tr><td>Large-output disk spill</td><td><strong>no official claim</strong> (SandboxAgent&#39;s workspace can serve the role)</td><td><strong>offload tool outputs to disk</strong></td></tr></tbody></table></div>
+            <p>When we argue &quot;persistence ≠ compression&quot;, <strong>Deep Agents is the side with official disk-spill mechanisms</strong>.</p>
+            <p>⚠ But note: SandboxAgent&#39;s workspace preservation (preserve workspace state) is itself a form of persistence.</p>
+            <p>The official docs just don&#39;t classify it as context management.</p>
+            <p><strong>This is our judgment, not an official statement — marked as inference.</strong></p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>MCP 是一等能力，不是可选插件</span><span data-en>MCP is a first-class capability, not an optional plugin</span></h2>
+        <span data-zh><p><code>pyproject.toml</code> 里 <code>mcp&gt;=1.19.0,&lt;3</code> 在 <strong><code>dependencies</code></strong>，而非 <code>optional-dependencies</code>。</p>
+            <p>官方 README 把 MCP 与 functions、hosted tools 并列为工具类型。</p>
+            <p><strong>在这套 SDK 里接 MCP server 不需要额外装东西。</strong></p></span><span data-en><p>In <code>pyproject.toml</code>, <code>mcp&gt;=1.19.0,&lt;3</code> sits in <strong><code>dependencies</code></strong>, not <code>optional-dependencies</code>.</p>
+            <p>The official README lists MCP alongside functions and hosted tools as tool types.</p>
+            <p><strong>In this SDK, connecting an MCP server requires installing nothing extra.</strong></p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>附：JS/TS 版是独立仓，本档不单独收录</span><span data-en>Appendix: the JS/TS version is a separate repo, not listed separately by us</span></h2>
+        <span data-zh><p>README 里明确指向 <code>openai/openai-agents-js</code>（滚动核验 2026-10-23：MIT，3,935★，活跃）。</p>
+            <blockquote>⚠ <strong>本档不把它作为独立对象收录</strong>：同一产品的第二语言实现， 与本档「一个对象 = 一套决策依据」的粒度不符（同 Deep Agents Code 的处理法）。 记录在此是因为选型时需要知道「Python 版之外还有 JS/TS 版」。</blockquote></span><span data-en><p>The README explicitly points to <code>openai/openai-agents-js</code> (rolling verification 2026-10-23: MIT, 3,935★, active).</p>
+            <blockquote>⚠ <strong>We do not list it as a separate object</strong>: a second-language implementation of the same product does not match our &quot;one object = one decision basis&quot; granularity (same treatment as Deep Agents Code). It is recorded here because selection requires knowing &quot;a JS/TS version exists besides the Python one&quot;.</blockquote></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>0.29.0 的 A2A 服务端执行器（2026-12-21）</span><span data-en>The A2A server executor in 0.29.0 (21 December 2026)</span></h2>
+        <span data-zh><p>OpenAI Agents SDK Python 0.29.0 新增可选 A2A 服务端执行器：安装 <code>openai-agents[a2a]</code> 后，用 <code>A2AExecutor</code> 把 SDK agent 接入官方 A2A Python SDK 的请求处理器；任务运行时把进度与产物事件发回 A2A 事件流。客户端调用 A2A 服务的能力在 0.28 已有。0.29.0 同时为非流式 Runner 增加协作取消与清理回调，并更新 GPT-Live 示例（缺货服饰补货与付款的语音流程）。</p>
+            <p>边界：这不是托管服务——HTTP 处理器、认证授权与任务存储仍由应用负责；官方文档按任务级事件工作，不是 token 级流式；没有跨厂商互操作基准或生产安全审计。GitHub 仓库最新版本与 star 数为 2026-12-24 核验（0.29.0，约 31.5k stars），未在 Windows 本机复跑 A2A 示例。</p></span><span data-en><p>OpenAI Agents SDK Python 0.29.0 adds an optional A2A server executor: after installing <code>openai-agents[a2a]</code>, developers can wrap an SDK agent with <code>A2AExecutor</code> and attach the official A2A Python SDK’s request handler, publishing progress and artifact events to the A2A event stream as tasks run. Client-side calls to A2A services were already supported in 0.28. The release also adds cooperative cancellation and cleanup callbacks for non-streaming Runner tasks and updates the GPT-Live demo (a voice flow for restocking out-of-stock clothing and taking payment).</p>
+            <p>Boundary: this is not a hosted service—the HTTP handler, authentication/authorisation and task storage remain the application’s responsibility; the official docs describe task-level events, not token-level streaming; there is no cross-vendor interoperability benchmark or production security audit. Repository version and star count were checked on 24 December 2026 (0.29.0, about 31.5k stars); the A2A demo was not re-run on this Windows machine.</p></span>
+      </div>
+      <div class="panel is-slim">
+        <h2><span data-zh>核验说明</span><span data-en>Verification notes</span></h2>
+        <span data-zh><p><code>confidence: verified</code> 的依据（2026-10-03 由 verified 降级）：</p>
+            <blockquote><strong>为什么降级</strong>：下方 ❌ 项的主语是<strong>本档的取证缺口</strong>，不是「官方未提供」。 按 v3 铁律「未知就说未知」，这些条目存在时已按官方文档复核，故标为 verified。 主要缺口：100+ provider 的实际能力对齐度（2026-10-08 已补：guardrail 三类机制与工具级审批已核验）。</blockquote>
+            <p>✅ 已核验清单：</p>
+            <ul><li>仓库存在与星数（30,233 · 滚动核验 2026-10-23）、许可（MIT，经 license API）。</li><li>最近推送（2026-10-22，仍活跃）。</li><li>最新版本 <strong>0.24.0</strong>（releases @ 2026-10-15）。</li><li><code>pyproject.toml</code> 全文关键项（<code>requires-python &gt;=3.10</code>、<code>mcp&gt;=1.19.0,&lt;3</code> 是核心依赖、 litellm/any-llm/sqlalchemy 均为可选 extra）。</li></ul>
+            <ul><li>README 全文十项核心概念、四种运行方式代码示例。</li><li>SandboxAgent 段落与平台差异、JS 版仓元数据。</li></ul>
+            <p>❌ 官方文档未单列清单：</p>
+            <ul><li>100+ provider 的实际能力对齐度。</li><li>hosted sandbox client 的可用性与计费方式（报价按本档的报价记录约定本档不采）。</li><li>Sessions 的具体后端语义。</li><li>Realtime/Voice 路径的成本。</li></ul></span><span data-en><p>Basis for <code>confidence: partial</code> (downgraded from verified on 2026-10-03):</p>
+            <blockquote><strong>Why downgraded</strong>: the ❌ items below are <strong>our evidence gaps</strong>, not &quot;the official docs don&#39;t provide it&quot;. Per the v3 rule &quot;say unknown when unknown&quot;, marking verified while these exist would be inflated — downgraded to partial. Main gap: the real capability alignment of the 100+ providers (2026-10-08 additions: the three guardrail mechanisms and tool-level approval are verified).</blockquote>
+            <p>✅ Verified list:</p>
+            <ul><li>Repository existence and star count (30,233 · rolling verification 2026-10-23), license (MIT, via license API).</li><li>Last push (2026-10-22, still active).</li><li>Latest version <strong>0.24.0</strong> (releases @ 2026-10-15).</li><li>Key items of the full <code>pyproject.toml</code> (<code>requires-python &gt;=3.10</code>, <code>mcp&gt;=1.19.0,&lt;3</code> is a core dependency, litellm/any-llm/sqlalchemy all optional extras).</li></ul>
+            <ul><li>Full README: ten core concepts, code examples of the four run modes.</li><li>The SandboxAgent section with platform differences, and the JS-version repo metadata.</li></ul>
+            <p>❌ Not verified:</p>
+            <ul><li>The real capability alignment of the 100+ providers.</li><li>Availability and billing of the hosted sandbox client (quotes not recorded per our price-recording policy).</li><li>The concrete backend semantics of Sessions.</li><li>Costs of the Realtime/Voice paths.</li></ul></span>
+      </div>
+
+            <div class="panel is-slim">
+        <h2><span data-zh>相关条目</span><span data-en>Related entries</span></h2>
+        <ul class="rel-list">
+          <li><span class="rel-t"><a href="./deepagents.html"><span data-zh>Deep Agents</span><span data-en>Deep Agents</span></a></span><span class="rel-n"><span data-zh><strong>本档最值得对照的一对</strong>：Deep Agents 是 batteries-included（含 filesystem + 子代理 + 上下文管理），本 SDK 是 primitives-only。同一决策树的两个分支。</span><span data-en><strong>The pair most worth contrasting on our site</strong>: Deep Agents is batteries-included (filesystem + subagents + context management); this SDK is primitives-only. Two branches of the same decision tree.</span></span></li>
+          <li><span class="rel-t"><a href="./claude-agent-sdk.html"><span data-zh>Claude Agent SDK</span><span data-en>Claude Agent SDK</span></a></span><span class="rel-n"><span data-zh>同为「编程底座」档，且同样出自模型厂商。OpenAI 侧走 primitives-only + guardrails 内建，Anthropic 侧的主场是 Claude Code。</span><span data-en>Also in the &quot;coding-base&quot; tier, also from a model vendor. The OpenAI side goes primitives-only + built-in guardrails; the Anthropic side&#39;s home turf is Claude Code.</span></span></li>
+          <li><span class="rel-t"><a href="./langgraph.html"><span data-zh>LangGraph</span><span data-en>LangGraph</span></a></span><span class="rel-n"><span data-zh>LangGraph 是 graph runtime，OpenAI Agents SDK 是 agent harness —— 可组合（把图当工具/子代理），但层级不同。</span><span data-en>LangGraph is a graph runtime; the OpenAI Agents SDK is an agent harness — composable (use the graph as a tool/subagent), but at different layers.</span></span></li>
+          <li><span class="rel-t"><a href="/coding/codex-cli.html"><span data-zh>Codex CLI</span><span data-en>Codex CLI</span></a></span><span class="rel-n"><span data-zh>另一层 · AI 编程</span><span data-en>Other layer · AI coding</span></span></li>
+        </ul>
+      </div>
+
+
+      <section class="section peer-section" id="peers">
+      <div class="container">
+        <div class="matrix-head">
+          <p class="kicker"><span data-zh>同类对照</span><span data-en>Same-category peers</span></p>
+          <h2><span data-zh>先看这三个，再决定要不要往下读</span><span data-en>Look at these three before reading further</span></h2>
+          <p class="section-desc"><span data-zh>按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en>Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
+        </div>
+        <div class="table-wrap">
+          <table class="cmp peer-table">
+            <thead><tr><th><span data-zh>对象</span><span data-en>Object</span></th><th><span data-zh>跑在哪</span><span data-en>Where</span></th><th><span data-zh>许可</span><span data-en>Licence</span></th><th><span data-zh>证据 / 状态</span><span data-en>Evidence / status</span></th><th><span data-zh>适合做什么</span><span data-en>What it is for</span></th></tr></thead>
+            <tbody><tr><td><a href="./copilotkit.html"><span data-zh>CopilotKit</span><span data-en>CopilotKit</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>开源许可</span><span data-en>Open licence</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>CopilotKit 是把已有 agent 变成用户能用的产品的前端栈：聊天、生成式 UI、共享状态与人工审批都</span><span data-en>CopilotKit is a frontend stack that puts an existing agent in front of r</span></td></tr><tr><td><a href="./pydantic-ai.html"><span data-zh>Pydantic AI</span><span data-en>Pydantic AI</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>开源许可</span><span data-en>Open licence</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>Pydantic AI 是 Pydantic 出的 Python agent 库。</span><span data-en>Pydantic AI is the type-safe Python agent loop — official README: &quot;Pydan</span></td></tr><tr><td><a href="./smolagents.html"><span data-zh>smolagents</span><span data-en>smolagents</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>开源许可</span><span data-en>Open licence</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>smolagents 是一个薄 agent 库 —— 它让 agent「用代码思考」。</span><span data-en>A thin agent library from Hugging Face — it lets agents think in code. I</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+      <section class="section vendor-section" id="vendor">
+      <div class="container">
+        <div class="vendor-head">
+          <p class="kicker"><span data-zh>同厂牌</span><span data-en>Same vendor</span></p>
+          <h2><span data-zh>OpenAI 还有这些</span><span data-en>More from OpenAI</span></h2>
+          <p class="section-desc"><span data-zh>同一个厂牌的产品常被切到不同类目；这里一次列全，省得你跨五个站自己拼。</span><span data-en>One vendor’s products are often split across categories. This list puts them together so you do not have to assemble them across five sites.</span></p>
+        </div>
+        <ul class="vendor-list"><li><a href="/audio/whisper.html"><span class="vp-cat"><span data-zh>音频生成</span><span data-en>Audio generation</span></span><span data-zh>Whisper</span><span data-en>Whisper</span></a></li><li><a href="/chat/chatgpt.html"><span class="vp-cat"><span data-zh>通用对话</span><span data-en>General chat</span></span><span data-zh>ChatGPT</span><span data-en>ChatGPT</span></a></li><li><a href="/coding/codex-cli.html"><span class="vp-cat"><span data-zh>AI 编程</span><span data-en>AI coding</span></span><span data-zh>Codex CLI</span><span data-en>Codex CLI</span></a></li><li><a href="/coding/codex-ide.html"><span class="vp-cat"><span data-zh>AI 编程</span><span data-en>AI coding</span></span><span data-zh>Codex IDE 扩展</span><span data-en>Codex (IDE extension)</span></a></li><li><a href="/coding/openai-dot.html"><span class="vp-cat"><span data-zh>AI 编程</span><span data-en>AI coding</span></span><span data-zh>OpenAI Dot</span><span data-en>OpenAI Dot</span></a></li><li><a href="/framework/codex-sdk.html"><span class="vp-cat"><span data-zh>框架与运行时</span><span data-en>Frameworks &amp; runtimes</span></span><span data-zh>Codex SDK</span><span data-en>Codex SDK</span></a></li><li><a href="/safety/openai-evals.html"><span class="vp-cat"><span data-zh>安全与评测</span><span data-en>Safety &amp; evaluation</span></span><span data-zh>OpenAI Evals</span><span data-en>OpenAI Evals</span></a></li></ul>
+        
+      </div>
+    </section>
+
+      <p class="fine mt-6">
+        <span data-zh>本页由</span><span data-en>This page is generated from the</span> <a href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener" class="link-brand">ai-handbook</a> <span data-zh>数据层生成（CC BY 4.0）。</span><span data-en>data layer (CC BY 4.0).</span>
+        <span data-zh>判断标准与方法说明见仓库内</span><span data-en>For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
       </p>
-</div>
-</main>
-<footer class="site-footer foot-single">
-<div class="container foot-line">
-<div class="foot-brand">
-<span class="foot-brand-main">
-<span aria-hidden="true" class="brand-dot"></span>
-<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
-</span>
-<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
-</div>
-<nav aria-label="Footer site links" class="foot-sites">
-<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
-</nav>
-<nav aria-label="Legal and corrections" class="foot-legal">
-<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
-<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
-<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
-</nav>
-</div>
-</footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+    </div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
 </nav>
 </body>
 </html>
