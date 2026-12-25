@@ -1,334 +1,368 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>ChatGPT — Chat | 投机取巧</title>
-<meta content="ChatGPT（OpenAI）：OpenAI 的通用对话助手。 网页/应用/桌面全端覆盖，模型家族按档位分流， 数据训练开关是它最常被误读的一行条款。" name="description"/>
-<link href="https://tools.specul.com/chat/chatgpt.html" rel="canonical"/>
-<meta content="website" property="og:type"/>
-<meta content="ChatGPT" property="og:site_name"/>
-<meta content="https://tools.specul.com/chat/chatgpt.html" property="og:url"/>
-<meta content="ChatGPT — Chat | 投机取巧" property="og:title"/>
-<meta content="ChatGPT（OpenAI）：OpenAI 的通用对话助手。 网页/应用/桌面全端覆盖，模型家族按档位分流， 数据训练开关是它最常被误读的一行条款。" property="og:description"/>
-<meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
-<meta content="1200" property="og:image:width"/>
-<meta content="630" property="og:image:height"/>
-<meta content="zh_CN" property="og:locale"/>
-<meta content="en_US" property="og:locale:alternate"/>
-<meta content="#16121f" name="theme-color"/>
-<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
-<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../brand.js?v=b5b4ab3c7f9b"></script>
-<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
-<link href="../site.css?v=8da0a89ec366" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ChatGPT","applicationCategory":"DeveloperApplication","sameAs":"https://chatgpt.com/","description":"ChatGPT（OpenAI）：OpenAI 的通用对话助手。 网页/应用/桌面全端覆盖，模型家族按档位分流， 数据训练开关是它最常被误读的一行条款。","dateModified":"2026-11-19"}</script>
-<link href="https://tools.specul.com/chat/chatgpt.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/chat/chatgpt.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/chat/chatgpt.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ChatGPT — Chat | 投机取巧</title>
+  <meta name="description" content="ChatGPT（OpenAI）：OpenAI 的通用对话助手。 网页/应用/桌面全端覆盖，模型家族按档位分流， 数据训练开关是它最常被误读的一行条款。" />
+  <link rel="canonical" href="https://tools.specul.com/chat/chatgpt.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ChatGPT" />
+  <meta property="og:url" content="https://tools.specul.com/chat/chatgpt.html" />
+  <meta property="og:title" content="ChatGPT — Chat | 投机取巧" />
+  <meta property="og:description" content="ChatGPT（OpenAI）：OpenAI 的通用对话助手。 网页/应用/桌面全端覆盖，模型家族按档位分流， 数据训练开关是它最常被误读的一行条款。" />
+  <meta property="og:image" content="https://specul.com/home-shots/og-home.jpg?v=20261123d" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+  <link rel="stylesheet" href="../brand.css?v=b5b4ab3c7f9b" />
+  <link rel="stylesheet" href="../site.css?v=8da0a89ec366" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ChatGPT","applicationCategory":"DeveloperApplication","sameAs":"https://chatgpt.com/","description":"ChatGPT（OpenAI）：OpenAI 的通用对话助手。 网页/应用/桌面全端覆盖，模型家族按档位分流， 数据训练开关是它最常被误读的一行条款。","dateModified":"2026-12-25"}</script>
+<link href="https://tools.specul.com/chat/chatgpt.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://tools.specul.com/en/chat/chatgpt.html" hreflang="en" rel="alternate"/>
+<link href="https://tools.specul.com/chat/chatgpt.html" hreflang="x-default" rel="alternate"/>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
-<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
-<header class="site-header">
-<div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
-<span aria-hidden="true" class="brand-dot"></span>
-<span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
-</span>
-</a>
-<nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
-</nav>
-<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/" aria-current="page"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
-<span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="/en/chat/chatgpt.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
-</span>
-<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <a aria-label="Switch to English" class="icon-btn" href="/en/chat/chatgpt.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
-<i></i><i></i><i></i>
-</button>
-</div>
-</header>
-<div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
-<div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
-</div>
-<nav class="nav-drawer-list">
-<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
-</nav>
-<div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
-</div>
-</aside>
-<main id="main">
-<div class="container detail">
-<nav aria-label="面包屑" class="crumbs" data-ui-aria-label-en="Breadcrumb" data-ui-aria-label-zh="面包屑">
-<a href="https://tools.specul.com/"><span data-zh="">AI 工具</span><span data-en="">AI Tools</span></a>
-<span aria-current="page">Chat</span>
-</nav>
-<a class="back" href="./">← Chat</a>
-<div class="detail-head">
-<div aria-hidden="true" class="mark" style="--card-accent:#f5c542"><span data-zh="">Ch</span><span data-en="">CH</span></div>
-<div>
-<h1><span data-zh="">ChatGPT</span><span data-en="">ChatGPT</span></h1>
-<div class="vendor is-caps">OpenAI</div>
-</div>
-</div>
-<nav aria-label="档案目录" class="panel is-slim" data-ui-aria-label-en="Profile contents" data-ui-aria-label-zh="档案目录"><p><span data-zh="">先看你关心的部分</span><span data-en="">Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></a> · <a href="#dimension-runtime"><span data-zh="">运行位置</span><span data-en="">Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh="">本地文件</span><span data-en="">Local files</span></a> · <a href="#dimension-background"><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></a> · <a href="#dimension-context"><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></a> · <a href="#dimension-permissions"><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></a> · <a href="#dimension-fit"><span data-zh="">适合什么任务</span><span data-en="">Best for</span></a></p></nav>
-<div class="badges">
-<span class="tag on"><span data-zh="">云端</span><span data-en="">Cloud</span></span>
-<span class="tag on"><span data-zh="">多模态</span><span data-en="">Multimodal</span></span>
-<span class="tag on"><span data-zh="">记忆</span><span data-en="">Memory</span></span>
-<span class="tag on"><span data-zh="">商业</span><span data-en="">Commercial</span></span>
-<span class="t-state is-ok"><span data-zh="">8 项已核</span><span data-en="">8 axes checked</span></span>
-<span class="t-state is-ok"><span data-zh="">活跃</span><span data-en="">Active</span></span>
-<span class="badge"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-11-19</span>
-</div>
-<p class="t-sm"><span data-zh="">两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en="">Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
-<section aria-label="决策快照" class="snapshot" data-ui-aria-label-en="Decision snapshot" data-ui-aria-label-zh="决策快照">
-<div class="snap-head">
-<h2><span data-zh="">30 秒判断：它能不能进你的候选名单</span><span data-en="">30-second check: should it make your shortlist?</span></h2>
-</div>
-<div class="snap-grid">
-<div class="snap-item"><span class="snap-k"><span data-zh="">一句话</span><span data-en="">In one line</span></span><p><span data-zh="">OpenAI 的通用对话助手。</span><span data-en="">OpenAI’s general-purpose chat assistant: web, apps and desktop fully covered, model…</span></p></div>
-<div class="snap-item"><span class="snap-k"><span data-zh="">怎么用它</span><span data-en="">How you use it</span></span><p><span data-zh="">云端 / API</span><span data-en="">Cloud / API</span> · <span data-zh="">网页服务</span><span data-en="">Web service</span></p></div>
-<div class="snap-item"><span class="snap-k"><span data-zh="">许可 / 商用</span><span data-en="">Licence / commercial use</span></span><p><span data-zh="">商业条款</span><span data-en="">Commercial terms</span></p><small><span data-zh="">商用前读原文，别只看标签</span><span data-en="">Read the original licence before commercial use</span></small></div>
-<div class="snap-item"><span class="snap-k"><span data-zh="">中国大陆</span><span data-en="">Mainland China</span></span><p><span data-zh="">直连不可达</span><span data-en="">Blocked</span> · <span data-zh="">未见于备案</span><span data-en="">Not in filing list</span></p></div>
-</div>
-<p class="snap-note"><span data-zh="">这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en="">These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
-</section>
-<div class="panel is-slim">
-<h2 id="known-unknowns"><span data-zh="">未确认的信息</span><span data-en="">Information not confirmed</span></h2>
-<span data-zh="">
-<ul>
-<li>跨会话记忆功能的完整边界（以官方帮助页为准，本档不逐条展开）</li>
-</ul></span><span data-en="">
-<ul>
-<li>The full boundary of the cross-session memory feature (per the official help pages; not item-by-item verified by this site)</li>
-</ul></span>
-</div>
-<p class="t-xs" data-en="">English summaries and interface labels are available. Detailed source notes below are currently in Chinese.</p>
-<div class="panel-lead"><span data-zh=""><p>OpenAI 的通用对话助手。 网页/应用/桌面全端覆盖，模型家族按档位分流， 数据训练开关是它最常被误读的一行条款。</p></span><span data-en=""><p>OpenAI’s general-purpose chat assistant: web, apps and desktop fully covered, model family split by subscription tier — and the data-training toggle is its most commonly misread clause.</p></span></div>
-<div class="panel is-slim">
-<h2><span data-zh="">适合与不适合</span><span data-en="">When to use it, when not to</span></h2>
-<span data-zh=""> <div><p>适合什么都能问一点的通用问答、写作与文件分析，前提是接受云端处理。在意「对话绝不进训练」就关数据控制开关或用临时聊天。企业数据走 Team/Enterprise/API。</p></div>
-<div><p>要本机运行或自由换模型，它不合适。去看本地模型运行器与开源框架。</p></div></span><span data-en=""> <div><p>General Q&amp;A, writing and file analysis where you accept cloud processing. Users who want “conversations never trained on” should turn off the data-improvement toggle or use Temporary Chat; enterprise data goes through the Team/Enterprise/API line.</p></div>
-<div class="warn-p"><p><strong>Not a fit for</strong> running locally or freely swapping models — see the local model runners and open-source frameworks.</p></div></span>
-</div>
-<div class="panel">
-<h2><span data-zh="">中文生态</span><span data-en="">China availability</span> <span class="panel-note"><span data-zh="">国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en="">domestic / direct access / CAC filing · snapshot</span> 2026-10-20</span></h2>
-<dl class="cn-rows">
-<dt><span data-zh="">出品属地</span><span data-en="">Origin</span></dt><dd><span data-zh="">国外出品</span><span data-en="">foreign-made</span>　<span data-zh="">国外主体（网信办公示名单未见对应备案主体）。</span><span data-en="">foreign entity (no matching filing entity in the CAC registry).</span></dd>
-<dt><span data-zh="">国内使用</span><span data-en="">Direct access</span></dt><dd><span data-zh="">直连不可达</span><span data-en="">direct blocked</span>　<span data-zh="">chatgpt.com 大陆直连稳定超时（2026-10-20 同日两次 000）。</span><span data-en="">chatgpt.com times out consistently from mainland (000 twice).</span></dd>
-<dt><span data-zh="">备案状态</span><span data-en="">CAC filing</span></dt><dd><span data-zh="">未见于备案名单</span><span data-en="">not in filing list</span>：<span data-zh="">未见于网信办公示名单（2026-10-20 检索 13 批附件，https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm）。该产品未面向大陆公众提供服务，备案不适用。</span><span data-en="">not in the CAC public registry (13 batch attachments searched 2026-10-20, https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm); the product does not serve the mainland public, so filing does not apply.</span></dd>
-</dl>
-<p class="cn-foot"><span data-zh="">备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en="">Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
-</div>
-<div class="block-head">
-<h2 class="t-h2"><span data-zh="">8 个问题，一张表</span><span data-en="">8 questions, one table</span></h2>
-<p class="t-section-lead">8 <span data-zh="">个问题</span><span data-en="">questions</span>, <span data-zh="">与同类对象逐项可比</span><span data-en="">each comparable item by item with its peers</span>.</p>
-</div>
-<dl class="axes">
-<div class="axis" id="dimension-model_access">
-<dt><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></dt>
-<dd><span data-zh=""><p>模型家族官方发布说明按档位分流。2026-11-17 上线 GPT-6.2 Astra，面向复杂专业工作。同时上线 GPT-6.2 Sol，用于多步任务的速度/成本平衡。</p>
-<p>GPT-6 Astra、GPT-6.1 Sol/Terra 仍在列。聊天内可选模型与档位以官方 release notes 为准。</p></span><span data-en=""><p>The model family is disclosed in official release notes and routed by tier: GPT-6.2 Astra (complex professional work) and GPT-6.2 Sol (speed/cost balance on multistep tasks) launched on 2026-11-17; GPT-6 Astra and GPT-6.1 Sol/Terra remain listed. Models selectable in chat and tier routing follow the official release notes.</p></span></dd>
-</div>
-<div class="axis" id="dimension-runtime">
-<dt><span data-zh="">运行位置</span><span data-en="">Where it runs</span></dt>
-<dd><span data-zh=""><p>网页、iOS/Android、macOS/Windows 桌面端。全部生成与检索在 OpenAI 云端处理，本机不跑模型。</p>
-<p>桌面端内置浏览器，浏览器智能体能力并入 ChatGPT 与 Codex。官方版本说明称，Atlas 浏览器于 2026-08-09 停运。桌面端快捷聊天/截屏功能也只是入口，处理仍在云端。</p></span><span data-en=""><p>Web, iOS/Android, macOS/Windows desktop apps; all generation and retrieval are processed on OpenAI's cloud — no model runs locally. Desktop quick-chat/screenshot features are just entry points; processing still happens in the cloud.</p></span></dd>
-</div>
-<div class="axis" id="dimension-local_files">
-<dt><span data-zh="">本地文件</span><span data-en="">Local files</span></dt>
-<dd><span data-zh=""><p>可上传文件、图像与音频。音频上传见 release notes 2026-10-06，支持转写、摘要、问答。上传内容存于 OpenAI 账户。归谁与留存见 permissions 维。</p></span><span data-en=""><p>Can upload files, images and audio (audio upload per release notes 2026-10-06: transcription, summarization, Q&amp;A); uploaded content is stored in the OpenAI account — ownership and retention are covered by the permissions dimension.</p></span></dd>
-</div>
-<div class="axis" id="dimension-background">
-<dt><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></dt>
-<dd><span data-zh=""><p>对话即时返回。ChatGPT 工作（官方版本说明，2026-07）面向长任务。可跟踪进度、回答问题、调整方向、批准重要操作。支持一次性运行，也支持按计划或触发条件重复运行。</p>
-<p>Codex Cloud 线明确「任务可在你电脑休眠时继续」 （release notes 2026-09-29）。对话产品本体没有关机续跑形态。</p></span><span data-en=""><p>Chats return instantly; the Codex Cloud line explicitly says "tasks can continue while your computer sleeps" (release notes 2026-09-29). The chat product itself has no offline-continuation form.</p></span></dd>
-</div>
-<div class="axis" id="dimension-tools">
-<dt><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></dt>
-<dd><span data-zh=""><p>Deep Research 在官方 2026-02-10 更新。可连接任意 MCP 或 app，把网页搜索限定到可信站点。进度实时可见，也能中断补充。</p>
-<p><strong>依据：</strong> ChatGPT 智能体 agent mode（公开网站、上传文件、已连接第三方来源，官方 2025-07-17 发布、2025-08-08 向 Enterprise/Edu 推出）。</p>
-<p>ChatGPT 图像 2.0（2026-04-21 上线；官方 DALL·E GPT 于 2026-08-30 停用）。官方连接器（Gmail/Calendar 等）与合作 Apps。</p>
-<p>Slides/Sites/Finances 等内建功能线。另有独立 API 线。</p></span><span data-en=""><p>Official connectors (Gmail/Calendar etc.) and partner Apps; built-in feature lines like Slides/Sites/Finances; a separate API line exists. Plugins are disclosed on the Codex line; the consumer chat surface extends mainly via official connectors.</p></span></dd>
-</div>
-<div class="axis" id="dimension-context">
-<dt><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></dt>
-<dd><span data-zh=""><p>有记忆功能与 Projects 组织历史。临时聊天不进历史、不建记忆。跨会话记忆的完整边界以官方帮助页为准。</p></span><span data-en=""><p>Has memory and Projects for organizing history; temporary chats leave no history and build no memory. The full boundary of cross-session memory is per the official help pages.</p></span></dd>
-</div>
-<div class="axis" id="dimension-permissions">
-<dt><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></dt>
-<dd><span data-zh=""><p>官方政策页：个人服务默认可能用对话训练模型。可在「设置 → 数据控制」关闭或在隐私门户选 「请勿使用我的内容训练」。临时聊天不训练。</p>
-<p>Team/Enterprise/API 默认不训练（API 需显式 opt-in）。你提交的点赞/点踩反馈，其整段对话仍可能用于训练。</p></span><span data-en=""><p>Official policy pages: personal services may use chats for model training by default; you can turn this off under "Settings → Data controls" or choose "Don't use my content for training" in the privacy portal; temporary chats are not used for training; Team/Enterprise/API do not train by default (API requires explicit opt-in); for the thumbs up/down feedback you submit, the whole related conversation may still be used for training.</p></span></dd>
-</div>
-<div class="axis" id="dimension-fit">
-<dt><span data-zh="">适合什么任务</span><span data-en="">Best for</span></dt>
-<dd><span data-zh=""><p>适合「什么都能问一点」、接受云端处理的通用问答与写作。敏感内容先关训练开关或用临时聊天。企业数据走 Team/Enterprise/API 线。</p>
-<p>要本机处理或可换模型，这类闭源云助手都不合适。</p></span><span data-en=""><p>Suits "ask anything a bit" general Q&amp;A and writing, provided you accept cloud processing. For sensitive content, turn off the training switch first or use temporary chat; enterprise data goes through Team/Enterprise/API. For local processing or swappable models, closed cloud assistants like this are not suitable.</p></span></dd>
-</div>
-</dl>
-<div class="panel is-slim" id="license">
-<h2><span data-zh="">许可与使用条款</span><span data-en="">Licence and terms of use</span></h2>
-<p><span data-zh="">官方 Terms of Use「Ownership of content」。在你与 OpenAI 之间。你保留输入的所有权、拥有输出。「We hereby assign to you all our right, title, and interest, if any, in and to Output」。同时声明输出可能不唯一（其他用户可获相似输出），转让不延及其他用户输出。商用无档位门槛，但须遵守 Usage Policies。</span><span data-en="">Official Terms of Use, 'Ownership of content': as between you and OpenAI you retain Input ownership and own the Output — 'We hereby assign to you all our right, title, and interest, if any, in and to Output.' Outputs may not be unique; the assignment does not extend to other users' outputs. No tier gate on commercial use, subject to the Usage Policies.</span></p>
-</div>
-<nav aria-label="使用排查" class="panel is-slim" data-ui-aria-label-en="Troubleshooting" data-ui-aria-label-zh="使用排查">
-<h2><span data-zh="">使用时遇到问题</span><span data-en="">When something fails</span></h2>
-<p><a href="../mcp/guides/failure-library.html#auth"><span data-zh="">账号与权限</span><span data-en="">Account and permissions</span></a> · <a href="../mcp/guides/failure-library.html#rate-limit"><span data-zh="">限流与重试</span><span data-en="">Rate limits and retries</span></a> · <a href="../mcp/guides/failure-library.html#files"><span data-zh="">文件读取问题</span><span data-en="">File-reading issues</span></a></p>
-</nav>
-<div class="panel warn">
-<h2 class="warn"><span data-zh="">头号误解</span><span data-en="">Top misconception</span></h2>
-<ul>
-<li><span data-zh="">把「关闭训练开关」当成临时聊天——两套独立机制，开关只管未来对话</span><span data-en="">Treating "turn off training" as temporary chat — two separate mechanisms; the switch only affects future chats</span></li>
-<li><span data-zh="">以为反馈（点赞/点踩）不受训练开关约束——官方明说整段相关对话可能入训练</span><span data-en="">Assuming feedback (thumbs up/down) is exempt from the training switch — the official docs say the whole related conversation may be used</span></li>
-<li><span data-zh="">把消费线条款套到 API/Enterprise——两条线数据条款不同</span><span data-en="">Applying consumer terms to API/Enterprise — the two lines have different data terms</span></li>
-<li><span data-zh="">还在找 ChatGPT Atlas 浏览器。官方已宣布 2026-08-09 停运，浏览器智能体能力并入 ChatGPT 与 Codex</span><span data-en="">Still looking for ChatGPT Atlas — the official notice says it was retired on 2026-08-09 and browser-agent capability moved into ChatGPT and Codex</span></li>
-<li><span data-zh="">以为 DALL·E GPT 仍是现役图像入口。官方于 2026-08-30 停用，改用 ChatGPT 图像</span><span data-en="">Assuming DALL·E GPT is still the live image entry — the official notice retired it on 2026-08-30; use ChatGPT Images</span></li>
-</ul>
-</div>
-<div class="panel">
-<h2><span data-zh="">证据来源</span><span data-en="">Evidence sources</span></h2>
-<p class="t-sm"><span data-zh="">最后核验</span><span data-en="">Checked</span> 2026-11-19，<span data-zh="">内容更新</span><span data-en="">Content updated</span> 2026-11-19。<span data-zh="">只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en="">This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
-<table class="src">
-<thead><tr><th class="w-20"><span data-zh="">类型</span><span data-en="">Type</span></th><th class="w-52"><span data-zh="">名称</span><span data-en="">Name</span></th><th><span data-zh="">链接</span><span data-en="">Link</span></th></tr></thead>
-<tbody>
-<tr><td>changelog</td><td><span data-zh="">OpenAI Help · ChatGPT release notes（官方更新日志；2026-11-03 取到正文、2026-11-19 复核，含 Atlas 停运、ChatGPT 工作、DALL·E GPT 停用）</span><span data-en="">OpenAI Help · ChatGPT release notes (official changelog; body captured 2026-11-03, incl. Atlas retirement, ChatGPT Work and DALL·E GPT retirement)</span></td><td><a href="https://help.openai.com/zh-hans-cn/articles/6825453-chatgpt-%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E" rel="noopener" target="_blank">https://help.openai.com/zh-hans-cn/articles/6825453-chatgpt-%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E</a></td></tr>
-<tr><td>changelog</td><td><span data-zh="">OpenAI Help · ChatGPT Atlas release notes（Atlas 版本记录，2026-03-10 最后一条）</span><span data-en="">OpenAI Help · ChatGPT Atlas release notes (Atlas version record, last entry 2026-03-10)</span></td><td><a href="https://help.openai.com/zh-hans-cn/articles/12591856-chatgpt-atlas-release-notes" rel="noopener" target="_blank">https://help.openai.com/zh-hans-cn/articles/12591856-chatgpt-atlas-release-notes</a></td></tr>
-<tr><td>changelog</td><td><span data-zh="">OpenAI Help · ChatGPT 智能体 release notes（2025-07-17 发布 / 2025-08-08 Enterprise+Edu）</span><span data-en="">OpenAI Help · ChatGPT agent release notes (launched 2025-07-17; Enterprise+Edu 2025-08-08)</span></td><td><a href="https://help.openai.com/zh-hans-cn/articles/11794368-chatgpt-agent-release-notes" rel="noopener" target="_blank">https://help.openai.com/zh-hans-cn/articles/11794368-chatgpt-agent-release-notes</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">OpenAI · Introducing deep research（2025-02-02 发布；2026-02-10 更新 MCP/app 连接与可信站点限制）</span><span data-en="">OpenAI · Introducing deep research (released 2025-02-02; 2026-02-10 update added MCP/app connections and trusted-site limits)</span></td><td><a href="https://openai.com/index/introducing-deep-research/" rel="noopener" target="_blank">https://openai.com/index/introducing-deep-research/</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">OpenAI · ChatGPT 图像 2.0 现已上线（2026-04-21）</span><span data-en="">OpenAI · ChatGPT Images 2.0 is here (2026-04-21)</span></td><td><a href="https://openai.com/zh-Hans-CN/index/introducing-chatgpt-images-2-0/" rel="noopener" target="_blank">https://openai.com/zh-Hans-CN/index/introducing-chatgpt-images-2-0/</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">OpenAI · How your data is used to improve model performance（官方政策页，2026-10-20 快照核验）</span><span data-en="">OpenAI · How your data is used to improve model performance (official policy page, snapshot-verified 2026-10-20)</span></td><td><a href="https://openai.com/policies/how-your-data-is-used-to-improve-model-performance" rel="noopener" target="_blank">https://openai.com/policies/how-your-data-is-used-to-improve-model-performance</a></td></tr>
-<tr><td>docs</td><td><span data-zh="">OpenAI · Terms of Use（内容所有权与转让条款，2026-10-21 经搜索快照核验）</span><span data-en="">OpenAI · Terms of Use (content-ownership and assignment clauses, verified via search snapshot 2026-10-21)</span></td><td><a href="https://openai.com/policies/row-terms-of-use/" rel="noopener" target="_blank">https://openai.com/policies/row-terms-of-use/</a></td></tr>
-<tr><td>pricing</td><td><span data-zh="">OpenAI · ChatGPT Pricing（定价页指针，D9：按 D9 口径不落价格数字）</span><span data-en="">OpenAI · ChatGPT Pricing (pricing page pointer, D9: this site does not collect price numbers)</span></td><td><a href="https://openai.com/chatgpt/" rel="noopener" target="_blank">https://openai.com/chatgpt/</a></td></tr>
-<tr><td>changelog</td><td><span data-zh="">OpenAI Help · Model release notes（2026-11-17：GPT-6.2 Astra / Sol 上线）</span><span data-en="">OpenAI Help · Model release notes (2026-11-17: GPT-6.2 Astra / Sol live)</span></td><td><a href="https://help.openai.com/zh-hant/articles/9624314-model-release-notes" rel="noopener" target="_blank">https://help.openai.com/zh-hant/articles/9624314-model-release-notes</a></td></tr>
-</tbody>
-</table>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">实测记录</span><span data-en="">Test notes</span></h2>
-<span data-zh=""><p>本档未跑对话任务集；能力结论来自官方文档，不评价回答质量。</p></span><span data-en=""><p>This site has not completed measured runs. The coding-oriented test protocol is at <a href="https://github.com/speculcom/ai-handbook/blob/main/tools/protocols/coding/_protocol.md" rel="noopener" target="_blank">protocols/coding/_protocol.md</a> (the coding task suite does not apply to chat products).</p></span>
-</div>
-<div class="panel is-slim">
-<h2>第一次怎么用</h2>
-<ol><li value="1">登录后先开设置里的数据开关。把「用于改进服务」与「训练」分别看清楚，再决定是否关闭。</li><li value="2">上传一个真实文件（PDF 或表格），要求它先给目录与结论，再逐段引用原文。</li><li value="3">需要多步研究时，明确写「先列检索计划，再执行，最后给带日期的来源表」。</li><li value="4">要图像就直说尺寸、风格与用途。图像 2.0 已并入主产品，不需要另找入口。</li><li value="5">需要浏览器操作时注意。Atlas 已于 2026-08-09 停运，能力并入 ChatGPT / Codex，入口变了。</li></ol>
-<pre class="code"><code>请基于我上传的文件回答，规则：
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/" aria-current="page"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+    <div class="container detail">
+      <nav class="crumbs" aria-label="面包屑" data-ui-aria-label-zh="面包屑" data-ui-aria-label-en="Breadcrumb">
+        <a href="https://tools.specul.com/"><span data-zh>AI 工具</span><span data-en>AI Tools</span></a>
+        <span aria-current="page">Chat</span>
+      </nav>
+      <a class="back" href="./">← Chat</a>
+
+      <div class="detail-head">
+        <div class="mark" style="--card-accent:#f5c542" aria-hidden="true"><span data-zh>Ch</span><span data-en>CH</span></div>
+        <div>
+          <h1><span data-zh>ChatGPT</span><span data-en>ChatGPT</span></h1>
+          <div class="vendor is-caps">OpenAI</div>
+        </div>
+      </div>
+
+      <nav class="panel is-slim" aria-label="档案目录" data-ui-aria-label-zh="档案目录" data-ui-aria-label-en="Profile contents"><p><span data-zh>先看你关心的部分</span><span data-en>Jump to what matters to you</span></p><p><a href="#dimension-model_access"><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></a> · <a href="#dimension-runtime"><span data-zh>运行位置</span><span data-en>Where it runs</span></a> · <a href="#dimension-local_files"><span data-zh>本地文件</span><span data-en>Local files</span></a> · <a href="#dimension-background"><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></a> · <a href="#dimension-tools"><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></a> · <a href="#dimension-context"><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></a> · <a href="#dimension-permissions"><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></a> · <a href="#dimension-fit"><span data-zh>适合什么任务</span><span data-en>Best for</span></a></p></nav>
+      <div class="badges">
+        <span class="tag on"><span data-zh>云端</span><span data-en>Cloud</span></span>
+        <span class="tag on"><span data-zh>多模态</span><span data-en>Multimodal</span></span>
+        <span class="tag on"><span data-zh>记忆</span><span data-en>Memory</span></span>
+        <span class="tag on"><span data-zh>商业</span><span data-en>Commercial</span></span>
+        <span class="t-state is-ok"><span data-zh>8 项已核</span><span data-en>8 axes checked</span></span>
+        <span class="t-state is-ok"><span data-zh>活跃</span><span data-en>Active</span></span>
+        <span class="badge"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-25</span>
+      </div>
+
+      <p class="t-sm"><span data-zh>两个标签分开读：左边讲这页的证据是否齐，右边讲上游产品还在不在更新。停更不等于资料残缺；证据齐也不等于产品还活跃。</span><span data-en>Read the two badges separately: the first is whether this page is backed by evidence, the second is whether the product is still maintained. An archived product can have complete evidence; complete evidence does not mean the product is active.</span></p>
+      <section class="snapshot" aria-label="决策快照" data-ui-aria-label-zh="决策快照" data-ui-aria-label-en="Decision snapshot">
+      <div class="snap-head">
+        <h2><span data-zh>30 秒判断：它能不能进你的候选名单</span><span data-en>30-second check: should it make your shortlist?</span></h2>
+        
+      </div>
+      <div class="snap-grid">
+        <div class="snap-item"><span class="snap-k"><span data-zh>一句话</span><span data-en>In one line</span></span><p><span data-zh>OpenAI 的通用对话助手。</span><span data-en>OpenAI’s general-purpose chat assistant: web, apps and desktop fully covered, model…</span></p></div>
+        <div class="snap-item"><span class="snap-k"><span data-zh>怎么用它</span><span data-en>How you use it</span></span><p><span data-zh>云端 / API</span><span data-en>Cloud / API</span> · <span data-zh>网页服务</span><span data-en>Web service</span></p></div>
+        <div class="snap-item"><span class="snap-k"><span data-zh>许可 / 商用</span><span data-en>Licence / commercial use</span></span><p><span data-zh>商业条款</span><span data-en>Commercial terms</span></p><small><span data-zh>商用前读原文，别只看标签</span><span data-en>Read the original licence before commercial use</span></small></div>
+        <div class="snap-item"><span class="snap-k"><span data-zh>中国大陆</span><span data-en>Mainland China</span></span><p><span data-zh>直连不可达</span><span data-en>Blocked</span> · <span data-zh>未见于备案</span><span data-en>Not in filing list</span></p></div>
+      </div>
+      <p class="snap-note"><span data-zh>这四张卡只帮你快速排除，不替你做决定；真正的差别在下面 8 个问题和来源里。</span><span data-en>These four cards help you rule things out, not decide for you. The real differences are in the eight questions and sources below.</span></p>
+    </section>
+            <div class="panel is-slim">
+        <h2 id="known-unknowns"><span data-zh>未确认的信息</span><span data-en>Information not confirmed</span></h2>
+        <span data-zh>
+        <ul>
+          <li>跨会话记忆功能的完整边界（以官方帮助页为准，本档不逐条展开）</li>
+        </ul></span><span data-en>
+        <ul>
+          <li>The full boundary of the cross-session memory feature (per the official help pages; not item-by-item verified by this site)</li>
+        </ul></span>
+      </div>
+
+
+            <p class="t-xs" data-en>English summaries and interface labels are available. Detailed source notes below are currently in Chinese.</p>
+      <div class="panel-lead"><span data-zh><p>OpenAI 的通用对话助手。 网页/应用/桌面全端覆盖，模型家族按档位分流， 数据训练开关是它最常被误读的一行条款。</p></span><span data-en><p>OpenAI’s general-purpose chat assistant: web, apps and desktop fully covered, model family split by subscription tier — and the data-training toggle is its most commonly misread clause.</p></span></div>
+
+            <div class="panel is-slim">
+        <h2><span data-zh>适合与不适合</span><span data-en>When to use it, when not to</span></h2>
+<span data-zh>        <div><p>适合什么都能问一点的通用问答、写作与文件分析，前提是接受云端处理。在意「对话绝不进训练」就关数据控制开关或用临时聊天。企业数据走 Team/Enterprise/API。</p></div>
+        <div><p>要本机运行或自由换模型，它不合适。去看本地模型运行器与开源框架。</p></div></span><span data-en>        <div><p>General Q&amp;A, writing and file analysis where you accept cloud processing. Users who want “conversations never trained on” should turn off the data-improvement toggle or use Temporary Chat; enterprise data goes through the Team/Enterprise/API line.</p></div>
+        <div class="warn-p"><p><strong>Not a fit for</strong> running locally or freely swapping models — see the local model runners and open-source frameworks.</p></div></span>
+      </div>
+
+            <div class="panel">
+        <h2><span data-zh>中文生态</span><span data-en>China availability</span> <span class="panel-note"><span data-zh>国产 / 国内可直接用 / 备案状态 · 快照</span><span data-en>domestic / direct access / CAC filing · snapshot</span> 2026-10-20</span></h2>
+        <dl class="cn-rows">
+          <dt><span data-zh>出品属地</span><span data-en>Origin</span></dt><dd><span data-zh>国外出品</span><span data-en>foreign-made</span>　<span data-zh>国外主体（网信办公示名单未见对应备案主体）。</span><span data-en>foreign entity (no matching filing entity in the CAC registry).</span></dd>
+          <dt><span data-zh>国内使用</span><span data-en>Direct access</span></dt><dd><span data-zh>直连不可达</span><span data-en>direct blocked</span>　<span data-zh>chatgpt.com 大陆直连稳定超时（2026-10-20 同日两次 000）。</span><span data-en>chatgpt.com times out consistently from mainland (000 twice).</span></dd>
+          <dt><span data-zh>备案状态</span><span data-en>CAC filing</span></dt><dd><span data-zh>未见于备案名单</span><span data-en>not in filing list</span>：<span data-zh>未见于网信办公示名单（2026-10-20 检索 13 批附件，https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm）。该产品未面向大陆公众提供服务，备案不适用。</span><span data-en>not in the CAC public registry (13 batch attachments searched 2026-10-20, https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm); the product does not serve the mainland public, so filing does not apply.</span></dd>
+        </dl>
+        <p class="cn-foot"><span data-zh>备案信息以网信办《生成式人工智能服务已备案信息》公示名单为准（按批次滚动更新，本站只抄编号不解读）；「大陆可直连」是本站从大陆网络直连实测的结果，不是厂商承诺。GitHub 类站点当日实测有波动，口径写在依据里。</span><span data-en>Filing status is quoted from the CAC public registry (updated batch by batch; this site copies the number and does not interpret it). "Direct access" is this site's own reachability measurement from a mainland network, not a vendor promise. GitHub-hosted sites fluctuated on the measurement day — the note says so.</span></p>
+      </div>
+
+
+      <div class="block-head">
+        <h2 class="t-h2"><span data-zh>8 个问题，一张表</span><span data-en>8 questions, one table</span></h2>
+        <p class="t-section-lead">8 <span data-zh>个问题</span><span data-en>questions</span>, <span data-zh>与同类对象逐项可比</span><span data-en>each comparable item by item with its peers</span>.</p>
+      </div>
+      <dl class="axes">
+        <div class="axis" id="dimension-model_access">
+          <dt><span data-zh>模型与开放条件</span><span data-en>Model & openness</span></dt>
+          <dd><span data-zh><p>模型家族官方发布说明按档位分流。2026-11-17 上线 GPT-6.2 Astra，面向复杂专业工作。同时上线 GPT-6.2 Sol，用于多步任务的速度/成本平衡。</p>
+            <p>GPT-6 Astra、GPT-6.1 Sol/Terra 仍在列。聊天内可选模型与档位以官方 release notes 为准。</p></span><span data-en><p>The model family is disclosed in official release notes and routed by tier: GPT-6.2 Astra (complex professional work) and GPT-6.2 Sol (speed/cost balance on multistep tasks) launched on 2026-11-17; GPT-6 Astra and GPT-6.1 Sol/Terra remain listed. Models selectable in chat and tier routing follow the official release notes.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-runtime">
+          <dt><span data-zh>运行位置</span><span data-en>Where it runs</span></dt>
+          <dd><span data-zh><p>网页、iOS/Android、macOS/Windows 桌面端。全部生成与检索在 OpenAI 云端处理，本机不跑模型。</p>
+            <p>桌面端内置浏览器，浏览器智能体能力并入 ChatGPT 与 Codex。官方版本说明称，Atlas 浏览器于 2026-08-09 停运。桌面端快捷聊天/截屏功能也只是入口，处理仍在云端。</p></span><span data-en><p>Web, iOS/Android, macOS/Windows desktop apps; all generation and retrieval are processed on OpenAI&#39;s cloud — no model runs locally. Desktop quick-chat/screenshot features are just entry points; processing still happens in the cloud.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-local_files">
+          <dt><span data-zh>本地文件</span><span data-en>Local files</span></dt>
+          <dd><span data-zh><p>可上传文件、图像与音频。音频上传见 release notes 2026-10-06，支持转写、摘要、问答。上传内容存于 OpenAI 账户。归谁与留存见 permissions 维。</p></span><span data-en><p>Can upload files, images and audio (audio upload per release notes 2026-10-06: transcription, summarization, Q&amp;A); uploaded content is stored in the OpenAI account — ownership and retention are covered by the permissions dimension.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-background">
+          <dt><span data-zh>关机后的任务</span><span data-en>Tasks after shutdown</span></dt>
+          <dd><span data-zh><p>对话即时返回。ChatGPT 工作（官方版本说明，2026-07）面向长任务。可跟踪进度、回答问题、调整方向、批准重要操作。支持一次性运行，也支持按计划或触发条件重复运行。</p>
+            <p>Codex Cloud 线明确「任务可在你电脑休眠时继续」 （release notes 2026-09-29）。对话产品本体没有关机续跑形态。</p></span><span data-en><p>Chats return instantly; the Codex Cloud line explicitly says &quot;tasks can continue while your computer sleeps&quot; (release notes 2026-09-29). The chat product itself has no offline-continuation form.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-tools">
+          <dt><span data-zh>工具与扩展</span><span data-en>Tools & extensions</span></dt>
+          <dd><span data-zh><p>Deep Research 在官方 2026-02-10 更新。可连接任意 MCP 或 app，把网页搜索限定到可信站点。进度实时可见，也能中断补充。</p>
+            <p><strong>依据：</strong> ChatGPT 智能体 agent mode（公开网站、上传文件、已连接第三方来源，官方 2025-07-17 发布、2025-08-08 向 Enterprise/Edu 推出）。</p>
+            <p>ChatGPT 图像 2.0（2026-04-21 上线；官方 DALL·E GPT 于 2026-08-30 停用）。官方连接器（Gmail/Calendar 等）与合作 Apps。</p>
+            <p>Slides/Sites/Finances 等内建功能线。另有独立 API 线。</p>
+            <p>2026-12-23 起在 ChatGPT 与 Codex 推出声音生成：由专用文本转音频模型生成高保真立体声，可叠加音效、环境声、器乐与带脚本对白；ChatGPT 需付费档与高推理模式，暂不支持 API、人声克隆、上传音频编辑、歌词与演唱，生成音频嵌入 SynthID 水印。</p></span><span data-en><p>Official connectors (Gmail/Calendar etc.) and partner Apps; built-in feature lines like Slides/Sites/Finances; a separate API line exists. Plugins are disclosed on the Codex line; the consumer chat surface extends mainly via official connectors. Since 23 December 2026, sound generation in ChatGPT and Codex uses a dedicated text-to-audio model to produce high-fidelity stereo sound effects, ambience, instrumental music and scripted speech; in ChatGPT it requires a paid plan and higher reasoning, with no API yet, and it does not support voice cloning, uploaded-audio editing, lyrics or singing, with SynthID watermarks embedded.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-context">
+          <dt><span data-zh>上下文与记忆</span><span data-en>Context & memory</span></dt>
+          <dd><span data-zh><p>有记忆功能与 Projects 组织历史。临时聊天不进历史、不建记忆。跨会话记忆的完整边界以官方帮助页为准。</p></span><span data-en><p>Has memory and Projects for organizing history; temporary chats leave no history and build no memory. The full boundary of cross-session memory is per the official help pages.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-permissions">
+          <dt><span data-zh>权限与限制</span><span data-en>Permissions & limits</span></dt>
+          <dd><span data-zh><p>官方政策页：个人服务默认可能用对话训练模型。可在「设置 → 数据控制」关闭或在隐私门户选 「请勿使用我的内容训练」。临时聊天不训练。</p>
+            <p>Team/Enterprise/API 默认不训练（API 需显式 opt-in）。你提交的点赞/点踩反馈，其整段对话仍可能用于训练。</p></span><span data-en><p>Official policy pages: personal services may use chats for model training by default; you can turn this off under &quot;Settings → Data controls&quot; or choose &quot;Don&#39;t use my content for training&quot; in the privacy portal; temporary chats are not used for training; Team/Enterprise/API do not train by default (API requires explicit opt-in); for the thumbs up/down feedback you submit, the whole related conversation may still be used for training.</p></span></dd>
+        </div>
+        <div class="axis" id="dimension-fit">
+          <dt><span data-zh>适合什么任务</span><span data-en>Best for</span></dt>
+          <dd><span data-zh><p>适合「什么都能问一点」、接受云端处理的通用问答与写作。敏感内容先关训练开关或用临时聊天。企业数据走 Team/Enterprise/API 线。</p>
+            <p>要本机处理或可换模型，这类闭源云助手都不合适。</p></span><span data-en><p>Suits &quot;ask anything a bit&quot; general Q&amp;A and writing, provided you accept cloud processing. For sensitive content, turn off the training switch first or use temporary chat; enterprise data goes through Team/Enterprise/API. For local processing or swappable models, closed cloud assistants like this are not suitable.</p></span></dd>
+        </div>
+      </dl>
+
+            <div class="panel is-slim" id="license">
+        <h2><span data-zh>许可与使用条款</span><span data-en>Licence and terms of use</span></h2>
+        <p><span data-zh>官方 Terms of Use「Ownership of content」。在你与 OpenAI 之间。你保留输入的所有权、拥有输出。「We hereby assign to you all our right, title, and interest, if any, in and to Output」。同时声明输出可能不唯一（其他用户可获相似输出），转让不延及其他用户输出。商用无档位门槛，但须遵守 Usage Policies。</span><span data-en>Official Terms of Use, &#39;Ownership of content&#39;: as between you and OpenAI you retain Input ownership and own the Output — &#39;We hereby assign to you all our right, title, and interest, if any, in and to Output.&#39; Outputs may not be unique; the assignment does not extend to other users&#39; outputs. No tier gate on commercial use, subject to the Usage Policies.</span></p>
+      </div>
+
+
+      <nav class="panel is-slim" aria-label="使用排查" data-ui-aria-label-zh="使用排查" data-ui-aria-label-en="Troubleshooting">
+        <h2><span data-zh>使用时遇到问题</span><span data-en>When something fails</span></h2>
+        <p><a href="../mcp/guides/failure-library.html#auth"><span data-zh>账号与权限</span><span data-en>Account and permissions</span></a> · <a href="../mcp/guides/failure-library.html#rate-limit"><span data-zh>限流与重试</span><span data-en>Rate limits and retries</span></a> · <a href="../mcp/guides/failure-library.html#files"><span data-zh>文件读取问题</span><span data-en>File-reading issues</span></a></p>
+      </nav>
+
+            <div class="panel warn">
+        <h2 class="warn"><span data-zh>头号误解</span><span data-en>Top misconception</span></h2>
+        <ul>
+
+          <li><span data-zh>把「关闭训练开关」当成临时聊天——两套独立机制，开关只管未来对话</span><span data-en>Treating &quot;turn off training&quot; as temporary chat — two separate mechanisms; the switch only affects future chats</span></li>
+          <li><span data-zh>以为反馈（点赞/点踩）不受训练开关约束——官方明说整段相关对话可能入训练</span><span data-en>Assuming feedback (thumbs up/down) is exempt from the training switch — the official docs say the whole related conversation may be used</span></li>
+          <li><span data-zh>把消费线条款套到 API/Enterprise——两条线数据条款不同</span><span data-en>Applying consumer terms to API/Enterprise — the two lines have different data terms</span></li>
+          <li><span data-zh>还在找 ChatGPT Atlas 浏览器。官方已宣布 2026-08-09 停运，浏览器智能体能力并入 ChatGPT 与 Codex</span><span data-en>Still looking for ChatGPT Atlas — the official notice says it was retired on 2026-08-09 and browser-agent capability moved into ChatGPT and Codex</span></li>
+          <li><span data-zh>以为 DALL·E GPT 仍是现役图像入口。官方于 2026-08-30 停用，改用 ChatGPT 图像</span><span data-en>Assuming DALL·E GPT is still the live image entry — the official notice retired it on 2026-08-30; use ChatGPT Images</span></li>
+          <li><span data-zh>把声音生成当可上传参考音频的编辑器或人声克隆工具。官方说明它只从文本生成新音频，不支持音频输入/编辑与克隆，且暂不开放 API</span><span data-en>Treating sound generation as an audio editor or voice-cloning tool — the official docs say it generates new audio from text only, with no audio input/editing or cloning and no API yet</span></li>
+        </ul>
+      </div>
+
+
+
+
+      <div class="panel">
+        <h2><span data-zh>证据来源</span><span data-en>Evidence sources</span></h2>
+        <p class="t-sm"><span data-zh>最后核验</span><span data-en>Checked</span> 2026-12-25，<span data-zh>内容更新</span><span data-en>Content updated</span> 2026-12-25。<span data-zh>只说明这页最后核验的日期，不代表每个字段都在同一天重新查过。</span><span data-en>This is the date of the entry, not a claim that every field was rechecked that day.</span></p>
+        <table class="src">
+          <thead><tr><th class="w-20"><span data-zh>类型</span><span data-en>Type</span></th><th class="w-52"><span data-zh>名称</span><span data-en>Name</span></th><th><span data-zh>链接</span><span data-en>Link</span></th></tr></thead>
+          <tbody>
+            <tr><td>changelog</td><td><span data-zh>OpenAI Help · ChatGPT release notes（官方更新日志；2026-11-03 取到正文、2026-11-19 复核，含 Atlas 停运、ChatGPT 工作、DALL·E GPT 停用）</span><span data-en>OpenAI Help · ChatGPT release notes (official changelog; body captured 2026-11-03, incl. Atlas retirement, ChatGPT Work and DALL·E GPT retirement)</span></td><td><a href="https://help.openai.com/zh-hans-cn/articles/6825453-chatgpt-%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E" target="_blank" rel="noopener">https://help.openai.com/zh-hans-cn/articles/6825453-chatgpt-%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E</a></td></tr>
+            <tr><td>changelog</td><td><span data-zh>OpenAI Help · ChatGPT Atlas release notes（Atlas 版本记录，2026-03-10 最后一条）</span><span data-en>OpenAI Help · ChatGPT Atlas release notes (Atlas version record, last entry 2026-03-10)</span></td><td><a href="https://help.openai.com/zh-hans-cn/articles/12591856-chatgpt-atlas-release-notes" target="_blank" rel="noopener">https://help.openai.com/zh-hans-cn/articles/12591856-chatgpt-atlas-release-notes</a></td></tr>
+            <tr><td>changelog</td><td><span data-zh>OpenAI Help · ChatGPT 智能体 release notes（2025-07-17 发布 / 2025-08-08 Enterprise+Edu）</span><span data-en>OpenAI Help · ChatGPT agent release notes (launched 2025-07-17; Enterprise+Edu 2025-08-08)</span></td><td><a href="https://help.openai.com/zh-hans-cn/articles/11794368-chatgpt-agent-release-notes" target="_blank" rel="noopener">https://help.openai.com/zh-hans-cn/articles/11794368-chatgpt-agent-release-notes</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>OpenAI · Introducing deep research（2025-02-02 发布；2026-02-10 更新 MCP/app 连接与可信站点限制）</span><span data-en>OpenAI · Introducing deep research (released 2025-02-02; 2026-02-10 update added MCP/app connections and trusted-site limits)</span></td><td><a href="https://openai.com/index/introducing-deep-research/" target="_blank" rel="noopener">https://openai.com/index/introducing-deep-research/</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>OpenAI · ChatGPT 图像 2.0 现已上线（2026-04-21）</span><span data-en>OpenAI · ChatGPT Images 2.0 is here (2026-04-21)</span></td><td><a href="https://openai.com/zh-Hans-CN/index/introducing-chatgpt-images-2-0/" target="_blank" rel="noopener">https://openai.com/zh-Hans-CN/index/introducing-chatgpt-images-2-0/</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>OpenAI · How your data is used to improve model performance（官方政策页，2026-10-20 快照核验）</span><span data-en>OpenAI · How your data is used to improve model performance (official policy page, snapshot-verified 2026-10-20)</span></td><td><a href="https://openai.com/policies/how-your-data-is-used-to-improve-model-performance" target="_blank" rel="noopener">https://openai.com/policies/how-your-data-is-used-to-improve-model-performance</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>OpenAI · Terms of Use（内容所有权与转让条款，2026-10-21 经搜索快照核验）</span><span data-en>OpenAI · Terms of Use (content-ownership and assignment clauses, verified via search snapshot 2026-10-21)</span></td><td><a href="https://openai.com/policies/row-terms-of-use/" target="_blank" rel="noopener">https://openai.com/policies/row-terms-of-use/</a></td></tr>
+            <tr><td>pricing</td><td><span data-zh>OpenAI · ChatGPT Pricing（定价页指针，D9：按 D9 口径不落价格数字）</span><span data-en>OpenAI · ChatGPT Pricing (pricing page pointer, D9: this site does not collect price numbers)</span></td><td><a href="https://openai.com/chatgpt/" target="_blank" rel="noopener">https://openai.com/chatgpt/</a></td></tr>
+            <tr><td>changelog</td><td><span data-zh>OpenAI Help · Model release notes（2026-11-17：GPT-6.2 Astra / Sol 上线）</span><span data-en>OpenAI Help · Model release notes (2026-11-17: GPT-6.2 Astra / Sol live)</span></td><td><a href="https://help.openai.com/zh-hant/articles/9624314-model-release-notes" target="_blank" rel="noopener">https://help.openai.com/zh-hant/articles/9624314-model-release-notes</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>OpenAI Help · Generating sound in ChatGPT and Codex（2026-12-23 上线；2026-12-25 核对）</span><span data-en>OpenAI Help · Generating sound in ChatGPT and Codex (launched 2026-12-23; checked 2026-12-25)</span></td><td><a href="https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex" target="_blank" rel="noopener">https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex</a></td></tr>
+            <tr><td>docs</td><td><span data-zh>OpenAI Deployment Safety Hub · Sound System Card（2026-12-23；两级分类器、SynthID 水印）</span><span data-en>OpenAI Deployment Safety Hub · Sound System Card (2026-12-23; two-stage classifiers and SynthID watermark)</span></td><td><a href="https://deploymentsafety.openai.com/sound" target="_blank" rel="noopener">https://deploymentsafety.openai.com/sound</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+            <div class="panel is-slim">
+        <h2><span data-zh>实测记录</span><span data-en>Test notes</span></h2>
+        <span data-zh><p>本档未跑对话任务集；能力结论来自官方文档，不评价回答质量。</p></span><span data-en><p>This site has not completed measured runs. The coding-oriented test protocol is at <a href="https://github.com/speculcom/ai-handbook/blob/main/tools/protocols/coding/_protocol.md" target="_blank" rel="noopener">protocols/coding/_protocol.md</a> (the coding task suite does not apply to chat products).</p></span>
+      </div>
+
+
+            <div class="panel is-slim">
+        <h2>第一次怎么用</h2>
+        <ol><li value="1">登录后先开设置里的数据开关。把「用于改进服务」与「训练」分别看清楚，再决定是否关闭。</li><li value="2">上传一个真实文件（PDF 或表格），要求它先给目录与结论，再逐段引用原文。</li><li value="3">需要多步研究时，明确写「先列检索计划，再执行，最后给带日期的来源表」。</li><li value="4">要图像就直说尺寸、风格与用途。图像 2.0 已并入主产品，不需要另找入口。</li><li value="5">需要浏览器操作时注意。Atlas 已于 2026-08-09 停运，能力并入 ChatGPT / Codex，入口变了。</li></ol>
+            <pre class="code"><code>请基于我上传的文件回答，规则：
 1) 先列 3 条结论，每条后面标原文页码；
 2) 再列文件里没有覆盖的问题，写「未找到」；
 3. 不要引用文件之外的信息。</code></pre>
-</div>
-<div class="panel is-slim">
-<h2><span data-zh="">相关条目</span><span data-en="">Related entries</span></h2>
-<ul class="rel-list">
-<li><span class="rel-t"><a href="./claude-chat.html"><span data-zh="">Claude（对话应用）</span><span data-en="">Claude (chat app)</span></a></span><span class="rel-n"><span data-zh="">同为通用对话，训练 opt-out 机制与「安全审查例外」不同</span><span data-en="">Also general chat; the training opt-out mechanism and the "safety-review exception" differ</span></span></li>
-<li><span class="rel-t"><a href="./gemini-chat.html"><span data-zh="">Gemini（对话应用）</span><span data-en="">Gemini (chat app)</span></a></span><span class="rel-n"><span data-zh="">生态联动路线：Google 系用户的对照选择</span><span data-en="">Ecosystem-integration route: the counterpart choice for Google-family users</span></span></li>
-<li><span class="rel-t"><a href="./doubao-chat.html"><span data-zh="">豆包</span><span data-en="">Doubao</span></a></span><span class="rel-n"><span data-zh="">中文场景对照：App 训练开关自助、API 默认不训练</span><span data-en="">Chinese-context counterpart: App training switch is self-service, API does not train by default</span></span></li>
-<li><span class="rel-t"><a href="/coding/openai-dot.html"><span data-zh="">OpenAI Dot</span><span data-en="">OpenAI Dot</span></a></span><span class="rel-n"><span data-zh="">另一层 · AI 编程</span><span data-en="">Other layer · AI coding</span></span></li>
-<li><span class="rel-t"><a href="/coding/codex-cli.html"><span data-zh="">Codex CLI</span><span data-en="">Codex CLI</span></a></span><span class="rel-n"><span data-zh="">另一层 · AI 编程</span><span data-en="">Other layer · AI coding</span></span></li>
-</ul>
-</div>
-<section class="section peer-section" id="peers">
-<div class="container">
-<div class="matrix-head">
-<p class="kicker"><span data-zh="">同类对照</span><span data-en="">Same-category peers</span></p>
-<h2><span data-zh="">先看这三个，再决定要不要往下读</span><span data-en="">Look at these three before reading further</span></h2>
-<p class="section-desc"><span data-zh="">按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en="">Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
-</div>
-<div class="table-wrap">
-<table class="cmp peer-table">
-<thead><tr><th><span data-zh="">对象</span><span data-en="">Object</span></th><th><span data-zh="">跑在哪</span><span data-en="">Where</span></th><th><span data-zh="">许可</span><span data-en="">Licence</span></th><th><span data-zh="">证据 / 状态</span><span data-en="">Evidence / status</span></th><th><span data-zh="">适合做什么</span><span data-en="">What it is for</span></th></tr></thead>
-<tbody><tr><td><a href="./chatglm-chat.html"><span data-zh="">智谱清言</span><span data-en="">ChatGLM (Zhipu Qingyan)</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">商业条款</span><span data-en="">Commercial terms</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">智谱清言是「长文档解析 + 知识库检索」的国产对话产品：GLM 开源权重同族可选本地跑， 首批备案（2023-0</span><span data-en="">Zhipu Qingyan (ChatGLM) is the domestic chat product built on long-docum</span></td></tr><tr><td><a href="./claude-chat.html"><span data-zh="">Claude（对话应用）</span><span data-en="">Claude (chat app)</span></a></td><td><span data-zh="">云端 / API</span><span data-en="">Cloud / API</span></td><td><span data-zh="">商业条款</span><span data-en="">Commercial terms</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">重长文与写作质量的通用对话应用：记忆做成可逐条编辑的清单， Cowork 线把「关机续跑、定时任务」写进了官方 </span><span data-en="">A general chat app strong on long-form and writing quality: memory is an</span></td></tr><tr><td><a href="./deepseek-chat.html"><span data-zh="">DeepSeek</span><span data-en="">DeepSeek Chat</span></a></td><td><span data-zh="">本地 / 自托管</span><span data-en="">Local / self-hosted</span></td><td><span data-zh="">商业条款</span><span data-en="">Commercial terms</span></td><td><span data-zh="">8 项已核</span><span data-en="">8 questions checked</span><br/><span class="td-vendor"><span data-zh="">活跃</span><span data-en="">Active</span></span></td><td class="td-fit"><span data-zh="">DeepSeek 是「推理向问答 + 官方模型文档可回溯」的国产对话产品：云端对话与 API 文档同族， 开源权</span><span data-en="">DeepSeek is the domestic chat product built on reasoning-first Q&amp;A with </span></td></tr></tbody>
-</table>
-</div>
-</div>
-</section>
-<section class="section vendor-section" id="vendor">
-<div class="container">
-<div class="vendor-head">
-<p class="kicker"><span data-zh="">同厂牌</span><span data-en="">Same vendor</span></p>
-<h2><span data-zh="">OpenAI 还有这些</span><span data-en="">More from OpenAI</span></h2>
-<p class="section-desc"><span data-zh="">同一个厂牌的产品常被切到不同类目；这里一次列全，省得你跨五个站自己拼。</span><span data-en="">One vendor’s products are often split across categories. This list puts them together so you do not have to assemble them across five sites.</span></p>
-</div>
-<ul class="vendor-list"><li><a href="/audio/whisper.html"><span class="vp-cat"><span data-zh="">音频生成</span><span data-en="">Audio generation</span></span><span data-zh="">Whisper</span><span data-en="">Whisper</span></a></li><li><a href="/coding/codex-cli.html"><span class="vp-cat"><span data-zh="">AI 编程</span><span data-en="">AI coding</span></span><span data-zh="">Codex CLI</span><span data-en="">Codex CLI</span></a></li><li><a href="/coding/codex-ide.html"><span class="vp-cat"><span data-zh="">AI 编程</span><span data-en="">AI coding</span></span><span data-zh="">Codex IDE 扩展</span><span data-en="">Codex (IDE extension)</span></a></li><li><a href="/coding/openai-dot.html"><span class="vp-cat"><span data-zh="">AI 编程</span><span data-en="">AI coding</span></span><span data-zh="">OpenAI Dot</span><span data-en="">OpenAI Dot</span></a></li><li><a href="/framework/codex-sdk.html"><span class="vp-cat"><span data-zh="">框架与运行时</span><span data-en="">Frameworks &amp; runtimes</span></span><span data-zh="">Codex SDK</span><span data-en="">Codex SDK</span></a></li><li><a href="/framework/openai-agents-sdk.html"><span class="vp-cat"><span data-zh="">框架与运行时</span><span data-en="">Frameworks &amp; runtimes</span></span><span data-zh="">OpenAI Agents SDK</span><span data-en="">OpenAI Agents SDK</span></a></li><li><a href="/safety/openai-evals.html"><span class="vp-cat"><span data-zh="">安全与评测</span><span data-en="">Safety &amp; evaluation</span></span><span data-zh="">OpenAI Evals</span><span data-en="">OpenAI Evals</span></a></li></ul>
-</div>
-</section>
-<p class="fine mt-6">
-<span data-zh="">本页由</span><span data-en="">This page is generated from the</span> <a class="link-brand" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">ai-handbook</a> <span data-zh="">数据层生成（CC BY 4.0）。</span><span data-en="">data layer (CC BY 4.0).</span>
-<span data-zh="">判断标准与方法说明见仓库内</span><span data-en="">For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
+      </div>
+
+            <div class="panel is-slim">
+        <h2><span data-zh>相关条目</span><span data-en>Related entries</span></h2>
+        <ul class="rel-list">
+          <li><span class="rel-t"><a href="./claude-chat.html"><span data-zh>Claude（对话应用）</span><span data-en>Claude (chat app)</span></a></span><span class="rel-n"><span data-zh>同为通用对话，训练 opt-out 机制与「安全审查例外」不同</span><span data-en>Also general chat; the training opt-out mechanism and the &quot;safety-review exception&quot; differ</span></span></li>
+          <li><span class="rel-t"><a href="./gemini-chat.html"><span data-zh>Gemini（对话应用）</span><span data-en>Gemini (chat app)</span></a></span><span class="rel-n"><span data-zh>生态联动路线：Google 系用户的对照选择</span><span data-en>Ecosystem-integration route: the counterpart choice for Google-family users</span></span></li>
+          <li><span class="rel-t"><a href="./doubao-chat.html"><span data-zh>豆包</span><span data-en>Doubao</span></a></span><span class="rel-n"><span data-zh>中文场景对照：App 训练开关自助、API 默认不训练</span><span data-en>Chinese-context counterpart: App training switch is self-service, API does not train by default</span></span></li>
+          <li><span class="rel-t"><a href="/coding/openai-dot.html"><span data-zh>OpenAI Dot</span><span data-en>OpenAI Dot</span></a></span><span class="rel-n"><span data-zh>另一层 · AI 编程</span><span data-en>Other layer · AI coding</span></span></li>
+          <li><span class="rel-t"><a href="/coding/codex-cli.html"><span data-zh>Codex CLI</span><span data-en>Codex CLI</span></a></span><span class="rel-n"><span data-zh>另一层 · AI 编程</span><span data-en>Other layer · AI coding</span></span></li>
+        </ul>
+      </div>
+
+
+      <section class="section peer-section" id="peers">
+      <div class="container">
+        <div class="matrix-head">
+          <p class="kicker"><span data-zh>同类对照</span><span data-en>Same-category peers</span></p>
+          <h2><span data-zh>先看这三个，再决定要不要往下读</span><span data-en>Look at these three before reading further</span></h2>
+          <p class="section-desc"><span data-zh>按用途重合度挑的，不是排名。先比「跑在哪 / 许可 / 状态」，三项里有一项不合格就可以跳过。</span><span data-en>Selected by overlap in jobs, not ranked. Compare where it runs, licence and status first; if one of the three fails, skip it.</span></p>
+        </div>
+        <div class="table-wrap">
+          <table class="cmp peer-table">
+            <thead><tr><th><span data-zh>对象</span><span data-en>Object</span></th><th><span data-zh>跑在哪</span><span data-en>Where</span></th><th><span data-zh>许可</span><span data-en>Licence</span></th><th><span data-zh>证据 / 状态</span><span data-en>Evidence / status</span></th><th><span data-zh>适合做什么</span><span data-en>What it is for</span></th></tr></thead>
+            <tbody><tr><td><a href="./chatglm-chat.html"><span data-zh>智谱清言</span><span data-en>ChatGLM (Zhipu Qingyan)</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>商业条款</span><span data-en>Commercial terms</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>智谱清言是「长文档解析 + 知识库检索」的国产对话产品：GLM 开源权重同族可选本地跑， 首批备案（2023-0</span><span data-en>Zhipu Qingyan (ChatGLM) is the domestic chat product built on long-docum</span></td></tr><tr><td><a href="./claude-chat.html"><span data-zh>Claude（对话应用）</span><span data-en>Claude (chat app)</span></a></td><td><span data-zh>云端 / API</span><span data-en>Cloud / API</span></td><td><span data-zh>商业条款</span><span data-en>Commercial terms</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>重长文与写作质量的通用对话应用：记忆做成可逐条编辑的清单， Cowork 线把「关机续跑、定时任务」写进了官方 </span><span data-en>A general chat app strong on long-form and writing quality: memory is an</span></td></tr><tr><td><a href="./deepseek-chat.html"><span data-zh>DeepSeek</span><span data-en>DeepSeek Chat</span></a></td><td><span data-zh>本地 / 自托管</span><span data-en>Local / self-hosted</span></td><td><span data-zh>商业条款</span><span data-en>Commercial terms</span></td><td><span data-zh>8 项已核</span><span data-en>8 questions checked</span><br><span class="td-vendor"><span data-zh>活跃</span><span data-en>Active</span></span></td><td class="td-fit"><span data-zh>DeepSeek 是「推理向问答 + 官方模型文档可回溯」的国产对话产品：云端对话与 API 文档同族， 开源权</span><span data-en>DeepSeek is the domestic chat product built on reasoning-first Q&amp;A with </span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+      <section class="section vendor-section" id="vendor">
+      <div class="container">
+        <div class="vendor-head">
+          <p class="kicker"><span data-zh>同厂牌</span><span data-en>Same vendor</span></p>
+          <h2><span data-zh>OpenAI 还有这些</span><span data-en>More from OpenAI</span></h2>
+          <p class="section-desc"><span data-zh>同一个厂牌的产品常被切到不同类目；这里一次列全，省得你跨五个站自己拼。</span><span data-en>One vendor’s products are often split across categories. This list puts them together so you do not have to assemble them across five sites.</span></p>
+        </div>
+        <ul class="vendor-list"><li><a href="/audio/whisper.html"><span class="vp-cat"><span data-zh>音频生成</span><span data-en>Audio generation</span></span><span data-zh>Whisper</span><span data-en>Whisper</span></a></li><li><a href="/coding/codex-cli.html"><span class="vp-cat"><span data-zh>AI 编程</span><span data-en>AI coding</span></span><span data-zh>Codex CLI</span><span data-en>Codex CLI</span></a></li><li><a href="/coding/codex-ide.html"><span class="vp-cat"><span data-zh>AI 编程</span><span data-en>AI coding</span></span><span data-zh>Codex IDE 扩展</span><span data-en>Codex (IDE extension)</span></a></li><li><a href="/coding/openai-dot.html"><span class="vp-cat"><span data-zh>AI 编程</span><span data-en>AI coding</span></span><span data-zh>OpenAI Dot</span><span data-en>OpenAI Dot</span></a></li><li><a href="/framework/codex-sdk.html"><span class="vp-cat"><span data-zh>框架与运行时</span><span data-en>Frameworks &amp; runtimes</span></span><span data-zh>Codex SDK</span><span data-en>Codex SDK</span></a></li><li><a href="/framework/openai-agents-sdk.html"><span class="vp-cat"><span data-zh>框架与运行时</span><span data-en>Frameworks &amp; runtimes</span></span><span data-zh>OpenAI Agents SDK</span><span data-en>OpenAI Agents SDK</span></a></li><li><a href="/safety/openai-evals.html"><span class="vp-cat"><span data-zh>安全与评测</span><span data-en>Safety &amp; evaluation</span></span><span data-zh>OpenAI Evals</span><span data-en>OpenAI Evals</span></a></li></ul>
+        
+      </div>
+    </section>
+
+      <p class="fine mt-6">
+        <span data-zh>本页由</span><span data-en>This page is generated from the</span> <a href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener" class="link-brand">ai-handbook</a> <span data-zh>数据层生成（CC BY 4.0）。</span><span data-en>data layer (CC BY 4.0).</span>
+        <span data-zh>判断标准与方法说明见仓库内</span><span data-en>For the judging criteria and method notes, see</span> <code>METHODOLOGY.md</code>.
       </p>
-</div>
-</main>
-<footer class="site-footer foot-single">
-<div class="container foot-line">
-<div class="foot-brand">
-<span class="foot-brand-main">
-<span aria-hidden="true" class="brand-dot"></span>
-<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
-</span>
-<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
-</div>
-<nav aria-label="Footer site links" class="foot-sites">
-<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
-</nav>
-<nav aria-label="Legal and corrections" class="foot-legal">
-<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
-<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
-<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
-</nav>
-</div>
-</footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+    </div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
 </nav>
 </body>
 </html>
