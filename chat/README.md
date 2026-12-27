@@ -20,7 +20,7 @@
 | 对象 | 形态 | 厂商 | 可信度 | 核验日 |
 |---|---|---|---|---|
 | [智谱清言](./chatglm-chat.html) | 网页服务 | 智谱 AI | verified | 2026-11-21 |
-| [ChatGPT](./chatgpt.html) | 网页服务 | OpenAI | verified | 2026-11-19 |
+| [ChatGPT](./chatgpt.html) | 网页服务 | OpenAI | verified | 2026-12-25 |
 | [Claude（对话应用）](./claude-chat.html) | 网页服务 | Anthropic | verified | 2026-10-30 |
 | [DeepSeek](./deepseek-chat.html) | 网页服务 | 深度求索 | verified | 2026-11-21 |
 | [豆包](./doubao-chat.html) | 网页服务 | 字节跳动 | verified | 2026-11-21 |
