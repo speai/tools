@@ -50,7 +50,7 @@ Agent 运行时 / 编排框架 / SDK 的责任边界、状态持久化能力与�
 | [MuJoCo](./mujoco.html) | 框架 / SDK | Google DeepMind | verified | 2026-11-07 |
 | [Nav2](./nav2.html) | 框架 / SDK | ROS Navigation | verified | 2026-11-07 |
 | [Open Interpreter](./open-interpreter.html) | 框架 / SDK | Open Interpreter（开源社区） | verified | 2026-10-31 |
-| [OpenAI Agents SDK](./openai-agents-sdk.html) | 框架 / SDK | OpenAI | verified | 2026-10-23 |
+| [OpenAI Agents SDK](./openai-agents-sdk.html) | 框架 / SDK | OpenAI | verified | 2026-12-24 |
 | [OpenHands Agent Canvas](./openhands.html) | 框架 / SDK | OpenHands（All-Hands-AI） | verified | 2026-10-23 |
 | [PyBullet](./pybullet.html) | 框架 / SDK | Bullet Physics | verified | 2026-11-07 |
 | [Pydantic AI](./pydantic-ai.html) | 框架 / SDK | Pydantic | verified | 2026-10-23 |
