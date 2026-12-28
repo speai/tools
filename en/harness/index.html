@@ -21,7 +21,7 @@
 <link href="/brand.css?v=ce12874e790f" rel="stylesheet"/>
 <link href="/site.css?v=8da0a89ec366" rel="stylesheet"/>
 <link href="/decision.css?v=834d4402745d" rel="stylesheet"/>
-<link href="/harness.css?v=7c3024c4489b" rel="stylesheet"/>
+<link href="/harness.css?v=11a98e7fdbf1" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent harnesses compared: 16 options, 8 dimensions, charts","description":"Compare 16 user-facing agent harnesses on 8 dimensions, plus charts from three Apache-2.0 third-party boards with open weights.","url":"https://tools.specul.com/en/harness/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
 <meta content="Agent harnesses compared: 16 options, 8 dimensions, charts" name="twitter:title"/><meta content="Compare 16 user-facing agent harnesses on 8 dimensions, plus charts from three Apache-2.0 third-party boards with open weights." name="twitter:description"/><link href="https://tools.specul.com/harness/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/harness/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/harness/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=2da744eac879"/>
 </head>
@@ -107,107 +107,154 @@
 </section>
 <section class="section section-inset" id="third-party">
 <div class="container">
-<p class="kicker">Third-party open data · weighted charts</p>
-<h2>Third-party weighted index: three Apache-2.0 sources, open method</h2>
-<p class="section-desc">Built only from third-party data that can be redistributed: the Hugging Face Harness Leaderboard (controlled, cross-model) and the Terminal-Bench official submission archives. Every number traces back to the original board; coverage and 95% CIs are shown as published, and missing values are never filled with zero.</p>
+<p class="kicker">Third-party open data · multi-axis charts</p>
+<h2>Third-party weighted index and four-axis view: three Apache-2.0 sources, open method</h2>
+<p class="section-desc">Built only from third-party data that can be redistributed: the Hugging Face Harness Leaderboard (controlled, cross-model) and the Terminal-Bench official submission archives. Figure 1 plots ability, cost, speed and coverage in one four-axis bubble scatter, with a median cross splitting four decision quadrants; coverage and 95% CIs are shown as published, and missing values are never filled with zero.</p>
 <div class="hb-charts">
 <figure class="hb-figure" id="hb-index">
 <div class="hb-scroll" tabindex="0">
-<svg aria-label="Third-party weighted index bar chart: 12 candidates with weighted index, 95% confidence intervals and coverage" class="hb-svg" role="img" viewbox="0 0 780 414">
-<line class="hb-grid" x1="168.0" x2="168.0" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="168.0" y="400">0</text>
-<line class="hb-grid" x1="318.7" x2="318.7" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="318.7" y="400">20</text>
-<line class="hb-grid" x1="469.3" x2="469.3" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="469.3" y="400">40</text>
-<line class="hb-grid" x1="620.0" x2="620.0" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="620.0" y="400">60</text>
-<rect class="hb-bar" height="10" rx="2" width="10" x="168" y="10"></rect><text class="hb-tlegend" x="184" y="19">HF controlled (80% coverage)</text>
-<rect class="hb-bar is-full" height="10" rx="2" width="10" x="358" y="10"></rect><text class="hb-tlegend" x="374" y="19">with official paired calibration (100% coverage)</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="62">OpenCode</text>
-<rect class="hb-bar" height="18" rx="3" width="395.5" x="168.0" y="49"></rect>
-<line class="hb-ci" x1="543.9" x2="583.1" y1="58" y2="58"></line>
-<line class="hb-ci" x1="543.9" x2="543.9" y1="53" y2="63"></line>
-<line class="hb-ci" x1="583.1" x2="583.1" y1="53" y2="63"></line>
-<text class="hb-tval" x="632" y="62">52.5</text>
-<text class="hb-tcov" x="697" y="62">80% cov.</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="90">GitHub Copilot</text>
-<rect class="hb-bar" height="18" rx="3" width="394.0" x="168.0" y="77"></rect>
-<line class="hb-ci" x1="542.4" x2="581.6" y1="86" y2="86"></line>
-<line class="hb-ci" x1="542.4" x2="542.4" y1="81" y2="91"></line>
-<line class="hb-ci" x1="581.6" x2="581.6" y1="81" y2="91"></line>
-<text class="hb-tval" x="632" y="90">52.3</text>
-<text class="hb-tcov" x="697" y="90">80% cov.</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="118">Claude Code</text>
-<rect class="hb-bar is-full" height="18" rx="3" width="393.0" x="168.0" y="105"></rect>
-<line class="hb-ci" x1="541.4" x2="580.6" y1="114" y2="114"></line>
-<line class="hb-ci" x1="541.4" x2="541.4" y1="109" y2="119"></line>
-<line class="hb-ci" x1="580.6" x2="580.6" y1="109" y2="119"></line>
-<text class="hb-tval" x="632" y="118">52.2</text>
-<text class="hb-tcov is-full" x="697" y="118">100% cov.</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="146">DeepSeek Harness</text>
-<rect class="hb-bar" height="18" rx="3" width="388.7" x="168.0" y="133"></rect>
-<line class="hb-ci" x1="537.1" x2="576.3" y1="142" y2="142"></line>
-<line class="hb-ci" x1="537.1" x2="537.1" y1="137" y2="147"></line>
-<line class="hb-ci" x1="576.3" x2="576.3" y1="137" y2="147"></line>
-<text class="hb-tval" x="632" y="146">51.6</text>
-<text class="hb-tcov" x="697" y="146">80% cov.</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="174">Goose</text>
-<rect class="hb-bar" height="18" rx="3" width="388.7" x="168.0" y="161"></rect>
-<line class="hb-ci" x1="537.1" x2="576.3" y1="170" y2="170"></line>
-<line class="hb-ci" x1="537.1" x2="537.1" y1="165" y2="175"></line>
-<line class="hb-ci" x1="576.3" x2="576.3" y1="165" y2="175"></line>
-<text class="hb-tval" x="632" y="174">51.6</text>
-<text class="hb-tcov" x="697" y="174">80% cov.</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="202">Cline</text>
-<rect class="hb-bar" height="18" rx="3" width="381.9" x="168.0" y="189"></rect>
-<line class="hb-ci" x1="531.1" x2="569.5" y1="198" y2="198"></line>
-<line class="hb-ci" x1="531.1" x2="531.1" y1="193" y2="203"></line>
-<line class="hb-ci" x1="569.5" x2="569.5" y1="193" y2="203"></line>
-<text class="hb-tval" x="632" y="202">50.7</text>
-<text class="hb-tcov" x="697" y="202">80% cov.</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="230">Codex CLI</text>
-<rect class="hb-bar is-full" height="18" rx="3" width="373.9" x="168.0" y="217"></rect>
-<line class="hb-ci" x1="522.3" x2="560.7" y1="226" y2="226"></line>
-<line class="hb-ci" x1="522.3" x2="522.3" y1="221" y2="231"></line>
-<line class="hb-ci" x1="560.7" x2="560.7" y1="221" y2="231"></line>
-<text class="hb-tval" x="632" y="230">49.6</text>
-<text class="hb-tcov is-full" x="697" y="230">100% cov.</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="258">Hermes Agent</text>
-<rect class="hb-bar" height="18" rx="3" width="372.1" x="168.0" y="245"></rect>
-<line class="hb-ci" x1="520.6" x2="559.7" y1="254" y2="254"></line>
-<line class="hb-ci" x1="520.6" x2="520.6" y1="249" y2="259"></line>
-<line class="hb-ci" x1="559.7" x2="559.7" y1="249" y2="259"></line>
-<text class="hb-tval" x="632" y="258">49.4</text>
-<text class="hb-tcov" x="697" y="258">80% cov.</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="286">OpenHands</text>
-<rect class="hb-bar" height="18" rx="3" width="370.6" x="168.0" y="273"></rect>
-<line class="hb-ci" x1="519.8" x2="557.5" y1="282" y2="282"></line>
-<line class="hb-ci" x1="519.8" x2="519.8" y1="277" y2="287"></line>
-<line class="hb-ci" x1="557.5" x2="557.5" y1="277" y2="287"></line>
-<text class="hb-tval" x="632" y="286">49.2</text>
-<text class="hb-tcov" x="697" y="286">80% cov.</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="314">OpenClaw</text>
-<rect class="hb-bar" height="18" rx="3" width="365.4" x="168.0" y="301"></rect>
-<line class="hb-ci" x1="513.8" x2="553.0" y1="310" y2="310"></line>
-<line class="hb-ci" x1="513.8" x2="513.8" y1="305" y2="315"></line>
-<line class="hb-ci" x1="553.0" x2="553.0" y1="305" y2="315"></line>
-<text class="hb-tval" x="632" y="314">48.5</text>
-<text class="hb-tcov" x="697" y="314">80% cov.</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="342">Google Antigravity</text>
-<rect class="hb-bar" height="18" rx="3" width="344.3" x="168.0" y="329"></rect>
-<line class="hb-ci" x1="494.2" x2="530.4" y1="338" y2="338"></line>
-<line class="hb-ci" x1="494.2" x2="494.2" y1="333" y2="343"></line>
-<line class="hb-ci" x1="530.4" x2="530.4" y1="333" y2="343"></line>
-<text class="hb-tval" x="632" y="342">45.7</text>
-<text class="hb-tcov" x="697" y="342">80% cov.</text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="370">Qwen Code</text>
-<rect class="hb-bar" height="18" rx="3" width="339.0" x="168.0" y="357"></rect>
-<line class="hb-ci" x1="488.9" x2="525.8" y1="366" y2="366"></line>
-<line class="hb-ci" x1="488.9" x2="488.9" y1="361" y2="371"></line>
-<line class="hb-ci" x1="525.8" x2="525.8" y1="361" y2="371"></line>
-<text class="hb-tval" x="632" y="370">45.0</text>
-<text class="hb-tcov" x="697" y="370">80% cov.</text>
-<line class="hb-axis" x1="168" x2="620" y1="384" y2="384"></line>
+<svg aria-label="Four-axis bubble scatter: 12 candidates by weighted index (vertical), cost per trial (horizontal), speed (bubble size), coverage (colour) and median quadrants" class="hb-svg" role="img" viewbox="0 0 780 430">
+<circle class="hb-swatch" cx="80" cy="21" r="5"></circle><text class="hb-tlegend" x="90" y="25">80% coverage</text>
+<circle class="hb-swatch is-full" cx="238" cy="21" r="5"></circle><text class="hb-tlegend" x="248" y="25">100% coverage</text>
+<text class="hb-tlegend" text-anchor="end" x="744" y="25">Larger bubble = faster (shorter time per trial)</text>
+<text class="hb-axi-title" x="72" y="44">Weighted index (higher is up)</text>
+<line class="hb-grid" x1="72.0" x2="72.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="72.0" y="378">$0.06</text>
+<line class="hb-grid" x1="168.0" x2="168.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="168.0" y="378">$0.08</text>
+<line class="hb-grid" x1="264.0" x2="264.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="264.0" y="378">$0.10</text>
+<line class="hb-grid" x1="360.0" x2="360.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="360.0" y="378">$0.12</text>
+<line class="hb-grid" x1="456.0" x2="456.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="456.0" y="378">$0.14</text>
+<line class="hb-grid" x1="552.0" x2="552.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="552.0" y="378">$0.16</text>
+<line class="hb-grid" x1="648.0" x2="648.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="648.0" y="378">$0.18</text>
+<line class="hb-grid" x1="744.0" x2="744.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="744.0" y="378">$0.20</text><line class="hb-grid" x1="72" x2="744" y1="360.0" y2="360.0"></line><text class="hb-taxis" text-anchor="end" x="64" y="364.0">42</text>
+<line class="hb-grid" x1="72" x2="744" y1="319.5" y2="319.5"></line><text class="hb-taxis" text-anchor="end" x="64" y="323.5">44</text>
+<line class="hb-grid" x1="72" x2="744" y1="278.9" y2="278.9"></line><text class="hb-taxis" text-anchor="end" x="64" y="282.9">46</text>
+<line class="hb-grid" x1="72" x2="744" y1="238.4" y2="238.4"></line><text class="hb-taxis" text-anchor="end" x="64" y="242.4">48</text>
+<line class="hb-grid" x1="72" x2="744" y1="197.9" y2="197.9"></line><text class="hb-taxis" text-anchor="end" x="64" y="201.9">50</text>
+<line class="hb-grid" x1="72" x2="744" y1="157.3" y2="157.3"></line><text class="hb-taxis" text-anchor="end" x="64" y="161.3">52</text>
+<line class="hb-grid" x1="72" x2="744" y1="116.8" y2="116.8"></line><text class="hb-taxis" text-anchor="end" x="64" y="120.8">54</text>
+<line class="hb-grid" x1="72" x2="744" y1="76.3" y2="76.3"></line><text class="hb-taxis" text-anchor="end" x="64" y="80.3">56</text>
+<line class="hb-median" x1="312.0" x2="312.0" y1="56" y2="360"></line>
+<line class="hb-median" x1="72" x2="744" y1="194.5" y2="194.5"></line>
+<text class="hb-quad-label" x="82" y="76">Priority: high ability · low cost</text>
+<text class="hb-quad-label" text-anchor="end" x="734" y="76">High ability · high cost</text>
+<text class="hb-quad-label" x="82" y="350">Low ability · low cost</text>
+<text class="hb-quad-label" text-anchor="end" x="734" y="350">Low ability · high cost</text>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="312.0" x2="312.0" y1="199.9" y2="94.5"></line>
+<line class="hb-leader" x1="312.0" x2="290.0" y1="147.2" y2="127.2"></line>
+<circle class="hb-bubble" cx="312.0" cy="147.2" r="9.2"></circle>
+<circle class="hb-badge" cx="290.0" cy="127.2" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="290.0" y="130.7">1</text>
+</g>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="408.0" x2="408.0" y1="203.9" y2="98.6"></line>
+<line class="hb-leader" x1="408.0" x2="434.0" y1="151.3" y2="133.3"></line>
+<circle class="hb-bubble" cx="408.0" cy="151.3" r="9.7"></circle>
+<circle class="hb-badge" cx="434.0" cy="133.3" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="434.0" y="136.8">2</text>
+</g>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="408.0" x2="408.0" y1="206.6" y2="101.2"></line>
+<line class="hb-leader" x1="408.0" x2="432.0" y1="153.9" y2="171.9"></line>
+<circle class="hb-bubble is-full" cx="408.0" cy="153.9" r="5.8"></circle>
+<circle class="hb-badge" cx="432.0" cy="171.9" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="432.0" y="175.4">3</text>
+</g>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="360.0" x2="360.0" y1="218.1" y2="112.7"></line>
+<line class="hb-leader" x1="360.0" x2="360.0" y1="165.4" y2="189.4"></line>
+<circle class="hb-bubble" cx="360.0" cy="165.4" r="9.0"></circle>
+<circle class="hb-badge" cx="360.0" cy="189.4" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="360.0" y="192.9">4</text>
+</g>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="168.0" x2="168.0" y1="218.1" y2="112.7"></line>
+<line class="hb-leader" x1="168.0" x2="140.0" y1="165.4" y2="155.4"></line>
+<circle class="hb-bubble" cx="168.0" cy="165.4" r="14.0"></circle>
+<circle class="hb-badge" cx="140.0" cy="155.4" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="140.0" y="158.9">5</text>
+</g>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="264.0" x2="264.0" y1="234.3" y2="131.0"></line>
+<line class="hb-leader" x1="264.0" x2="238.0" y1="183.7" y2="169.7"></line>
+<circle class="hb-bubble" cx="264.0" cy="183.7" r="10.0"></circle>
+<circle class="hb-badge" cx="238.0" cy="169.7" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="238.0" y="173.2">6</text>
+</g>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="312.0" x2="312.0" y1="258.1" y2="154.7"></line>
+<line class="hb-leader" x1="312.0" x2="286.0" y1="205.4" y2="219.4"></line>
+<circle class="hb-bubble is-full" cx="312.0" cy="205.4" r="10.6"></circle>
+<circle class="hb-badge" cx="286.0" cy="219.4" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="286.0" y="222.9">7</text>
+</g>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="360.0" x2="360.0" y1="262.7" y2="157.3"></line>
+<line class="hb-leader" x1="360.0" x2="384.0" y1="210.0" y2="226.0"></line>
+<circle class="hb-bubble" cx="360.0" cy="210.0" r="7.2"></circle>
+<circle class="hb-badge" cx="384.0" cy="226.0" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="384.0" y="229.5">8</text>
+</g>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="172.8" x2="172.8" y1="264.7" y2="163.4"></line>
+<line class="hb-leader" x1="172.8" x2="144.8" y1="214.1" y2="234.1"></line>
+<circle class="hb-bubble" cx="172.8" cy="214.1" r="12.8"></circle>
+<circle class="hb-badge" cx="144.8" cy="234.1" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="144.8" y="237.6">9</text>
+</g>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="249.6" x2="249.6" y1="281.0" y2="175.6"></line>
+<line class="hb-leader" x1="249.6" x2="245.6" y1="228.3" y2="255.3"></line>
+<circle class="hb-bubble" cx="249.6" cy="228.3" r="11.7"></circle>
+<circle class="hb-badge" cx="245.6" cy="255.3" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="245.6" y="258.8">10</text>
+</g>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="696.0" x2="696.0" y1="333.7" y2="236.4"></line>
+<line class="hb-leader" x1="696.0" x2="696.0" y1="285.0" y2="313.0"></line>
+<circle class="hb-bubble" cx="696.0" cy="285.0" r="5.0"></circle>
+<circle class="hb-badge" cx="696.0" cy="313.0" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="696.0" y="316.5">11</text>
+</g>
+<g class="hb-pt">
+<title>Agent harnesses compared: 16 options, 8 dimensions, charts</title>
+<line class="hb-ci-v" x1="192.0" x2="192.0" y1="347.8" y2="248.5"></line>
+<line class="hb-leader" x1="192.0" x2="216.0" y1="299.2" y2="321.2"></line>
+<circle class="hb-bubble" cx="192.0" cy="299.2" r="9.8"></circle>
+<circle class="hb-badge" cx="216.0" cy="321.2" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="216.0" y="324.7">12</text>
+</g>
+<line class="hb-axis" x1="72" x2="744" y1="360" y2="360"></line>
+<line class="hb-axis" x1="72" x2="72" y1="56" y2="360"></line>
+<text class="hb-axi-title" text-anchor="middle" x="408.0" y="418">Cost per trial (USD, lower is left)</text>
 </svg>
 </div>
-<figcaption>Figure 1: third-party weighted index (0–100, higher is better). Error bars are 95% CIs shifted by the calibration; cyan = 100% coverage, purple = 80% coverage. Scroll sideways on small screens.</figcaption>
+<ul class="hb-legend">
+<li><b>1</b><span>OpenCode · 52.5 · $0.11/trial · 30.9 min · 80%</span></li>
+<li><b>2</b><span>GitHub Copilot · 52.3 · $0.13/trial · 30.0 min · 80%</span></li>
+<li><b>3</b><span>Claude Code · 52.2 · $0.13/trial · 37.0 min · 100%</span></li>
+<li><b>4</b><span>DeepSeek Harness · 51.6 · $0.12/trial · 31.2 min · 80%</span></li>
+<li><b>5</b><span>Goose · 51.6 · $0.08/trial · 22.2 min · 80%</span></li>
+<li><b>6</b><span>Cline · 50.7 · $0.10/trial · 29.4 min · 80%</span></li>
+<li><b>7</b><span>Codex CLI · 49.6 · $0.11/trial · 28.4 min · 100%</span></li>
+<li><b>8</b><span>Hermes Agent · 49.4 · $0.12/trial · 34.4 min · 80%</span></li>
+<li><b>9</b><span>OpenHands · 49.2 · $0.08/trial · 24.3 min · 80%</span></li>
+<li><b>10</b><span>OpenClaw · 48.5 · $0.10/trial · 26.3 min · 80%</span></li>
+<li><b>11</b><span>Google Antigravity · 45.7 · $0.19/trial · 38.4 min · 80%</span></li>
+<li><b>12</b><span>Qwen Code · 45.0 · $0.09/trial · 29.8 min · 80%</span></li>
+</ul>
+<figcaption>Figure 1: four-axis bubble scatter for the 12 candidates. Y = third-party weighted index (with 95% CI error bars), X = cost per trial (USD), larger bubble = shorter time per trial (faster), colour = coverage (purple 80% / cyan 100%). The dashed cross marks the 12-candidate medians (cost $0.11, index 50.2), splitting four quadrants; numbered bubbles map to the legend below with exact values (index, cost, time, coverage). It lays out four public dimensions as relative positions, does not change index weights, and is not another weighted total. Scroll sideways on small screens.</figcaption>
 </figure>
 <figure class="hb-figure" id="hb-heat">
 <div class="hb-scroll" tabindex="0"><table class="hb-heat">
@@ -297,7 +344,7 @@
 <li>Why TB 4.1 is not in the index: across 62 model × harness cells every model appears under exactly one harness (0 same-model cross-harness pairs); averaging would mistake model strength for harness strength, so it is shown separately.</li>
 <li>Candidates outside the index: Gemini CLI (TB 2.1 archive: Gemini 3 Pro 65.8%, 3.1 Pro 65.8%; −3.94 pp paired gap vs Terminus 2, n=2; no HF anchor); Cursor (TB 2.1 archive: Cursor CLI + Grok 4.5 79.33%; no pair); Amp and Letta (no data in any of the three sources).</li>
 <li>Excluded sources: SWE-bench website data is CC BY-NC 4.0 (non-commercial); FrontierHarness Eval, Vals AI and Snorkel publish no explicit redistribution licence; all are linked only, not copied. Multi-SWE-bench is Apache-2.0 but uses 2025-era harnesses and is not mixed into a 2026 index.</li>
-<li>Uncertainty and checks: gaps smaller than the 95% CI (about ±2.4–2.7 pp) are not statistically distinguishable; paired calibration has n=1–2 models and only corrects direction; cost and time live in the benchmarks.json snapshot and are not in the index. Snapshot 2026-12-28, recomputed and checked cell by cell by _audit/harness-source-audit.mjs.</li>
+<li>Uncertainty and checks: gaps smaller than the 95% CI (about ±2.4–2.7 pp) are not statistically distinguishable; paired calibration has n=1–2 models and only corrects direction; cost and time live in the benchmarks.json snapshot and are not in the index. Figure 1 lays out index (Y), cost per trial (X), speed (bubble size) and coverage (colour) as a four-axis bubble scatter; the dashed cross uses the 12-candidate medians ($0.11 / 50.2) for relative position and quadrant judgement only, without changing index weights or adding another weighted total. Snapshot 2026-12-28, recomputed and checked cell by cell by _audit/harness-source-audit.mjs.</li>
 </ul>
 </div>
 </details>

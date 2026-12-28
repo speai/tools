@@ -472,6 +472,87 @@
   stroke: var(--ink);
   stroke-width: 1.4;
 }
+.hb-median {
+  stroke: var(--line-mid);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+.hb-quad-label {
+  fill: var(--ink-dim);
+  font-size: 11px;
+  font-weight: 600;
+}
+.hb-ci-v {
+  stroke: var(--ink-mid);
+  stroke-width: 1.2;
+  opacity: 0.7;
+}
+.hb-leader {
+  stroke: var(--ink-faint);
+  stroke-width: 1;
+}
+.hb-bubble {
+  fill: var(--brand);
+  fill-opacity: 0.16;
+  stroke: var(--brand);
+  stroke-width: 2;
+}
+.hb-bubble.is-full {
+  fill: var(--cyan);
+  stroke: var(--cyan);
+}
+.hb-badge {
+  fill: var(--bg-panel);
+  stroke: var(--line-mid);
+  stroke-width: 1;
+}
+.hb-num {
+  fill: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.hb-swatch {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 2;
+}
+.hb-swatch.is-full {
+  stroke: var(--cyan);
+}
+.hb-axi-title {
+  fill: var(--ink-dim);
+  font-size: 11px;
+  font-weight: 600;
+}
+.hb-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+  max-width: 820px;
+  margin: var(--sp-3) auto 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-mid);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+.hb-legend li {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.hb-legend b {
+  flex: 0 0 auto;
+  min-width: 18px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-align: center;
+  font-size: var(--fs-micro);
+}
 .hb-figure figcaption {
   max-width: 88ch;
   margin-top: var(--sp-3);
@@ -627,5 +708,8 @@
   }
   .hb-method summary {
     font-size: var(--fs-base);
+  }
+  .hb-legend {
+    grid-template-columns: 1fr;
   }
 }

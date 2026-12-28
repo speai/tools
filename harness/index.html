@@ -21,7 +21,7 @@
 <link href="../brand.css?v=ce12874e790f" rel="stylesheet"/>
 <link href="../site.css?v=8da0a89ec366" rel="stylesheet"/>
 <link href="../decision.css?v=834d4402745d" rel="stylesheet"/>
-<link href="../harness.css?v=7c3024c4489b" rel="stylesheet"/>
+<link href="../harness.css?v=11a98e7fdbf1" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Harness 对比：16 个主流 Harness，8 个维度摊开","description":"16 个用户侧 Agent Harness 的 8 维对照 + 第三方公开数据加权图表：来源 Apache-2.0、权重与缺失规则公开。","url":"https://tools.specul.com/harness/","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
 <link href="https://tools.specul.com/harness/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/harness/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/harness/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
 </head>
@@ -107,107 +107,154 @@
 </section>
 <section class="section section-inset" id="third-party">
 <div class="container">
-<p class="kicker"><span data-zh="">第三方公开数据 · 加权图表</span><span data-en="">Third-party open data · weighted charts</span></p>
-<h2><span data-zh="">第三方加权指数：三个 Apache-2.0 来源，方法全公开</span><span data-en="">Third-party weighted index: three Apache-2.0 sources, open method</span></h2>
-<p class="section-desc"><span data-zh="">只用第三方可再发布数据：Hugging Face Harness Leaderboard（受控跨模型）与 Terminal-Bench 官方提交档案。每个数都能回原始榜单；覆盖度与 95% CI 照实标出，缺失不补 0。</span><span data-en="">Built only from third-party data that can be redistributed: the Hugging Face Harness Leaderboard (controlled, cross-model) and the Terminal-Bench official submission archives. Every number traces back to the original board; coverage and 95% CIs are shown as published, and missing values are never filled with zero.</span></p>
+<p class="kicker"><span data-zh="">第三方公开数据 · 多轴图表</span><span data-en="">Third-party open data · multi-axis charts</span></p>
+<h2><span data-zh="">第三方加权指数与四维判定：三个 Apache-2.0 来源，方法全公开</span><span data-en="">Third-party weighted index and four-axis view: three Apache-2.0 sources, open method</span></h2>
+<p class="section-desc"><span data-zh="">只用第三方可再发布数据：Hugging Face Harness Leaderboard（受控跨模型）与 Terminal-Bench 官方提交档案。图 1 把能力、成本、速度、覆盖度摊在同一张四维气泡散点里，按 12 个候选的中位数十字分成四个象限做综合判定；覆盖度与 95% CI 照实标出，缺失不补 0。</span><span data-en="">Built only from third-party data that can be redistributed: the Hugging Face Harness Leaderboard (controlled, cross-model) and the Terminal-Bench official submission archives. Figure 1 plots ability, cost, speed and coverage in one four-axis bubble scatter, with a median cross splitting four decision quadrants; coverage and 95% CIs are shown as published, and missing values are never filled with zero.</span></p>
 <div class="hb-charts">
 <figure class="hb-figure" id="hb-index">
 <div class="hb-scroll" tabindex="0">
-<svg aria-label="第三方加权指数条形图：12 个候选的加权指数、95% 置信区间与覆盖度" class="hb-svg" data-ui-aria-label-en="Third-party weighted index bar chart: 12 candidates with weighted index, 95% confidence intervals and coverage" data-ui-aria-label-zh="第三方加权指数条形图：12 个候选的加权指数、95% 置信区间与覆盖度" role="img" viewbox="0 0 780 414">
-<line class="hb-grid" x1="168.0" x2="168.0" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="168.0" y="400">0</text>
-<line class="hb-grid" x1="318.7" x2="318.7" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="318.7" y="400">20</text>
-<line class="hb-grid" x1="469.3" x2="469.3" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="469.3" y="400">40</text>
-<line class="hb-grid" x1="620.0" x2="620.0" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="620.0" y="400">60</text>
-<rect class="hb-bar" height="10" rx="2" width="10" x="168" y="10"></rect><text class="hb-tlegend" x="184" y="19"><tspan data-zh="">HF 受控（覆盖 80%）</tspan><tspan data-en="">HF controlled (80% coverage)</tspan></text>
-<rect class="hb-bar is-full" height="10" rx="2" width="10" x="358" y="10"></rect><text class="hb-tlegend" x="374" y="19"><tspan data-zh="">含官方配对校准（覆盖 100%）</tspan><tspan data-en="">with official paired calibration (100% coverage)</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="62">OpenCode</text>
-<rect class="hb-bar" height="18" rx="3" width="395.5" x="168.0" y="49"></rect>
-<line class="hb-ci" x1="543.9" x2="583.1" y1="58" y2="58"></line>
-<line class="hb-ci" x1="543.9" x2="543.9" y1="53" y2="63"></line>
-<line class="hb-ci" x1="583.1" x2="583.1" y1="53" y2="63"></line>
-<text class="hb-tval" x="632" y="62">52.5</text>
-<text class="hb-tcov" x="697" y="62"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="90">GitHub Copilot</text>
-<rect class="hb-bar" height="18" rx="3" width="394.0" x="168.0" y="77"></rect>
-<line class="hb-ci" x1="542.4" x2="581.6" y1="86" y2="86"></line>
-<line class="hb-ci" x1="542.4" x2="542.4" y1="81" y2="91"></line>
-<line class="hb-ci" x1="581.6" x2="581.6" y1="81" y2="91"></line>
-<text class="hb-tval" x="632" y="90">52.3</text>
-<text class="hb-tcov" x="697" y="90"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="118">Claude Code</text>
-<rect class="hb-bar is-full" height="18" rx="3" width="393.0" x="168.0" y="105"></rect>
-<line class="hb-ci" x1="541.4" x2="580.6" y1="114" y2="114"></line>
-<line class="hb-ci" x1="541.4" x2="541.4" y1="109" y2="119"></line>
-<line class="hb-ci" x1="580.6" x2="580.6" y1="109" y2="119"></line>
-<text class="hb-tval" x="632" y="118">52.2</text>
-<text class="hb-tcov is-full" x="697" y="118"><tspan data-zh="">覆盖 100%</tspan><tspan data-en="">100% cov.</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="146">DeepSeek Harness</text>
-<rect class="hb-bar" height="18" rx="3" width="388.7" x="168.0" y="133"></rect>
-<line class="hb-ci" x1="537.1" x2="576.3" y1="142" y2="142"></line>
-<line class="hb-ci" x1="537.1" x2="537.1" y1="137" y2="147"></line>
-<line class="hb-ci" x1="576.3" x2="576.3" y1="137" y2="147"></line>
-<text class="hb-tval" x="632" y="146">51.6</text>
-<text class="hb-tcov" x="697" y="146"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="174">Goose</text>
-<rect class="hb-bar" height="18" rx="3" width="388.7" x="168.0" y="161"></rect>
-<line class="hb-ci" x1="537.1" x2="576.3" y1="170" y2="170"></line>
-<line class="hb-ci" x1="537.1" x2="537.1" y1="165" y2="175"></line>
-<line class="hb-ci" x1="576.3" x2="576.3" y1="165" y2="175"></line>
-<text class="hb-tval" x="632" y="174">51.6</text>
-<text class="hb-tcov" x="697" y="174"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="202">Cline</text>
-<rect class="hb-bar" height="18" rx="3" width="381.9" x="168.0" y="189"></rect>
-<line class="hb-ci" x1="531.1" x2="569.5" y1="198" y2="198"></line>
-<line class="hb-ci" x1="531.1" x2="531.1" y1="193" y2="203"></line>
-<line class="hb-ci" x1="569.5" x2="569.5" y1="193" y2="203"></line>
-<text class="hb-tval" x="632" y="202">50.7</text>
-<text class="hb-tcov" x="697" y="202"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="230">Codex CLI</text>
-<rect class="hb-bar is-full" height="18" rx="3" width="373.9" x="168.0" y="217"></rect>
-<line class="hb-ci" x1="522.3" x2="560.7" y1="226" y2="226"></line>
-<line class="hb-ci" x1="522.3" x2="522.3" y1="221" y2="231"></line>
-<line class="hb-ci" x1="560.7" x2="560.7" y1="221" y2="231"></line>
-<text class="hb-tval" x="632" y="230">49.6</text>
-<text class="hb-tcov is-full" x="697" y="230"><tspan data-zh="">覆盖 100%</tspan><tspan data-en="">100% cov.</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="258">Hermes Agent</text>
-<rect class="hb-bar" height="18" rx="3" width="372.1" x="168.0" y="245"></rect>
-<line class="hb-ci" x1="520.6" x2="559.7" y1="254" y2="254"></line>
-<line class="hb-ci" x1="520.6" x2="520.6" y1="249" y2="259"></line>
-<line class="hb-ci" x1="559.7" x2="559.7" y1="249" y2="259"></line>
-<text class="hb-tval" x="632" y="258">49.4</text>
-<text class="hb-tcov" x="697" y="258"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="286">OpenHands</text>
-<rect class="hb-bar" height="18" rx="3" width="370.6" x="168.0" y="273"></rect>
-<line class="hb-ci" x1="519.8" x2="557.5" y1="282" y2="282"></line>
-<line class="hb-ci" x1="519.8" x2="519.8" y1="277" y2="287"></line>
-<line class="hb-ci" x1="557.5" x2="557.5" y1="277" y2="287"></line>
-<text class="hb-tval" x="632" y="286">49.2</text>
-<text class="hb-tcov" x="697" y="286"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="314">OpenClaw</text>
-<rect class="hb-bar" height="18" rx="3" width="365.4" x="168.0" y="301"></rect>
-<line class="hb-ci" x1="513.8" x2="553.0" y1="310" y2="310"></line>
-<line class="hb-ci" x1="513.8" x2="513.8" y1="305" y2="315"></line>
-<line class="hb-ci" x1="553.0" x2="553.0" y1="305" y2="315"></line>
-<text class="hb-tval" x="632" y="314">48.5</text>
-<text class="hb-tcov" x="697" y="314"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="342">Google Antigravity</text>
-<rect class="hb-bar" height="18" rx="3" width="344.3" x="168.0" y="329"></rect>
-<line class="hb-ci" x1="494.2" x2="530.4" y1="338" y2="338"></line>
-<line class="hb-ci" x1="494.2" x2="494.2" y1="333" y2="343"></line>
-<line class="hb-ci" x1="530.4" x2="530.4" y1="333" y2="343"></line>
-<text class="hb-tval" x="632" y="342">45.7</text>
-<text class="hb-tcov" x="697" y="342"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
-<text class="hb-tlabel" text-anchor="end" x="158" y="370">Qwen Code</text>
-<rect class="hb-bar" height="18" rx="3" width="339.0" x="168.0" y="357"></rect>
-<line class="hb-ci" x1="488.9" x2="525.8" y1="366" y2="366"></line>
-<line class="hb-ci" x1="488.9" x2="488.9" y1="361" y2="371"></line>
-<line class="hb-ci" x1="525.8" x2="525.8" y1="361" y2="371"></line>
-<text class="hb-tval" x="632" y="370">45.0</text>
-<text class="hb-tcov" x="697" y="370"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
-<line class="hb-axis" x1="168" x2="620" y1="384" y2="384"></line>
+<svg aria-label="四维气泡散点图：12 个候选的加权指数（纵轴）、单次 trial 成本（横轴）、速度（气泡大小）、覆盖度（颜色）与中位数象限" class="hb-svg" data-ui-aria-label-en="Four-axis bubble scatter: 12 candidates by weighted index (vertical), cost per trial (horizontal), speed (bubble size), coverage (colour) and median quadrants" data-ui-aria-label-zh="四维气泡散点图：12 个候选的加权指数（纵轴）、单次 trial 成本（横轴）、速度（气泡大小）、覆盖度（颜色）与中位数象限" role="img" viewbox="0 0 780 430">
+<circle class="hb-swatch" cx="80" cy="21" r="5"></circle><text class="hb-tlegend" x="90" y="25"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% coverage</tspan></text>
+<circle class="hb-swatch is-full" cx="238" cy="21" r="5"></circle><text class="hb-tlegend" x="248" y="25"><tspan data-zh="">覆盖 100%</tspan><tspan data-en="">100% coverage</tspan></text>
+<text class="hb-tlegend" text-anchor="end" x="744" y="25"><tspan data-zh="">气泡越大 = 越快（单次 trial 用时越短）</tspan><tspan data-en="">Larger bubble = faster (shorter time per trial)</tspan></text>
+<text class="hb-axi-title" x="72" y="44"><tspan data-zh="">加权指数（越高越上）</tspan><tspan data-en="">Weighted index (higher is up)</tspan></text>
+<line class="hb-grid" x1="72.0" x2="72.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="72.0" y="378">$0.06</text>
+<line class="hb-grid" x1="168.0" x2="168.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="168.0" y="378">$0.08</text>
+<line class="hb-grid" x1="264.0" x2="264.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="264.0" y="378">$0.10</text>
+<line class="hb-grid" x1="360.0" x2="360.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="360.0" y="378">$0.12</text>
+<line class="hb-grid" x1="456.0" x2="456.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="456.0" y="378">$0.14</text>
+<line class="hb-grid" x1="552.0" x2="552.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="552.0" y="378">$0.16</text>
+<line class="hb-grid" x1="648.0" x2="648.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="648.0" y="378">$0.18</text>
+<line class="hb-grid" x1="744.0" x2="744.0" y1="56" y2="360"></line><text class="hb-taxis" text-anchor="middle" x="744.0" y="378">$0.20</text><line class="hb-grid" x1="72" x2="744" y1="360.0" y2="360.0"></line><text class="hb-taxis" text-anchor="end" x="64" y="364.0">42</text>
+<line class="hb-grid" x1="72" x2="744" y1="319.5" y2="319.5"></line><text class="hb-taxis" text-anchor="end" x="64" y="323.5">44</text>
+<line class="hb-grid" x1="72" x2="744" y1="278.9" y2="278.9"></line><text class="hb-taxis" text-anchor="end" x="64" y="282.9">46</text>
+<line class="hb-grid" x1="72" x2="744" y1="238.4" y2="238.4"></line><text class="hb-taxis" text-anchor="end" x="64" y="242.4">48</text>
+<line class="hb-grid" x1="72" x2="744" y1="197.9" y2="197.9"></line><text class="hb-taxis" text-anchor="end" x="64" y="201.9">50</text>
+<line class="hb-grid" x1="72" x2="744" y1="157.3" y2="157.3"></line><text class="hb-taxis" text-anchor="end" x="64" y="161.3">52</text>
+<line class="hb-grid" x1="72" x2="744" y1="116.8" y2="116.8"></line><text class="hb-taxis" text-anchor="end" x="64" y="120.8">54</text>
+<line class="hb-grid" x1="72" x2="744" y1="76.3" y2="76.3"></line><text class="hb-taxis" text-anchor="end" x="64" y="80.3">56</text>
+<line class="hb-median" x1="312.0" x2="312.0" y1="56" y2="360"></line>
+<line class="hb-median" x1="72" x2="744" y1="194.5" y2="194.5"></line>
+<text class="hb-quad-label" x="82" y="76"><tspan data-zh="">优先区：高能力 · 低成本</tspan><tspan data-en="">Priority: high ability · low cost</tspan></text>
+<text class="hb-quad-label" text-anchor="end" x="734" y="76"><tspan data-zh="">高能力 · 高成本</tspan><tspan data-en="">High ability · high cost</tspan></text>
+<text class="hb-quad-label" x="82" y="350"><tspan data-zh="">低能力 · 低成本</tspan><tspan data-en="">Low ability · low cost</tspan></text>
+<text class="hb-quad-label" text-anchor="end" x="734" y="350"><tspan data-zh="">低能力 · 高成本</tspan><tspan data-en="">Low ability · high cost</tspan></text>
+<g class="hb-pt">
+<title>#1 OpenCode · index 52.50 (95% CI 49.90–55.10) · $0.11/trial · 30.9 min · coverage 80%</title>
+<line class="hb-ci-v" x1="312.0" x2="312.0" y1="199.9" y2="94.5"></line>
+<line class="hb-leader" x1="312.0" x2="290.0" y1="147.2" y2="127.2"></line>
+<circle class="hb-bubble" cx="312.0" cy="147.2" r="9.2"></circle>
+<circle class="hb-badge" cx="290.0" cy="127.2" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="290.0" y="130.7">1</text>
+</g>
+<g class="hb-pt">
+<title>#2 GitHub Copilot · index 52.30 (95% CI 49.70–54.90) · $0.13/trial · 30.0 min · coverage 80%</title>
+<line class="hb-ci-v" x1="408.0" x2="408.0" y1="203.9" y2="98.6"></line>
+<line class="hb-leader" x1="408.0" x2="434.0" y1="151.3" y2="133.3"></line>
+<circle class="hb-bubble" cx="408.0" cy="151.3" r="9.7"></circle>
+<circle class="hb-badge" cx="434.0" cy="133.3" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="434.0" y="136.8">2</text>
+</g>
+<g class="hb-pt">
+<title>#3 Claude Code · index 52.17 (95% CI 49.57–54.77) · $0.13/trial · 37.0 min · coverage 100%</title>
+<line class="hb-ci-v" x1="408.0" x2="408.0" y1="206.6" y2="101.2"></line>
+<line class="hb-leader" x1="408.0" x2="432.0" y1="153.9" y2="171.9"></line>
+<circle class="hb-bubble is-full" cx="408.0" cy="153.9" r="5.8"></circle>
+<circle class="hb-badge" cx="432.0" cy="171.9" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="432.0" y="175.4">3</text>
+</g>
+<g class="hb-pt">
+<title>#4 DeepSeek Harness · index 51.60 (95% CI 49.00–54.20) · $0.12/trial · 31.2 min · coverage 80%</title>
+<line class="hb-ci-v" x1="360.0" x2="360.0" y1="218.1" y2="112.7"></line>
+<line class="hb-leader" x1="360.0" x2="360.0" y1="165.4" y2="189.4"></line>
+<circle class="hb-bubble" cx="360.0" cy="165.4" r="9.0"></circle>
+<circle class="hb-badge" cx="360.0" cy="189.4" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="360.0" y="192.9">4</text>
+</g>
+<g class="hb-pt">
+<title>#5 Goose · index 51.60 (95% CI 49.00–54.20) · $0.08/trial · 22.2 min · coverage 80%</title>
+<line class="hb-ci-v" x1="168.0" x2="168.0" y1="218.1" y2="112.7"></line>
+<line class="hb-leader" x1="168.0" x2="140.0" y1="165.4" y2="155.4"></line>
+<circle class="hb-bubble" cx="168.0" cy="165.4" r="14.0"></circle>
+<circle class="hb-badge" cx="140.0" cy="155.4" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="140.0" y="158.9">5</text>
+</g>
+<g class="hb-pt">
+<title>#6 Cline · index 50.70 (95% CI 48.20–53.30) · $0.10/trial · 29.4 min · coverage 80%</title>
+<line class="hb-ci-v" x1="264.0" x2="264.0" y1="234.3" y2="131.0"></line>
+<line class="hb-leader" x1="264.0" x2="238.0" y1="183.7" y2="169.7"></line>
+<circle class="hb-bubble" cx="264.0" cy="183.7" r="10.0"></circle>
+<circle class="hb-badge" cx="238.0" cy="169.7" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="238.0" y="173.2">6</text>
+</g>
+<g class="hb-pt">
+<title>#7 Codex CLI · index 49.63 (95% CI 47.03–52.13) · $0.11/trial · 28.4 min · coverage 100%</title>
+<line class="hb-ci-v" x1="312.0" x2="312.0" y1="258.1" y2="154.7"></line>
+<line class="hb-leader" x1="312.0" x2="286.0" y1="205.4" y2="219.4"></line>
+<circle class="hb-bubble is-full" cx="312.0" cy="205.4" r="10.6"></circle>
+<circle class="hb-badge" cx="286.0" cy="219.4" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="286.0" y="222.9">7</text>
+</g>
+<g class="hb-pt">
+<title>#8 Hermes Agent · index 49.40 (95% CI 46.80–52.00) · $0.12/trial · 34.4 min · coverage 80%</title>
+<line class="hb-ci-v" x1="360.0" x2="360.0" y1="262.7" y2="157.3"></line>
+<line class="hb-leader" x1="360.0" x2="384.0" y1="210.0" y2="226.0"></line>
+<circle class="hb-bubble" cx="360.0" cy="210.0" r="7.2"></circle>
+<circle class="hb-badge" cx="384.0" cy="226.0" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="384.0" y="229.5">8</text>
+</g>
+<g class="hb-pt">
+<title>#9 OpenHands · index 49.20 (95% CI 46.70–51.70) · $0.08/trial · 24.3 min · coverage 80%</title>
+<line class="hb-ci-v" x1="172.8" x2="172.8" y1="264.7" y2="163.4"></line>
+<line class="hb-leader" x1="172.8" x2="144.8" y1="214.1" y2="234.1"></line>
+<circle class="hb-bubble" cx="172.8" cy="214.1" r="12.8"></circle>
+<circle class="hb-badge" cx="144.8" cy="234.1" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="144.8" y="237.6">9</text>
+</g>
+<g class="hb-pt">
+<title>#10 OpenClaw · index 48.50 (95% CI 45.90–51.10) · $0.10/trial · 26.3 min · coverage 80%</title>
+<line class="hb-ci-v" x1="249.6" x2="249.6" y1="281.0" y2="175.6"></line>
+<line class="hb-leader" x1="249.6" x2="245.6" y1="228.3" y2="255.3"></line>
+<circle class="hb-bubble" cx="249.6" cy="228.3" r="11.7"></circle>
+<circle class="hb-badge" cx="245.6" cy="255.3" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="245.6" y="258.8">10</text>
+</g>
+<g class="hb-pt">
+<title>#11 Google Antigravity · index 45.70 (95% CI 43.30–48.10) · $0.19/trial · 38.4 min · coverage 80%</title>
+<line class="hb-ci-v" x1="696.0" x2="696.0" y1="333.7" y2="236.4"></line>
+<line class="hb-leader" x1="696.0" x2="696.0" y1="285.0" y2="313.0"></line>
+<circle class="hb-bubble" cx="696.0" cy="285.0" r="5.0"></circle>
+<circle class="hb-badge" cx="696.0" cy="313.0" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="696.0" y="316.5">11</text>
+</g>
+<g class="hb-pt">
+<title>#12 Qwen Code · index 45.00 (95% CI 42.60–47.50) · $0.09/trial · 29.8 min · coverage 80%</title>
+<line class="hb-ci-v" x1="192.0" x2="192.0" y1="347.8" y2="248.5"></line>
+<line class="hb-leader" x1="192.0" x2="216.0" y1="299.2" y2="321.2"></line>
+<circle class="hb-bubble" cx="192.0" cy="299.2" r="9.8"></circle>
+<circle class="hb-badge" cx="216.0" cy="321.2" r="8"></circle>
+<text class="hb-num" text-anchor="middle" x="216.0" y="324.7">12</text>
+</g>
+<line class="hb-axis" x1="72" x2="744" y1="360" y2="360"></line>
+<line class="hb-axis" x1="72" x2="72" y1="56" y2="360"></line>
+<text class="hb-axi-title" text-anchor="middle" x="408.0" y="418"><tspan data-zh="">单次 trial 成本（USD，越左越低）</tspan><tspan data-en="">Cost per trial (USD, lower is left)</tspan></text>
 </svg>
 </div>
-<figcaption><span data-zh="">图 1：第三方加权指数（0–100，越高越好）。误差线为 95% CI（随校准平移）；青色 = 覆盖 100%，紫色 = 覆盖 80%。小屏可左右滑动查看。</span><span data-en="">Figure 1: third-party weighted index (0–100, higher is better). Error bars are 95% CIs shifted by the calibration; cyan = 100% coverage, purple = 80% coverage. Scroll sideways on small screens.</span></figcaption>
+<ul class="hb-legend">
+<li><b>1</b><span>OpenCode · 52.5 · $0.11/trial · 30.9 min · 80%</span></li>
+<li><b>2</b><span>GitHub Copilot · 52.3 · $0.13/trial · 30.0 min · 80%</span></li>
+<li><b>3</b><span>Claude Code · 52.2 · $0.13/trial · 37.0 min · 100%</span></li>
+<li><b>4</b><span>DeepSeek Harness · 51.6 · $0.12/trial · 31.2 min · 80%</span></li>
+<li><b>5</b><span>Goose · 51.6 · $0.08/trial · 22.2 min · 80%</span></li>
+<li><b>6</b><span>Cline · 50.7 · $0.10/trial · 29.4 min · 80%</span></li>
+<li><b>7</b><span>Codex CLI · 49.6 · $0.11/trial · 28.4 min · 100%</span></li>
+<li><b>8</b><span>Hermes Agent · 49.4 · $0.12/trial · 34.4 min · 80%</span></li>
+<li><b>9</b><span>OpenHands · 49.2 · $0.08/trial · 24.3 min · 80%</span></li>
+<li><b>10</b><span>OpenClaw · 48.5 · $0.10/trial · 26.3 min · 80%</span></li>
+<li><b>11</b><span>Google Antigravity · 45.7 · $0.19/trial · 38.4 min · 80%</span></li>
+<li><b>12</b><span>Qwen Code · 45.0 · $0.09/trial · 29.8 min · 80%</span></li>
+</ul>
+<figcaption><span data-zh="">图 1：四维综合判定气泡散点（12 个候选）。纵轴 = 第三方加权指数（含 95% CI 误差线），横轴 = 单次 trial 成本（USD），气泡越大 = 单次 trial 用时越短（越快），颜色 = 覆盖度（紫 80% / 青 100%）。虚线十字 = 12 个候选的成本中位数（$0.11）与指数中位数（50.2），据此分成四个象限；编号气泡对应下方图例里的名称与精确数值（依次为指数、成本、用时、覆盖度）。这是把四个公开维度摊开的相对位置，不改动指数权重，也不是额外加权总分。小屏可左右滑动查看。</span><span data-en="">Figure 1: four-axis bubble scatter for the 12 candidates. Y = third-party weighted index (with 95% CI error bars), X = cost per trial (USD), larger bubble = shorter time per trial (faster), colour = coverage (purple 80% / cyan 100%). The dashed cross marks the 12-candidate medians (cost $0.11, index 50.2), splitting four quadrants; numbered bubbles map to the legend below with exact values (index, cost, time, coverage). It lays out four public dimensions as relative positions, does not change index weights, and is not another weighted total. Scroll sideways on small screens.</span></figcaption>
 </figure>
 <figure class="hb-figure" id="hb-heat">
 <div class="hb-scroll" tabindex="0"><table class="hb-heat">
@@ -297,7 +344,7 @@
 <li><span data-zh="">为什么 TB 4.1 不入指数：62 个「模型 × harness」组合里，每个模型只出现在一个 harness 下（同模型跨 harness 配对 = 0）；直接平均会把模型强弱误算成 harness 强弱，所以只单独展示。</span><span data-en="">Why TB 4.1 is not in the index: across 62 model × harness cells every model appears under exactly one harness (0 same-model cross-harness pairs); averaging would mistake model strength for harness strength, so it is shown separately.</span></li>
 <li><span data-zh="">没进指数的候选：Gemini CLI（TB 2.1 档案 Gemini 3 Pro 65.8%、3.1 Pro 65.8%，对 Terminus 2 配对差 −3.94 pp，n=2，无 HF 锚点）；Cursor（TB 2.1 档案 Cursor CLI + Grok 4.5 79.33%，无配对）；Amp、Letta（三个来源均无数据）。</span><span data-en="">Candidates outside the index: Gemini CLI (TB 2.1 archive: Gemini 3 Pro 65.8%, 3.1 Pro 65.8%; −3.94 pp paired gap vs Terminus 2, n=2; no HF anchor); Cursor (TB 2.1 archive: Cursor CLI + Grok 4.5 79.33%; no pair); Amp and Letta (no data in any of the three sources).</span></li>
 <li><span data-zh="">未纳入的来源：SWE-bench 官网数据为 CC BY-NC 4.0（非商业限制）；FrontierHarness Eval、Vals AI、Snorkel 榜单无明确再发布许可；三者只留链接不复制数据。Multi-SWE-bench 为 Apache-2.0 但属 2025 年旧版 harness，不混入 2026 指数。</span><span data-en="">Excluded sources: SWE-bench website data is CC BY-NC 4.0 (non-commercial); FrontierHarness Eval, Vals AI and Snorkel publish no explicit redistribution licence; all are linked only, not copied. Multi-SWE-bench is Apache-2.0 but uses 2025-era harnesses and is not mixed into a 2026 index.</span></li>
-<li><span data-zh="">不确定性与核验：指数差小于 95% CI（约 ±2.4–2.7 pp）视为统计上不可区分；配对校准 n=1–2 个模型，只作方向修正；成本与用时在 benchmarks.json 快照里，未计入指数。快照 2026-12-28，由 _audit/harness-source-audit.mjs 逐项复算校验。</span><span data-en="">Uncertainty and checks: gaps smaller than the 95% CI (about ±2.4–2.7 pp) are not statistically distinguishable; paired calibration has n=1–2 models and only corrects direction; cost and time live in the benchmarks.json snapshot and are not in the index. Snapshot 2026-12-28, recomputed and checked cell by cell by _audit/harness-source-audit.mjs.</span></li>
+<li><span data-zh="">不确定性与核验：指数差小于 95% CI（约 ±2.4–2.7 pp）视为统计上不可区分；配对校准 n=1–2 个模型，只作方向修正；成本与用时在 benchmarks.json 快照里，未计入指数。图 1 的四维气泡散点把指数（纵轴）、单次 trial 成本（横轴）、速度（气泡大小）、覆盖度（颜色）摊开，虚线十字取 12 个候选的成本/指数中位数（$0.11 / 50.2），只作相对位置与象限判定，不改变指数权重，也不是另一个加权总分。快照 2026-12-28，由 _audit/harness-source-audit.mjs 逐项复算校验。</span><span data-en="">Uncertainty and checks: gaps smaller than the 95% CI (about ±2.4–2.7 pp) are not statistically distinguishable; paired calibration has n=1–2 models and only corrects direction; cost and time live in the benchmarks.json snapshot and are not in the index. Figure 1 lays out index (Y), cost per trial (X), speed (bubble size) and coverage (colour) as a four-axis bubble scatter; the dashed cross uses the 12-candidate medians ($0.11 / 50.2) for relative position and quadrant judgement only, without changing index weights or adding another weighted total. Snapshot 2026-12-28, recomputed and checked cell by cell by _audit/harness-source-audit.mjs.</span></li>
 </ul>
 </div>
 </details>
