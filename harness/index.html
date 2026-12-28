@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Agent Harness 对比：16 个主流 Harness，8 个维度摊开</title>
-<meta content="16 个用户侧 Agent Harness 的 8 维对照：入口、模型、工具体系、上下文与记忆、权限与边界、后台与自动化、许可、最适合谁；不提供总分排名。" name="description"/>
+<meta content="16 个用户侧 Agent Harness 的 8 维对照 + 第三方公开数据加权图表：来源 Apache-2.0、权重与缺失规则公开。" name="description"/>
 <link href="https://tools.specul.com/harness/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Agent Harness 对比：16 个主流 Harness，8 个维度摊开" property="og:site_name"/>
 <meta content="https://tools.specul.com/harness/" property="og:url"/>
 <meta content="Agent Harness 对比：16 个主流 Harness，8 个维度摊开" property="og:title"/>
-<meta content="16 个用户侧 Agent Harness 的 8 维对照：入口、模型、工具体系、上下文与记忆、权限与边界、后台与自动化、许可、最适合谁；不提供总分排名。" property="og:description"/>
+<meta content="16 个用户侧 Agent Harness 的 8 维对照 + 第三方公开数据加权图表：来源 Apache-2.0、权重与缺失规则公开。" property="og:description"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="#16121f" name="theme-color"/>
@@ -21,8 +21,8 @@
 <link href="../brand.css?v=ce12874e790f" rel="stylesheet"/>
 <link href="../site.css?v=8da0a89ec366" rel="stylesheet"/>
 <link href="../decision.css?v=834d4402745d" rel="stylesheet"/>
-<link href="../harness.css?v=8223e5684056" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Harness 对比：16 个主流 Harness，8 个维度摊开","description":"16 个用户侧 Agent Harness 的 8 维对照：入口、模型、工具体系、上下文与记忆、权限与边界、后台与自动化、许可、最适合谁；不提供总分排名。","url":"https://tools.specul.com/harness/","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+<link href="../harness.css?v=7c3024c4489b" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Harness 对比：16 个主流 Harness，8 个维度摊开","description":"16 个用户侧 Agent Harness 的 8 维对照 + 第三方公开数据加权图表：来源 Apache-2.0、权重与缺失规则公开。","url":"https://tools.specul.com/harness/","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
 <link href="https://tools.specul.com/harness/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/harness/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/harness/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
@@ -95,21 +95,219 @@
 <div class="container">
 <p class="kicker"><span data-zh="">决策页 · 多源对照</span><span data-en="">Decision page · Multi-source comparison</span></p>
 <h1><span data-zh="">Agent Harness 对比：16 个主流 Harness，8 个维度摊开</span><span data-en="">Agent harnesses compared: 16 harnesses, 8 dimensions</span></h1>
-<p class="lede"><span data-zh="">这不是实测排名，也不打总分。16 个用户直接使用的 Agent Harness 按 8 个维度摊开：入口、模型、工具体系、上下文与记忆、权限与边界、后台与自动化、许可、最适合谁。每一格都能回到官方来源。</span><span data-en="">This is not a benchmark ranking and has no overall score. Sixteen agent harnesses people actually use are laid out across eight dimensions: entry, model, tooling, context and memory, permissions, background, licence, and best fit. Every cell traces back to an official source.</span></p>
+<p class="lede"><span data-zh="">16 个用户直接使用的 Agent Harness：8 维定性矩阵 + 第三方公开数据加权图表。指数只用 3 个明确标注 Apache-2.0 的公开榜单（Hugging Face Harness Leaderboard、Terminal-Bench 2.1 / 4.1 官方提交档案），权重、缺失处理与许可全部公开；没有第一方实测，也不拿推测补数。</span><span data-en="">Sixteen user-facing agent harnesses: an eight-dimension qualitative matrix plus charts built from third-party open data. The weighted index uses only three public boards with explicit Apache-2.0 licences (Hugging Face Harness Leaderboard, Terminal-Bench 2.1 and 4.1 official submission archives); weights, missing-data rules and licences are public. No first-party benchmarking and no invented numbers.</span></p>
 <div class="decision-meta">
 <span><b>16</b> <span data-zh="">个主候选</span><span data-en="">main candidates</span></span>
 <span><b>5</b> <span data-zh="">类任务场景</span><span data-en="">task scenarios</span></span>
 <span><b>52</b> <span data-zh="">条官方来源</span><span data-en="">official sources</span></span>
 <span><span data-zh="">核验 <b>2026-12-28</b></span><span data-en="">Verified <b>2026-12-28</b></span></span>
-<span class="meta-warn"><span data-zh="">不提供总分排名</span><span data-en="">No overall ranking</span></span>
+<span><span data-zh="">第三方数据 · 公开权重</span><span data-en="">Third-party data · open weights</span></span>
 </div>
+</div>
+</section>
+<section class="section section-inset" id="third-party">
+<div class="container">
+<p class="kicker"><span data-zh="">第三方公开数据 · 加权图表</span><span data-en="">Third-party open data · weighted charts</span></p>
+<h2><span data-zh="">第三方加权指数：三个 Apache-2.0 来源，方法全公开</span><span data-en="">Third-party weighted index: three Apache-2.0 sources, open method</span></h2>
+<p class="section-desc"><span data-zh="">只用第三方可再发布数据：Hugging Face Harness Leaderboard（受控跨模型）与 Terminal-Bench 官方提交档案。每个数都能回原始榜单；覆盖度与 95% CI 照实标出，缺失不补 0。</span><span data-en="">Built only from third-party data that can be redistributed: the Hugging Face Harness Leaderboard (controlled, cross-model) and the Terminal-Bench official submission archives. Every number traces back to the original board; coverage and 95% CIs are shown as published, and missing values are never filled with zero.</span></p>
+<div class="hb-charts">
+<figure class="hb-figure" id="hb-index">
+<div class="hb-scroll" tabindex="0">
+<svg aria-label="第三方加权指数条形图：12 个候选的加权指数、95% 置信区间与覆盖度" class="hb-svg" data-ui-aria-label-en="Third-party weighted index bar chart: 12 candidates with weighted index, 95% confidence intervals and coverage" data-ui-aria-label-zh="第三方加权指数条形图：12 个候选的加权指数、95% 置信区间与覆盖度" role="img" viewbox="0 0 780 414">
+<line class="hb-grid" x1="168.0" x2="168.0" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="168.0" y="400">0</text>
+<line class="hb-grid" x1="318.7" x2="318.7" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="318.7" y="400">20</text>
+<line class="hb-grid" x1="469.3" x2="469.3" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="469.3" y="400">40</text>
+<line class="hb-grid" x1="620.0" x2="620.0" y1="38" y2="384"></line><text class="hb-taxis" text-anchor="middle" x="620.0" y="400">60</text>
+<rect class="hb-bar" height="10" rx="2" width="10" x="168" y="10"></rect><text class="hb-tlegend" x="184" y="19"><tspan data-zh="">HF 受控（覆盖 80%）</tspan><tspan data-en="">HF controlled (80% coverage)</tspan></text>
+<rect class="hb-bar is-full" height="10" rx="2" width="10" x="358" y="10"></rect><text class="hb-tlegend" x="374" y="19"><tspan data-zh="">含官方配对校准（覆盖 100%）</tspan><tspan data-en="">with official paired calibration (100% coverage)</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="62">OpenCode</text>
+<rect class="hb-bar" height="18" rx="3" width="395.5" x="168.0" y="49"></rect>
+<line class="hb-ci" x1="543.9" x2="583.1" y1="58" y2="58"></line>
+<line class="hb-ci" x1="543.9" x2="543.9" y1="53" y2="63"></line>
+<line class="hb-ci" x1="583.1" x2="583.1" y1="53" y2="63"></line>
+<text class="hb-tval" x="632" y="62">52.5</text>
+<text class="hb-tcov" x="697" y="62"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="90">GitHub Copilot</text>
+<rect class="hb-bar" height="18" rx="3" width="394.0" x="168.0" y="77"></rect>
+<line class="hb-ci" x1="542.4" x2="581.6" y1="86" y2="86"></line>
+<line class="hb-ci" x1="542.4" x2="542.4" y1="81" y2="91"></line>
+<line class="hb-ci" x1="581.6" x2="581.6" y1="81" y2="91"></line>
+<text class="hb-tval" x="632" y="90">52.3</text>
+<text class="hb-tcov" x="697" y="90"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="118">Claude Code</text>
+<rect class="hb-bar is-full" height="18" rx="3" width="393.0" x="168.0" y="105"></rect>
+<line class="hb-ci" x1="541.4" x2="580.6" y1="114" y2="114"></line>
+<line class="hb-ci" x1="541.4" x2="541.4" y1="109" y2="119"></line>
+<line class="hb-ci" x1="580.6" x2="580.6" y1="109" y2="119"></line>
+<text class="hb-tval" x="632" y="118">52.2</text>
+<text class="hb-tcov is-full" x="697" y="118"><tspan data-zh="">覆盖 100%</tspan><tspan data-en="">100% cov.</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="146">DeepSeek Harness</text>
+<rect class="hb-bar" height="18" rx="3" width="388.7" x="168.0" y="133"></rect>
+<line class="hb-ci" x1="537.1" x2="576.3" y1="142" y2="142"></line>
+<line class="hb-ci" x1="537.1" x2="537.1" y1="137" y2="147"></line>
+<line class="hb-ci" x1="576.3" x2="576.3" y1="137" y2="147"></line>
+<text class="hb-tval" x="632" y="146">51.6</text>
+<text class="hb-tcov" x="697" y="146"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="174">Goose</text>
+<rect class="hb-bar" height="18" rx="3" width="388.7" x="168.0" y="161"></rect>
+<line class="hb-ci" x1="537.1" x2="576.3" y1="170" y2="170"></line>
+<line class="hb-ci" x1="537.1" x2="537.1" y1="165" y2="175"></line>
+<line class="hb-ci" x1="576.3" x2="576.3" y1="165" y2="175"></line>
+<text class="hb-tval" x="632" y="174">51.6</text>
+<text class="hb-tcov" x="697" y="174"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="202">Cline</text>
+<rect class="hb-bar" height="18" rx="3" width="381.9" x="168.0" y="189"></rect>
+<line class="hb-ci" x1="531.1" x2="569.5" y1="198" y2="198"></line>
+<line class="hb-ci" x1="531.1" x2="531.1" y1="193" y2="203"></line>
+<line class="hb-ci" x1="569.5" x2="569.5" y1="193" y2="203"></line>
+<text class="hb-tval" x="632" y="202">50.7</text>
+<text class="hb-tcov" x="697" y="202"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="230">Codex CLI</text>
+<rect class="hb-bar is-full" height="18" rx="3" width="373.9" x="168.0" y="217"></rect>
+<line class="hb-ci" x1="522.3" x2="560.7" y1="226" y2="226"></line>
+<line class="hb-ci" x1="522.3" x2="522.3" y1="221" y2="231"></line>
+<line class="hb-ci" x1="560.7" x2="560.7" y1="221" y2="231"></line>
+<text class="hb-tval" x="632" y="230">49.6</text>
+<text class="hb-tcov is-full" x="697" y="230"><tspan data-zh="">覆盖 100%</tspan><tspan data-en="">100% cov.</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="258">Hermes Agent</text>
+<rect class="hb-bar" height="18" rx="3" width="372.1" x="168.0" y="245"></rect>
+<line class="hb-ci" x1="520.6" x2="559.7" y1="254" y2="254"></line>
+<line class="hb-ci" x1="520.6" x2="520.6" y1="249" y2="259"></line>
+<line class="hb-ci" x1="559.7" x2="559.7" y1="249" y2="259"></line>
+<text class="hb-tval" x="632" y="258">49.4</text>
+<text class="hb-tcov" x="697" y="258"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="286">OpenHands</text>
+<rect class="hb-bar" height="18" rx="3" width="370.6" x="168.0" y="273"></rect>
+<line class="hb-ci" x1="519.8" x2="557.5" y1="282" y2="282"></line>
+<line class="hb-ci" x1="519.8" x2="519.8" y1="277" y2="287"></line>
+<line class="hb-ci" x1="557.5" x2="557.5" y1="277" y2="287"></line>
+<text class="hb-tval" x="632" y="286">49.2</text>
+<text class="hb-tcov" x="697" y="286"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="314">OpenClaw</text>
+<rect class="hb-bar" height="18" rx="3" width="365.4" x="168.0" y="301"></rect>
+<line class="hb-ci" x1="513.8" x2="553.0" y1="310" y2="310"></line>
+<line class="hb-ci" x1="513.8" x2="513.8" y1="305" y2="315"></line>
+<line class="hb-ci" x1="553.0" x2="553.0" y1="305" y2="315"></line>
+<text class="hb-tval" x="632" y="314">48.5</text>
+<text class="hb-tcov" x="697" y="314"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="342">Google Antigravity</text>
+<rect class="hb-bar" height="18" rx="3" width="344.3" x="168.0" y="329"></rect>
+<line class="hb-ci" x1="494.2" x2="530.4" y1="338" y2="338"></line>
+<line class="hb-ci" x1="494.2" x2="494.2" y1="333" y2="343"></line>
+<line class="hb-ci" x1="530.4" x2="530.4" y1="333" y2="343"></line>
+<text class="hb-tval" x="632" y="342">45.7</text>
+<text class="hb-tcov" x="697" y="342"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
+<text class="hb-tlabel" text-anchor="end" x="158" y="370">Qwen Code</text>
+<rect class="hb-bar" height="18" rx="3" width="339.0" x="168.0" y="357"></rect>
+<line class="hb-ci" x1="488.9" x2="525.8" y1="366" y2="366"></line>
+<line class="hb-ci" x1="488.9" x2="488.9" y1="361" y2="371"></line>
+<line class="hb-ci" x1="525.8" x2="525.8" y1="361" y2="371"></line>
+<text class="hb-tval" x="632" y="370">45.0</text>
+<text class="hb-tcov" x="697" y="370"><tspan data-zh="">覆盖 80%</tspan><tspan data-en="">80% cov.</tspan></text>
+<line class="hb-axis" x1="168" x2="620" y1="384" y2="384"></line>
+</svg>
+</div>
+<figcaption><span data-zh="">图 1：第三方加权指数（0–100，越高越好）。误差线为 95% CI（随校准平移）；青色 = 覆盖 100%，紫色 = 覆盖 80%。小屏可左右滑动查看。</span><span data-en="">Figure 1: third-party weighted index (0–100, higher is better). Error bars are 95% CIs shifted by the calibration; cyan = 100% coverage, purple = 80% coverage. Scroll sideways on small screens.</span></figcaption>
+</figure>
+<figure class="hb-figure" id="hb-heat">
+<div class="hb-scroll" tabindex="0"><table class="hb-heat">
+<caption><span data-zh="">图 2：5 个开放模型的分项 resolve rate（%），最右列为 HF 五模型均分 Macro。色越深分越高；跨列看模型难度差，跨行看同一 harness 的稳定性。</span><span data-en="">Figure 2: per-model resolve rates (%) on five open models; the rightmost column is the HF five-model Macro. Darker = higher; columns show model difficulty, rows show a harness across models.</span></caption>
+<thead><tr><th scope="col"><span data-zh="">候选</span><span data-en="">Candidate</span></th><th scope="col">Qwen4 35B-A3B</th><th scope="col">Flint</th><th scope="col">DS-V4.1-Flash</th><th scope="col">Inkling 2 Mini</th><th scope="col">GLM-5.3-Flash</th><th scope="col">Macro</th></tr></thead>
+<tbody>
+<tr><th scope="row">OpenCode</th><td class="hb-q3">57.2</td><td class="hb-q0">24.0</td><td class="hb-q4">70.6</td><td class="hb-q2">48.3</td><td class="hb-q4">62.5</td><td class="hb-q3 hb-strong">52.5</td></tr>
+<tr><th scope="row">GitHub Copilot</th><td class="hb-q3">57.3</td><td class="hb-q1">28.1</td><td class="hb-q4">68.2</td><td class="hb-q2">47.0</td><td class="hb-q4">61.0</td><td class="hb-q3 hb-strong">52.3</td></tr>
+<tr><th scope="row">Claude Code</th><td class="hb-q4">61.9</td><td class="hb-q0">24.5</td><td class="hb-q4">69.8</td><td class="hb-q2">41.5</td><td class="hb-q4">60.4</td><td class="hb-q3 hb-strong">51.6</td></tr>
+<tr><th scope="row">DeepSeek Harness</th><td class="hb-q3">59.9</td><td class="hb-q0">22.2</td><td class="hb-q4">70.5</td><td class="hb-q2">45.4</td><td class="hb-q4">60.1</td><td class="hb-q3 hb-strong">51.6</td></tr>
+<tr><th scope="row">Goose</th><td class="hb-q3">58.5</td><td class="hb-q1">26.7</td><td class="hb-q4">67.2</td><td class="hb-q2">43.9</td><td class="hb-q4">61.7</td><td class="hb-q3 hb-strong">51.6</td></tr>
+<tr><th scope="row">Cline</th><td class="hb-q3">57.2</td><td class="hb-q0">24.0</td><td class="hb-q4">67.0</td><td class="hb-q2">47.3</td><td class="hb-q3">58.3</td><td class="hb-q3 hb-strong">50.7</td></tr>
+<tr><th scope="row">Codex CLI</th><td class="hb-q3">56.7</td><td class="hb-q1">25.0</td><td class="hb-q4">69.7</td><td class="hb-q2">44.5</td><td class="hb-q2">47.0</td><td class="hb-q2 hb-strong">48.6</td></tr>
+<tr><th scope="row">Hermes Agent</th><td class="hb-q3">58.3</td><td class="hb-q0">23.2</td><td class="hb-q4">61.8</td><td class="hb-q2">43.0</td><td class="hb-q4">60.7</td><td class="hb-q2 hb-strong">49.4</td></tr>
+<tr><th scope="row">OpenHands</th><td class="hb-q4">61.7</td><td class="hb-q0">21.2</td><td class="hb-q4">69.5</td><td class="hb-q1">34.1</td><td class="hb-q3">59.4</td><td class="hb-q2 hb-strong">49.2</td></tr>
+<tr><th scope="row">OpenClaw</th><td class="hb-q3">58.4</td><td class="hb-q0">19.4</td><td class="hb-q4">62.4</td><td class="hb-q2">44.4</td><td class="hb-q3">57.8</td><td class="hb-q2 hb-strong">48.5</td></tr>
+<tr><th scope="row">Google Antigravity</th><td class="hb-q3">57.4</td><td class="hb-q0">3.4</td><td class="hb-q4">69.4</td><td class="hb-q2">41.4</td><td class="hb-q3">57.0</td><td class="hb-q2 hb-strong">45.7</td></tr>
+<tr><th scope="row">Qwen Code</th><td class="hb-q4">60.0</td><td class="hb-q0">16.1</td><td class="hb-q4">66.1</td><td class="hb-q1">27.3</td><td class="hb-q3">55.7</td><td class="hb-q2 hb-strong">45.0</td></tr>
+</tbody>
+</table></div>
+</figure>
+<figure class="hb-figure" id="hb-tb41">
+<div class="hb-scroll" tabindex="0">
+<svg aria-label="Terminal-Bench 4.1 官方榜前 12 个模型与 harness 组合的条形图" class="hb-svg" data-ui-aria-label-en="Terminal-Bench 4.1 official leaderboard: bar chart of the top 12 model and harness combinations" data-ui-aria-label-zh="Terminal-Bench 4.1 官方榜前 12 个模型与 harness 组合的条形图" role="img" viewbox="0 0 780 406">
+<line class="hb-grid" x1="178.0" x2="178.0" y1="34" y2="380"></line><text class="hb-taxis" text-anchor="middle" x="178.0" y="396">0</text>
+<line class="hb-grid" x1="283.5" x2="283.5" y1="34" y2="380"></line><text class="hb-taxis" text-anchor="middle" x="283.5" y="396">20</text>
+<line class="hb-grid" x1="389.0" x2="389.0" y1="34" y2="380"></line><text class="hb-taxis" text-anchor="middle" x="389.0" y="396">40</text>
+<line class="hb-grid" x1="494.5" x2="494.5" y1="34" y2="380"></line><text class="hb-taxis" text-anchor="middle" x="494.5" y="396">60</text>
+<line class="hb-grid" x1="600.0" x2="600.0" y1="34" y2="380"></line><text class="hb-taxis" text-anchor="middle" x="600.0" y="396">80</text>
+<rect class="hb-bar hb-c1" height="10" rx="2" width="10" x="178" y="10"></rect><text class="hb-tlegend" x="192" y="19">Claude Code</text><rect class="hb-bar hb-c2" height="10" rx="2" width="10" x="290" y="10"></rect><text class="hb-tlegend" x="304" y="19">Codex</text><rect class="hb-bar hb-c3" height="10" rx="2" width="10" x="360" y="10"></rect><text class="hb-tlegend" x="374" y="19">GitHub Copilot</text><rect class="hb-bar hb-c4" height="10" rx="2" width="10" x="478" y="10"></rect><text class="hb-tlegend" x="492" y="19">Google Antigravity</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="58">GitHub Copilot · Fusion</text>
+<rect class="hb-bar hb-c3" height="18" rx="3" width="375.6" x="178.0" y="45"></rect>
+<text class="hb-tval" x="612" y="58">71.2</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="86">Claude Code · Opus 5.6</text>
+<rect class="hb-bar hb-c1" height="18" rx="3" width="370.8" x="178.0" y="73"></rect>
+<text class="hb-tval" x="612" y="86">70.3</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="114">Claude Code · Sonnet 5.6</text>
+<rect class="hb-bar hb-c1" height="18" rx="3" width="366.0" x="178.0" y="101"></rect>
+<text class="hb-tval" x="612" y="114">69.4</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="142">Codex · GPT-6.3 Astra</text>
+<rect class="hb-bar hb-c2" height="18" rx="3" width="359.6" x="178.0" y="129"></rect>
+<text class="hb-tval" x="612" y="142">68.2</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="170">Claude Code · Fable 5.2</text>
+<rect class="hb-bar hb-c1" height="18" rx="3" width="346.9" x="178.0" y="157"></rect>
+<text class="hb-tval" x="612" y="170">65.8</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="198">Claude Code · Opus 5.5</text>
+<rect class="hb-bar hb-c1" height="18" rx="3" width="342.1" x="178.0" y="185"></rect>
+<text class="hb-tval" x="612" y="198">64.8</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="226">Antigravity · Gemini 4 Carbon</text>
+<rect class="hb-bar hb-c4" height="18" rx="3" width="340.5" x="178.0" y="213"></rect>
+<text class="hb-tval" x="612" y="226">64.5</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="254">Codex · GPT-6.2 Astra</text>
+<rect class="hb-bar hb-c2" height="18" rx="3" width="327.7" x="178.0" y="241"></rect>
+<text class="hb-tval" x="612" y="254">62.1</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="282">Claude Code · Sonnet 5.5</text>
+<rect class="hb-bar hb-c1" height="18" rx="3" width="326.1" x="178.0" y="269"></rect>
+<text class="hb-tval" x="612" y="282">61.8</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="310">Codex · GPT-6.2 Sol</text>
+<rect class="hb-bar hb-c2" height="18" rx="3" width="324.5" x="178.0" y="297"></rect>
+<text class="hb-tval" x="612" y="310">61.5</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="338">Antigravity · Gemini 4 Neon</text>
+<rect class="hb-bar hb-c4" height="18" rx="3" width="322.9" x="178.0" y="325"></rect>
+<text class="hb-tval" x="612" y="338">61.2</text>
+<text class="hb-tlabel hb-tlabel-sm" text-anchor="end" x="170" y="366">Antigravity · Gemini Helium</text>
+<rect class="hb-bar hb-c4" height="18" rx="3" width="319.7" x="178.0" y="353"></rect>
+<text class="hb-tval" x="612" y="366">60.6</text>
+<line class="hb-axis" x1="178" x2="600" y1="380" y2="380"></line>
+</svg>
+</div>
+<figcaption><span data-zh="">图 3：Terminal-Bench 4.1 官方榜前 12 个「模型 × harness」组合（resolve rate %；截至 2026-12-21，84 份提交去重后 62 个组合）。同一模型只出现于一个 harness（0 个同模型跨 harness 配对），所以这是组合榜，不能归因为 harness 单独强弱，也不并入加权指数；这 12 个组合恰好全落在本站的 4 个候选上（颜色区分）。小屏可左右滑动查看。</span><span data-en="">Figure 3: top 12 model × harness combinations on the Terminal-Bench 4.1 official board (resolve rate %; to 2026-12-21, 62 deduped cells from 84 files). Each model appears under exactly one harness (0 same-model cross-harness pairs), so this is a combination board, not a harness-only ranking, and is not blended into the index; all 12 happen to use our four candidate harnesses (coloured). Scroll sideways on small screens.</span></figcaption>
+</figure>
+</div>
+<details class="hb-method" id="hb-method" open="">
+<summary><span data-zh="">加权方法、来源与许可（怎么算的）</span><span data-en="">Weighting method, sources and licences (how it is computed)</span></summary>
+<div class="hb-method-body">
+<p><span data-zh="">加权指数 = 0.4 × Terminal-Bench 2.1（HF 受控五模型均分）+ 0.4 × DeepSWE v1.1（HF 受控五模型均分）+ 0.2 ×（HF 五模型均分 Macro + 官方同模型配对差 Δ）。Δ 是同一模型、同一 effort 下候选 harness 相对参考 harness Terminus 2 的平均差（1–2 个模型）。缺失项不补 0：可用权重不足时按可用权重归一，覆盖度 = 可用权重合计（80% 或 100%）。</span><span data-en="">Index = 0.4 × Terminal-Bench 2.1 (HF controlled, 5-model mean) + 0.4 × DeepSWE v1.1 (HF controlled, 5-model mean) + 0.2 × (HF five-model Macro + official same-model paired gap Δ). Δ is the mean gap of a candidate harness versus reference harness Terminus 2 on the same model and effort (1–2 models). Missing values are never filled with zero: available weights are renormalised and coverage is the sum of available weights (80% or 100%).</span></p>
+<div class="hb-scroll"><table class="hb-src">
+<caption><span data-zh="">表 A：三个第三方来源（全部 Apache-2.0，快照 2026-12-28）</span><span data-en="">Table A: three third-party sources (all Apache-2.0, snapshot 2026-12-28)</span></caption>
+<thead><tr><th scope="col"><span data-zh="">来源</span><span data-en="">Source</span></th><th scope="col"><span data-zh="">许可</span><span data-en="">Licence</span></th><th scope="col"><span data-zh="">快照</span><span data-en="">Snapshot</span></th><th scope="col"><span data-zh="">在指数里的角色</span><span data-en="">Role in the index</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://huggingface.co/spaces/harness-hub/harness-leaderboard" rel="noopener" target="_blank"><span data-zh="">Hugging Face Harness Leaderboard</span><span data-en="">Hugging Face Harness Leaderboard</span></a><span class="hb-src-owner"><span data-zh="">Hugging Face（Joel Niklaus、Younes Belkada）</span><span data-en="">Hugging Face (Joel Niklaus, Younes Belkada)</span></span></td><td><a href="https://huggingface.co/spaces/harness-hub/harness-leaderboard/raw/main/README.md" rel="noopener" target="_blank">Apache-2.0</a></td><td><span data-zh="">v0.1.24 · 2026-12-27 · 29 × 5 × 2</span><span data-en="">v0.1.24 · 2026-12-27 · 29 × 5 × 2</span></td><td><span data-zh="">80%：TB 2.1 40% + DeepSWE v1.1 40%</span><span data-en="">80%: TB 2.1 40% + DeepSWE v1.1 40%</span></td></tr>
+<tr><td><a href="https://github.com/harbor-framework/terminal-bench-2-1/tree/main/leaderboard" rel="noopener" target="_blank"><span data-zh="">Terminal-Bench 2.1 官方榜档案</span><span data-en="">Terminal-Bench 2.1 official leaderboard archive</span></a><span class="hb-src-owner"><span data-zh="">Harbor / Laude Institute（harbor-framework/terminal-bench-2-1）</span><span data-en="">Harbor / Laude Institute (harbor-framework/terminal-bench-2-1)</span></span></td><td><a href="https://github.com/harbor-framework/terminal-bench-2-1/blob/main/LICENSE" rel="noopener" target="_blank">Apache-2.0</a></td><td><span data-zh="">18 条 · 截至 2026-07-10</span><span data-en="">18 submissions · to 2026-07-10</span></td><td><span data-zh="">20%：同模型配对校准（对 Terminus 2）</span><span data-en="">20%: same-model paired calibration (vs Terminus 2)</span></td></tr>
+<tr><td><a href="https://github.com/harbor-framework/terminal-bench/tree/main/leaderboard" rel="noopener" target="_blank"><span data-zh="">Terminal-Bench 4.1 官方榜</span><span data-en="">Terminal-Bench 4.1 official leaderboard</span></a><span class="hb-src-owner"><span data-zh="">Harbor / Laude Institute（harbor-framework/terminal-bench）</span><span data-en="">Harbor / Laude Institute (harbor-framework/terminal-bench)</span></span></td><td><a href="https://github.com/harbor-framework/terminal-bench/blob/main/LICENSE" rel="noopener" target="_blank">Apache-2.0</a></td><td><span data-zh="">84 份 → 62 个 · 截至 2026-12-21</span><span data-en="">84 files → 62 cells · to 2026-12-21</span></td><td><span data-zh="">不进入指数：仅外部组合榜对照</span><span data-en="">Not in index: external combination board only</span></td></tr>
+</tbody>
+</table></div>
+<ul class="hb-method-list">
+<li><span data-zh="">为什么 TB 4.1 不入指数：62 个「模型 × harness」组合里，每个模型只出现在一个 harness 下（同模型跨 harness 配对 = 0）；直接平均会把模型强弱误算成 harness 强弱，所以只单独展示。</span><span data-en="">Why TB 4.1 is not in the index: across 62 model × harness cells every model appears under exactly one harness (0 same-model cross-harness pairs); averaging would mistake model strength for harness strength, so it is shown separately.</span></li>
+<li><span data-zh="">没进指数的候选：Gemini CLI（TB 2.1 档案 Gemini 3 Pro 65.8%、3.1 Pro 65.8%，对 Terminus 2 配对差 −3.94 pp，n=2，无 HF 锚点）；Cursor（TB 2.1 档案 Cursor CLI + Grok 4.5 79.33%，无配对）；Amp、Letta（三个来源均无数据）。</span><span data-en="">Candidates outside the index: Gemini CLI (TB 2.1 archive: Gemini 3 Pro 65.8%, 3.1 Pro 65.8%; −3.94 pp paired gap vs Terminus 2, n=2; no HF anchor); Cursor (TB 2.1 archive: Cursor CLI + Grok 4.5 79.33%; no pair); Amp and Letta (no data in any of the three sources).</span></li>
+<li><span data-zh="">未纳入的来源：SWE-bench 官网数据为 CC BY-NC 4.0（非商业限制）；FrontierHarness Eval、Vals AI、Snorkel 榜单无明确再发布许可；三者只留链接不复制数据。Multi-SWE-bench 为 Apache-2.0 但属 2025 年旧版 harness，不混入 2026 指数。</span><span data-en="">Excluded sources: SWE-bench website data is CC BY-NC 4.0 (non-commercial); FrontierHarness Eval, Vals AI and Snorkel publish no explicit redistribution licence; all are linked only, not copied. Multi-SWE-bench is Apache-2.0 but uses 2025-era harnesses and is not mixed into a 2026 index.</span></li>
+<li><span data-zh="">不确定性与核验：指数差小于 95% CI（约 ±2.4–2.7 pp）视为统计上不可区分；配对校准 n=1–2 个模型，只作方向修正；成本与用时在 benchmarks.json 快照里，未计入指数。快照 2026-12-28，由 _audit/harness-source-audit.mjs 逐项复算校验。</span><span data-en="">Uncertainty and checks: gaps smaller than the 95% CI (about ±2.4–2.7 pp) are not statistically distinguishable; paired calibration has n=1–2 models and only corrects direction; cost and time live in the benchmarks.json snapshot and are not in the index. Snapshot 2026-12-28, recomputed and checked cell by cell by _audit/harness-source-audit.mjs.</span></li>
+</ul>
+</div>
+</details>
 </div>
 </section>
 <section class="section" id="scenarios">
 <div class="container">
 <p class="kicker"><span data-zh="">先按场景找</span><span data-en="">Start from the job</span></p>
 <h2><span data-zh="">五类任务，各自先看谁</span><span data-en="">Five scenarios, who to look at first</span></h2>
-<p class="section-desc"><span data-zh="">点任意场景，下面的矩阵和卡片会收窄到这一类。标签按官方披露的能力面打，不是实测得分；同一类里按候选表顺序列出，不代表强弱。</span><span data-en="">Click a scenario to narrow the matrix and cards below. Tags follow officially documented capabilities, not benchmark scores; order inside a scenario follows the candidate list and is not a ranking.</span></p>
+<p class="section-desc"><span data-zh="">点任意场景，下面的矩阵和卡片会收窄到这一类。标签按官方披露的能力面打，不是本站实测得分（第三方加权图表见上方）；同一类里按候选表顺序列出，不代表强弱。</span><span data-en="">Click a scenario to narrow the matrix and cards below. Tags follow officially documented capabilities, not first-party benchmark scores (see the third-party charts above); order inside a scenario follows the candidate list and is not a ranking.</span></p>
 <div class="harness-scenarios">
 <button aria-pressed="false" class="harness-scenario" data-scenario-card="local-coding" type="button">
 <span class="harness-scenario-count">11 <span data-zh="">个候选</span><span data-en="">candidates</span></span>
@@ -742,8 +940,8 @@
 </article>
 <article class="quick-card">
 <span class="quick-num">02</span>
-<h3><span data-zh="">不打总分，不做第一方实测</span><span data-en="">No total score, no first-party benchmarking</span></h3>
-<p><span data-zh="">同一列只写同一类事实：入口、模型来源、工具体系、权限边界、后台形态、许可。没有跨产品的统一测试，就不编「综合评分」。</span><span data-en="">Each column states one kind of fact: entry, model source, tooling, permission boundary, background form, licence. Without a common cross-product test we do not invent a composite score.</span></p>
+<h3><span data-zh="">第三方加权，不做第一方实测</span><span data-en="">Third-party weighted index, no first-party tests</span></h3>
+<p><span data-zh="">指数只来自可再发布的公开榜单，权重、覆盖度与 95% CI 全部写明（见上方方法块）；不做第一方实测，也不编造预测或补零。</span><span data-en="">The index comes only from public boards that allow redistribution, with weights, coverage and 95% CIs published above. We run no first-party benchmarks and invent no forecasts or zero-filled gaps.</span></p>
 </article>
 <article class="quick-card">
 <span class="quick-num">03</span>
