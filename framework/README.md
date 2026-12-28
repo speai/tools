@@ -34,7 +34,7 @@ Agent 运行时 / 编排框架 / SDK 的责任边界、状态持久化能力与�
 | [Genesis](./genesis.html) | 框架 / SDK | Genesis Embodied AI | verified | 2026-11-07 |
 | [Google ADK（Agent Development Kit）](./google-adk.html) | 框架 / SDK | Google | verified | 2026-10-23 |
 | [Haystack](./haystack.html) | 框架 / SDK | deepset | verified | 2026-10-30 |
-| [Hermes Agent](./hermes-agent.html) | 框架 / SDK | Nous Research | verified | 2026-10-23 |
+| [Hermes Agent](./hermes-agent.html) | 框架 / SDK | Nous Research | verified | 2026-12-28 |
 | [Isaac Lab](./isaac-lab.html) | 框架 / SDK | NVIDIA | verified | 2026-11-07 |
 | [Isaac Sim](./isaac-sim.html) | 本机应用 | NVIDIA | verified | 2026-11-07 |
 | [LangChain](./langchain.html) | 框架 / SDK | LangChain, Inc. | verified | 2026-10-30 |
