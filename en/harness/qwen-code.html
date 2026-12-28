@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Qwen Code harness profile: entry, model, tools, permissions</title>
+<meta content="Qwen Code (QwenLM): eight-dimension agent harness profile covering entry points, model access, tooling, context, permissions, background, licence and fit." name="description"/>
+<link href="https://tools.specul.com/en/harness/qwen-code.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Tools" property="og:site_name"/>
+<meta content="https://tools.specul.com/en/harness/qwen-code.html" property="og:url"/>
+<meta content="Qwen Code harness profile: entry, model, tools, permissions" property="og:title"/>
+<meta content="Qwen Code (QwenLM): eight-dimension agent harness profile covering entry points, model access, tooling, context, permissions, background, licence and fit." property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=ce12874e790f"></script>
+<link href="/brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="/site.css?v=8da0a89ec366" rel="stylesheet"/>
+
+<link href="/decision.css?v=834d4402745d" rel="stylesheet"/>
+<link href="/harness.css?v=8223e5684056" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Qwen Code harness profile: entry, model, tools, permissions","description":"Qwen Code (QwenLM): eight-dimension agent harness profile covering entry points, model access, tooling, context, permissions, background, licence and fit.","url":"https://tools.specul.com/en/harness/qwen-code.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="Qwen Code harness profile: entry, model, tools, permissions" name="twitter:title"/><meta content="Qwen Code (QwenLM): eight-dimension agent harness profile covering entry points, model access, tooling, context, permissions, background, licence and fit." name="twitter:description"/><link href="https://tools.specul.com/harness/qwen-code.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/harness/qwen-code.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/harness/qwen-code.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=2da744eac879"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a aria-current="page" href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/harness/qwen-code.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="decision-hero">
+<div class="container">
+<p class="kicker">Harness comparison · gap profile</p>
+<h1>Qwen Code</h1>
+<p class="lede">Open-source, multi-model, IM channels, computer use</p>
+<div class="decision-meta">
+<span>Vendor <b>QwenLM (Alibaba Cloud Qwen)</b></span>
+<span>Licence <b>Apache-2.0</b></span>
+<span>Status <b>Active</b></span>
+<span>Verified <b>2026-12-28</b></span>
+<span>Confidence <b>partial</b></span>
+<span class="meta-warn">Open unknowns</span>
+</div>
+</div>
+</section>
+<section class="section" id="summary">
+<div class="container">
+<p class="kicker">Eight dimensions at a glance</p>
+<h2>The eight cells</h2>
+<dl class="harness-detail-list">
+<div class="harness-detail-item">
+<dt>Entry</dt>
+<dd>Terminal, IDE plugins, desktop, web, IM channels, SDK</dd>
+</div>
+<div class="harness-detail-item">
+<dt>Model</dt>
+<dd>Qwen subscription/API + OpenAI/Anthropic/Gemini + local</dd>
+</div>
+<div class="harness-detail-item">
+<dt>Tooling</dt>
+<dd>MCP, Skills, Hooks, subagents, computer use</dd>
+</div>
+<div class="harness-detail-item">
+<dt>Context &amp; memory</dt>
+<dd>Auto-Memory, QWEN.md/AGENTS.md, session resume</dd>
+</div>
+<div class="harness-detail-item">
+<dt>Permissions</dt>
+<dd>Plan through YOLO (five modes), sandbox, Git worktrees</dd>
+</div>
+<div class="harness-detail-item">
+<dt>Background</dt>
+<dd>Scheduled tasks (/loop, cron), local daemon</dd>
+</div>
+<div class="harness-detail-item">
+<dt>Licence</dt>
+<dd>Apache-2.0 (official repo)</dd>
+</div>
+<div class="harness-detail-item">
+<dt>Best fit</dt>
+<dd>Open-source, multi-model, IM channels, computer use</dd>
+</div>
+</dl>
+<p class="harness-links"><a href="/en/harness/">← Back to harness comparison</a> · <a href="https://github.com/QwenLM/qwen-code" rel="noopener" target="_blank">Official ↗</a></p>
+</div>
+</section>
+<section class="section section-inset" id="profile">
+<div class="container">
+<p class="kicker">Full profile</p>
+<h2>Detailed notes and verification</h2>
+<p class="harness-note">Detailed profile notes are currently in Chinese. The eight-dimension summary above and the official source list below cover the verified facts.</p>
+<p class="harness-warn">Open unknowns: see the Chinese notes above.</p>
+</div>
+</section>
+<section class="section" id="sources">
+<div class="container">
+<h2>Sources</h2>
+<p class="section-desc">Official sources only, each with licence or terms, retrieved date and last-verified date.</p>
+<ol class="harness-source-list">
+<li><a href="https://github.com/QwenLM/qwen-code" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · official repo · 2026-12-28</a> <span class="harness-note">A · Apache-2.0</span></li>
+<li><a href="https://qwenlm.github.io/qwen-code-docs/en/users/overview" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · official docs · 2026-12-28</a> <span class="harness-note">A · Apache-2.0 (open-source)</span></li>
+<li><a href="https://qwenlm.github.io/qwen-code-docs/en/users/features/approval-mode/" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · official docs · 2026-12-28</a> <span class="harness-note">A · Apache-2.0 (open-source)</span></li>
+<li><a href="https://qwenlm.github.io/qwen-code-docs/en/users/features/sandbox/" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · official docs · 2026-12-28</a> <span class="harness-note">A · Apache-2.0 (open-source)</span></li>
+</ol>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/en/">Papers</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/en/">Chain</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
+</nav>
+</body>
+</html>

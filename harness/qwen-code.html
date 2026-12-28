@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Qwen Code · Harness 对比</title>
+<meta content="Qwen Code（QwenLM（阿里云通义千问））的 8 维 Harness 档案：终端 · IDE 插件 · 桌面 · Web · IM 通道 · SDK；要开源多模型、IM 通道与 Computer Use 的团队。" name="description"/>
+<link href="https://tools.specul.com/harness/qwen-code.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Qwen Code · Harness 对比" property="og:site_name"/>
+<meta content="https://tools.specul.com/harness/qwen-code.html" property="og:url"/>
+<meta content="Qwen Code · Harness 对比" property="og:title"/>
+<meta content="Qwen Code（QwenLM（阿里云通义千问））的 8 维 Harness 档案：终端 · IDE 插件 · 桌面 · Web · IM 通道 · SDK；要开源多模型、IM 通道与 Computer Use 的团队。" property="og:description"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../brand.js?v=ce12874e790f"></script>
+<link href="../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="../site.css?v=8da0a89ec366" rel="stylesheet"/>
+
+<link href="../decision.css?v=834d4402745d" rel="stylesheet"/>
+<link href="../harness.css?v=8223e5684056" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Qwen Code · Harness 对比","description":"Qwen Code（QwenLM（阿里云通义千问））的 8 维 Harness 档案：终端 · IDE 插件 · 桌面 · Web · IM 通道 · SDK；要开源多模型、IM 通道与 Computer Use 的团队。","url":"https://tools.specul.com/harness/qwen-code.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+<link href="https://tools.specul.com/harness/qwen-code.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/harness/qwen-code.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/harness/qwen-code.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a aria-current="page" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/harness/qwen-code.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="decision-hero">
+<div class="container">
+<p class="kicker"><span data-zh="">Harness 对比 · 缺口档案</span><span data-en="">Harness comparison · gap profile</span></p>
+<h1>Qwen Code</h1>
+<p class="lede"><span data-zh="">要开源多模型、IM 通道与 Computer Use 的团队</span><span data-en="">Open-source, multi-model, IM channels, computer use</span></p>
+<div class="decision-meta">
+<span><span data-zh="">厂商</span><span data-en="">Vendor</span> <b><span data-zh="">QwenLM（阿里云通义千问）</span><span data-en="">QwenLM (Alibaba Cloud Qwen)</span></b></span>
+<span><span data-zh="">许可</span><span data-en="">Licence</span> <b><span data-zh="">Apache-2.0</span><span data-en="">Apache-2.0</span></b></span>
+<span><span data-zh="">状态</span><span data-en="">Status</span> <b><span data-zh="">活跃</span><span data-en="">Active</span></b></span>
+<span><span data-zh="">核验</span><span data-en="">Verified</span> <b>2026-12-28</b></span>
+<span><span data-zh="">置信度</span><span data-en="">Confidence</span> <b>partial</b></span>
+<span class="meta-warn"><span data-zh="">有未知项</span><span data-en="">Open unknowns</span></span>
+</div>
+</div>
+</section>
+<section class="section" id="summary">
+<div class="container">
+<p class="kicker"><span data-zh="">八维速览</span><span data-en="">Eight dimensions at a glance</span></p>
+<h2><span data-zh="">先看这八格</span><span data-en="">The eight cells</span></h2>
+<dl class="harness-detail-list">
+<div class="harness-detail-item">
+<dt><span data-zh="">入口</span><span data-en="">Entry</span></dt>
+<dd><span data-zh="">终端 · IDE 插件 · 桌面 · Web · IM 通道 · SDK</span><span data-en="">Terminal, IDE plugins, desktop, web, IM channels, SDK</span></dd>
+</div>
+<div class="harness-detail-item">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt>
+<dd><span data-zh="">Qwen 订阅/API + OpenAI/Anthropic/Gemini + 本地</span><span data-en="">Qwen subscription/API + OpenAI/Anthropic/Gemini + local</span></dd>
+</div>
+<div class="harness-detail-item">
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt>
+<dd><span data-zh="">MCP · Skills · Hooks · 子代理 · Computer Use</span><span data-en="">MCP, Skills, Hooks, subagents, computer use</span></dd>
+</div>
+<div class="harness-detail-item">
+<dt><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></dt>
+<dd><span data-zh="">Auto-Memory · QWEN.md/AGENTS.md · 会话恢复</span><span data-en="">Auto-Memory, QWEN.md/AGENTS.md, session resume</span></dd>
+</div>
+<div class="harness-detail-item">
+<dt><span data-zh="">权限与边界</span><span data-en="">Permissions</span></dt>
+<dd><span data-zh="">Plan 到 YOLO 五档 · 沙箱 · Git worktree</span><span data-en="">Plan through YOLO (five modes), sandbox, Git worktrees</span></dd>
+</div>
+<div class="harness-detail-item">
+<dt><span data-zh="">后台与自动化</span><span data-en="">Background</span></dt>
+<dd><span data-zh="">定时任务（/loop、cron）· 本机 daemon</span><span data-en="">Scheduled tasks (/loop, cron), local daemon</span></dd>
+</div>
+<div class="harness-detail-item">
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt>
+<dd><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></dd>
+</div>
+<div class="harness-detail-item">
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt>
+<dd><span data-zh="">要开源多模型、IM 通道与 Computer Use 的团队</span><span data-en="">Open-source, multi-model, IM channels, computer use</span></dd>
+</div>
+</dl>
+<p class="harness-links"><a href="/harness/"><span data-zh="">← 返回 Harness 对比</span><span data-en="">← Back to harness comparison</span></a> · <a href="https://github.com/QwenLM/qwen-code" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a></p>
+</div>
+</section>
+<section class="section section-inset" id="profile">
+<div class="container">
+<p class="kicker"><span data-zh="">完整档案</span><span data-en="">Full profile</span></p>
+<h2><span data-zh="">详细记录与核验说明</span><span data-en="">Detailed notes and verification</span></h2>
+<div class="harness-md" data-zh="">
+<h2>一句话定位</h2>
+<p><strong>Qwen Code 是 QwenLM 的开源编码 agent，1.0 Preview 把终端、IDE、桌面、Web、IM 通道与 SDK 拼成了同一套 harness。</strong> 许可证 Apache-2.0，模型可换（Qwen 订阅/API、OpenAI、Anthropic、Gemini、本地 Ollama/vLLM）。</p>
+<h2>模型与开放条件</h2>
+<p>官方 overview 的首次启动菜单给出五条路径：Qwen Plus/Pro 订阅、QwenCloud（官方推荐）、Alibaba ModelStudio、第三方 provider（DeepSeek / MiniMax / Z.AI / Kimi / OpenRouter 等）、Custom Provider（本地或代理）。README 另写支持 OpenAI / Anthropic / Gemini API 与本地模型，<strong>运行时可切换</strong>。</p>
+<p><strong>判断</strong>：模型自由度接近 OpenCode / Cline 一档；Qwen 生态是默认路径，不是硬绑定。</p>
+<h2>运行位置与形态</h2>
+<ul><li>终端 <code>qwen</code> 为主入口（安装脚本优先独立包，回退 npm 需 Node.js 22+）</li><li>IDE：VS Code 扩展（Beta）、Zed、JetBrains</li><li>桌面：macOS / Windows / Linux；另有 Web UI</li><li>IM 通道：Telegram / 钉钉 / 微信 / 企微 / 飞书 / Email / GitHub（<code>qwen channel start</code>）</li><li>可编程：<code>qwen -p</code> headless、TS / Python / Java SDK、<code>qwen serve</code> daemon（experimental）</li></ul>
+<p>⚠ <strong>daemon 默认无 bearer 认证</strong>：官方文档原话——默认只监听 loopback，本机任何进程都能用完整 API，包括代码执行。共享主机要设 <code>QWEN_SERVER_TOKEN</code> 并加 <code>--require-auth</code>。</p>
+<h2>本地文件与工作区边界</h2>
+<p>直接读写工作目录文件、跑命令、做 commit；大范围改动可用 Git worktree 隔离。沙箱启用时工具执行受限（见权限一节）。<strong>工作区越界访问的默认策略官方未单列</strong>，记为未知。</p>
+<h2>后台与自动化</h2>
+<ul><li><code>/loop</code> 与 cron 工具：定时 / 间隔重跑提示词</li><li><code>/goal</code>：跨轮持续到独立 verifier 验收（带 token 预算）</li><li>daemon 与 IM 通道：本机进程驱动</li></ul>
+<p><strong>没有厂商托管云会话 / 关机续跑</strong>的官方说明。要 7×24 得自己把它跑在常开的机器上。</p>
+<h2>工具体系</h2>
+<p>SubAgents、Agent Teams（experimental）、Agent Arena（experimental，多模型隔离 worktree 对比）、Dynamic Workflows（opt-in）、MCP、Skills &amp; Auto-Skills（<code>/learn</code> 蒸馏）、Hooks、LSP（experimental）、Computer Use &amp; Browser Use（原生 MCP 工具）、语音输入、Qwen Live（experimental）、<code>image_gen</code>。</p>
+<h2>上下文与记忆</h2>
+<p>Auto-Memory（自写笔记、跨会话召回）+ <code>QWEN.md</code> / <code>AGENTS.md</code> 自动加载 + <code>/resume</code> 会话续接。<strong>上下文压缩阈值与上限官方口径未逐页核</strong>。</p>
+<h2>权限与边界</h2>
+<ul><li>五档：Plan → Ask Permissions → Auto-Edit → Auto（默认，分类器判定）→ YOLO</li><li>沙箱：macOS Seatbelt（默认 <code>permissive-open</code>）、Docker / Podman；Linux 另有 Bubblewrap 工具执行沙箱</li><li>Git worktrees 隔离宽改动</li></ul>
+<h2>适合谁 / 不适合谁</h2>
+<p><strong>适合</strong>：要开源许可 + 多模型 + 多入口（含 IM 通道 / Computer Use）的团队；要 headless / SDK 接 CI 的工程团队。</p>
+<p><strong>不适合</strong>：只要纯 GUI 的新手；必须依赖厂商托管云会话的人；不愿改 daemon 默认认证配置又部署在共享主机上的人。</p>
+<h2>核验说明</h2>
+<p>2026-12-28 取到官方 README、Overview、Approval Mode、Sandbox 四页。许可证 Apache-2.0 来自仓库。README 标注为 1.0 Preview。</p>
+<h2>实测记录</h2>
+<p>本站尚未完成实测。结论只覆盖官方文档披露的能力面。</p>
+<h2>未知项清单</h2>
+<ul><li>上下文压缩阈值与上下文上限的官方口径未逐页核</li><li>工作区越界访问的默认策略</li><li>Desktop App 与 Web UI 的能力边界</li><li>模型切换后的上下文 / 计费差异</li></ul>
+<h2>相关条目</h2>
+<ul><li><a href="/coding/qoder-cn.html">Qoder CN</a> — README 自述 1.0 Preview 汇合了 Qoder 与 Qwen Code 的 harness 能力</li><li><a href="/coding/opencode.html">OpenCode</a> — 同为 MIT/开源系多 provider 终端 harness</li><li><a href="/harness/deepseek-harness.html">DeepSeek Harness</a> — 同为国产开源多入口 harness，入口更偏 Web/桌面与 IM</li></ul>
+</div>
+<div class="harness-md" data-en="">
+<p class="harness-note">Detailed profile notes are currently in Chinese. The eight-dimension summary above and the official source list below cover the verified facts.</p>
+<p class="harness-warn">Open unknowns: see the Chinese notes above.</p>
+</div>
+</div>
+</section>
+<section class="section" id="sources">
+<div class="container">
+<h2><span data-zh="">来源</span><span data-en="">Sources</span></h2>
+<p class="section-desc"><span data-zh="">只列官方来源；逐条记录许可/条款、取到日期与核验日期。</span><span data-en="">Official sources only, each with licence or terms, retrieved date and last-verified date.</span></p>
+<ol class="harness-source-list">
+<li><a href="https://github.com/QwenLM/qwen-code" rel="noopener" target="_blank"><span data-zh="">QwenLM (Alibaba Qwen) · 官方仓库 · 2026-12-28</span><span data-en="">QwenLM (Alibaba Qwen) · official repo · 2026-12-28</span></a> <span class="harness-note">A · Apache-2.0</span></li>
+<li><a href="https://qwenlm.github.io/qwen-code-docs/en/users/overview" rel="noopener" target="_blank"><span data-zh="">QwenLM (Alibaba Qwen) · 官方文档 · 2026-12-28</span><span data-en="">QwenLM (Alibaba Qwen) · official docs · 2026-12-28</span></a> <span class="harness-note">A · Apache-2.0 (open-source)</span></li>
+<li><a href="https://qwenlm.github.io/qwen-code-docs/en/users/features/approval-mode/" rel="noopener" target="_blank"><span data-zh="">QwenLM (Alibaba Qwen) · 官方文档 · 2026-12-28</span><span data-en="">QwenLM (Alibaba Qwen) · official docs · 2026-12-28</span></a> <span class="harness-note">A · Apache-2.0 (open-source)</span></li>
+<li><a href="https://qwenlm.github.io/qwen-code-docs/en/users/features/sandbox/" rel="noopener" target="_blank"><span data-zh="">QwenLM (Alibaba Qwen) · 官方文档 · 2026-12-28</span><span data-en="">QwenLM (Alibaba Qwen) · official docs · 2026-12-28</span></a> <span class="harness-note">A · Apache-2.0 (open-source)</span></li>
+</ol>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a aria-current="page" href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

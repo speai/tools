@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Agent Harness 对比：16 个主流 Harness，8 个维度摊开</title>
+<meta content="16 个用户侧 Agent Harness 的 8 维对照：入口、模型、工具体系、上下文与记忆、权限与边界、后台与自动化、许可、最适合谁；不提供总分排名。" name="description"/>
+<link href="https://tools.specul.com/harness/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Agent Harness 对比：16 个主流 Harness，8 个维度摊开" property="og:site_name"/>
+<meta content="https://tools.specul.com/harness/" property="og:url"/>
+<meta content="Agent Harness 对比：16 个主流 Harness，8 个维度摊开" property="og:title"/>
+<meta content="16 个用户侧 Agent Harness 的 8 维对照：入口、模型、工具体系、上下文与记忆、权限与边界、后台与自动化、许可、最适合谁；不提供总分排名。" property="og:description"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../brand.js?v=ce12874e790f"></script>
+<link href="../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="../site.css?v=8da0a89ec366" rel="stylesheet"/>
+<link href="../decision.css?v=834d4402745d" rel="stylesheet"/>
+<link href="../harness.css?v=8223e5684056" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Harness 对比：16 个主流 Harness，8 个维度摊开","description":"16 个用户侧 Agent Harness 的 8 维对照：入口、模型、工具体系、上下文与记忆、权限与边界、后台与自动化、许可、最适合谁；不提供总分排名。","url":"https://tools.specul.com/harness/","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+<link href="https://tools.specul.com/harness/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/harness/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/harness/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a aria-current="page" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/harness/" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="decision-hero">
+<div class="container">
+<p class="kicker"><span data-zh="">决策页 · 多源对照</span><span data-en="">Decision page · Multi-source comparison</span></p>
+<h1><span data-zh="">Agent Harness 对比：16 个主流 Harness，8 个维度摊开</span><span data-en="">Agent harnesses compared: 16 harnesses, 8 dimensions</span></h1>
+<p class="lede"><span data-zh="">这不是实测排名，也不打总分。16 个用户直接使用的 Agent Harness 按 8 个维度摊开：入口、模型、工具体系、上下文与记忆、权限与边界、后台与自动化、许可、最适合谁。每一格都能回到官方来源。</span><span data-en="">This is not a benchmark ranking and has no overall score. Sixteen agent harnesses people actually use are laid out across eight dimensions: entry, model, tooling, context and memory, permissions, background, licence, and best fit. Every cell traces back to an official source.</span></p>
+<div class="decision-meta">
+<span><b>16</b> <span data-zh="">个主候选</span><span data-en="">main candidates</span></span>
+<span><b>5</b> <span data-zh="">类任务场景</span><span data-en="">task scenarios</span></span>
+<span><b>52</b> <span data-zh="">条官方来源</span><span data-en="">official sources</span></span>
+<span><span data-zh="">核验 <b>2026-12-28</b></span><span data-en="">Verified <b>2026-12-28</b></span></span>
+<span class="meta-warn"><span data-zh="">不提供总分排名</span><span data-en="">No overall ranking</span></span>
+</div>
+</div>
+</section>
+<section class="section" id="scenarios">
+<div class="container">
+<p class="kicker"><span data-zh="">先按场景找</span><span data-en="">Start from the job</span></p>
+<h2><span data-zh="">五类任务，各自先看谁</span><span data-en="">Five scenarios, who to look at first</span></h2>
+<p class="section-desc"><span data-zh="">点任意场景，下面的矩阵和卡片会收窄到这一类。标签按官方披露的能力面打，不是实测得分；同一类里按候选表顺序列出，不代表强弱。</span><span data-en="">Click a scenario to narrow the matrix and cards below. Tags follow officially documented capabilities, not benchmark scores; order inside a scenario follows the candidate list and is not a ranking.</span></p>
+<div class="harness-scenarios">
+<button aria-pressed="false" class="harness-scenario" data-scenario-card="local-coding" type="button">
+<span class="harness-scenario-count">11 <span data-zh="">个候选</span><span data-en="">candidates</span></span>
+<h3><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></h3>
+<p><span data-zh="">在已有仓库里读代码、改代码、跑测试、做重构。</span><span data-en="">Read, edit, test and refactor inside an existing repository.</span></p>
+<span class="harness-scenario-names">Claude Code · Codex CLI · Cursor · GitHub Copilot · Google Antigravity …</span>
+</button>
+<button aria-pressed="false" class="harness-scenario" data-scenario-card="personal-assistant" type="button">
+<span class="harness-scenario-count">5 <span data-zh="">个候选</span><span data-en="">candidates</span></span>
+<h3><span data-zh="">个人长期助理</span><span data-en="">Personal long-term assistant</span></h3>
+<p><span data-zh="">常驻、能从聊天软件发消息、有跨会话记忆的助手。</span><span data-en="">An always-on assistant reachable from chat apps with cross-session memory.</span></p>
+<span class="harness-scenario-names">Qwen Code · DeepSeek Harness · OpenClaw · Hermes Agent · Letta</span>
+</button>
+<button aria-pressed="false" class="harness-scenario" data-scenario-card="team-cloud" type="button">
+<span class="harness-scenario-count">8 <span data-zh="">个候选</span><span data-en="">candidates</span></span>
+<h3><span data-zh="">团队云端批量</span><span data-en="">Team cloud batch</span></h3>
+<p><span data-zh="">任务丢到云端或服务器后台跑，关掉笔记本也继续。</span><span data-en="">Tasks run in the cloud or on a server after the laptop closes.</span></p>
+<span class="harness-scenario-names">Claude Code · Codex CLI · Cursor · GitHub Copilot · Google Antigravity …</span>
+</button>
+<button aria-pressed="false" class="harness-scenario" data-scenario-card="research-office" type="button">
+<span class="harness-scenario-count">5 <span data-zh="">个候选</span><span data-en="">candidates</span></span>
+<h3><span data-zh="">研究与办公自动化</span><span data-en="">Research and office automation</span></h3>
+<p><span data-zh="">接 MCP、连接器、浏览器、Computer Use 做多步任务。</span><span data-en="">Multi-step work through MCP, connectors, browsers and computer use.</span></p>
+<span class="harness-scenario-names">Goose · Qwen Code · DeepSeek Harness · OpenClaw · Hermes Agent</span>
+</button>
+<button aria-pressed="false" class="harness-scenario" data-scenario-card="privacy-selfhost" type="button">
+<span class="harness-scenario-count">9 <span data-zh="">个候选</span><span data-en="">candidates</span></span>
+<h3><span data-zh="">隐私敏感与自托管</span><span data-en="">Privacy-sensitive and self-hosted</span></h3>
+<p><span data-zh="">代码与数据不能离开自有设施，或要接本地模型。</span><span data-en="">Code and data stay on your own infrastructure, or run local models.</span></p>
+<span class="harness-scenario-names">Cline · OpenCode · Goose · Qwen Code · DeepSeek Harness …</span>
+</button>
+</div>
+</div>
+</section>
+<section class="section section-inset" id="matrix">
+<div class="container">
+<p class="kicker"><span data-zh="">横向摊开</span><span data-en="">Side by side</span></p>
+<h2><span data-zh="">八维矩阵：先排掉不合适的</span><span data-en="">Eight-dimension matrix: rule out the wrong ones first</span></h2>
+<p class="section-desc"><span data-zh="">六组筛选一次只用一行；多行之间是「且」的关系。看不到的组合就用「重置筛选」清掉。表格可横向滚动。</span><span data-en="">Each filter row is single-select; rows combine with AND. Use Reset filters to clear. The table scrolls horizontally.</span></p>
+<div class="harness-filter">
+<div aria-label="Entry" class="harness-filter-row" role="group">
+<span class="harness-filter-label"><span data-zh="">入口</span><span data-en="">Entry</span></span>
+<button aria-pressed="true" class="harness-chip" data-fgroup="surface" data-fvalue="all" type="button"><span data-zh="">全部</span><span data-en="">All</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="terminal" type="button"><span data-zh="">终端</span><span data-en="">Terminal</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="ide" type="button"><span data-zh="">IDE</span><span data-en="">IDE</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="desktop" type="button"><span data-zh="">桌面</span><span data-en="">Desktop</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="cloud" type="button"><span data-zh="">云端</span><span data-en="">Cloud</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="messaging" type="button"><span data-zh="">消息入口</span><span data-en="">Messaging</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="selfhost" type="button"><span data-zh="">自托管</span><span data-en="">Self-hosted</span></button>
+</div>
+<div aria-label="Models" class="harness-filter-row" role="group">
+<span class="harness-filter-label"><span data-zh="">模型</span><span data-en="">Models</span></span>
+<button aria-pressed="true" class="harness-chip" data-fgroup="model" data-fvalue="all" type="button"><span data-zh="">全部</span><span data-en="">All</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="model" data-fvalue="vendor-only" type="button"><span data-zh="">仅厂商模型</span><span data-en="">Vendor models only</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="model" data-fvalue="multi" type="button"><span data-zh="">可换第三方模型</span><span data-en="">Third-party models</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="model" data-fvalue="local" type="button"><span data-zh="">可接本地模型</span><span data-en="">Local models</span></button>
+</div>
+<div aria-label="Background" class="harness-filter-row" role="group">
+<span class="harness-filter-label"><span data-zh="">后台</span><span data-en="">Background</span></span>
+<button aria-pressed="true" class="harness-chip" data-fgroup="background" data-fvalue="all" type="button"><span data-zh="">全部</span><span data-en="">All</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="background" data-fvalue="cloud-continue" type="button"><span data-zh="">云端续跑</span><span data-en="">Cloud continuation</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="background" data-fvalue="scheduled" type="button"><span data-zh="">定时 / 事件触发</span><span data-en="">Scheduled / triggered</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="background" data-fvalue="local-process" type="button"><span data-zh="">仅本地进程</span><span data-en="">Local process only</span></button>
+</div>
+<div aria-label="Scenario" class="harness-filter-row" role="group">
+<span class="harness-filter-label"><span data-zh="">场景</span><span data-en="">Scenario</span></span>
+<button aria-pressed="true" class="harness-chip" data-fgroup="scenario" data-fvalue="all" type="button"><span data-zh="">全部</span><span data-en="">All</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="scenario" data-fvalue="local-coding" type="button"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="scenario" data-fvalue="personal-assistant" type="button"><span data-zh="">个人长期助理</span><span data-en="">Personal long-term assistant</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="scenario" data-fvalue="team-cloud" type="button"><span data-zh="">团队云端批量</span><span data-en="">Team cloud batch</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="scenario" data-fvalue="research-office" type="button"><span data-zh="">研究与办公自动化</span><span data-en="">Research and office automation</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="scenario" data-fvalue="privacy-selfhost" type="button"><span data-zh="">隐私敏感与自托管</span><span data-en="">Privacy-sensitive and self-hosted</span></button>
+</div>
+<div aria-label="Licence" class="harness-filter-row" role="group">
+<span class="harness-filter-label"><span data-zh="">许可</span><span data-en="">Licence</span></span>
+<button aria-pressed="true" class="harness-chip" data-fgroup="license" data-fvalue="all" type="button"><span data-zh="">全部</span><span data-en="">All</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="license" data-fvalue="open" type="button"><span data-zh="">开源许可</span><span data-en="">Open-source</span></button><button aria-pressed="false" class="harness-chip" data-fgroup="license" data-fvalue="proprietary" type="button"><span data-zh="">专有</span><span data-en="">Proprietary</span></button>
+</div>
+</div>
+<div class="harness-filter-foot">
+<span class="harness-count"><span data-zh="">显示</span><span data-en="">Showing</span> <b id="harnessCount">16</b> / 16 <span data-zh="">个候选</span><span data-en="">candidates</span></span>
+<button class="harness-chip harness-reset" id="harnessReset" type="button"><span data-zh="">重置筛选</span><span data-en="">Reset filters</span></button>
+<span class="harness-note"><span data-zh="">「未知」是合法答案；每格都能回官方来源。</span><span data-en="">"Unknown" is a valid answer; every cell traces to an official source.</span></span>
+</div>
+<div class="harness-matrix-wrap">
+<table class="harness-matrix" id="harnessMatrix">
+<caption><span data-zh="">16 个主候选 × 8 个维度</span><span data-en="">16 main candidates × 8 dimensions</span></caption>
+<thead>
+<tr>
+<th scope="col"><span data-zh="">候选</span><span data-en="">Candidate</span></th>
+<th scope="col"><span data-zh="">入口</span><span data-en="">Entry</span></th><th scope="col"><span data-zh="">模型</span><span data-en="">Model</span></th><th scope="col"><span data-zh="">工具体系</span><span data-en="">Tooling</span></th><th scope="col"><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></th><th scope="col"><span data-zh="">权限与边界</span><span data-en="">Permissions</span></th><th scope="col"><span data-zh="">后台与自动化</span><span data-en="">Background</span></th><th scope="col"><span data-zh="">许可</span><span data-en="">Licence</span></th><th scope="col"><span data-zh="">最适合</span><span data-en="">Best fit</span></th>
+</tr>
+</thead>
+<tbody>
+<tr data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="vendor-only" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide desktop web cloud">
+<th class="h-name" scope="row"><a href="/coding/claude-code-cli.html">Claude Code</a><span class="h-sub"><span data-zh="">Anthropic</span><span data-en="">Anthropic</span></span></th>
+<td><span data-zh="">终端为主 · IDE 扩展 · 桌面/Web · 云端会话</span><span data-en="">Terminal-first, IDE extension, desktop/web, cloud sessions</span></td>
+<td><span data-zh="">仅 Anthropic Claude 模型</span><span data-en="">Anthropic Claude models only</span></td>
+<td><span data-zh="">MCP · Skills · Hooks · 子代理</span><span data-en="">MCP, Skills, Hooks, subagents</span></td>
+<td><span data-zh="">CLAUDE.md · 自动压缩 · 会话续接</span><span data-en="">CLAUDE.md, auto-compaction, session resume</span></td>
+<td><span data-zh="">多档权限模式 + allow/ask/deny 规则</span><span data-en="">Permission modes + allow/ask/deny rules</span></td>
+<td><span data-zh="">云会话关机续跑 · Routines 定时/API/GitHub 触发</span><span data-en="">Cloud sessions keep running; Routines scheduled/API/GitHub</span></td>
+<td><span data-zh="">专有（源码可见，All rights reserved）</span><span data-en="">Proprietary (source-visible, all rights reserved)</span></td>
+<td class="harness-cell-fit"><span data-zh="">终端工作流、大范围重构、最在意权限边界的人</span><span data-en="">Terminal workflows, large refactors, tight permission boundaries</span></td>
+</tr>
+<tr data-bg="local-process cloud-continue" data-cand="" data-license="apache-2.0" data-model="vendor-only byok" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide cloud">
+<th class="h-name" scope="row"><a href="/coding/codex-cli.html">Codex CLI</a><span class="h-sub"><span data-zh="">OpenAI</span><span data-en="">OpenAI</span></span></th>
+<td><span data-zh="">终端 CLI · IDE 扩展 · Codex cloud 云任务</span><span data-en="">Terminal CLI, IDE extension, Codex cloud tasks</span></td>
+<td><span data-zh="">OpenAI 模型为主，可配自定义 provider</span><span data-en="">OpenAI models by default; custom providers configurable</span></td>
+<td><span data-zh="">MCP · Skills · 子代理 · web search</span><span data-en="">MCP, Skills, subagents, web search</span></td>
+<td><span data-zh="">AGENTS.md · 自动压缩 · resume/fork · 可选 Memories</span><span data-en="">AGENTS.md, auto-compaction, resume/fork, optional Memories</span></td>
+<td><span data-zh="">工作区可写沙箱 + 三档审批策略</span><span data-en="">Workspace-write sandbox + three approval policies</span></td>
+<td><span data-zh="">Codex cloud 并行云任务；本地随会话结束</span><span data-en="">Codex cloud parallel tasks; local ends with the session</span></td>
+<td><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></td>
+<td class="harness-cell-fit"><span data-zh="">终端工程任务、CI/脚本集成、要续接与恢复的人</span><span data-en="">Terminal engineering, CI/scripted use, resume and recovery</span></td>
+</tr>
+<tr data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="multi-model byok" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="ide terminal web cloud desktop">
+<th class="h-name" scope="row"><a href="/coding/cursor.html">Cursor</a><span class="h-sub"><span data-zh="">Anysphere</span><span data-en="">Anysphere</span></span></th>
+<td><span data-zh="">AI IDE · CLI · 云端 Agent · 自托管</span><span data-en="">AI IDE, CLI, cloud agents, self-hosted</span></td>
+<td><span data-zh="">多厂商模型 + 自研，按档位额度</span><span data-en="">Multi-vendor plus in-house; quota by plan</span></td>
+<td><span data-zh="">MCP · Skills · Hooks · Bugbot</span><span data-en="">MCP, Skills, Hooks, Bugbot</span></td>
+<td><span data-zh="">项目级长期上下文 · 多机同步 · 子智能体</span><span data-en="">Long-running project context, synced across machines, subagents</span></td>
+<td><span data-zh="">工作区边界；自托管可让代码留在自有设施</span><span data-en="">Workspace boundaries; self-hosted keeps code on your infra</span></td>
+<td><span data-zh="">云端 Agent 关机续跑 · 定时 · Slack 监听</span><span data-en="">Cloud agents after laptop closes; scheduled; Slack triggers</span></td>
+<td><span data-zh="">专有（闭源）</span><span data-en="">Proprietary</span></td>
+<td class="harness-cell-fit"><span data-zh="">习惯 IDE、要云端续跑与长期项目上下文的团队</span><span data-en="">IDE-first teams wanting cloud continuation and long-lived context</span></td>
+</tr>
+<tr data-bg="cloud-continue" data-cand="" data-license="proprietary" data-model="multi-model byok" data-scenario="local-coding team-cloud" data-selfhost="no" data-surface="ide web terminal cloud">
+<th class="h-name" scope="row"><a href="/coding/copilot.html">GitHub Copilot</a><span class="h-sub"><span data-zh="">GitHub / Microsoft</span><span data-en="">GitHub / Microsoft</span></span></th>
+<td><span data-zh="">IDE 扩展 · GitHub 网站/App · CLI · 云 Agent</span><span data-en="">IDE extensions, GitHub web/app, CLI, cloud agent</span></td>
+<td><span data-zh="">多厂商模型清单（OpenAI / Anthropic / Google 等）</span><span data-en="">Multi-vendor model list (OpenAI, Anthropic, Google…)</span></td>
+<td><span data-zh="">MCP Registry · 自定义指令/Agent · 代码审查</span><span data-en="">MCP Registry, custom instructions/agents, code review</span></td>
+<td><span data-zh="">Copilot Memory · 仓库语义索引 · 自定义指令</span><span data-en="">Copilot Memory, semantic code index, custom instructions</span></td>
+<td><span data-zh="">GitHub 权限体系 · 内容排除 · 防火墙</span><span data-en="">GitHub permissions, content exclusion, firewall</span></td>
+<td><span data-zh="">Cloud agent 在 Actions 环境后台跑</span><span data-en="">Cloud agent runs in background on Actions</span></td>
+<td><span data-zh="">专有（闭源）</span><span data-en="">Proprietary</span></td>
+<td class="harness-cell-fit"><span data-zh="">已深度使用 GitHub / PR / Actions 的团队</span><span data-en="">Teams already living in GitHub PRs and Actions</span></td>
+</tr>
+<tr data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="multi-model" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="desktop web terminal ide cloud sdk">
+<th class="h-name" scope="row"><a href="/coding/google-antigravity.html">Google Antigravity</a><span class="h-sub"><span data-zh="">Google</span><span data-en="">Google</span></span></th>
+<td><span data-zh="">桌面 · 移动端 · CLI · IDE 扩展 · SDK</span><span data-en="">Desktop, mobile, CLI, IDE extension, SDK</span></td>
+<td><span data-zh="">Gemini / Claude / GPT-OSS 等可选</span><span data-en="">Gemini, Claude, GPT-OSS and more</span></td>
+<td><span data-zh="">Artifacts · 浏览器在环 · 子代理</span><span data-en="">Artifacts, browser-in-the-loop, subagents</span></td>
+<td><span data-zh="">知识项落本地 · 项目归档 · 跨会话记忆</span><span data-en="">Local knowledge items, project archive, cross-session memory</span></td>
+<td><span data-zh="">三档命令策略 · 工作区边界 · 严格模式</span><span data-en="">Three command policies, workspace boundary, strict mode</span></td>
+<td><span data-zh="">后台 agent · 定时任务 · 移动端远程 agent</span><span data-en="">Background agents, scheduled tasks, remote mobile agents</span></td>
+<td><span data-zh="">专有（闭源）</span><span data-en="">Proprietary</span></td>
+<td class="harness-cell-fit"><span data-zh="">Google 生态、多端协同、要手机远控 agent 的人</span><span data-en="">Google ecosystem, multi-surface work, phone-controlled agents</span></td>
+</tr>
+<tr data-bg="local-process" data-cand="" data-license="apache-2.0" data-model="vendor-only" data-scenario="local-coding" data-selfhost="partial" data-surface="terminal">
+<th class="h-name" scope="row"><a href="/coding/gemini-cli.html">Gemini CLI</a><span class="h-sub"><span data-zh="">Google</span><span data-en="">Google</span></span></th>
+<td><span data-zh="">终端 CLI（npx 免安装）· 非交互脚本</span><span data-en="">Terminal CLI (npx, no install) + headless scripts</span></td>
+<td><span data-zh="">Google Gemini 系列（1M 上下文）</span><span data-en="">Google Gemini models (1M context)</span></td>
+<td><span data-zh="">MCP · 文件工具 · 多模态生成接入</span><span data-en="">MCP, file tools, multimodal via MCP</span></td>
+<td><span data-zh="">GEMINI.md 三层 · 自动压缩 · checkpoint</span><span data-en="">Three-level GEMINI.md, auto-compaction, checkpoints</span></td>
+<td><span data-zh="">沙箱（Seatbelt/Docker 等）+ 审批 + 策略引擎</span><span data-en="">Sandbox (Seatbelt/Docker…), approvals, policy engine</span></td>
+<td><span data-zh="">本地 CLI，无云端续跑；headless 只是脚本化</span><span data-en="">Local CLI only; headless is scripting, not background</span></td>
+<td><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></td>
+<td class="harness-cell-fit"><span data-zh="">想免安装快速试用、需要大上下文与 MCP 的人</span><span data-en="">Quick npx trial, large context and MCP extensions</span></td>
+</tr>
+<tr data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="local-coding team-cloud privacy-selfhost" data-selfhost="yes" data-surface="ide terminal desktop">
+<th class="h-name" scope="row"><a href="/coding/cline.html">Cline</a><span class="h-sub"><span data-zh="">Cline Bot</span><span data-en="">Cline Bot</span></span></th>
+<td><span data-zh="">IDE 扩展 · CLI · 桌面 App</span><span data-en="">IDE extension, CLI, desktop app</span></td>
+<td><span data-zh="">30+ provider BYOK，可接本地模型</span><span data-en="">30+ BYOK providers, local models supported</span></td>
+<td><span data-zh="">MCP 市场 · 内置工具 · Checkpoints</span><span data-en="">MCP marketplace, built-in tools, checkpoints</span></td>
+<td><span data-zh="">.clinerules · Memory Bank · Auto Compact</span><span data-en="">.clinerules, Memory Bank, Auto Compact</span></td>
+<td><span data-zh="">Plan/Act 双模式 · 逐次审批 · auto-approve</span><span data-en="">Plan/Act modes, per-action approval, auto-approve</span></td>
+<td><span data-zh="">桌面端定时任务；长进程后台跟进输出</span><span data-en="">Desktop scheduled routines; watches long-running processes</span></td>
+<td><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></td>
+<td class="harness-cell-fit"><span data-zh="">要三端同核、自选模型、改动可回滚的人</span><span data-en="">Three surfaces, BYOK models, reversible edits</span></td>
+</tr>
+<tr data-bg="local-process" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="local-coding privacy-selfhost" data-selfhost="yes" data-surface="terminal web desktop">
+<th class="h-name" scope="row"><a href="/coding/opencode.html">OpenCode</a><span class="h-sub"><span data-zh="">OpenCode</span><span data-en="">OpenCode</span></span></th>
+<td><span data-zh="">终端 TUI · 无头 server · Web · 桌面</span><span data-en="">Terminal TUI, headless server, web, desktop</span></td>
+<td><span data-zh="">75+ provider + 本地模型</span><span data-en="">75+ providers plus local models</span></td>
+<td><span data-zh="">MCP · 子代理 · LSP · 内置工具</span><span data-en="">MCP, subagents, LSP, built-in tools</span></td>
+<td><span data-zh="">会话 fork/revert/summarize · 自动压缩</span><span data-en="">Session fork/revert/summarize, auto-compaction</span></td>
+<td><span data-zh="">allow/ask/deny 细粒度，默认先问</span><span data-en="">Fine-grained allow/ask/deny, asks by default</span></td>
+<td><span data-zh="">本机 server（serve/web），无厂商云端续跑</span><span data-en="">Local server (serve/web); no hosted cloud continuation</span></td>
+<td><span data-zh="">MIT（官方仓库）</span><span data-en="">MIT (official repo)</span></td>
+<td class="harness-cell-fit"><span data-zh="">终端优先、多模型切换、重视执行前确认的人</span><span data-en="">Terminal-first users wanting many models and confirm-before-run</span></td>
+</tr>
+<tr data-bg="local-process cloud-continue" data-cand="" data-license="proprietary" data-model="multi-model" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide cloud">
+<th class="h-name" scope="row"><a href="/coding/amp.html">Amp</a><span class="h-sub"><span data-zh="">Amp Frontier Corporation</span><span data-en="">Amp Frontier Corporation</span></span></th>
+<td><span data-zh="">终端 CLI · VS Code · 云端 orb · runner</span><span data-en="">Terminal CLI, VS Code, cloud orbs, runners</span></td>
+<td><span data-zh="">多模型前沿路由 + Oracle 第二意见</span><span data-en="">Multi-model frontier routing + Oracle second opinion</span></td>
+<td><span data-zh="">内置工具 · 子代理 · 插件 · MCP</span><span data-en="">Built-in tools, subagents, plugins, MCP</span></td>
+<td><span data-zh="">threads 可保存/检索/分享 · 长任务</span><span data-en="">Savable, searchable, shareable threads for long tasks</span></td>
+<td><span data-zh="">默认不审批，靠自定义 policy plugin</span><span data-en="">No approval by default; custom policy plugins</span></td>
+<td><span data-zh="">orb 云端机器关笔记本续跑</span><span data-en="">Cloud orbs keep running after the laptop closes</span></td>
+<td><span data-zh="">专有（闭源）</span><span data-en="">Proprietary</span></td>
+<td class="harness-cell-fit"><span data-zh="">想让 agent 在云端机器长跑、要第二意见模型的人</span><span data-en="">Long-running cloud agent work and second-opinion models</span></td>
+</tr>
+<tr data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="local-coding research-office privacy-selfhost" data-selfhost="yes" data-surface="desktop terminal sdk">
+<th class="h-name" scope="row"><a href="/coding/goose.html">Goose</a><span class="h-sub"><span data-zh="">Agentic AI Foundation（Linux Foundation）</span><span data-en="">Agentic AI Foundation (Linux Foundation)</span></span></th>
+<td><span data-zh="">桌面 App · CLI · 可嵌入 API</span><span data-en="">Desktop app, CLI, embeddable API</span></td>
+<td><span data-zh="">15+ provider，含 Ollama 本地模型</span><span data-en="">15+ providers including local Ollama</span></td>
+<td><span data-zh="">70+ MCP extensions · 内置 Developer 扩展</span><span data-en="">70+ MCP extensions, built-in Developer extension</span></td>
+<td><span data-zh="">SQLite 会话 · 续接/分叉 · Recipes</span><span data-en="">SQLite sessions, resume/fork, Recipes</span></td>
+<td><span data-zh="">四档模式，默认 Autonomous（不经审批）</span><span data-en="">Four modes; Autonomous by default</span></td>
+<td><span data-zh="">本地进程 + 定时 Recipes，依赖本机在线</span><span data-en="">Local process + scheduled Recipes; host must be online</span></td>
+<td><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></td>
+<td class="harness-cell-fit"><span data-zh="">本地优先的通用 agent，MCP 扩展白名单治理</span><span data-en="">Local-first general agent with MCP allowlist control</span></td>
+</tr>
+<tr data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="multi-model byok local-model" data-scenario="local-coding personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="terminal ide desktop web messaging sdk">
+<th class="h-name" scope="row"><a href="/harness/qwen-code.html">Qwen Code</a><span class="h-sub"><span data-zh="">QwenLM（阿里云通义千问）</span><span data-en="">QwenLM (Alibaba Cloud Qwen)</span></span></th>
+<td><span data-zh="">终端 · IDE 插件 · 桌面 · Web · IM 通道 · SDK</span><span data-en="">Terminal, IDE plugins, desktop, web, IM channels, SDK</span></td>
+<td><span data-zh="">Qwen 订阅/API + OpenAI/Anthropic/Gemini + 本地</span><span data-en="">Qwen subscription/API + OpenAI/Anthropic/Gemini + local</span></td>
+<td><span data-zh="">MCP · Skills · Hooks · 子代理 · Computer Use</span><span data-en="">MCP, Skills, Hooks, subagents, computer use</span></td>
+<td><span data-zh="">Auto-Memory · QWEN.md/AGENTS.md · 会话恢复</span><span data-en="">Auto-Memory, QWEN.md/AGENTS.md, session resume</span></td>
+<td><span data-zh="">Plan 到 YOLO 五档 · 沙箱 · Git worktree</span><span data-en="">Plan through YOLO (five modes), sandbox, Git worktrees</span></td>
+<td><span data-zh="">定时任务（/loop、cron）· 本机 daemon</span><span data-en="">Scheduled tasks (/loop, cron), local daemon</span></td>
+<td><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></td>
+<td class="harness-cell-fit"><span data-zh="">要开源多模型、IM 通道与 Computer Use 的团队</span><span data-en="">Open-source, multi-model, IM channels, computer use</span></td>
+</tr>
+<tr data-bg="local-process" data-cand="" data-license="mit" data-model="vendor-only byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="web desktop terminal messaging sdk">
+<th class="h-name" scope="row"><a href="/harness/deepseek-harness.html">DeepSeek Harness</a><span class="h-sub"><span data-zh="">DeepSeek（深度求索）</span><span data-en="">DeepSeek</span></span></th>
+<td><span data-zh="">Web UI · 桌面端 · CLI · IM 插件 · Python SDK</span><span data-en="">Web UI, desktop app, CLI, IM plugin, Python SDK</span></td>
+<td><span data-zh="">DeepSeek API + 自定义 OpenAI 兼容端点</span><span data-en="">DeepSeek API + custom OpenAI-compatible endpoints</span></td>
+<td><span data-zh="">插件化 · MCP/连接器 · CUA · 子代理/团队</span><span data-en="">Plugin-based, MCP/connectors, CUA, subagents/teams</span></td>
+<td><span data-zh="">会话全文搜索 · 压缩检查点 · 会话分叉</span><span data-en="">Session full-text search, compaction checkpoints, forks</span></td>
+<td><span data-zh="">权限策略 + 审批提示；官方自述未过安全审计</span><span data-en="">Permission policy + approvals; officially not security-audited</span></td>
+<td><span data-zh="">本机进程后台任务列表；无云端续跑说明</span><span data-en="">Local background job list; no cloud continuation documented</span></td>
+<td><span data-zh="">MIT（官方仓库）</span><span data-en="">MIT (official repo)</span></td>
+<td class="harness-cell-fit"><span data-zh="">要桌面/Web + IM 通道 + 插件扩展的通用任务</span><span data-en="">Desktop/web + IM channels + plugin-extensible general work</span></td>
+</tr>
+<tr data-bg="local-process scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="messaging web desktop terminal sdk">
+<th class="h-name" scope="row"><a href="/harness/openclaw.html">OpenClaw</a><span class="h-sub"><span data-zh="">OpenClaw（独立 501(c)(3)）</span><span data-en="">OpenClaw (independent 501(c)(3))</span></span></th>
+<td><span data-zh="">自托管 Gateway · 12+ 聊天通道 · Web/手机节点</span><span data-en="">Self-hosted gateway, 12+ chat channels, web/mobile nodes</span></td>
+<td><span data-zh="">任意 provider，含 Ollama/LM Studio 本地模型</span><span data-en="">Any provider incl. Ollama/LM Studio local models</span></td>
+<td><span data-zh="">Skills · 插件 · MCP · 子代理 · 浏览器</span><span data-en="">Skills, plugins, MCP, subagents, browser</span></td>
+<td><span data-zh="">会话引擎 · 压缩 · 内置/第三方记忆</span><span data-en="">Context engine, compaction, built-in/third-party memory</span></td>
+<td><span data-zh="">沙箱（默认关）+ 工具策略 + 审批模式</span><span data-en="">Sandbox (off by default), tool policy, permission modes</span></td>
+<td><span data-zh="">常驻 Gateway · cron/webhooks · heartbeat</span><span data-en="">Always-on gateway, cron/webhooks, heartbeat</span></td>
+<td><span data-zh="">MIT（官方仓库）</span><span data-en="">MIT (official repo)</span></td>
+<td class="harness-cell-fit"><span data-zh="">想从聊天软件随时使唤、数据自持的个人或小团队</span><span data-en="">Chat-first personal or small-team assistant, self-hosted</span></td>
+</tr>
+<tr data-bg="local-process cloud-continue scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="messaging terminal sdk cloud">
+<th class="h-name" scope="row"><a href="/framework/hermes-agent.html">Hermes Agent</a><span class="h-sub"><span data-zh="">Nous Research</span><span data-en="">Nous Research</span></span></th>
+<td><span data-zh="">常驻服务 · 6 平台消息 · CLI</span><span data-en="">Always-on service, six messaging platforms, CLI</span></td>
+<td><span data-zh="">任意模型（Nous Portal / OpenRouter / 自建端点）</span><span data-en="">Any model (Nous Portal, OpenRouter, own endpoint)</span></td>
+<td><span data-zh="">40+ 工具 · MCP · Skills 自积累</span><span data-en="">40+ tools, MCP, self-improving skills</span></td>
+<td><span data-zh="">跨会话记忆 · 学习闭环 · 上下文文件</span><span data-en="">Cross-session memory, learning loop, context files</span></td>
+<td><span data-zh="">八层安全面：审批、DM 配对、容器隔离</span><span data-en="">Eight-layer security: approvals, DM pairing, container isolation</span></td>
+<td><span data-zh="">内建 cron 调度 · 六种终端后端</span><span data-en="">Built-in cron scheduler, six terminal backends</span></td>
+<td><span data-zh="">MIT（官方仓库）</span><span data-en="">MIT (official repo)</span></td>
+<td class="harness-cell-fit"><span data-zh="">要跨平台常驻、能定时无人值守的个人助手</span><span data-en="">Always-on cross-platform personal assistant with unattended cron</span></td>
+</tr>
+<tr data-bg="local-process cloud-continue" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="personal-assistant privacy-selfhost" data-selfhost="yes" data-surface="sdk web cloud">
+<th class="h-name" scope="row"><a href="/framework/letta.html">Letta</a><span class="h-sub"><span data-zh="">Letta, Inc.</span><span data-en="">Letta, Inc.</span></span></th>
+<td><span data-zh="">常驻 agent 服务器 · SDK/CLI · Cloud</span><span data-en="">Always-on agent server, SDK/CLI, cloud</span></td>
+<td><span data-zh="">provider 层接 OpenAI / Anthropic / Gemini / 本地</span><span data-en="">Providers incl. OpenAI, Anthropic, Gemini, local</span></td>
+<td><span data-zh="">函数调用 · 内置文件工具 · MCP 线</span><span data-en="">Function calling, built-in file tools, MCP line</span></td>
+<td><span data-zh="">core / archival 分层记忆，agent 自编辑</span><span data-en="">Core/archival memory tiers edited by the agent</span></td>
+<td><span data-zh="">服务器鉴权；执行权限由自托管环境自设</span><span data-en="">Server auth; execution permissions set by your host</span></td>
+<td><span data-zh="">服务器常驻 · 会话中断续接</span><span data-en="">Always-on server; sessions resume after interruption</span></td>
+<td><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></td>
+<td class="harness-cell-fit"><span data-zh="">要持久人格/长期记忆、自托管 agent 服务的人</span><span data-en="">Persistent persona with long-term memory on your own server</span></td>
+</tr>
+<tr data-bg="local-process cloud-continue scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="team-cloud privacy-selfhost" data-selfhost="yes" data-surface="web terminal sdk cloud">
+<th class="h-name" scope="row"><a href="/framework/openhands.html">OpenHands</a><span class="h-sub"><span data-zh="">OpenHands（All-Hands-AI）</span><span data-en="">OpenHands (All-Hands-AI)</span></span></th>
+<td><span data-zh="">自托管控制中心 · Web GUI · CLI · API</span><span data-en="">Self-hosted control center, web GUI, CLI, API</span></td>
+<td><span data-zh="">LiteLLM 任意模型</span><span data-en="">Any model via LiteLLM</span></td>
+<td><span data-zh="">MCP · ACP 接管第三方 agent · 浏览器工具</span><span data-en="">MCP, ACP for third-party agents, browser tools</span></td>
+<td><span data-zh="">Context condenser 摘要 · 长会话</span><span data-en="">Context condenser summarization for long sessions</span></td>
+<td><span data-zh="">Docker/每会话容器沙箱（也可无沙箱）</span><span data-en="">Docker/per-session container sandbox (unsandboxed option too)</span></td>
+<td><span data-zh="">服务器 7×24 · 定时 · webhook（Slack/GitHub）</span><span data-en="">7×24 server, schedules, webhooks (Slack/GitHub)</span></td>
+<td><span data-zh="">MIT（官方仓库）</span><span data-en="">MIT (official repo)</span></td>
+<td class="harness-cell-fit"><span data-zh="">团队自托管 7×24 跑批量任务，并统管多种 agent</span><span data-en="">Teams self-hosting 7×24 batch work and managing several agents</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="section" id="cards">
+<div class="container">
+<p class="kicker"><span data-zh="">逐个看</span><span data-en="">One by one</span></p>
+<h2><span data-zh="">每个候选的关键格子与来源</span><span data-en="">Each candidate: key cells and sources</span></h2>
+<p class="section-desc"><span data-zh="">卡片顺序与矩阵一致，也跟随上面的筛选。点「本站档案」看完整 8 维档案与未知项；点官方链接回原文核对。</span><span data-en="">Cards follow the same order and filters as the matrix. Open Profile for the full eight-dimension record and open unknowns; open official links to check the original.</span></p>
+<div class="harness-grid">
+<article class="harness-card" data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="vendor-only" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide desktop web cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/coding/claude-code-cli.html">Claude Code</a></h3>
+<span class="harness-card-vendor"><span data-zh="">Anthropic</span><span data-en="">Anthropic</span></span>
+</div>
+<div class="harness-links">
+<a href="/coding/claude-code-cli.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://code.claude.com/docs/en/overview" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">IDE 扩展</span><span data-en="">IDE extension</span></span><span class="harness-tag"><span data-zh="">桌面</span><span data-en="">Desktop</span></span><span class="harness-tag"><span data-zh="">Web</span><span data-en="">Web</span></span><span class="harness-tag"><span data-zh="">云端</span><span data-en="">Cloud</span></span><span class="harness-tag"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></span><span class="harness-tag"><span data-zh="">团队云端批量</span><span data-en="">Team cloud batch</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">仅 Anthropic Claude 模型</span><span data-en="">Anthropic Claude models only</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">MCP · Skills · Hooks · 子代理</span><span data-en="">MCP, Skills, Hooks, subagents</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">多档权限模式 + allow/ask/deny 规则</span><span data-en="">Permission modes + allow/ask/deny rules</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">云会话关机续跑 · Routines 定时/API/GitHub 触发</span><span data-en="">Cloud sessions keep running; Routines scheduled/API/GitHub</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">专有（源码可见，All rights reserved）</span><span data-en="">Proprietary (source-visible, all rights reserved)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">终端工作流、大范围重构、最在意权限边界的人</span><span data-en="">Terminal workflows, large refactors, tight permission boundaries</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://code.claude.com/docs/en/overview" rel="noopener" target="_blank">Anthropic · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://code.claude.com/docs/en/claude-code-on-the-web" rel="noopener" target="_blank">Anthropic · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://code.claude.com/docs/en/routines" rel="noopener" target="_blank">Anthropic · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://github.com/anthropics/claude-code" rel="noopener" target="_blank">Anthropic · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue" data-cand="" data-license="apache-2.0" data-model="vendor-only byok" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/coding/codex-cli.html">Codex CLI</a></h3>
+<span class="harness-card-vendor"><span data-zh="">OpenAI</span><span data-en="">OpenAI</span></span>
+</div>
+<div class="harness-links">
+<a href="/coding/codex-cli.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://developers.openai.com/codex/cli" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">IDE 扩展</span><span data-en="">IDE extension</span></span><span class="harness-tag"><span data-zh="">云端</span><span data-en="">Cloud</span></span><span class="harness-tag"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></span><span class="harness-tag"><span data-zh="">团队云端批量</span><span data-en="">Team cloud batch</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">OpenAI 模型为主，可配自定义 provider</span><span data-en="">OpenAI models by default; custom providers configurable</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">MCP · Skills · 子代理 · web search</span><span data-en="">MCP, Skills, subagents, web search</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">工作区可写沙箱 + 三档审批策略</span><span data-en="">Workspace-write sandbox + three approval policies</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">Codex cloud 并行云任务；本地随会话结束</span><span data-en="">Codex cloud parallel tasks; local ends with the session</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">终端工程任务、CI/脚本集成、要续接与恢复的人</span><span data-en="">Terminal engineering, CI/scripted use, resume and recovery</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://developers.openai.com/codex/cli" rel="noopener" target="_blank">OpenAI · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://developers.openai.com/codex/agent-approvals-security" rel="noopener" target="_blank">OpenAI · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://developers.openai.com/codex/cloud" rel="noopener" target="_blank">OpenAI · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://github.com/openai/codex" rel="noopener" target="_blank">OpenAI · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="multi-model byok" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="ide terminal web cloud desktop">
+<div class="harness-card-head">
+<div>
+<h3><a href="/coding/cursor.html">Cursor</a></h3>
+<span class="harness-card-vendor"><span data-zh="">Anysphere</span><span data-en="">Anysphere</span></span>
+</div>
+<div class="harness-links">
+<a href="/coding/cursor.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://cursor.com/docs" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">IDE 扩展</span><span data-en="">IDE extension</span></span><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">Web</span><span data-en="">Web</span></span><span class="harness-tag"><span data-zh="">云端</span><span data-en="">Cloud</span></span><span class="harness-tag"><span data-zh="">桌面</span><span data-en="">Desktop</span></span><span class="harness-tag"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></span><span class="harness-tag"><span data-zh="">团队云端批量</span><span data-en="">Team cloud batch</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">多厂商模型 + 自研，按档位额度</span><span data-en="">Multi-vendor plus in-house; quota by plan</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">MCP · Skills · Hooks · Bugbot</span><span data-en="">MCP, Skills, Hooks, Bugbot</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">工作区边界；自托管可让代码留在自有设施</span><span data-en="">Workspace boundaries; self-hosted keeps code on your infra</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">云端 Agent 关机续跑 · 定时 · Slack 监听</span><span data-en="">Cloud agents after laptop closes; scheduled; Slack triggers</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">专有（闭源）</span><span data-en="">Proprietary</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">习惯 IDE、要云端续跑与长期项目上下文的团队</span><span data-en="">IDE-first teams wanting cloud continuation and long-lived context</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://cursor.com/docs" rel="noopener" target="_blank">Anysphere · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://cursor.com/docs/context/mcp" rel="noopener" target="_blank">Anysphere · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://cursor.com/changelog" rel="noopener" target="_blank">Anysphere · <span data-zh="">官方更新日志</span><span data-en="">official changelog</span></a></p>
+</article>
+<article class="harness-card" data-bg="cloud-continue" data-cand="" data-license="proprietary" data-model="multi-model byok" data-scenario="local-coding team-cloud" data-selfhost="no" data-surface="ide web terminal cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/coding/copilot.html">GitHub Copilot</a></h3>
+<span class="harness-card-vendor"><span data-zh="">GitHub / Microsoft</span><span data-en="">GitHub / Microsoft</span></span>
+</div>
+<div class="harness-links">
+<a href="/coding/copilot.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://docs.github.com/en/copilot" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">IDE 扩展</span><span data-en="">IDE extension</span></span><span class="harness-tag"><span data-zh="">Web</span><span data-en="">Web</span></span><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">云端</span><span data-en="">Cloud</span></span><span class="harness-tag"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></span><span class="harness-tag"><span data-zh="">团队云端批量</span><span data-en="">Team cloud batch</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">多厂商模型清单（OpenAI / Anthropic / Google 等）</span><span data-en="">Multi-vendor model list (OpenAI, Anthropic, Google…)</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">MCP Registry · 自定义指令/Agent · 代码审查</span><span data-en="">MCP Registry, custom instructions/agents, code review</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">GitHub 权限体系 · 内容排除 · 防火墙</span><span data-en="">GitHub permissions, content exclusion, firewall</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">Cloud agent 在 Actions 环境后台跑</span><span data-en="">Cloud agent runs in background on Actions</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">专有（闭源）</span><span data-en="">Proprietary</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">已深度使用 GitHub / PR / Actions 的团队</span><span data-en="">Teams already living in GitHub PRs and Actions</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://docs.github.com/en/copilot" rel="noopener" target="_blank">GitHub / Microsoft · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent" rel="noopener" target="_blank">GitHub / Microsoft · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://docs.github.com/en/copilot/concepts/agents/copilot-memory" rel="noopener" target="_blank">GitHub / Microsoft · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://github.com/features/copilot/plans" rel="noopener" target="_blank">GitHub / Microsoft · <span data-zh="">官方定价页</span><span data-en="">official pricing</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="multi-model" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="desktop web terminal ide cloud sdk">
+<div class="harness-card-head">
+<div>
+<h3><a href="/coding/google-antigravity.html">Google Antigravity</a></h3>
+<span class="harness-card-vendor"><span data-zh="">Google</span><span data-en="">Google</span></span>
+</div>
+<div class="harness-links">
+<a href="/coding/google-antigravity.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://antigravity.google/docs/overview" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">桌面</span><span data-en="">Desktop</span></span><span class="harness-tag"><span data-zh="">Web</span><span data-en="">Web</span></span><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">IDE 扩展</span><span data-en="">IDE extension</span></span><span class="harness-tag"><span data-zh="">云端</span><span data-en="">Cloud</span></span><span class="harness-tag"><span data-zh="">SDK / API</span><span data-en="">SDK / API</span></span><span class="harness-tag"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></span><span class="harness-tag"><span data-zh="">团队云端批量</span><span data-en="">Team cloud batch</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">Gemini / Claude / GPT-OSS 等可选</span><span data-en="">Gemini, Claude, GPT-OSS and more</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">Artifacts · 浏览器在环 · 子代理</span><span data-en="">Artifacts, browser-in-the-loop, subagents</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">三档命令策略 · 工作区边界 · 严格模式</span><span data-en="">Three command policies, workspace boundary, strict mode</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">后台 agent · 定时任务 · 移动端远程 agent</span><span data-en="">Background agents, scheduled tasks, remote mobile agents</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">专有（闭源）</span><span data-en="">Proprietary</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">Google 生态、多端协同、要手机远控 agent 的人</span><span data-en="">Google ecosystem, multi-surface work, phone-controlled agents</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://antigravity.google/docs/overview" rel="noopener" target="_blank">Google · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://antigravity.google/docs/settings" rel="noopener" target="_blank">Google · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://antigravity.google/blog/antigravity-mobile/" rel="noopener" target="_blank">Google · <span data-zh="">官方更新日志</span><span data-en="">official changelog</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process" data-cand="" data-license="apache-2.0" data-model="vendor-only" data-scenario="local-coding" data-selfhost="partial" data-surface="terminal">
+<div class="harness-card-head">
+<div>
+<h3><a href="/coding/gemini-cli.html">Gemini CLI</a></h3>
+<span class="harness-card-vendor"><span data-zh="">Google</span><span data-en="">Google</span></span>
+</div>
+<div class="harness-links">
+<a href="/coding/gemini-cli.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://github.com/google-gemini/gemini-cli" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">Google Gemini 系列（1M 上下文）</span><span data-en="">Google Gemini models (1M context)</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">MCP · 文件工具 · 多模态生成接入</span><span data-en="">MCP, file tools, multimodal via MCP</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">沙箱（Seatbelt/Docker 等）+ 审批 + 策略引擎</span><span data-en="">Sandbox (Seatbelt/Docker…), approvals, policy engine</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">本地 CLI，无云端续跑；headless 只是脚本化</span><span data-en="">Local CLI only; headless is scripting, not background</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">想免安装快速试用、需要大上下文与 MCP 的人</span><span data-en="">Quick npx trial, large context and MCP extensions</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://github.com/google-gemini/gemini-cli" rel="noopener" target="_blank">Google · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a> · <a href="https://www.geminicli.com/docs/cli/sandbox" rel="noopener" target="_blank">Google · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://www.geminicli.com/docs/cli/headless" rel="noopener" target="_blank">Google · <span data-zh="">官方文档</span><span data-en="">official docs</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="local-coding team-cloud privacy-selfhost" data-selfhost="yes" data-surface="ide terminal desktop">
+<div class="harness-card-head">
+<div>
+<h3><a href="/coding/cline.html">Cline</a></h3>
+<span class="harness-card-vendor"><span data-zh="">Cline Bot</span><span data-en="">Cline Bot</span></span>
+</div>
+<div class="harness-links">
+<a href="/coding/cline.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://docs.cline.bot" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">IDE 扩展</span><span data-en="">IDE extension</span></span><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">桌面</span><span data-en="">Desktop</span></span><span class="harness-tag"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></span><span class="harness-tag"><span data-zh="">团队云端批量</span><span data-en="">Team cloud batch</span></span><span class="harness-tag"><span data-zh="">隐私敏感与自托管</span><span data-en="">Privacy-sensitive and self-hosted</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">30+ provider BYOK，可接本地模型</span><span data-en="">30+ BYOK providers, local models supported</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">MCP 市场 · 内置工具 · Checkpoints</span><span data-en="">MCP marketplace, built-in tools, checkpoints</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">Plan/Act 双模式 · 逐次审批 · auto-approve</span><span data-en="">Plan/Act modes, per-action approval, auto-approve</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">桌面端定时任务；长进程后台跟进输出</span><span data-en="">Desktop scheduled routines; watches long-running processes</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">要三端同核、自选模型、改动可回滚的人</span><span data-en="">Three surfaces, BYOK models, reversible edits</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://github.com/cline/cline" rel="noopener" target="_blank">Cline Bot · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a> · <a href="https://docs.cline.bot/features/auto-approve" rel="noopener" target="_blank">Cline Bot · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://docs.cline.bot/usage/cli-overview" rel="noopener" target="_blank">Cline Bot · <span data-zh="">官方文档</span><span data-en="">official docs</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="local-coding privacy-selfhost" data-selfhost="yes" data-surface="terminal web desktop">
+<div class="harness-card-head">
+<div>
+<h3><a href="/coding/opencode.html">OpenCode</a></h3>
+<span class="harness-card-vendor"><span data-zh="">OpenCode</span><span data-en="">OpenCode</span></span>
+</div>
+<div class="harness-links">
+<a href="/coding/opencode.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://opencode.ai/docs" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">Web</span><span data-en="">Web</span></span><span class="harness-tag"><span data-zh="">桌面</span><span data-en="">Desktop</span></span><span class="harness-tag"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></span><span class="harness-tag"><span data-zh="">隐私敏感与自托管</span><span data-en="">Privacy-sensitive and self-hosted</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">75+ provider + 本地模型</span><span data-en="">75+ providers plus local models</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">MCP · 子代理 · LSP · 内置工具</span><span data-en="">MCP, subagents, LSP, built-in tools</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">allow/ask/deny 细粒度，默认先问</span><span data-en="">Fine-grained allow/ask/deny, asks by default</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">本机 server（serve/web），无厂商云端续跑</span><span data-en="">Local server (serve/web); no hosted cloud continuation</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">MIT（官方仓库）</span><span data-en="">MIT (official repo)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">终端优先、多模型切换、重视执行前确认的人</span><span data-en="">Terminal-first users wanting many models and confirm-before-run</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://github.com/anomalyco/opencode" rel="noopener" target="_blank">OpenCode · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a> · <a href="https://opencode.ai/docs/permissions" rel="noopener" target="_blank">OpenCode · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://opencode.ai/docs/providers" rel="noopener" target="_blank">OpenCode · <span data-zh="">官方文档</span><span data-en="">official docs</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue" data-cand="" data-license="proprietary" data-model="multi-model" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/coding/amp.html">Amp</a></h3>
+<span class="harness-card-vendor"><span data-zh="">Amp Frontier Corporation</span><span data-en="">Amp Frontier Corporation</span></span>
+</div>
+<div class="harness-links">
+<a href="/coding/amp.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://ampcode.com/manual" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">IDE 扩展</span><span data-en="">IDE extension</span></span><span class="harness-tag"><span data-zh="">云端</span><span data-en="">Cloud</span></span><span class="harness-tag"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></span><span class="harness-tag"><span data-zh="">团队云端批量</span><span data-en="">Team cloud batch</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">多模型前沿路由 + Oracle 第二意见</span><span data-en="">Multi-model frontier routing + Oracle second opinion</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">内置工具 · 子代理 · 插件 · MCP</span><span data-en="">Built-in tools, subagents, plugins, MCP</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">默认不审批，靠自定义 policy plugin</span><span data-en="">No approval by default; custom policy plugins</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">orb 云端机器关笔记本续跑</span><span data-en="">Cloud orbs keep running after the laptop closes</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">专有（闭源）</span><span data-en="">Proprietary</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">想让 agent 在云端机器长跑、要第二意见模型的人</span><span data-en="">Long-running cloud agent work and second-opinion models</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://ampcode.com/manual" rel="noopener" target="_blank">Amp Frontier Corporation · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://ampcode.com/docs/tools" rel="noopener" target="_blank">Amp Frontier Corporation · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://ampcode.com/security" rel="noopener" target="_blank">Amp Frontier Corporation · <span data-zh="">官方文档</span><span data-en="">official docs</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="local-coding research-office privacy-selfhost" data-selfhost="yes" data-surface="desktop terminal sdk">
+<div class="harness-card-head">
+<div>
+<h3><a href="/coding/goose.html">Goose</a></h3>
+<span class="harness-card-vendor"><span data-zh="">Agentic AI Foundation（Linux Foundation）</span><span data-en="">Agentic AI Foundation (Linux Foundation)</span></span>
+</div>
+<div class="harness-links">
+<a href="/coding/goose.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://github.com/aaif-goose/goose" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">桌面</span><span data-en="">Desktop</span></span><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">SDK / API</span><span data-en="">SDK / API</span></span><span class="harness-tag"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></span><span class="harness-tag"><span data-zh="">研究与办公自动化</span><span data-en="">Research and office automation</span></span><span class="harness-tag"><span data-zh="">隐私敏感与自托管</span><span data-en="">Privacy-sensitive and self-hosted</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">15+ provider，含 Ollama 本地模型</span><span data-en="">15+ providers including local Ollama</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">70+ MCP extensions · 内置 Developer 扩展</span><span data-en="">70+ MCP extensions, built-in Developer extension</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">四档模式，默认 Autonomous（不经审批）</span><span data-en="">Four modes; Autonomous by default</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">本地进程 + 定时 Recipes，依赖本机在线</span><span data-en="">Local process + scheduled Recipes; host must be online</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">本地优先的通用 agent，MCP 扩展白名单治理</span><span data-en="">Local-first general agent with MCP allowlist control</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://github.com/aaif-goose/goose" rel="noopener" target="_blank">Agentic AI Foundation (Linux Foundation) · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a> · <a href="https://goose-docs.ai/docs/mcp/developer-mcp" rel="noopener" target="_blank">Agentic AI Foundation (Linux Foundation) · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://goose-docs.ai/docs/guides/goose-cli-commands" rel="noopener" target="_blank">Agentic AI Foundation (Linux Foundation) · <span data-zh="">官方文档</span><span data-en="">official docs</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="multi-model byok local-model" data-scenario="local-coding personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="terminal ide desktop web messaging sdk">
+<div class="harness-card-head">
+<div>
+<h3><a href="/harness/qwen-code.html">Qwen Code</a></h3>
+<span class="harness-card-vendor"><span data-zh="">QwenLM（阿里云通义千问）</span><span data-en="">QwenLM (Alibaba Cloud Qwen)</span></span>
+</div>
+<div class="harness-links">
+<a href="/harness/qwen-code.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://github.com/QwenLM/qwen-code" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">IDE 扩展</span><span data-en="">IDE extension</span></span><span class="harness-tag"><span data-zh="">桌面</span><span data-en="">Desktop</span></span><span class="harness-tag"><span data-zh="">Web</span><span data-en="">Web</span></span><span class="harness-tag"><span data-zh="">消息入口</span><span data-en="">Messaging</span></span><span class="harness-tag"><span data-zh="">SDK / API</span><span data-en="">SDK / API</span></span><span class="harness-tag"><span data-zh="">本地仓库开发</span><span data-en="">Local repository coding</span></span><span class="harness-tag"><span data-zh="">个人长期助理</span><span data-en="">Personal long-term assistant</span></span><span class="harness-tag"><span data-zh="">研究与办公自动化</span><span data-en="">Research and office automation</span></span><span class="harness-tag"><span data-zh="">隐私敏感与自托管</span><span data-en="">Privacy-sensitive and self-hosted</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">Qwen 订阅/API + OpenAI/Anthropic/Gemini + 本地</span><span data-en="">Qwen subscription/API + OpenAI/Anthropic/Gemini + local</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">MCP · Skills · Hooks · 子代理 · Computer Use</span><span data-en="">MCP, Skills, Hooks, subagents, computer use</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">Plan 到 YOLO 五档 · 沙箱 · Git worktree</span><span data-en="">Plan through YOLO (five modes), sandbox, Git worktrees</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">定时任务（/loop、cron）· 本机 daemon</span><span data-en="">Scheduled tasks (/loop, cron), local daemon</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">要开源多模型、IM 通道与 Computer Use 的团队</span><span data-en="">Open-source, multi-model, IM channels, computer use</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://github.com/QwenLM/qwen-code" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a> · <a href="https://qwenlm.github.io/qwen-code-docs/en/users/overview" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://qwenlm.github.io/qwen-code-docs/en/users/features/approval-mode/" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://qwenlm.github.io/qwen-code-docs/en/users/features/sandbox/" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · <span data-zh="">官方文档</span><span data-en="">official docs</span></a></p>
+<p class="harness-warn"><span data-zh="">有未知项，见档案与核验说明。</span><span data-en="">Has open unknowns; see the profile and verification notes.</span></p>
+</article>
+<article class="harness-card" data-bg="local-process" data-cand="" data-license="mit" data-model="vendor-only byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="web desktop terminal messaging sdk">
+<div class="harness-card-head">
+<div>
+<h3><a href="/harness/deepseek-harness.html">DeepSeek Harness</a></h3>
+<span class="harness-card-vendor"><span data-zh="">DeepSeek（深度求索）</span><span data-en="">DeepSeek</span></span>
+</div>
+<div class="harness-links">
+<a href="/harness/deepseek-harness.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://github.com/deepseek-ai/deepseek-harness" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">Web</span><span data-en="">Web</span></span><span class="harness-tag"><span data-zh="">桌面</span><span data-en="">Desktop</span></span><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">消息入口</span><span data-en="">Messaging</span></span><span class="harness-tag"><span data-zh="">SDK / API</span><span data-en="">SDK / API</span></span><span class="harness-tag"><span data-zh="">个人长期助理</span><span data-en="">Personal long-term assistant</span></span><span class="harness-tag"><span data-zh="">研究与办公自动化</span><span data-en="">Research and office automation</span></span><span class="harness-tag"><span data-zh="">隐私敏感与自托管</span><span data-en="">Privacy-sensitive and self-hosted</span></span><span class="harness-tag"><span data-zh="">预览版</span><span data-en="">Preview</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">DeepSeek API + 自定义 OpenAI 兼容端点</span><span data-en="">DeepSeek API + custom OpenAI-compatible endpoints</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">插件化 · MCP/连接器 · CUA · 子代理/团队</span><span data-en="">Plugin-based, MCP/connectors, CUA, subagents/teams</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">权限策略 + 审批提示；官方自述未过安全审计</span><span data-en="">Permission policy + approvals; officially not security-audited</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">本机进程后台任务列表；无云端续跑说明</span><span data-en="">Local background job list; no cloud continuation documented</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">MIT（官方仓库）</span><span data-en="">MIT (official repo)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">要桌面/Web + IM 通道 + 插件扩展的通用任务</span><span data-en="">Desktop/web + IM channels + plugin-extensible general work</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://github.com/deepseek-ai/deepseek-harness" rel="noopener" target="_blank">DeepSeek · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a> · <a href="https://deepseek-harness.github.io/deepseek-harness/guide/quickstart" rel="noopener" target="_blank">DeepSeek · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/SAFETY.md" rel="noopener" target="_blank">DeepSeek · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1" rel="noopener" target="_blank">DeepSeek · <span data-zh="">官方更新日志</span><span data-en="">official changelog</span></a></p>
+<p class="harness-warn"><span data-zh="">有未知项，见档案与核验说明。</span><span data-en="">Has open unknowns; see the profile and verification notes.</span></p>
+</article>
+<article class="harness-card" data-bg="local-process scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="messaging web desktop terminal sdk">
+<div class="harness-card-head">
+<div>
+<h3><a href="/harness/openclaw.html">OpenClaw</a></h3>
+<span class="harness-card-vendor"><span data-zh="">OpenClaw（独立 501(c)(3)）</span><span data-en="">OpenClaw (independent 501(c)(3))</span></span>
+</div>
+<div class="harness-links">
+<a href="/harness/openclaw.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://docs.openclaw.ai/" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">消息入口</span><span data-en="">Messaging</span></span><span class="harness-tag"><span data-zh="">Web</span><span data-en="">Web</span></span><span class="harness-tag"><span data-zh="">桌面</span><span data-en="">Desktop</span></span><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">SDK / API</span><span data-en="">SDK / API</span></span><span class="harness-tag"><span data-zh="">个人长期助理</span><span data-en="">Personal long-term assistant</span></span><span class="harness-tag"><span data-zh="">研究与办公自动化</span><span data-en="">Research and office automation</span></span><span class="harness-tag"><span data-zh="">隐私敏感与自托管</span><span data-en="">Privacy-sensitive and self-hosted</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">任意 provider，含 Ollama/LM Studio 本地模型</span><span data-en="">Any provider incl. Ollama/LM Studio local models</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">Skills · 插件 · MCP · 子代理 · 浏览器</span><span data-en="">Skills, plugins, MCP, subagents, browser</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">沙箱（默认关）+ 工具策略 + 审批模式</span><span data-en="">Sandbox (off by default), tool policy, permission modes</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">常驻 Gateway · cron/webhooks · heartbeat</span><span data-en="">Always-on gateway, cron/webhooks, heartbeat</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">MIT（官方仓库）</span><span data-en="">MIT (official repo)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">想从聊天软件随时使唤、数据自持的个人或小团队</span><span data-en="">Chat-first personal or small-team assistant, self-hosted</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://github.com/openclaw/openclaw" rel="noopener" target="_blank">OpenClaw (independent 501(c)(3)) · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a> · <a href="https://docs.openclaw.ai/" rel="noopener" target="_blank">OpenClaw (independent 501(c)(3)) · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://docs.openclaw.ai/gateway/sandboxing" rel="noopener" target="_blank">OpenClaw (independent 501(c)(3)) · <span data-zh="">官方文档</span><span data-en="">official docs</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="messaging terminal sdk cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/framework/hermes-agent.html">Hermes Agent</a></h3>
+<span class="harness-card-vendor"><span data-zh="">Nous Research</span><span data-en="">Nous Research</span></span>
+</div>
+<div class="harness-links">
+<a href="/framework/hermes-agent.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://hermes-agent.nousresearch.com/" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">消息入口</span><span data-en="">Messaging</span></span><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">SDK / API</span><span data-en="">SDK / API</span></span><span class="harness-tag"><span data-zh="">云端</span><span data-en="">Cloud</span></span><span class="harness-tag"><span data-zh="">个人长期助理</span><span data-en="">Personal long-term assistant</span></span><span class="harness-tag"><span data-zh="">研究与办公自动化</span><span data-en="">Research and office automation</span></span><span class="harness-tag"><span data-zh="">隐私敏感与自托管</span><span data-en="">Privacy-sensitive and self-hosted</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">任意模型（Nous Portal / OpenRouter / 自建端点）</span><span data-en="">Any model (Nous Portal, OpenRouter, own endpoint)</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">40+ 工具 · MCP · Skills 自积累</span><span data-en="">40+ tools, MCP, self-improving skills</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">八层安全面：审批、DM 配对、容器隔离</span><span data-en="">Eight-layer security: approvals, DM pairing, container isolation</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">内建 cron 调度 · 六种终端后端</span><span data-en="">Built-in cron scheduler, six terminal backends</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">MIT（官方仓库）</span><span data-en="">MIT (official repo)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">要跨平台常驻、能定时无人值守的个人助手</span><span data-en="">Always-on cross-platform personal assistant with unattended cron</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://github.com/NousResearch/hermes-agent" rel="noopener" target="_blank">Nous Research · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a> · <a href="https://hermes-agent.nousresearch.com/docs/user-guide/security" rel="noopener" target="_blank">Nous Research · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/cron" rel="noopener" target="_blank">Nous Research · <span data-zh="">官方文档</span><span data-en="">official docs</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="personal-assistant privacy-selfhost" data-selfhost="yes" data-surface="sdk web cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/framework/letta.html">Letta</a></h3>
+<span class="harness-card-vendor"><span data-zh="">Letta, Inc.</span><span data-en="">Letta, Inc.</span></span>
+</div>
+<div class="harness-links">
+<a href="/framework/letta.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://docs.letta.com" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">SDK / API</span><span data-en="">SDK / API</span></span><span class="harness-tag"><span data-zh="">Web</span><span data-en="">Web</span></span><span class="harness-tag"><span data-zh="">云端</span><span data-en="">Cloud</span></span><span class="harness-tag"><span data-zh="">个人长期助理</span><span data-en="">Personal long-term assistant</span></span><span class="harness-tag"><span data-zh="">隐私敏感与自托管</span><span data-en="">Privacy-sensitive and self-hosted</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">provider 层接 OpenAI / Anthropic / Gemini / 本地</span><span data-en="">Providers incl. OpenAI, Anthropic, Gemini, local</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">函数调用 · 内置文件工具 · MCP 线</span><span data-en="">Function calling, built-in file tools, MCP line</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">服务器鉴权；执行权限由自托管环境自设</span><span data-en="">Server auth; execution permissions set by your host</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">服务器常驻 · 会话中断续接</span><span data-en="">Always-on server; sessions resume after interruption</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">Apache-2.0（官方仓库）</span><span data-en="">Apache-2.0 (official repo)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">要持久人格/长期记忆、自托管 agent 服务的人</span><span data-en="">Persistent persona with long-term memory on your own server</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://github.com/letta-ai/letta" rel="noopener" target="_blank">Letta, Inc. · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a> · <a href="https://docs.letta.com" rel="noopener" target="_blank">Letta, Inc. · <span data-zh="">官方文档</span><span data-en="">official docs</span></a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="team-cloud privacy-selfhost" data-selfhost="yes" data-surface="web terminal sdk cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/framework/openhands.html">OpenHands</a></h3>
+<span class="harness-card-vendor"><span data-zh="">OpenHands（All-Hands-AI）</span><span data-en="">OpenHands (All-Hands-AI)</span></span>
+</div>
+<div class="harness-links">
+<a href="/framework/openhands.html"><span data-zh="">本站档案 →</span><span data-en="">Profile →</span></a>
+<a href="https://github.com/OpenHands/OpenHands" rel="noopener" target="_blank"><span data-zh="">官方页 ↗</span><span data-en="">Official ↗</span></a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag"><span data-zh="">Web</span><span data-en="">Web</span></span><span class="harness-tag"><span data-zh="">终端</span><span data-en="">Terminal</span></span><span class="harness-tag"><span data-zh="">SDK / API</span><span data-en="">SDK / API</span></span><span class="harness-tag"><span data-zh="">云端</span><span data-en="">Cloud</span></span><span class="harness-tag"><span data-zh="">团队云端批量</span><span data-en="">Team cloud batch</span></span><span class="harness-tag"><span data-zh="">隐私敏感与自托管</span><span data-en="">Privacy-sensitive and self-hosted</span></span></div>
+<dl class="harness-kv">
+<dt><span data-zh="">模型</span><span data-en="">Model</span></dt><dd><span data-zh="">LiteLLM 任意模型</span><span data-en="">Any model via LiteLLM</span></dd>
+<dt><span data-zh="">工具体系</span><span data-en="">Tooling</span></dt><dd><span data-zh="">MCP · ACP 接管第三方 agent · 浏览器工具</span><span data-en="">MCP, ACP for third-party agents, browser tools</span></dd>
+<dt><span data-zh="">权限</span><span data-en="">Permissions</span></dt><dd><span data-zh="">Docker/每会话容器沙箱（也可无沙箱）</span><span data-en="">Docker/per-session container sandbox (unsandboxed option too)</span></dd>
+<dt><span data-zh="">后台</span><span data-en="">Background</span></dt><dd><span data-zh="">服务器 7×24 · 定时 · webhook（Slack/GitHub）</span><span data-en="">7×24 server, schedules, webhooks (Slack/GitHub)</span></dd>
+<dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">MIT（官方仓库）</span><span data-en="">MIT (official repo)</span></dd>
+<dt><span data-zh="">最适合</span><span data-en="">Best fit</span></dt><dd><span data-zh="">团队自托管 7×24 跑批量任务，并统管多种 agent</span><span data-en="">Teams self-hosting 7×24 batch work and managing several agents</span></dd>
+</dl>
+<p class="harness-src"><span><span data-zh="">来源：</span><span data-en="">Sources:</span></span> <a href="https://github.com/OpenHands/OpenHands" rel="noopener" target="_blank">OpenHands (All-Hands-AI) · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a> · <a href="https://docs.openhands.dev/openhands/usage/architecture/runtime" rel="noopener" target="_blank">OpenHands (All-Hands-AI) · <span data-zh="">官方文档</span><span data-en="">official docs</span></a> · <a href="https://github.com/OpenHands/automation" rel="noopener" target="_blank">OpenHands (All-Hands-AI) · <span data-zh="">官方仓库</span><span data-en="">official repo</span></a></p>
+</article>
+</div>
+</div>
+</section>
+<section class="section section-inset" id="notes">
+<div class="container">
+<p class="kicker"><span data-zh="">口径</span><span data-en="">How to read it</span></p>
+<h2><span data-zh="">这页做什么，不做什么</span><span data-en="">What this page does and does not do</span></h2>
+<div class="decision-quick">
+<article class="quick-card">
+<span class="quick-num">01</span>
+<h3><span data-zh="">只比「用户直接使用的 Harness」</span><span data-en="">Only user-facing harnesses</span></h3>
+<p><span data-zh="">纳入的是用户直接打开就用的运行环境：终端、IDE、桌面、Web、消息入口、自托管服务。纯 SDK 框架（Deep Agents、Strands Agents、SWE-agent 等）不混进来，单独留给框架对照。</span><span data-en="">Included are runtimes people open and use directly: terminal, IDE, desktop, web, messaging entry points and self-hosted services. Pure SDK frameworks (Deep Agents, Strands Agents, SWE-agent and similar) are left to the framework comparison.</span></p>
+</article>
+<article class="quick-card">
+<span class="quick-num">02</span>
+<h3><span data-zh="">不打总分，不做第一方实测</span><span data-en="">No total score, no first-party benchmarking</span></h3>
+<p><span data-zh="">同一列只写同一类事实：入口、模型来源、工具体系、权限边界、后台形态、许可。没有跨产品的统一测试，就不编「综合评分」。</span><span data-en="">Each column states one kind of fact: entry, model source, tooling, permission boundary, background form, licence. Without a common cross-product test we do not invent a composite score.</span></p>
+</article>
+<article class="quick-card">
+<span class="quick-num">03</span>
+<h3><span data-zh="">「未知」照写，不拿推测补白</span><span data-en="">"Unknown" stays unknown</span></h3>
+<p><span data-zh="">官方没写、本档没核到的，矩阵里写「未知」，候选标成 partial 并列进未知项清单。许可证与条款以官方原文为准，这页不是法律意见。</span><span data-en="">Where the official docs are silent or not yet checked, the cell says "unknown" and the candidate is marked partial with an open-unknowns list. Licences and terms follow the official text; this page is not legal advice.</span></p>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="sources">
+<div class="container">
+<div class="panel">
+<h2><span data-zh="">来源与复核方式</span><span data-en="">Sources and how to re-check</span></h2>
+<p><span data-zh="">本页共引用 52 条官方来源：官方仓库、官方文档、官方 changelog、官方定价或条款页，逐条记录取到日期与核验日期（本期核验 2026-12-28）。</span><span data-en="">This page cites 52 official sources: official repos, docs, changelogs and pricing or terms pages, each with retrieved and last-verified dates (this round verified 2026-12-28).</span></p>
+<p><span data-zh="">数据文件与构建器全部公开在开源仓库：candidates.json（候选与矩阵）、sources.json（来源登记）、profiles/（缺口档案）。发现错误或有新证据，欢迎提 Issue 或 PR。</span><span data-en="">Data files and the builder live in the open repository: candidates.json (candidates and matrix), sources.json (source register) and profiles/ (gap profiles). Found an error or have new evidence? Open an issue or a PR.</span></p>
+<ul class="reading-actions">
+<li><a href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">数据仓库 speculcom/ai-handbook</span><span data-en="">Data repo speculcom/ai-handbook</span></a></li>
+<li><a href="/compare/coding-agents.html"><span data-zh="">四款 AI 编程助手对照：Cursor / Claude Code / Copilot / Qoder CN</span><span data-en="">Four AI coding assistants compared</span></a></li>
+<li><a href="/framework/"><span data-zh="">框架与工具档案（187 份）</span><span data-en="">Framework and tool profiles (187)</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+<script>
+(function(){
+  var state = { surface: 'all', model: 'all', background: 'all', scenario: 'all', license: 'all' };
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#harnessMatrix tbody tr[data-cand]'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-cand]'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-fgroup]'));
+  var scenarioCards = Array.prototype.slice.call(document.querySelectorAll('[data-scenario-card]'));
+  var countEl = document.getElementById('harnessCount');
+  var resetBtn = document.getElementById('harnessReset');
+  function arr(el, name){ return (el.getAttribute(name) || '').split(' '); }
+  function match(el, group, val){
+    if (val === 'all') return true;
+    if (group === 'surface' && val === 'selfhost') return el.getAttribute('data-selfhost') === 'yes';
+    var a = arr(el, group === 'background' ? 'data-bg' : 'data-' + group);
+    if (group === 'model') {
+      if (val === 'vendor-only') return a.length === 1 && a[0] === 'vendor-only';
+      if (val === 'multi') return a.indexOf('byok') > -1 || a.indexOf('multi-model') > -1;
+      if (val === 'local') return a.indexOf('local-model') > -1;
+      return a.indexOf(val) > -1;
+    }
+    if (group === 'background') {
+      if (val === 'local-process') return a.length === 1 && a[0] === 'local-process';
+      return a.indexOf(val) > -1;
+    }
+    if (group === 'license') {
+      if (val === 'open') return a.indexOf('mit') > -1 || a.indexOf('apache-2.0') > -1;
+      return a.indexOf(val) > -1;
+    }
+    return a.indexOf(val) > -1;
+  }
+  function apply(){
+    var shown = 0;
+    items.forEach(function(el){
+      var ok = true;
+      ['surface','model','background','scenario','license'].forEach(function(g){
+        if (!match(el, g, state[g])) ok = false;
+      });
+      el.classList.toggle('harness-hidden', !ok);
+    });
+    rows.forEach(function(r){ if (!r.classList.contains('harness-hidden')) shown++; });
+    if (countEl) countEl.textContent = String(shown);
+    chips.forEach(function(ch){
+      var on = state[ch.getAttribute('data-fgroup')] === ch.getAttribute('data-fvalue');
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    scenarioCards.forEach(function(card){
+      var on = state.scenario === card.getAttribute('data-scenario-card');
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      var g = ch.getAttribute('data-fgroup');
+      if (!g) return;
+      state[g] = ch.getAttribute('data-fvalue');
+      apply();
+    });
+  });
+  scenarioCards.forEach(function(card){
+    card.addEventListener('click', function(){
+      var v = card.getAttribute('data-scenario-card');
+      state.scenario = state.scenario === v ? 'all' : v;
+      apply();
+    });
+  });
+  if (resetBtn) resetBtn.addEventListener('click', function(){
+    state = { surface: 'all', model: 'all', background: 'all', scenario: 'all', license: 'all' };
+    apply();
+  });
+})();
+</script>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a aria-current="page" href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Agent harnesses compared: 16 harnesses, 8 dimensions</title>
+<meta content="Compare 16 user-facing agent harnesses across eight dimensions: entry, model, tooling, context, permissions, background, licence and fit. No overall score." name="description"/>
+<link href="https://tools.specul.com/en/harness/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Tools" property="og:site_name"/>
+<meta content="https://tools.specul.com/en/harness/" property="og:url"/>
+<meta content="Agent harnesses compared: 16 harnesses, 8 dimensions" property="og:title"/>
+<meta content="Compare 16 user-facing agent harnesses across eight dimensions: entry, model, tooling, context, permissions, background, licence and fit. No overall score." property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=ce12874e790f"></script>
+<link href="/brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="/site.css?v=8da0a89ec366" rel="stylesheet"/>
+<link href="/decision.css?v=834d4402745d" rel="stylesheet"/>
+<link href="/harness.css?v=8223e5684056" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent harnesses compared: 16 harnesses, 8 dimensions","description":"Compare 16 user-facing agent harnesses across eight dimensions: entry, model, tooling, context, permissions, background, licence and fit. No overall score.","url":"https://tools.specul.com/en/harness/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="Agent harnesses compared: 16 harnesses, 8 dimensions" name="twitter:title"/><meta content="Compare 16 user-facing agent harnesses across eight dimensions: entry, model, tooling, context, permissions, background, licence and fit. No overall score." name="twitter:description"/><link href="https://tools.specul.com/harness/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/harness/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/harness/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=2da744eac879"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a aria-current="page" href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/harness/" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a aria-current="page" href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="decision-hero">
+<div class="container">
+<p class="kicker">Decision page · Multi-source comparison</p>
+<h1>Agent harnesses compared: 16 harnesses, 8 dimensions</h1>
+<p class="lede">This is not a benchmark ranking and has no overall score. Sixteen agent harnesses people actually use are laid out across eight dimensions: entry, model, tooling, context and memory, permissions, background, licence, and best fit. Every cell traces back to an official source.</p>
+<div class="decision-meta">
+<span><b>16</b> main candidates</span>
+<span><b>5</b> task scenarios</span>
+<span><b>52</b> official sources</span>
+<span>Verified <b>2026-12-28</b></span>
+<span class="meta-warn">No overall ranking</span>
+</div>
+</div>
+</section>
+<section class="section" id="scenarios">
+<div class="container">
+<p class="kicker">Start from the job</p>
+<h2>Five scenarios, who to look at first</h2>
+<p class="section-desc">Click a scenario to narrow the matrix and cards below. Tags follow officially documented capabilities, not benchmark scores; order inside a scenario follows the candidate list and is not a ranking.</p>
+<div class="harness-scenarios">
+<button aria-pressed="false" class="harness-scenario" data-scenario-card="local-coding" type="button">
+<span class="harness-scenario-count">11 candidates</span>
+<h3>Local repository coding</h3>
+<p>Read, edit, test and refactor inside an existing repository.</p>
+<span class="harness-scenario-names">Claude Code · Codex CLI · Cursor · GitHub Copilot · Google Antigravity …</span>
+</button>
+<button aria-pressed="false" class="harness-scenario" data-scenario-card="personal-assistant" type="button">
+<span class="harness-scenario-count">5 candidates</span>
+<h3>Personal long-term assistant</h3>
+<p>An always-on assistant reachable from chat apps with cross-session memory.</p>
+<span class="harness-scenario-names">Qwen Code · DeepSeek Harness · OpenClaw · Hermes Agent · Letta</span>
+</button>
+<button aria-pressed="false" class="harness-scenario" data-scenario-card="team-cloud" type="button">
+<span class="harness-scenario-count">8 candidates</span>
+<h3>Team cloud batch</h3>
+<p>Tasks run in the cloud or on a server after the laptop closes.</p>
+<span class="harness-scenario-names">Claude Code · Codex CLI · Cursor · GitHub Copilot · Google Antigravity …</span>
+</button>
+<button aria-pressed="false" class="harness-scenario" data-scenario-card="research-office" type="button">
+<span class="harness-scenario-count">5 candidates</span>
+<h3>Research and office automation</h3>
+<p>Multi-step work through MCP, connectors, browsers and computer use.</p>
+<span class="harness-scenario-names">Goose · Qwen Code · DeepSeek Harness · OpenClaw · Hermes Agent</span>
+</button>
+<button aria-pressed="false" class="harness-scenario" data-scenario-card="privacy-selfhost" type="button">
+<span class="harness-scenario-count">9 candidates</span>
+<h3>Privacy-sensitive and self-hosted</h3>
+<p>Code and data stay on your own infrastructure, or run local models.</p>
+<span class="harness-scenario-names">Cline · OpenCode · Goose · Qwen Code · DeepSeek Harness …</span>
+</button>
+</div>
+</div>
+</section>
+<section class="section section-inset" id="matrix">
+<div class="container">
+<p class="kicker">Side by side</p>
+<h2>Eight-dimension matrix: rule out the wrong ones first</h2>
+<p class="section-desc">Each filter row is single-select; rows combine with AND. Use Reset filters to clear. The table scrolls horizontally.</p>
+<div class="harness-filter">
+<div aria-label="Entry" class="harness-filter-row" role="group">
+<span class="harness-filter-label">Entry</span>
+<button aria-pressed="true" class="harness-chip" data-fgroup="surface" data-fvalue="all" type="button">All</button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="terminal" type="button">Terminal</button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="ide" type="button">IDE</button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="desktop" type="button">Desktop</button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="cloud" type="button">Cloud</button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="messaging" type="button">Messaging</button><button aria-pressed="false" class="harness-chip" data-fgroup="surface" data-fvalue="selfhost" type="button">Self-hosted</button>
+</div>
+<div aria-label="Models" class="harness-filter-row" role="group">
+<span class="harness-filter-label">Models</span>
+<button aria-pressed="true" class="harness-chip" data-fgroup="model" data-fvalue="all" type="button">All</button><button aria-pressed="false" class="harness-chip" data-fgroup="model" data-fvalue="vendor-only" type="button">Vendor models only</button><button aria-pressed="false" class="harness-chip" data-fgroup="model" data-fvalue="multi" type="button">Third-party models</button><button aria-pressed="false" class="harness-chip" data-fgroup="model" data-fvalue="local" type="button">Local models</button>
+</div>
+<div aria-label="Background" class="harness-filter-row" role="group">
+<span class="harness-filter-label">Background</span>
+<button aria-pressed="true" class="harness-chip" data-fgroup="background" data-fvalue="all" type="button">All</button><button aria-pressed="false" class="harness-chip" data-fgroup="background" data-fvalue="cloud-continue" type="button">Cloud continuation</button><button aria-pressed="false" class="harness-chip" data-fgroup="background" data-fvalue="scheduled" type="button">Scheduled / triggered</button><button aria-pressed="false" class="harness-chip" data-fgroup="background" data-fvalue="local-process" type="button">Local process only</button>
+</div>
+<div aria-label="Scenario" class="harness-filter-row" role="group">
+<span class="harness-filter-label">Scenario</span>
+<button aria-pressed="true" class="harness-chip" data-fgroup="scenario" data-fvalue="all" type="button">All</button><button aria-pressed="false" class="harness-chip" data-fgroup="scenario" data-fvalue="local-coding" type="button">Local repository coding</button><button aria-pressed="false" class="harness-chip" data-fgroup="scenario" data-fvalue="personal-assistant" type="button">Personal long-term assistant</button><button aria-pressed="false" class="harness-chip" data-fgroup="scenario" data-fvalue="team-cloud" type="button">Team cloud batch</button><button aria-pressed="false" class="harness-chip" data-fgroup="scenario" data-fvalue="research-office" type="button">Research and office automation</button><button aria-pressed="false" class="harness-chip" data-fgroup="scenario" data-fvalue="privacy-selfhost" type="button">Privacy-sensitive and self-hosted</button>
+</div>
+<div aria-label="Licence" class="harness-filter-row" role="group">
+<span class="harness-filter-label">Licence</span>
+<button aria-pressed="true" class="harness-chip" data-fgroup="license" data-fvalue="all" type="button">All</button><button aria-pressed="false" class="harness-chip" data-fgroup="license" data-fvalue="open" type="button">Open-source</button><button aria-pressed="false" class="harness-chip" data-fgroup="license" data-fvalue="proprietary" type="button">Proprietary</button>
+</div>
+</div>
+<div class="harness-filter-foot">
+<span class="harness-count">Showing <b id="harnessCount">16</b> / 16 candidates</span>
+<button class="harness-chip harness-reset" id="harnessReset" type="button">Reset filters</button>
+<span class="harness-note">"Unknown" is a valid answer; every cell traces to an official source.</span>
+</div>
+<div class="harness-matrix-wrap">
+<table class="harness-matrix" id="harnessMatrix">
+<caption>16 main candidates × 8 dimensions</caption>
+<thead>
+<tr>
+<th scope="col">Candidate</th>
+<th scope="col">Entry</th><th scope="col">Model</th><th scope="col">Tooling</th><th scope="col">Context &amp; memory</th><th scope="col">Permissions</th><th scope="col">Background</th><th scope="col">Licence</th><th scope="col">Best fit</th>
+</tr>
+</thead>
+<tbody>
+<tr data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="vendor-only" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide desktop web cloud">
+<th class="h-name" scope="row"><a href="/en/coding/claude-code-cli.html">Claude Code</a><span class="h-sub">Anthropic</span></th>
+<td>Terminal-first, IDE extension, desktop/web, cloud sessions</td>
+<td>Anthropic Claude models only</td>
+<td>MCP, Skills, Hooks, subagents</td>
+<td>CLAUDE.md, auto-compaction, session resume</td>
+<td>Permission modes + allow/ask/deny rules</td>
+<td>Cloud sessions keep running; Routines scheduled/API/GitHub</td>
+<td>Proprietary (source-visible, all rights reserved)</td>
+<td class="harness-cell-fit">Terminal workflows, large refactors, tight permission boundaries</td>
+</tr>
+<tr data-bg="local-process cloud-continue" data-cand="" data-license="apache-2.0" data-model="vendor-only byok" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide cloud">
+<th class="h-name" scope="row"><a href="/en/coding/codex-cli.html">Codex CLI</a><span class="h-sub">OpenAI</span></th>
+<td>Terminal CLI, IDE extension, Codex cloud tasks</td>
+<td>OpenAI models by default; custom providers configurable</td>
+<td>MCP, Skills, subagents, web search</td>
+<td>AGENTS.md, auto-compaction, resume/fork, optional Memories</td>
+<td>Workspace-write sandbox + three approval policies</td>
+<td>Codex cloud parallel tasks; local ends with the session</td>
+<td>Apache-2.0 (official repo)</td>
+<td class="harness-cell-fit">Terminal engineering, CI/scripted use, resume and recovery</td>
+</tr>
+<tr data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="multi-model byok" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="ide terminal web cloud desktop">
+<th class="h-name" scope="row"><a href="/en/coding/cursor.html">Cursor</a><span class="h-sub">Anysphere</span></th>
+<td>AI IDE, CLI, cloud agents, self-hosted</td>
+<td>Multi-vendor plus in-house; quota by plan</td>
+<td>MCP, Skills, Hooks, Bugbot</td>
+<td>Long-running project context, synced across machines, subagents</td>
+<td>Workspace boundaries; self-hosted keeps code on your infra</td>
+<td>Cloud agents after laptop closes; scheduled; Slack triggers</td>
+<td>Proprietary</td>
+<td class="harness-cell-fit">IDE-first teams wanting cloud continuation and long-lived context</td>
+</tr>
+<tr data-bg="cloud-continue" data-cand="" data-license="proprietary" data-model="multi-model byok" data-scenario="local-coding team-cloud" data-selfhost="no" data-surface="ide web terminal cloud">
+<th class="h-name" scope="row"><a href="/en/coding/copilot.html">GitHub Copilot</a><span class="h-sub">GitHub / Microsoft</span></th>
+<td>IDE extensions, GitHub web/app, CLI, cloud agent</td>
+<td>Multi-vendor model list (OpenAI, Anthropic, Google…)</td>
+<td>MCP Registry, custom instructions/agents, code review</td>
+<td>Copilot Memory, semantic code index, custom instructions</td>
+<td>GitHub permissions, content exclusion, firewall</td>
+<td>Cloud agent runs in background on Actions</td>
+<td>Proprietary</td>
+<td class="harness-cell-fit">Teams already living in GitHub PRs and Actions</td>
+</tr>
+<tr data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="multi-model" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="desktop web terminal ide cloud sdk">
+<th class="h-name" scope="row"><a href="/en/coding/google-antigravity.html">Google Antigravity</a><span class="h-sub">Google</span></th>
+<td>Desktop, mobile, CLI, IDE extension, SDK</td>
+<td>Gemini, Claude, GPT-OSS and more</td>
+<td>Artifacts, browser-in-the-loop, subagents</td>
+<td>Local knowledge items, project archive, cross-session memory</td>
+<td>Three command policies, workspace boundary, strict mode</td>
+<td>Background agents, scheduled tasks, remote mobile agents</td>
+<td>Proprietary</td>
+<td class="harness-cell-fit">Google ecosystem, multi-surface work, phone-controlled agents</td>
+</tr>
+<tr data-bg="local-process" data-cand="" data-license="apache-2.0" data-model="vendor-only" data-scenario="local-coding" data-selfhost="partial" data-surface="terminal">
+<th class="h-name" scope="row"><a href="/en/coding/gemini-cli.html">Gemini CLI</a><span class="h-sub">Google</span></th>
+<td>Terminal CLI (npx, no install) + headless scripts</td>
+<td>Google Gemini models (1M context)</td>
+<td>MCP, file tools, multimodal via MCP</td>
+<td>Three-level GEMINI.md, auto-compaction, checkpoints</td>
+<td>Sandbox (Seatbelt/Docker…), approvals, policy engine</td>
+<td>Local CLI only; headless is scripting, not background</td>
+<td>Apache-2.0 (official repo)</td>
+<td class="harness-cell-fit">Quick npx trial, large context and MCP extensions</td>
+</tr>
+<tr data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="local-coding team-cloud privacy-selfhost" data-selfhost="yes" data-surface="ide terminal desktop">
+<th class="h-name" scope="row"><a href="/en/coding/cline.html">Cline</a><span class="h-sub">Cline Bot</span></th>
+<td>IDE extension, CLI, desktop app</td>
+<td>30+ BYOK providers, local models supported</td>
+<td>MCP marketplace, built-in tools, checkpoints</td>
+<td>.clinerules, Memory Bank, Auto Compact</td>
+<td>Plan/Act modes, per-action approval, auto-approve</td>
+<td>Desktop scheduled routines; watches long-running processes</td>
+<td>Apache-2.0 (official repo)</td>
+<td class="harness-cell-fit">Three surfaces, BYOK models, reversible edits</td>
+</tr>
+<tr data-bg="local-process" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="local-coding privacy-selfhost" data-selfhost="yes" data-surface="terminal web desktop">
+<th class="h-name" scope="row"><a href="/en/coding/opencode.html">OpenCode</a><span class="h-sub">OpenCode</span></th>
+<td>Terminal TUI, headless server, web, desktop</td>
+<td>75+ providers plus local models</td>
+<td>MCP, subagents, LSP, built-in tools</td>
+<td>Session fork/revert/summarize, auto-compaction</td>
+<td>Fine-grained allow/ask/deny, asks by default</td>
+<td>Local server (serve/web); no hosted cloud continuation</td>
+<td>MIT (official repo)</td>
+<td class="harness-cell-fit">Terminal-first users wanting many models and confirm-before-run</td>
+</tr>
+<tr data-bg="local-process cloud-continue" data-cand="" data-license="proprietary" data-model="multi-model" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide cloud">
+<th class="h-name" scope="row"><a href="/en/coding/amp.html">Amp</a><span class="h-sub">Amp Frontier Corporation</span></th>
+<td>Terminal CLI, VS Code, cloud orbs, runners</td>
+<td>Multi-model frontier routing + Oracle second opinion</td>
+<td>Built-in tools, subagents, plugins, MCP</td>
+<td>Savable, searchable, shareable threads for long tasks</td>
+<td>No approval by default; custom policy plugins</td>
+<td>Cloud orbs keep running after the laptop closes</td>
+<td>Proprietary</td>
+<td class="harness-cell-fit">Long-running cloud agent work and second-opinion models</td>
+</tr>
+<tr data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="local-coding research-office privacy-selfhost" data-selfhost="yes" data-surface="desktop terminal sdk">
+<th class="h-name" scope="row"><a href="/en/coding/goose.html">Goose</a><span class="h-sub">Agentic AI Foundation (Linux Foundation)</span></th>
+<td>Desktop app, CLI, embeddable API</td>
+<td>15+ providers including local Ollama</td>
+<td>70+ MCP extensions, built-in Developer extension</td>
+<td>SQLite sessions, resume/fork, Recipes</td>
+<td>Four modes; Autonomous by default</td>
+<td>Local process + scheduled Recipes; host must be online</td>
+<td>Apache-2.0 (official repo)</td>
+<td class="harness-cell-fit">Local-first general agent with MCP allowlist control</td>
+</tr>
+<tr data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="multi-model byok local-model" data-scenario="local-coding personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="terminal ide desktop web messaging sdk">
+<th class="h-name" scope="row"><a href="/en/harness/qwen-code.html">Qwen Code</a><span class="h-sub">QwenLM (Alibaba Cloud Qwen)</span></th>
+<td>Terminal, IDE plugins, desktop, web, IM channels, SDK</td>
+<td>Qwen subscription/API + OpenAI/Anthropic/Gemini + local</td>
+<td>MCP, Skills, Hooks, subagents, computer use</td>
+<td>Auto-Memory, QWEN.md/AGENTS.md, session resume</td>
+<td>Plan through YOLO (five modes), sandbox, Git worktrees</td>
+<td>Scheduled tasks (/loop, cron), local daemon</td>
+<td>Apache-2.0 (official repo)</td>
+<td class="harness-cell-fit">Open-source, multi-model, IM channels, computer use</td>
+</tr>
+<tr data-bg="local-process" data-cand="" data-license="mit" data-model="vendor-only byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="web desktop terminal messaging sdk">
+<th class="h-name" scope="row"><a href="/en/harness/deepseek-harness.html">DeepSeek Harness</a><span class="h-sub">DeepSeek</span></th>
+<td>Web UI, desktop app, CLI, IM plugin, Python SDK</td>
+<td>DeepSeek API + custom OpenAI-compatible endpoints</td>
+<td>Plugin-based, MCP/connectors, CUA, subagents/teams</td>
+<td>Session full-text search, compaction checkpoints, forks</td>
+<td>Permission policy + approvals; officially not security-audited</td>
+<td>Local background job list; no cloud continuation documented</td>
+<td>MIT (official repo)</td>
+<td class="harness-cell-fit">Desktop/web + IM channels + plugin-extensible general work</td>
+</tr>
+<tr data-bg="local-process scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="messaging web desktop terminal sdk">
+<th class="h-name" scope="row"><a href="/en/harness/openclaw.html">OpenClaw</a><span class="h-sub">OpenClaw (independent 501(c)(3))</span></th>
+<td>Self-hosted gateway, 12+ chat channels, web/mobile nodes</td>
+<td>Any provider incl. Ollama/LM Studio local models</td>
+<td>Skills, plugins, MCP, subagents, browser</td>
+<td>Context engine, compaction, built-in/third-party memory</td>
+<td>Sandbox (off by default), tool policy, permission modes</td>
+<td>Always-on gateway, cron/webhooks, heartbeat</td>
+<td>MIT (official repo)</td>
+<td class="harness-cell-fit">Chat-first personal or small-team assistant, self-hosted</td>
+</tr>
+<tr data-bg="local-process cloud-continue scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="messaging terminal sdk cloud">
+<th class="h-name" scope="row"><a href="/en/framework/hermes-agent.html">Hermes Agent</a><span class="h-sub">Nous Research</span></th>
+<td>Always-on service, six messaging platforms, CLI</td>
+<td>Any model (Nous Portal, OpenRouter, own endpoint)</td>
+<td>40+ tools, MCP, self-improving skills</td>
+<td>Cross-session memory, learning loop, context files</td>
+<td>Eight-layer security: approvals, DM pairing, container isolation</td>
+<td>Built-in cron scheduler, six terminal backends</td>
+<td>MIT (official repo)</td>
+<td class="harness-cell-fit">Always-on cross-platform personal assistant with unattended cron</td>
+</tr>
+<tr data-bg="local-process cloud-continue" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="personal-assistant privacy-selfhost" data-selfhost="yes" data-surface="sdk web cloud">
+<th class="h-name" scope="row"><a href="/en/framework/letta.html">Letta</a><span class="h-sub">Letta, Inc.</span></th>
+<td>Always-on agent server, SDK/CLI, cloud</td>
+<td>Providers incl. OpenAI, Anthropic, Gemini, local</td>
+<td>Function calling, built-in file tools, MCP line</td>
+<td>Core/archival memory tiers edited by the agent</td>
+<td>Server auth; execution permissions set by your host</td>
+<td>Always-on server; sessions resume after interruption</td>
+<td>Apache-2.0 (official repo)</td>
+<td class="harness-cell-fit">Persistent persona with long-term memory on your own server</td>
+</tr>
+<tr data-bg="local-process cloud-continue scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="team-cloud privacy-selfhost" data-selfhost="yes" data-surface="web terminal sdk cloud">
+<th class="h-name" scope="row"><a href="/en/framework/openhands.html">OpenHands</a><span class="h-sub">OpenHands (All-Hands-AI)</span></th>
+<td>Self-hosted control center, web GUI, CLI, API</td>
+<td>Any model via LiteLLM</td>
+<td>MCP, ACP for third-party agents, browser tools</td>
+<td>Context condenser summarization for long sessions</td>
+<td>Docker/per-session container sandbox (unsandboxed option too)</td>
+<td>7×24 server, schedules, webhooks (Slack/GitHub)</td>
+<td>MIT (official repo)</td>
+<td class="harness-cell-fit">Teams self-hosting 7×24 batch work and managing several agents</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="section" id="cards">
+<div class="container">
+<p class="kicker">One by one</p>
+<h2>Each candidate: key cells and sources</h2>
+<p class="section-desc">Cards follow the same order and filters as the matrix. Open Profile for the full eight-dimension record and open unknowns; open official links to check the original.</p>
+<div class="harness-grid">
+<article class="harness-card" data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="vendor-only" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide desktop web cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/coding/claude-code-cli.html">Claude Code</a></h3>
+<span class="harness-card-vendor">Anthropic</span>
+</div>
+<div class="harness-links">
+<a href="/en/coding/claude-code-cli.html">Profile →</a>
+<a href="https://code.claude.com/docs/en/overview" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Terminal</span><span class="harness-tag">IDE extension</span><span class="harness-tag">Desktop</span><span class="harness-tag">Web</span><span class="harness-tag">Cloud</span><span class="harness-tag">Local repository coding</span><span class="harness-tag">Team cloud batch</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>Anthropic Claude models only</dd>
+<dt>Tooling</dt><dd>MCP, Skills, Hooks, subagents</dd>
+<dt>Permissions</dt><dd>Permission modes + allow/ask/deny rules</dd>
+<dt>Background</dt><dd>Cloud sessions keep running; Routines scheduled/API/GitHub</dd>
+<dt>Licence</dt><dd>Proprietary (source-visible, all rights reserved)</dd>
+<dt>Best fit</dt><dd>Terminal workflows, large refactors, tight permission boundaries</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://code.claude.com/docs/en/overview" rel="noopener" target="_blank">Anthropic · official docs</a> · <a href="https://code.claude.com/docs/en/claude-code-on-the-web" rel="noopener" target="_blank">Anthropic · official docs</a> · <a href="https://code.claude.com/docs/en/routines" rel="noopener" target="_blank">Anthropic · official docs</a> · <a href="https://github.com/anthropics/claude-code" rel="noopener" target="_blank">Anthropic · official repo</a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue" data-cand="" data-license="apache-2.0" data-model="vendor-only byok" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/coding/codex-cli.html">Codex CLI</a></h3>
+<span class="harness-card-vendor">OpenAI</span>
+</div>
+<div class="harness-links">
+<a href="/en/coding/codex-cli.html">Profile →</a>
+<a href="https://developers.openai.com/codex/cli" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Terminal</span><span class="harness-tag">IDE extension</span><span class="harness-tag">Cloud</span><span class="harness-tag">Local repository coding</span><span class="harness-tag">Team cloud batch</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>OpenAI models by default; custom providers configurable</dd>
+<dt>Tooling</dt><dd>MCP, Skills, subagents, web search</dd>
+<dt>Permissions</dt><dd>Workspace-write sandbox + three approval policies</dd>
+<dt>Background</dt><dd>Codex cloud parallel tasks; local ends with the session</dd>
+<dt>Licence</dt><dd>Apache-2.0 (official repo)</dd>
+<dt>Best fit</dt><dd>Terminal engineering, CI/scripted use, resume and recovery</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://developers.openai.com/codex/cli" rel="noopener" target="_blank">OpenAI · official docs</a> · <a href="https://developers.openai.com/codex/agent-approvals-security" rel="noopener" target="_blank">OpenAI · official docs</a> · <a href="https://developers.openai.com/codex/cloud" rel="noopener" target="_blank">OpenAI · official docs</a> · <a href="https://github.com/openai/codex" rel="noopener" target="_blank">OpenAI · official repo</a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="multi-model byok" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="ide terminal web cloud desktop">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/coding/cursor.html">Cursor</a></h3>
+<span class="harness-card-vendor">Anysphere</span>
+</div>
+<div class="harness-links">
+<a href="/en/coding/cursor.html">Profile →</a>
+<a href="https://cursor.com/docs" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">IDE extension</span><span class="harness-tag">Terminal</span><span class="harness-tag">Web</span><span class="harness-tag">Cloud</span><span class="harness-tag">Desktop</span><span class="harness-tag">Local repository coding</span><span class="harness-tag">Team cloud batch</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>Multi-vendor plus in-house; quota by plan</dd>
+<dt>Tooling</dt><dd>MCP, Skills, Hooks, Bugbot</dd>
+<dt>Permissions</dt><dd>Workspace boundaries; self-hosted keeps code on your infra</dd>
+<dt>Background</dt><dd>Cloud agents after laptop closes; scheduled; Slack triggers</dd>
+<dt>Licence</dt><dd>Proprietary</dd>
+<dt>Best fit</dt><dd>IDE-first teams wanting cloud continuation and long-lived context</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://cursor.com/docs" rel="noopener" target="_blank">Anysphere · official docs</a> · <a href="https://cursor.com/docs/context/mcp" rel="noopener" target="_blank">Anysphere · official docs</a> · <a href="https://cursor.com/changelog" rel="noopener" target="_blank">Anysphere · official changelog</a></p>
+</article>
+<article class="harness-card" data-bg="cloud-continue" data-cand="" data-license="proprietary" data-model="multi-model byok" data-scenario="local-coding team-cloud" data-selfhost="no" data-surface="ide web terminal cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/coding/copilot.html">GitHub Copilot</a></h3>
+<span class="harness-card-vendor">GitHub / Microsoft</span>
+</div>
+<div class="harness-links">
+<a href="/en/coding/copilot.html">Profile →</a>
+<a href="https://docs.github.com/en/copilot" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">IDE extension</span><span class="harness-tag">Web</span><span class="harness-tag">Terminal</span><span class="harness-tag">Cloud</span><span class="harness-tag">Local repository coding</span><span class="harness-tag">Team cloud batch</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>Multi-vendor model list (OpenAI, Anthropic, Google…)</dd>
+<dt>Tooling</dt><dd>MCP Registry, custom instructions/agents, code review</dd>
+<dt>Permissions</dt><dd>GitHub permissions, content exclusion, firewall</dd>
+<dt>Background</dt><dd>Cloud agent runs in background on Actions</dd>
+<dt>Licence</dt><dd>Proprietary</dd>
+<dt>Best fit</dt><dd>Teams already living in GitHub PRs and Actions</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://docs.github.com/en/copilot" rel="noopener" target="_blank">GitHub / Microsoft · official docs</a> · <a href="https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent" rel="noopener" target="_blank">GitHub / Microsoft · official docs</a> · <a href="https://docs.github.com/en/copilot/concepts/agents/copilot-memory" rel="noopener" target="_blank">GitHub / Microsoft · official docs</a> · <a href="https://github.com/features/copilot/plans" rel="noopener" target="_blank">GitHub / Microsoft · official pricing</a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue scheduled" data-cand="" data-license="proprietary" data-model="multi-model" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="desktop web terminal ide cloud sdk">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/coding/google-antigravity.html">Google Antigravity</a></h3>
+<span class="harness-card-vendor">Google</span>
+</div>
+<div class="harness-links">
+<a href="/en/coding/google-antigravity.html">Profile →</a>
+<a href="https://antigravity.google/docs/overview" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Desktop</span><span class="harness-tag">Web</span><span class="harness-tag">Terminal</span><span class="harness-tag">IDE extension</span><span class="harness-tag">Cloud</span><span class="harness-tag">SDK / API</span><span class="harness-tag">Local repository coding</span><span class="harness-tag">Team cloud batch</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>Gemini, Claude, GPT-OSS and more</dd>
+<dt>Tooling</dt><dd>Artifacts, browser-in-the-loop, subagents</dd>
+<dt>Permissions</dt><dd>Three command policies, workspace boundary, strict mode</dd>
+<dt>Background</dt><dd>Background agents, scheduled tasks, remote mobile agents</dd>
+<dt>Licence</dt><dd>Proprietary</dd>
+<dt>Best fit</dt><dd>Google ecosystem, multi-surface work, phone-controlled agents</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://antigravity.google/docs/overview" rel="noopener" target="_blank">Google · official docs</a> · <a href="https://antigravity.google/docs/settings" rel="noopener" target="_blank">Google · official docs</a> · <a href="https://antigravity.google/blog/antigravity-mobile/" rel="noopener" target="_blank">Google · official changelog</a></p>
+</article>
+<article class="harness-card" data-bg="local-process" data-cand="" data-license="apache-2.0" data-model="vendor-only" data-scenario="local-coding" data-selfhost="partial" data-surface="terminal">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/coding/gemini-cli.html">Gemini CLI</a></h3>
+<span class="harness-card-vendor">Google</span>
+</div>
+<div class="harness-links">
+<a href="/en/coding/gemini-cli.html">Profile →</a>
+<a href="https://github.com/google-gemini/gemini-cli" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Terminal</span><span class="harness-tag">Local repository coding</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>Google Gemini models (1M context)</dd>
+<dt>Tooling</dt><dd>MCP, file tools, multimodal via MCP</dd>
+<dt>Permissions</dt><dd>Sandbox (Seatbelt/Docker…), approvals, policy engine</dd>
+<dt>Background</dt><dd>Local CLI only; headless is scripting, not background</dd>
+<dt>Licence</dt><dd>Apache-2.0 (official repo)</dd>
+<dt>Best fit</dt><dd>Quick npx trial, large context and MCP extensions</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://github.com/google-gemini/gemini-cli" rel="noopener" target="_blank">Google · official repo</a> · <a href="https://www.geminicli.com/docs/cli/sandbox" rel="noopener" target="_blank">Google · official docs</a> · <a href="https://www.geminicli.com/docs/cli/headless" rel="noopener" target="_blank">Google · official docs</a></p>
+</article>
+<article class="harness-card" data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="local-coding team-cloud privacy-selfhost" data-selfhost="yes" data-surface="ide terminal desktop">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/coding/cline.html">Cline</a></h3>
+<span class="harness-card-vendor">Cline Bot</span>
+</div>
+<div class="harness-links">
+<a href="/en/coding/cline.html">Profile →</a>
+<a href="https://docs.cline.bot" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">IDE extension</span><span class="harness-tag">Terminal</span><span class="harness-tag">Desktop</span><span class="harness-tag">Local repository coding</span><span class="harness-tag">Team cloud batch</span><span class="harness-tag">Privacy-sensitive and self-hosted</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>30+ BYOK providers, local models supported</dd>
+<dt>Tooling</dt><dd>MCP marketplace, built-in tools, checkpoints</dd>
+<dt>Permissions</dt><dd>Plan/Act modes, per-action approval, auto-approve</dd>
+<dt>Background</dt><dd>Desktop scheduled routines; watches long-running processes</dd>
+<dt>Licence</dt><dd>Apache-2.0 (official repo)</dd>
+<dt>Best fit</dt><dd>Three surfaces, BYOK models, reversible edits</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://github.com/cline/cline" rel="noopener" target="_blank">Cline Bot · official repo</a> · <a href="https://docs.cline.bot/features/auto-approve" rel="noopener" target="_blank">Cline Bot · official docs</a> · <a href="https://docs.cline.bot/usage/cli-overview" rel="noopener" target="_blank">Cline Bot · official docs</a></p>
+</article>
+<article class="harness-card" data-bg="local-process" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="local-coding privacy-selfhost" data-selfhost="yes" data-surface="terminal web desktop">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/coding/opencode.html">OpenCode</a></h3>
+<span class="harness-card-vendor">OpenCode</span>
+</div>
+<div class="harness-links">
+<a href="/en/coding/opencode.html">Profile →</a>
+<a href="https://opencode.ai/docs" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Terminal</span><span class="harness-tag">Web</span><span class="harness-tag">Desktop</span><span class="harness-tag">Local repository coding</span><span class="harness-tag">Privacy-sensitive and self-hosted</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>75+ providers plus local models</dd>
+<dt>Tooling</dt><dd>MCP, subagents, LSP, built-in tools</dd>
+<dt>Permissions</dt><dd>Fine-grained allow/ask/deny, asks by default</dd>
+<dt>Background</dt><dd>Local server (serve/web); no hosted cloud continuation</dd>
+<dt>Licence</dt><dd>MIT (official repo)</dd>
+<dt>Best fit</dt><dd>Terminal-first users wanting many models and confirm-before-run</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://github.com/anomalyco/opencode" rel="noopener" target="_blank">OpenCode · official repo</a> · <a href="https://opencode.ai/docs/permissions" rel="noopener" target="_blank">OpenCode · official docs</a> · <a href="https://opencode.ai/docs/providers" rel="noopener" target="_blank">OpenCode · official docs</a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue" data-cand="" data-license="proprietary" data-model="multi-model" data-scenario="local-coding team-cloud" data-selfhost="partial" data-surface="terminal ide cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/coding/amp.html">Amp</a></h3>
+<span class="harness-card-vendor">Amp Frontier Corporation</span>
+</div>
+<div class="harness-links">
+<a href="/en/coding/amp.html">Profile →</a>
+<a href="https://ampcode.com/manual" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Terminal</span><span class="harness-tag">IDE extension</span><span class="harness-tag">Cloud</span><span class="harness-tag">Local repository coding</span><span class="harness-tag">Team cloud batch</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>Multi-model frontier routing + Oracle second opinion</dd>
+<dt>Tooling</dt><dd>Built-in tools, subagents, plugins, MCP</dd>
+<dt>Permissions</dt><dd>No approval by default; custom policy plugins</dd>
+<dt>Background</dt><dd>Cloud orbs keep running after the laptop closes</dd>
+<dt>Licence</dt><dd>Proprietary</dd>
+<dt>Best fit</dt><dd>Long-running cloud agent work and second-opinion models</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://ampcode.com/manual" rel="noopener" target="_blank">Amp Frontier Corporation · official docs</a> · <a href="https://ampcode.com/docs/tools" rel="noopener" target="_blank">Amp Frontier Corporation · official docs</a> · <a href="https://ampcode.com/security" rel="noopener" target="_blank">Amp Frontier Corporation · official docs</a></p>
+</article>
+<article class="harness-card" data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="local-coding research-office privacy-selfhost" data-selfhost="yes" data-surface="desktop terminal sdk">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/coding/goose.html">Goose</a></h3>
+<span class="harness-card-vendor">Agentic AI Foundation (Linux Foundation)</span>
+</div>
+<div class="harness-links">
+<a href="/en/coding/goose.html">Profile →</a>
+<a href="https://github.com/aaif-goose/goose" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Desktop</span><span class="harness-tag">Terminal</span><span class="harness-tag">SDK / API</span><span class="harness-tag">Local repository coding</span><span class="harness-tag">Research and office automation</span><span class="harness-tag">Privacy-sensitive and self-hosted</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>15+ providers including local Ollama</dd>
+<dt>Tooling</dt><dd>70+ MCP extensions, built-in Developer extension</dd>
+<dt>Permissions</dt><dd>Four modes; Autonomous by default</dd>
+<dt>Background</dt><dd>Local process + scheduled Recipes; host must be online</dd>
+<dt>Licence</dt><dd>Apache-2.0 (official repo)</dd>
+<dt>Best fit</dt><dd>Local-first general agent with MCP allowlist control</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://github.com/aaif-goose/goose" rel="noopener" target="_blank">Agentic AI Foundation (Linux Foundation) · official repo</a> · <a href="https://goose-docs.ai/docs/mcp/developer-mcp" rel="noopener" target="_blank">Agentic AI Foundation (Linux Foundation) · official docs</a> · <a href="https://goose-docs.ai/docs/guides/goose-cli-commands" rel="noopener" target="_blank">Agentic AI Foundation (Linux Foundation) · official docs</a></p>
+</article>
+<article class="harness-card" data-bg="local-process scheduled" data-cand="" data-license="apache-2.0" data-model="multi-model byok local-model" data-scenario="local-coding personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="terminal ide desktop web messaging sdk">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/harness/qwen-code.html">Qwen Code</a></h3>
+<span class="harness-card-vendor">QwenLM (Alibaba Cloud Qwen)</span>
+</div>
+<div class="harness-links">
+<a href="/en/harness/qwen-code.html">Profile →</a>
+<a href="https://github.com/QwenLM/qwen-code" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Terminal</span><span class="harness-tag">IDE extension</span><span class="harness-tag">Desktop</span><span class="harness-tag">Web</span><span class="harness-tag">Messaging</span><span class="harness-tag">SDK / API</span><span class="harness-tag">Local repository coding</span><span class="harness-tag">Personal long-term assistant</span><span class="harness-tag">Research and office automation</span><span class="harness-tag">Privacy-sensitive and self-hosted</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>Qwen subscription/API + OpenAI/Anthropic/Gemini + local</dd>
+<dt>Tooling</dt><dd>MCP, Skills, Hooks, subagents, computer use</dd>
+<dt>Permissions</dt><dd>Plan through YOLO (five modes), sandbox, Git worktrees</dd>
+<dt>Background</dt><dd>Scheduled tasks (/loop, cron), local daemon</dd>
+<dt>Licence</dt><dd>Apache-2.0 (official repo)</dd>
+<dt>Best fit</dt><dd>Open-source, multi-model, IM channels, computer use</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://github.com/QwenLM/qwen-code" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · official repo</a> · <a href="https://qwenlm.github.io/qwen-code-docs/en/users/overview" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · official docs</a> · <a href="https://qwenlm.github.io/qwen-code-docs/en/users/features/approval-mode/" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · official docs</a> · <a href="https://qwenlm.github.io/qwen-code-docs/en/users/features/sandbox/" rel="noopener" target="_blank">QwenLM (Alibaba Qwen) · official docs</a></p>
+<p class="harness-warn">Has open unknowns; see the profile and verification notes.</p>
+</article>
+<article class="harness-card" data-bg="local-process" data-cand="" data-license="mit" data-model="vendor-only byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="web desktop terminal messaging sdk">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/harness/deepseek-harness.html">DeepSeek Harness</a></h3>
+<span class="harness-card-vendor">DeepSeek</span>
+</div>
+<div class="harness-links">
+<a href="/en/harness/deepseek-harness.html">Profile →</a>
+<a href="https://github.com/deepseek-ai/deepseek-harness" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Web</span><span class="harness-tag">Desktop</span><span class="harness-tag">Terminal</span><span class="harness-tag">Messaging</span><span class="harness-tag">SDK / API</span><span class="harness-tag">Personal long-term assistant</span><span class="harness-tag">Research and office automation</span><span class="harness-tag">Privacy-sensitive and self-hosted</span><span class="harness-tag">Preview</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>DeepSeek API + custom OpenAI-compatible endpoints</dd>
+<dt>Tooling</dt><dd>Plugin-based, MCP/connectors, CUA, subagents/teams</dd>
+<dt>Permissions</dt><dd>Permission policy + approvals; officially not security-audited</dd>
+<dt>Background</dt><dd>Local background job list; no cloud continuation documented</dd>
+<dt>Licence</dt><dd>MIT (official repo)</dd>
+<dt>Best fit</dt><dd>Desktop/web + IM channels + plugin-extensible general work</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://github.com/deepseek-ai/deepseek-harness" rel="noopener" target="_blank">DeepSeek · official repo</a> · <a href="https://deepseek-harness.github.io/deepseek-harness/guide/quickstart" rel="noopener" target="_blank">DeepSeek · official docs</a> · <a href="https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/SAFETY.md" rel="noopener" target="_blank">DeepSeek · official docs</a> · <a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1" rel="noopener" target="_blank">DeepSeek · official changelog</a></p>
+<p class="harness-warn">Has open unknowns; see the profile and verification notes.</p>
+</article>
+<article class="harness-card" data-bg="local-process scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="messaging web desktop terminal sdk">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/harness/openclaw.html">OpenClaw</a></h3>
+<span class="harness-card-vendor">OpenClaw (independent 501(c)(3))</span>
+</div>
+<div class="harness-links">
+<a href="/en/harness/openclaw.html">Profile →</a>
+<a href="https://docs.openclaw.ai/" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Messaging</span><span class="harness-tag">Web</span><span class="harness-tag">Desktop</span><span class="harness-tag">Terminal</span><span class="harness-tag">SDK / API</span><span class="harness-tag">Personal long-term assistant</span><span class="harness-tag">Research and office automation</span><span class="harness-tag">Privacy-sensitive and self-hosted</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>Any provider incl. Ollama/LM Studio local models</dd>
+<dt>Tooling</dt><dd>Skills, plugins, MCP, subagents, browser</dd>
+<dt>Permissions</dt><dd>Sandbox (off by default), tool policy, permission modes</dd>
+<dt>Background</dt><dd>Always-on gateway, cron/webhooks, heartbeat</dd>
+<dt>Licence</dt><dd>MIT (official repo)</dd>
+<dt>Best fit</dt><dd>Chat-first personal or small-team assistant, self-hosted</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://github.com/openclaw/openclaw" rel="noopener" target="_blank">OpenClaw (independent 501(c)(3)) · official repo</a> · <a href="https://docs.openclaw.ai/" rel="noopener" target="_blank">OpenClaw (independent 501(c)(3)) · official docs</a> · <a href="https://docs.openclaw.ai/gateway/sandboxing" rel="noopener" target="_blank">OpenClaw (independent 501(c)(3)) · official docs</a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="personal-assistant research-office privacy-selfhost" data-selfhost="yes" data-surface="messaging terminal sdk cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/framework/hermes-agent.html">Hermes Agent</a></h3>
+<span class="harness-card-vendor">Nous Research</span>
+</div>
+<div class="harness-links">
+<a href="/en/framework/hermes-agent.html">Profile →</a>
+<a href="https://hermes-agent.nousresearch.com/" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Messaging</span><span class="harness-tag">Terminal</span><span class="harness-tag">SDK / API</span><span class="harness-tag">Cloud</span><span class="harness-tag">Personal long-term assistant</span><span class="harness-tag">Research and office automation</span><span class="harness-tag">Privacy-sensitive and self-hosted</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>Any model (Nous Portal, OpenRouter, own endpoint)</dd>
+<dt>Tooling</dt><dd>40+ tools, MCP, self-improving skills</dd>
+<dt>Permissions</dt><dd>Eight-layer security: approvals, DM pairing, container isolation</dd>
+<dt>Background</dt><dd>Built-in cron scheduler, six terminal backends</dd>
+<dt>Licence</dt><dd>MIT (official repo)</dd>
+<dt>Best fit</dt><dd>Always-on cross-platform personal assistant with unattended cron</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://github.com/NousResearch/hermes-agent" rel="noopener" target="_blank">Nous Research · official repo</a> · <a href="https://hermes-agent.nousresearch.com/docs/user-guide/security" rel="noopener" target="_blank">Nous Research · official docs</a> · <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/cron" rel="noopener" target="_blank">Nous Research · official docs</a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue" data-cand="" data-license="apache-2.0" data-model="byok multi-model local-model" data-scenario="personal-assistant privacy-selfhost" data-selfhost="yes" data-surface="sdk web cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/framework/letta.html">Letta</a></h3>
+<span class="harness-card-vendor">Letta, Inc.</span>
+</div>
+<div class="harness-links">
+<a href="/en/framework/letta.html">Profile →</a>
+<a href="https://docs.letta.com" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">SDK / API</span><span class="harness-tag">Web</span><span class="harness-tag">Cloud</span><span class="harness-tag">Personal long-term assistant</span><span class="harness-tag">Privacy-sensitive and self-hosted</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>Providers incl. OpenAI, Anthropic, Gemini, local</dd>
+<dt>Tooling</dt><dd>Function calling, built-in file tools, MCP line</dd>
+<dt>Permissions</dt><dd>Server auth; execution permissions set by your host</dd>
+<dt>Background</dt><dd>Always-on server; sessions resume after interruption</dd>
+<dt>Licence</dt><dd>Apache-2.0 (official repo)</dd>
+<dt>Best fit</dt><dd>Persistent persona with long-term memory on your own server</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://github.com/letta-ai/letta" rel="noopener" target="_blank">Letta, Inc. · official repo</a> · <a href="https://docs.letta.com" rel="noopener" target="_blank">Letta, Inc. · official docs</a></p>
+</article>
+<article class="harness-card" data-bg="local-process cloud-continue scheduled" data-cand="" data-license="mit" data-model="byok multi-model local-model" data-scenario="team-cloud privacy-selfhost" data-selfhost="yes" data-surface="web terminal sdk cloud">
+<div class="harness-card-head">
+<div>
+<h3><a href="/en/framework/openhands.html">OpenHands</a></h3>
+<span class="harness-card-vendor">OpenHands (All-Hands-AI)</span>
+</div>
+<div class="harness-links">
+<a href="/en/framework/openhands.html">Profile →</a>
+<a href="https://github.com/OpenHands/OpenHands" rel="noopener" target="_blank">Official ↗</a>
+</div>
+</div>
+<div class="harness-tags"><span class="harness-tag">Web</span><span class="harness-tag">Terminal</span><span class="harness-tag">SDK / API</span><span class="harness-tag">Cloud</span><span class="harness-tag">Team cloud batch</span><span class="harness-tag">Privacy-sensitive and self-hosted</span></div>
+<dl class="harness-kv">
+<dt>Model</dt><dd>Any model via LiteLLM</dd>
+<dt>Tooling</dt><dd>MCP, ACP for third-party agents, browser tools</dd>
+<dt>Permissions</dt><dd>Docker/per-session container sandbox (unsandboxed option too)</dd>
+<dt>Background</dt><dd>7×24 server, schedules, webhooks (Slack/GitHub)</dd>
+<dt>Licence</dt><dd>MIT (official repo)</dd>
+<dt>Best fit</dt><dd>Teams self-hosting 7×24 batch work and managing several agents</dd>
+</dl>
+<p class="harness-src"><span>Sources:</span> <a href="https://github.com/OpenHands/OpenHands" rel="noopener" target="_blank">OpenHands (All-Hands-AI) · official repo</a> · <a href="https://docs.openhands.dev/openhands/usage/architecture/runtime" rel="noopener" target="_blank">OpenHands (All-Hands-AI) · official docs</a> · <a href="https://github.com/OpenHands/automation" rel="noopener" target="_blank">OpenHands (All-Hands-AI) · official repo</a></p>
+</article>
+</div>
+</div>
+</section>
+<section class="section section-inset" id="notes">
+<div class="container">
+<p class="kicker">How to read it</p>
+<h2>What this page does and does not do</h2>
+<div class="decision-quick">
+<article class="quick-card">
+<span class="quick-num">01</span>
+<h3>Only user-facing harnesses</h3>
+<p>Included are runtimes people open and use directly: terminal, IDE, desktop, web, messaging entry points and self-hosted services. Pure SDK frameworks (Deep Agents, Strands Agents, SWE-agent and similar) are left to the framework comparison.</p>
+</article>
+<article class="quick-card">
+<span class="quick-num">02</span>
+<h3>No total score, no first-party benchmarking</h3>
+<p>Each column states one kind of fact: entry, model source, tooling, permission boundary, background form, licence. Without a common cross-product test we do not invent a composite score.</p>
+</article>
+<article class="quick-card">
+<span class="quick-num">03</span>
+<h3>"Unknown" stays unknown</h3>
+<p>Where the official docs are silent or not yet checked, the cell says "unknown" and the candidate is marked partial with an open-unknowns list. Licences and terms follow the official text; this page is not legal advice.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="sources">
+<div class="container">
+<div class="panel">
+<h2>Sources and how to re-check</h2>
+<p>This page cites 52 official sources: official repos, docs, changelogs and pricing or terms pages, each with retrieved and last-verified dates (this round verified 2026-12-28).</p>
+<p>Data files and the builder live in the open repository: candidates.json (candidates and matrix), sources.json (source register) and profiles/ (gap profiles). Found an error or have new evidence? Open an issue or a PR.</p>
+<ul class="reading-actions">
+<li><a href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Data repo speculcom/ai-handbook</a></li>
+<li><a href="/en/compare/coding-agents.html">Four AI coding assistants compared</a></li>
+<li><a href="/en/framework/">Framework and tool profiles (187)</a></li>
+</ul>
+</div>
+</div>
+</section>
+<script>
+(function(){
+  var state = { surface: 'all', model: 'all', background: 'all', scenario: 'all', license: 'all' };
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#harnessMatrix tbody tr[data-cand]'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-cand]'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-fgroup]'));
+  var scenarioCards = Array.prototype.slice.call(document.querySelectorAll('[data-scenario-card]'));
+  var countEl = document.getElementById('harnessCount');
+  var resetBtn = document.getElementById('harnessReset');
+  function arr(el, name){ return (el.getAttribute(name) || '').split(' '); }
+  function match(el, group, val){
+    if (val === 'all') return true;
+    if (group === 'surface' && val === 'selfhost') return el.getAttribute('data-selfhost') === 'yes';
+    var a = arr(el, group === 'background' ? 'data-bg' : 'data-' + group);
+    if (group === 'model') {
+      if (val === 'vendor-only') return a.length === 1 && a[0] === 'vendor-only';
+      if (val === 'multi') return a.indexOf('byok') > -1 || a.indexOf('multi-model') > -1;
+      if (val === 'local') return a.indexOf('local-model') > -1;
+      return a.indexOf(val) > -1;
+    }
+    if (group === 'background') {
+      if (val === 'local-process') return a.length === 1 && a[0] === 'local-process';
+      return a.indexOf(val) > -1;
+    }
+    if (group === 'license') {
+      if (val === 'open') return a.indexOf('mit') > -1 || a.indexOf('apache-2.0') > -1;
+      return a.indexOf(val) > -1;
+    }
+    return a.indexOf(val) > -1;
+  }
+  function apply(){
+    var shown = 0;
+    items.forEach(function(el){
+      var ok = true;
+      ['surface','model','background','scenario','license'].forEach(function(g){
+        if (!match(el, g, state[g])) ok = false;
+      });
+      el.classList.toggle('harness-hidden', !ok);
+    });
+    rows.forEach(function(r){ if (!r.classList.contains('harness-hidden')) shown++; });
+    if (countEl) countEl.textContent = String(shown);
+    chips.forEach(function(ch){
+      var on = state[ch.getAttribute('data-fgroup')] === ch.getAttribute('data-fvalue');
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    scenarioCards.forEach(function(card){
+      var on = state.scenario === card.getAttribute('data-scenario-card');
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      var g = ch.getAttribute('data-fgroup');
+      if (!g) return;
+      state[g] = ch.getAttribute('data-fvalue');
+      apply();
+    });
+  });
+  scenarioCards.forEach(function(card){
+    card.addEventListener('click', function(){
+      var v = card.getAttribute('data-scenario-card');
+      state.scenario = state.scenario === v ? 'all' : v;
+      apply();
+    });
+  });
+  if (resetBtn) resetBtn.addEventListener('click', function(){
+    state = { surface: 'all', model: 'all', background: 'all', scenario: 'all', license: 'all' };
+    apply();
+  });
+})();
+</script>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/en/">Papers</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/en/">Chain</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
+</nav>
+</body>
+</html>
