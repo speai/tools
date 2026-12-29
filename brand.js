@@ -180,7 +180,123 @@
       if (validTheme(nextTheme) && nextTheme !== theme) { theme = nextTheme; changed = true; }
       if (changed) { paint(); labels(); syncLinks(); document.dispatchEvent(new CustomEvent('specul:preferences', { detail: { lang: lang, theme: theme } })); }
     });
+    setupBatchLists();
     setupDrawer();
+  }
+  /* ── 长列表分批加载（2026-12-29 · 全站 UI 第 2 阶段）──────────────────────
+   * SSR 列表保持完整可爬取；有 JS 时默认只展示首批卡片，点「展开其余」再分批显示。
+   * 无脚本时本函数不执行：所有卡片可见、不出现按钮（渐进增强 / 优雅降级）。
+   * 覆盖：www 新闻、agent 首页/分类、models 首页/家族/指南/系列/量化档、
+   *       nav 分类目录、2026 专题页 u26 列表；其它站由生成器各自控制初始条数。 */
+  function setupBatchLists() {
+    var RULES = [
+      ['.hm-news-grid', 8, 8],
+      ['.need-grid', 4, 4],
+      ['.tm-mobile', 6, 6],
+      ['.fam-block .grid', 4, 4],
+      ['.family-list .famcards', 4, 4],
+      ['.closed-list .famcards', 2, 2],
+      ['.guide-list .famcards', 2, 3],
+      ['.scards', 3, 3],
+      ['.qchips', 6, 12],
+      ['.cat-group .grid', 6, 6],
+      ['.u26-grid', 2, 3]
+    ];
+    var done = [];
+    function directCards(container) {
+      return Array.prototype.filter.call(container.children, function (el) {
+        return el.nodeType === 1 && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE' &&
+          (el.matches('a[href],article,li,button') || !!el.querySelector('a[href]'));
+      });
+    }
+    function apply(container, first, step) {
+      if (!container || done.indexOf(container) >= 0) return;
+      if (container.closest('[data-lazy-list], .nav-drawer, .nav-tabbar, .site-header, .site-footer, table, form, figure')) return;
+      if (container.hasAttribute('data-batch-ready')) return;
+      done.push(container);
+      var cards = directCards(container);
+      if (cards.length <= first) return;
+      container.setAttribute('data-batch-ready', '');
+      var id = container.id || ('batch-' + done.length);
+      if (!container.id) container.id = id;
+      var next = container.nextElementSibling;
+      var lazyRoot = next && next.matches && next.matches('[data-lazy-list]') ? next : null;
+      if (lazyRoot) lazyRoot.hidden = true;
+      var shown = first, total = cards.length;
+      var wrap = document.createElement('div');
+      wrap.className = 'spec-lazy batch-more-wrap';
+      wrap.innerHTML = '<button type="button" class="spec-lazy-btn batch-more" aria-controls="' + id + '">' +
+        '<span data-zh>展开其余 <b class="batch-rem">0</b> 项</span><span data-en>Show <b class="batch-rem">0</b> more</span></button>' +
+        '<p class="spec-lazy-status batch-status" aria-live="polite"></p>';
+      var btn = wrap.querySelector('button');
+      var status = wrap.querySelector('.batch-status');
+      function hideCard(c) {
+        if (c.classList.contains('batch-out')) return;
+        c.setAttribute('data-batch-display', c.style.display || '');
+        c.classList.add('batch-out');
+        c.style.display = 'none';
+      }
+      function showCard(c) {
+        if (!c.classList.contains('batch-out')) return;
+        c.classList.remove('batch-out');
+        c.style.display = c.getAttribute('data-batch-display') || '';
+      }
+      function render() {
+        var rem = total - shown;
+        Array.prototype.forEach.call(wrap.querySelectorAll('.batch-rem'), function (el) { el.textContent = String(rem); });
+        if (rem > 0) {
+          btn.hidden = false;
+          status.innerHTML = '<span data-zh>已显示 ' + shown + ' / ' + total + ' 项</span><span data-en>Showing ' + shown + ' of ' + total + '</span>';
+        } else {
+          btn.hidden = true;
+          status.innerHTML = '<span data-zh>已显示全部 ' + total + ' 项</span><span data-en>All ' + total + ' shown</span>';
+        }
+      }
+      function revealTo(n) {
+        var wasFocused = document.activeElement === btn;
+        var firstNew = null;
+        for (var i = shown; i < Math.min(total, n); i++) {
+          if (!firstNew) firstNew = cards[i];
+          showCard(cards[i]);
+        }
+        shown = Math.min(total, n);
+        render();
+        if (shown >= total && lazyRoot) lazyRoot.hidden = false;
+        if (wasFocused && btn.hidden && firstNew) {
+          var target = firstNew.matches('a[href]') ? firstNew : firstNew.querySelector('a[href]');
+          if (target) target.focus({ preventScroll: true });
+        }
+      }
+      for (var i = shown; i < total; i++) hideCard(cards[i]);
+      render();
+      container.parentNode.insertBefore(wrap, container.nextSibling);
+      btn.addEventListener('click', function () { revealTo(shown + step); });
+      /* 深链指向被折叠的卡片时，自动展开到该条（含后续 hashchange）。 */
+      function revealHash() {
+        var hash = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+        if (!hash) return;
+        var anchor = document.getElementById(hash);
+        if (!anchor || !container.contains(anchor)) return;
+        for (var j = 0; j < total; j++) {
+          if (cards[j] === anchor || cards[j].contains(anchor)) { if (j >= shown) revealTo(j + 1); break; }
+        }
+      }
+      revealHash();
+      window.addEventListener('hashchange', revealHash);
+    }
+    RULES.forEach(function (r) {
+      document.querySelectorAll(r[0]).forEach(function (el) { apply(el, r[1], r[2]); });
+    });
+    /* 兜底：站点分类页等长卡片网格（≥16 张且总高 ≥3000px），不碰骨架/表格/图表。 */
+    document.querySelectorAll('main .grid').forEach(function (el) {
+      if (done.indexOf(el) >= 0) return;
+      var cards = directCards(el);
+      if (cards.length < 16) return;
+      var h = 0;
+      for (var i = 0; i < cards.length; i++) h += cards[i].getBoundingClientRect().height;
+      if (h < 3000) return;
+      apply(el, 6, 6);
+    });
   }
   function setupDrawer() {
     var burger = document.querySelector('.nav-burger'), drawer = document.querySelector('.nav-drawer');
