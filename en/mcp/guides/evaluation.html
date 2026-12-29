@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Evaluating agents | Tools</title>
-<meta content="No evaluation, no iteration — offline regression testing, live monitoring, and the pitfalls of evaluators themselves." name="description"/>
+<meta content="Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment…" name="description"/>
 <link href="https://tools.specul.com/en/mcp/guides/evaluation.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Tools" property="og:site_name"/>
 <meta content="https://tools.specul.com/en/mcp/guides/evaluation.html" property="og:url"/>
 <meta content="Evaluating agents | Tools" property="og:title"/>
-<meta content="No evaluation, no iteration — offline regression testing, live monitoring, and the pitfalls of evaluators themselves." property="og:description"/>
+<meta content="Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment…" property="og:description"/>
 <meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -20,11 +20,11 @@
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="/brand.js?v=ce12874e790f"></script>
-<link href="/brand.css?v=ce12874e790f" rel="stylesheet"/>
+<script defer="" src="/brand.js?v=56a95f790cbd"></script>
+<link href="/brand.css?v=56a95f790cbd" rel="stylesheet"/>
 <link href="/site.css?v=8da0a89ec366" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Evaluating agents","description":"No evaluation, no iteration — offline regression testing, live monitoring, and the pitfalls of evaluators themselves.","dateModified":"2026-10-30"}</script>
-<meta content="Evaluating agents | Tools" name="twitter:title"/><meta content="No evaluation, no iteration — offline regression testing, live monitoring, and the pitfalls of evaluators themselves." name="twitter:description"/><link href="https://tools.specul.com/mcp/guides/evaluation.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/guides/evaluation.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/guides/evaluation.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../../brand-compat.css?v=2da744eac879"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Evaluating agents","description":"Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment…","dateModified":"2026-10-30"}</script>
+<meta content="Evaluating agents | Tools" name="twitter:title"/><meta content="Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment…" name="twitter:description"/><link href="https://tools.specul.com/mcp/guides/evaluation.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/guides/evaluation.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/guides/evaluation.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../../brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main">Skip to main content</a>
@@ -100,32 +100,37 @@
 <div class="vendor is-caps">Evaluation</div>
 </div>
 </div>
+<p class="t-xs">Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment, evaluation, cost and compliance, not only MCP.</p>
 <div class="panel-lead"><p>No evaluation, no iteration — offline regression testing, live monitoring, and the pitfalls of evaluators themselves.</p></div>
-<nav aria-label="Article contents" class="panel is-slim"><p>On this page</p><ul><li><a href="#guide-section-0">What this guide covers</a></li><li><a href="#guide-section-1">Two battlefields</a></li><li><a href="#guide-section-2">Four kinds of evaluators</a></li><li><a href="#guide-section-3">One full workflow</a></li><li><a href="#guide-section-4">Pitfalls of evaluation</a></li></ul></nav>
+<nav aria-label="Article contents" class="panel is-slim"><p>On this page</p><ul><li><a href="#guide-section-0">How this fits the other two pages</a></li><li><a href="#guide-section-1">What this guide covers</a></li><li><a href="#guide-section-2">Two battlefields</a></li><li><a href="#guide-section-3">Four kinds of evaluators</a></li><li><a href="#guide-section-4">One full workflow</a></li><li><a href="#guide-section-5">Pitfalls of evaluation</a></li></ul></nav>
 <div class="panel is-slim" id="guide-section-0">
+<h2>How this fits the other two pages</h2>
+<p>Three entry points cover this topic. The Learn guide <a href="https://learn.specul.com/en/guide/Agent%20%E8%AF%84%E4%BC%B0%E6%80%8E%E4%B9%88%E5%81%9A/" rel="noopener" target="_blank">How to evaluate agents</a> gives concepts and a checklist (success criteria, full traces, regression sets); the home-site <a href="https://specul.com/en/hubs/agent-evaluation-observability.html" rel="noopener" target="_blank">topic hub: Agent evaluation and observability</a> strings site-wide material together by question (including live monitoring, cost and failure boundaries). This page is the tools-site hands-on version: how evaluation tooling and workflows actually land.</p>
+</div>
+<div class="panel is-slim" id="guide-section-1">
 <h2>What this guide covers</h2>
 <p><strong>Agent evaluation means quantifying "did the change make it better or worse" with datasets and graders.</strong> Without it, "optimizing the prompt" is just feel; with it, every change has an auditable ledger. Evaluation has two battlefields: regression testing before shipping, watching real traffic after.</p>
 </div>
-<div class="panel is-slim" id="guide-section-1">
+<div class="panel is-slim" id="guide-section-2">
 <h2>Two battlefields</h2>
 <p>LangSmith's official docs split evaluation by when it runs.</p>
 <p><strong>Offline evaluation</strong>: run against curated datasets during development, to compare versions, benchmark, and catch regressions. <strong>Official one-liner</strong>: "Test before you ship".</p>
 <p><strong>Online evaluation</strong>: score real production interactions in real time, for safety screening, format validation, quality heuristics. <strong>Official one-liner</strong>: "Monitor in production".</p>
 <p>The two share data: failures seen in production should become a test case in the dataset. <strong>LangSmith official text</strong>: "Add failing production traces to your dataset, create targeted evaluators, validate fixes with offline experiments, and redeploy." This loop is what keeps an evaluation system alive long-term.</p>
 </div>
-<div class="panel is-slim" id="guide-section-2">
+<div class="panel is-slim" id="guide-section-3">
 <h2>Four kinds of evaluators</h2>
 <p>The official docs list four kinds of graders:</p>
 <div class="tbl-wrap"><table><thead><tr><th>Grader</th><th>How it works</th><th>Fits</th></tr></thead><tbody><tr><td>Human review</td><td>People look directly</td><td>High-quality gold standard, expensive</td></tr><tr><td>Code rules</td><td>Regex, assertions, deterministic checks</td><td>Format, required fields</td></tr><tr><td>LLM-as-judge</td><td>A model scores the output</td><td>Subjective quality, at scale</td></tr><tr><td>Pairwise comparison</td><td>Compare two versions on the same question</td><td>Either-or iteration</td></tr></tbody></table></div>
 <p>Code rules are the cheapest and most trustworthy — if it can be computed, don't ask the model. LLM-as-judge goes on subjective dimensions, but the judge itself errs; its rubric must be written as reusable instructions, not improvised each time.</p>
 </div>
-<div class="panel is-slim" id="guide-section-3">
+<div class="panel is-slim" id="guide-section-4">
 <h2>One full workflow</h2>
 <p>The official four steps:</p>
 <ol><li value="1">Build the dataset: handcrafted cases, historical traces, or synthetic generation.</li><li value="2">Define graders: pick from the four kinds above.</li><li value="3">Run experiments: run the whole application over the dataset, configurable repeats and concurrency.</li><li value="4">Analyze results: compare experiments — benchmarks, unit tests, regressions, backtests.</li></ol>
 <p>Evaluating an agent adds one layer over single-turn QA: <strong>the process must be checked too</strong>. The final answer may be right, but if it called the wrong tools or looped ten times, the cost is completely different. This is why traces are indispensable in agent evaluation.</p>
 </div>
-<div class="panel is-slim" id="guide-section-4">
+<div class="panel is-slim" id="guide-section-5">
 <h2>Pitfalls of evaluation</h2>
 <ol><li value="1">Dataset drift: cases frozen in three-month-old scenarios while production long ago stopped asking those.</li><li value="2">Judge bias: LLMs prefer long answers and formats they know; LLM-grading-LLM needs periodic alignment against human spot checks.</li><li value="3">Overfitting the dataset: optimizing for the score, generalization drops — keep a slice never used for tuning.</li><li value="4">Watching only pass rate: 80% to 85% may all sit on easy cases; look at per-category, per-difficulty breakdowns.</li></ol>
 <p>The Reflexion paper points another direction: <strong>use the feedback signal itself as evaluation</strong>. Its verbal reinforcement turns environment feedback into verbal reflections that are stored — essentially a passive-feedback-driven, self-executing evaluation loop. The idea is borrowable, but the reported number (91% pass@1) is a result on a specific benchmark; transfer to other tasks is not guaranteed.</p>
@@ -175,17 +180,12 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
-<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
-<a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
-<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
-<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
-<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
-<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
-<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
-<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
-<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
 </nav>
 </body>
 </html>

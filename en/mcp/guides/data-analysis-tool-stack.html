@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Choosing data analysis and BI tools</title>
-<meta content="Separate five layers — access, modelling, visualisation, conversational analysis and data science — then choose by warehouse, governance maturity and…" name="description"/>
+<meta content="Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment…" name="description"/>
 <link href="https://tools.specul.com/en/mcp/guides/data-analysis-tool-stack.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Tools" property="og:site_name"/>
 <meta content="https://tools.specul.com/en/mcp/guides/data-analysis-tool-stack.html" property="og:url"/>
 <meta content="Choosing data analysis and BI tools" property="og:title"/>
-<meta content="Separate five layers — access, modelling, visualisation, conversational analysis and data science — then choose by warehouse, governance maturity and…" property="og:description"/>
+<meta content="Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment…" property="og:description"/>
 <meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -20,11 +20,11 @@
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="/brand.js?v=ce12874e790f"></script>
-<link href="/brand.css?v=ce12874e790f" rel="stylesheet"/>
+<script defer="" src="/brand.js?v=56a95f790cbd"></script>
+<link href="/brand.css?v=56a95f790cbd" rel="stylesheet"/>
 <link href="/site.css?v=8da0a89ec366" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Choosing data analysis and BI tools","description":"Separate five layers — access, modelling, visualisation, conversational analysis and data science — then choose by warehouse, governance maturity and…","dateModified":"2026-12-19"}</script>
-<meta content="Choosing data analysis and BI tools" name="twitter:title"/><meta content="Separate five layers — access, modelling, visualisation, conversational analysis and data science — then choose by warehouse, governance maturity and…" name="twitter:description"/><link href="https://tools.specul.com/mcp/guides/data-analysis-tool-stack.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/guides/data-analysis-tool-stack.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/guides/data-analysis-tool-stack.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../../brand-compat.css?v=2da744eac879"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Choosing data analysis and BI tools","description":"Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment…","dateModified":"2026-12-19"}</script>
+<meta content="Choosing data analysis and BI tools" name="twitter:title"/><meta content="Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment…" name="twitter:description"/><link href="https://tools.specul.com/mcp/guides/data-analysis-tool-stack.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/guides/data-analysis-tool-stack.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/guides/data-analysis-tool-stack.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../../brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main">Skip to main content</a>
@@ -100,21 +100,26 @@
 <div class="vendor is-caps">Office &amp; writing</div>
 </div>
 </div>
+<p class="t-xs">Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment, evaluation, cost and compliance, not only MCP.</p>
 <div class="panel-lead"><p>Separate five layers — access, modelling, visualisation, conversational analysis and data science — then choose by warehouse, governance maturity and user role; do not replace a semantic layer with chat.</p></div>
-<nav aria-label="Article contents" class="panel is-slim"><p>On this page</p><ul><li><a href="#guide-section-0">Separate five layers first</a></li><li><a href="#guide-section-1">Choose by data location and governance</a></li><li><a href="#guide-section-2">Where conversational analysis fits</a></li><li><a href="#guide-section-3">Failure checklist</a></li></ul></nav>
+<nav aria-label="Article contents" class="panel is-slim"><p>On this page</p><ul><li><a href="#guide-section-0">Where to go next across sites</a></li><li><a href="#guide-section-1">Separate five layers first</a></li><li><a href="#guide-section-2">Choose by data location and governance</a></li><li><a href="#guide-section-3">Where conversational analysis fits</a></li><li><a href="#guide-section-4">Failure checklist</a></li></ul></nav>
 <div class="panel is-slim" id="guide-section-0">
+<h2>Where to go next across sites</h2>
+<p>This is the tools-site selection guide (five layers of need, choosing by warehouse and governance maturity, where conversational analysis fits). To browse the topic across the whole network, use the home-site <a href="https://specul.com/en/hubs/data-analytics-bi.html" rel="noopener" target="_blank">topic hub: Data analytics and BI</a>, which organises three starting points, the key questions and material by site, and is kept up to date.</p>
+</div>
+<div class="panel is-slim" id="guide-section-1">
 <h2>Separate five layers first</h2>
 <p>Access and integration cover where data comes from; modelling defines metrics; visualisation serves fixed reports and monitoring; conversational analysis answers ad hoc questions; data science covers statistics and models. Few tools excel at all five, and mixing them often loses metric definitions.</p>
 </div>
-<div class="panel is-slim" id="guide-section-1">
+<div class="panel is-slim" id="guide-section-2">
 <h2>Choose by data location and governance</h2>
 <p>If data sits in Snowflake, BigQuery or Databricks, prefer tools that push queries down and reuse the semantic layer. With scattered data and weak governance, fix the warehouse and metric dictionary first. For self-hosting, weigh licence and operations, not just installability.</p>
 </div>
-<div class="panel is-slim" id="guide-section-2">
+<div class="panel is-slim" id="guide-section-3">
 <h2>Where conversational analysis fits</h2>
 <p>Natural-language questions suit exploration and triage, not audited reports. Business-facing QA should bind to reviewed semantic models and permissions and show which metric definitions and filters were used.</p>
 </div>
-<div class="panel is-slim" id="guide-section-3">
+<div class="panel is-slim" id="guide-section-4">
 <h2>Failure checklist</h2>
 <p>Conversational analysis without a metric dictionary; metrics scattered across personal spreadsheets; choosing by visual demo; ignoring row-level permissions and export audit; forcing data-science work into spreadsheet-style BI.</p>
 </div>
@@ -161,17 +166,12 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
-<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
-<a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
-<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
-<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
-<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
-<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
-<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
-<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
-<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
 </nav>
 </body>
 </html>
