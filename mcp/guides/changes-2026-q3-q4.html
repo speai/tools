@@ -20,11 +20,11 @@
 <link href="../../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../../brand.js?v=ce12874e790f"></script>
-<link href="../../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<script defer="" src="../../brand.js?v=56a95f790cbd"></script>
+<link href="../../brand.css?v=56a95f790cbd" rel="stylesheet"/>
 <link href="../../site.css?v=8da0a89ec366" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Q3–Q4 2026 changes and migration notes","description":"2026 Q3–Q4 变更与迁移记录：十条版本、入口与迁移记录，分别标注事件日、已生效/待核日期和停用后的迁移路径。说明对原有选择的影响，不以链接可达冒充功能核验。","dateModified":"2026-11-04"}</script>
-<link href="https://tools.specul.com/mcp/guides/changes-2026-q3-q4.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/guides/changes-2026-q3-q4.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/guides/changes-2026-q3-q4.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=2da744eac879"/>
+<link href="https://tools.specul.com/mcp/guides/changes-2026-q3-q4.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/guides/changes-2026-q3-q4.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/guides/changes-2026-q3-q4.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
@@ -100,6 +100,7 @@
 <div class="vendor is-caps"><span data-zh="">规划</span><span data-en="">Planning</span></div>
 </div>
 </div>
+<p class="t-xs"><span data-zh="">路径说明：本页地址沿用历史路径 /mcp/guides/（2026-10 站点合并时定型）；这里 92 篇指南覆盖本地部署、评测、成本、合规等 12 个类目，不限于 MCP。</span><span data-en="">Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment, evaluation, cost and compliance, not only MCP.</span></p>
 <div class="panel-lead"><span data-zh=""><p>十条版本、入口与迁移记录，分别标注事件日、已生效/待核日期和停用后的迁移路径。说明对原有选择的影响，不以链接可达冒充功能核验。</p></span><span data-en=""><p>Ten version, entry-point and migration records, distinguishing event dates, effective/unconfirmed dates and post-shutdown migration paths, with implications for earlier choices.</p></span></div>
 <nav aria-label="文章目录" class="panel is-slim" data-ui-aria-label-en="Article contents" data-ui-aria-label-zh="文章目录"><p><span data-zh="">按问题阅读</span><span data-en="">On this page</span></p><ul><li><a href="#guide-section-0"><span data-zh="">怎么用这页</span><span data-en="">How to use this page</span></a></li><li><a href="#guide-section-1"><span data-zh="">10 条变更</span><span data-en="">Ten records</span></a></li><li><a href="#guide-section-2"><span data-zh="">已生效的停用</span><span data-en="">Effective shutdowns</span></a></li><li><a href="#guide-section-3"><span data-zh="">为什么只有 10 条</span><span data-en="">Why ten records</span></a></li><li><a href="#guide-section-4"><span data-zh="">核验事实</span><span data-en="">Verification scope</span></a></li></ul></nav>
 <div class="panel is-slim" id="guide-section-0">
@@ -181,17 +182,12 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
 </nav>
 </body>
 </html>
