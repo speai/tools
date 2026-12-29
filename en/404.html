@@ -19,12 +19,12 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf8'/%3E%3Cstop offset='1' stop-color='%2322d3c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='%2305080f'/%3E%3Cpath d='M14 32 L24 12 L34 32' fill='none' stroke='url(%23g)' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='27' r='2.4' fill='%2322d3c5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="/brand.js?v=ce12874e790f"></script>
-<link href="/brand.css?v=ce12874e790f" rel="stylesheet"/>
+<script defer="" src="/brand.js?v=56a95f790cbd"></script>
+<link href="/brand.css?v=56a95f790cbd" rel="stylesheet"/>
 <link href="/site.css?v=8da0a89ec366" rel="stylesheet"/>
 <meta content="noindex,follow" name="robots"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"This address has no page | Tools","description":"It may be an old link, a typo, or a page not written yet. Go back home or search the site for a term.","url":"","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
-<meta content="This address has no page | Tools" name="twitter:title"/><meta content="It may be an old link, a typo, or a page not written yet. Go back home or search the site for a term." name="twitter:description"/><link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
+<meta content="This address has no page | Tools" name="twitter:title"/><meta content="It may be an old link, a typo, or a page not written yet. Go back home or search the site for a term." name="twitter:description"/><link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main">Skip to main content</a>
@@ -139,17 +139,12 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
-<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
-<a aria-current="page" href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
-<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
-<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
-<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
-<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
-<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
-<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
-<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
 </nav>
 </body>
 </html>
