@@ -20,11 +20,11 @@
 <link href="../../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../../brand.js?v=ce12874e790f"></script>
-<link href="../../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<script defer="" src="../../brand.js?v=56a95f790cbd"></script>
+<link href="../../brand.css?v=56a95f790cbd" rel="stylesheet"/>
 <link href="../../site.css?v=8da0a89ec366" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Evaluating agents","description":"agent 评测：先定义任务和成功条件，再用固定样本检查改动、记录实际失败；评测器的判断也需要核对。","dateModified":"2026-10-30"}</script>
-<link href="https://tools.specul.com/mcp/guides/evaluation.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/guides/evaluation.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/guides/evaluation.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=2da744eac879"/>
+<link href="https://tools.specul.com/mcp/guides/evaluation.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/guides/evaluation.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/guides/evaluation.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
@@ -100,13 +100,18 @@
 <div class="vendor is-caps"><span data-zh="">评测</span><span data-en="">Evaluation</span></div>
 </div>
 </div>
+<p class="t-xs"><span data-zh="">路径说明：本页地址沿用历史路径 /mcp/guides/（2026-10 站点合并时定型）；这里 92 篇指南覆盖本地部署、评测、成本、合规等 12 个类目，不限于 MCP。</span><span data-en="">Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment, evaluation, cost and compliance, not only MCP.</span></p>
 <div class="panel-lead"><span data-zh=""><p>先定义任务和成功条件，再用固定样本检查改动、记录实际失败；评测器的判断也需要核对。</p></span><span data-en=""><p>No evaluation, no iteration — offline regression testing, live monitoring, and the pitfalls of evaluators themselves.</p></span></div>
-<nav aria-label="文章目录" class="panel is-slim" data-ui-aria-label-en="Article contents" data-ui-aria-label-zh="文章目录"><p><span data-zh="">按问题阅读</span><span data-en="">On this page</span></p><ul><li><a href="#guide-section-0"><span data-zh="">这一篇讲什么</span><span data-en="">What this guide covers</span></a></li><li><a href="#guide-section-1"><span data-zh="">两个战场</span><span data-en="">Two battlefields</span></a></li><li><a href="#guide-section-2"><span data-zh="">四类评分器</span><span data-en="">Four kinds of evaluators</span></a></li><li><a href="#guide-section-3"><span data-zh="">一次完整评测长什么样</span><span data-en="">One full workflow</span></a></li><li><a href="#guide-section-4"><span data-zh="">评测自己的坑</span><span data-en="">Pitfalls of evaluation</span></a></li></ul></nav>
+<nav aria-label="文章目录" class="panel is-slim" data-ui-aria-label-en="Article contents" data-ui-aria-label-zh="文章目录"><p><span data-zh="">按问题阅读</span><span data-en="">On this page</span></p><ul><li><a href="#guide-section-0"><span data-zh="">和其它两页怎么分工</span><span data-en="">How this fits the other two pages</span></a></li><li><a href="#guide-section-1"><span data-zh="">这一篇讲什么</span><span data-en="">What this guide covers</span></a></li><li><a href="#guide-section-2"><span data-zh="">两个战场</span><span data-en="">Two battlefields</span></a></li><li><a href="#guide-section-3"><span data-zh="">四类评分器</span><span data-en="">Four kinds of evaluators</span></a></li><li><a href="#guide-section-4"><span data-zh="">一次完整评测长什么样</span><span data-en="">One full workflow</span></a></li><li><a href="#guide-section-5"><span data-zh="">评测自己的坑</span><span data-en="">Pitfalls of evaluation</span></a></li></ul></nav>
 <div class="panel is-slim" id="guide-section-0">
+<h2><span data-zh="">和其它两页怎么分工</span><span data-en="">How this fits the other two pages</span></h2>
+<span data-zh=""><p>同一主题有三层入口：学 AI 的《<a href="https://learn.specul.com/guide/Agent%20%E8%AF%84%E4%BC%B0%E6%80%8E%E4%B9%88%E5%81%9A/" rel="noopener" target="_blank">Agent 评估怎么做</a>》是概念与检查清单（成功条件、完整轨迹、回归集）；主站的<a href="https://specul.com/hubs/agent-evaluation-observability.html" rel="noopener" target="_blank">主题聚合页：Agent 评测与可观测</a>把全站相关资料按问题串起来（含线上观测、成本与失败边界）。本篇是工具站的操作版，讲评测工具与工作流怎么落地。</p></span><span data-en=""><p>Three entry points cover this topic. The Learn guide <a href="https://learn.specul.com/en/guide/Agent%20%E8%AF%84%E4%BC%B0%E6%80%8E%E4%B9%88%E5%81%9A/" rel="noopener" target="_blank">How to evaluate agents</a> gives concepts and a checklist (success criteria, full traces, regression sets); the home-site <a href="https://specul.com/en/hubs/agent-evaluation-observability.html" rel="noopener" target="_blank">topic hub: Agent evaluation and observability</a> strings site-wide material together by question (including live monitoring, cost and failure boundaries). This page is the tools-site hands-on version: how evaluation tooling and workflows actually land.</p></span>
+</div>
+<div class="panel is-slim" id="guide-section-1">
 <h2><span data-zh="">这一篇讲什么</span><span data-en="">What this guide covers</span></h2>
 <span data-zh=""><p><strong>agent 评测就是用数据集和评分器量化「改完是变好还是变坏」。</strong> 没有它，「优化提示词」只是手感；有了它，每次改动才有账可查。 评测分两个战场：上线前测回归，上线后盯真实流量。</p></span><span data-en=""><p><strong>Agent evaluation means quantifying "did the change make it better or worse" with datasets and graders.</strong> Without it, "optimizing the prompt" is just feel; with it, every change has an auditable ledger. Evaluation has two battlefields: regression testing before shipping, watching real traffic after.</p></span>
 </div>
-<div class="panel is-slim" id="guide-section-1">
+<div class="panel is-slim" id="guide-section-2">
 <h2><span data-zh="">两个战场</span><span data-en="">Two battlefields</span></h2>
 <span data-zh=""><p>LangSmith 官方文档把评测按运行时机分成两类。</p>
 <p><strong>离线评测</strong>：在开发时用整理好的数据集跑， 目的是比较版本、基准测试、抓回归。 <strong>官方一句话</strong>："Test before you ship"。</p>
@@ -116,7 +121,7 @@
 <p><strong>Online evaluation</strong>: score real production interactions in real time, for safety screening, format validation, quality heuristics. <strong>Official one-liner</strong>: "Monitor in production".</p>
 <p>The two share data: failures seen in production should become a test case in the dataset. <strong>LangSmith official text</strong>: "Add failing production traces to your dataset, create targeted evaluators, validate fixes with offline experiments, and redeploy." This loop is what keeps an evaluation system alive long-term.</p></span>
 </div>
-<div class="panel is-slim" id="guide-section-2">
+<div class="panel is-slim" id="guide-section-3">
 <h2><span data-zh="">四类评分器</span><span data-en="">Four kinds of evaluators</span></h2>
 <span data-zh=""><p>官方列出四类评分方式：</p>
 <div class="tbl-wrap"><table><thead><tr><th>评分器</th><th>怎么工作</th><th>适合</th></tr></thead><tbody><tr><td>人工评审</td><td>人直接看</td><td>高质量金标准，贵</td></tr><tr><td>代码规则</td><td>正则、断言、确定性检查</td><td>格式、必含字段</td></tr><tr><td>LLM 当裁判</td><td>用模型给输出打分</td><td>主观质量，规模化</td></tr><tr><td>两两对比</td><td>同一个问题比两个版本</td><td>二选一的迭代</td></tr></tbody></table></div>
@@ -124,7 +129,7 @@
 <div class="tbl-wrap"><table><thead><tr><th>Grader</th><th>How it works</th><th>Fits</th></tr></thead><tbody><tr><td>Human review</td><td>People look directly</td><td>High-quality gold standard, expensive</td></tr><tr><td>Code rules</td><td>Regex, assertions, deterministic checks</td><td>Format, required fields</td></tr><tr><td>LLM-as-judge</td><td>A model scores the output</td><td>Subjective quality, at scale</td></tr><tr><td>Pairwise comparison</td><td>Compare two versions on the same question</td><td>Either-or iteration</td></tr></tbody></table></div>
 <p>Code rules are the cheapest and most trustworthy — if it can be computed, don't ask the model. LLM-as-judge goes on subjective dimensions, but the judge itself errs; its rubric must be written as reusable instructions, not improvised each time.</p></span>
 </div>
-<div class="panel is-slim" id="guide-section-3">
+<div class="panel is-slim" id="guide-section-4">
 <h2><span data-zh="">一次完整评测长什么样</span><span data-en="">One full workflow</span></h2>
 <span data-zh=""><p>官方给出的四步：</p>
 <ol><li value="1">建数据集：手工用例、历史 trace、或合成生成。</li><li value="2">定评分器：按上面四类选。</li><li value="3">跑实验：整个应用在数据集上跑一遍，可配置重复次数和并发。</li><li value="4">分析结果：比较实验，做基准、单测、回归、回测。</li></ol>
@@ -132,7 +137,7 @@
 <ol><li value="1">Build the dataset: handcrafted cases, historical traces, or synthetic generation.</li><li value="2">Define graders: pick from the four kinds above.</li><li value="3">Run experiments: run the whole application over the dataset, configurable repeats and concurrency.</li><li value="4">Analyze results: compare experiments — benchmarks, unit tests, regressions, backtests.</li></ol>
 <p>Evaluating an agent adds one layer over single-turn QA: <strong>the process must be checked too</strong>. The final answer may be right, but if it called the wrong tools or looped ten times, the cost is completely different. This is why traces are indispensable in agent evaluation.</p></span>
 </div>
-<div class="panel is-slim" id="guide-section-4">
+<div class="panel is-slim" id="guide-section-5">
 <h2><span data-zh="">评测自己的坑</span><span data-en="">Pitfalls of evaluation</span></h2>
 <span data-zh=""><ol><li value="1">数据集漂移：用例停留在三个月前的场景，线上早就没人那么问了。</li><li value="2">裁判偏见：LLM 偏好长答案、偏好自己熟悉的格式， 用 LLM 评 LLM 要定期和人工抽检对齐。</li><li value="3">过拟合数据集：为刷分优化，泛化反而降——留一份从没用来调过参数的数据。</li><li value="4">只看通过率：80% 到 85% 可能全挤在简单用例上，要看分类目、分难度的细分。</li></ol>
 <p>Reflexion 论文展示的是另一个方向：<strong>用反馈信号本身当评测</strong>。 它的 verbal reinforcement 把环境反馈转成语言反思存起来， 本质上是被动反馈驱动、自我执行的评测循环。 思路可借，但报告的数字（91% pass@1）是特定基准上的结果， 换任务不保证复现。</p>
@@ -184,17 +189,12 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
 </nav>
 </body>
 </html>

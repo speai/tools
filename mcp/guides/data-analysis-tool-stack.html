@@ -20,11 +20,11 @@
 <link href="../../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../../brand.js?v=ce12874e790f"></script>
-<link href="../../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<script defer="" src="../../brand.js?v=56a95f790cbd"></script>
+<link href="../../brand.css?v=56a95f790cbd" rel="stylesheet"/>
 <link href="../../site.css?v=8da0a89ec366" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Choosing data analysis and BI tools","description":"数据分析与 BI 工具选型：先分清取数、建模、可视化、对话分析与数据科学五层需求，再按数据仓库、治理成熟度和使用者角色组合工具；不要用聊天式分析替代语义层。","dateModified":"2026-12-19"}</script>
-<link href="https://tools.specul.com/mcp/guides/data-analysis-tool-stack.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/guides/data-analysis-tool-stack.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/guides/data-analysis-tool-stack.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=2da744eac879"/>
+<link href="https://tools.specul.com/mcp/guides/data-analysis-tool-stack.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/mcp/guides/data-analysis-tool-stack.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/mcp/guides/data-analysis-tool-stack.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
@@ -100,24 +100,29 @@
 <div class="vendor is-caps"><span data-zh="">办公与写作</span><span data-en="">Office &amp; writing</span></div>
 </div>
 </div>
+<p class="t-xs"><span data-zh="">路径说明：本页地址沿用历史路径 /mcp/guides/（2026-10 站点合并时定型）；这里 92 篇指南覆盖本地部署、评测、成本、合规等 12 个类目，不限于 MCP。</span><span data-en="">Path note: this page keeps the legacy /mcp/guides/ path from the October 2026 site merge; the 92 guides cover 12 categories including local deployment, evaluation, cost and compliance, not only MCP.</span></p>
 <div class="panel-lead"><span data-zh=""><p>先分清取数、建模、可视化、对话分析与数据科学五层需求，再按数据仓库、治理成熟度和使用者角色组合工具；不要用聊天式分析替代语义层。</p></span><span data-en=""><p>Separate five layers — access, modelling, visualisation, conversational analysis and data science — then choose by warehouse, governance maturity and user role; do not replace a semantic layer with chat.</p></span></div>
-<nav aria-label="文章目录" class="panel is-slim" data-ui-aria-label-en="Article contents" data-ui-aria-label-zh="文章目录"><p><span data-zh="">按问题阅读</span><span data-en="">On this page</span></p><ul><li><a href="#guide-section-0"><span data-zh="">五层需求先分清</span><span data-en="">Separate five layers first</span></a></li><li><a href="#guide-section-1"><span data-zh="">按数据位置与治理选型</span><span data-en="">Choose by data location and governance</span></a></li><li><a href="#guide-section-2"><span data-zh="">对话分析的正确位置</span><span data-en="">Where conversational analysis fits</span></a></li><li><a href="#guide-section-3"><span data-zh="">失败检查表</span><span data-en="">Failure checklist</span></a></li></ul></nav>
+<nav aria-label="文章目录" class="panel is-slim" data-ui-aria-label-en="Article contents" data-ui-aria-label-zh="文章目录"><p><span data-zh="">按问题阅读</span><span data-en="">On this page</span></p><ul><li><a href="#guide-section-0"><span data-zh="">跨站资料怎么看</span><span data-en="">Where to go next across sites</span></a></li><li><a href="#guide-section-1"><span data-zh="">五层需求先分清</span><span data-en="">Separate five layers first</span></a></li><li><a href="#guide-section-2"><span data-zh="">按数据位置与治理选型</span><span data-en="">Choose by data location and governance</span></a></li><li><a href="#guide-section-3"><span data-zh="">对话分析的正确位置</span><span data-en="">Where conversational analysis fits</span></a></li><li><a href="#guide-section-4"><span data-zh="">失败检查表</span><span data-en="">Failure checklist</span></a></li></ul></nav>
 <div class="panel is-slim" id="guide-section-0">
+<h2><span data-zh="">跨站资料怎么看</span><span data-en="">Where to go next across sites</span></h2>
+<span data-zh=""><p>本篇是工具站的选型指南（五层需求、按数仓与治理成熟度选型、对话分析的位置）。想按主题把全站资料连起来看，去主站的<a href="https://specul.com/hubs/data-analytics-bi.html" rel="noopener" target="_blank">主题聚合页：数据分析与 BI</a>——那里按「先看 3 条 / 关键选择问题 / 按站点找资料」组织，并随收录更新。</p></span><span data-en=""><p>This is the tools-site selection guide (five layers of need, choosing by warehouse and governance maturity, where conversational analysis fits). To browse the topic across the whole network, use the home-site <a href="https://specul.com/en/hubs/data-analytics-bi.html" rel="noopener" target="_blank">topic hub: Data analytics and BI</a>, which organises three starting points, the key questions and material by site, and is kept up to date.</p></span>
+</div>
+<div class="panel is-slim" id="guide-section-1">
 <h2><span data-zh="">五层需求先分清</span><span data-en="">Separate five layers first</span></h2>
 <span data-zh=""><p>取数与集成解决数据从哪来；建模层定义指标与口径；可视化层做固定报表与监控；对话分析帮助业务临时提问；数据科学层做统计与模型。一个工具很少五层都最强，混在一起往往导致口径失控。</p>
 <p>Access and integration cover where data comes from; modelling defines metrics; visualisation serves fixed reports and monitoring; conversational analysis answers ad hoc questions; data science covers statistics and models. Few tools excel at all five, and mixing them often loses metric definitions.</p></span><span data-en=""><p>Access and integration cover where data comes from; modelling defines metrics; visualisation serves fixed reports and monitoring; conversational analysis answers ad hoc questions; data science covers statistics and models. Few tools excel at all five, and mixing them often loses metric definitions.</p></span>
 </div>
-<div class="panel is-slim" id="guide-section-1">
+<div class="panel is-slim" id="guide-section-2">
 <h2><span data-zh="">按数据位置与治理选型</span><span data-en="">Choose by data location and governance</span></h2>
 <span data-zh=""><p>数据已在 Snowflake、BigQuery 或 Databricks 时，优先选能把查询下推、复用语义层的工具；数据分散且治理弱时，先补数仓与指标字典，再选 BI。自托管需求要看许可证与运维成本，不只看是否能装。</p>
 <p>If data sits in Snowflake, BigQuery or Databricks, prefer tools that push queries down and reuse the semantic layer. With scattered data and weak governance, fix the warehouse and metric dictionary first. For self-hosting, weigh licence and operations, not just installability.</p></span><span data-en=""><p>If data sits in Snowflake, BigQuery or Databricks, prefer tools that push queries down and reuse the semantic layer. With scattered data and weak governance, fix the warehouse and metric dictionary first. For self-hosting, weigh licence and operations, not just installability.</p></span>
 </div>
-<div class="panel is-slim" id="guide-section-2">
+<div class="panel is-slim" id="guide-section-3">
 <h2><span data-zh="">对话分析的正确位置</span><span data-en="">Where conversational analysis fits</span></h2>
 <span data-zh=""><p>自然语言提问适合探索与初筛，不适合作为审计报表的最终口径。给业务人员的问答入口应绑定已审核的语义模型与权限，并显示所用指标定义与过滤条件，方便核对。</p>
 <p>Natural-language questions suit exploration and triage, not audited reports. Business-facing QA should bind to reviewed semantic models and permissions and show which metric definitions and filters were used.</p></span><span data-en=""><p>Natural-language questions suit exploration and triage, not audited reports. Business-facing QA should bind to reviewed semantic models and permissions and show which metric definitions and filters were used.</p></span>
 </div>
-<div class="panel is-slim" id="guide-section-3">
+<div class="panel is-slim" id="guide-section-4">
 <h2><span data-zh="">失败检查表</span><span data-en="">Failure checklist</span></h2>
 <span data-zh=""><p>没有指标字典就开对话分析；报表口径分散在个人表格；只按演示视觉效果选型；忽略行级权限与导出审计；把数据科学任务交给电子表格式 BI 硬扛。</p>
 <p>Conversational analysis without a metric dictionary; metrics scattered across personal spreadsheets; choosing by visual demo; ignoring row-level permissions and export audit; forcing data-science work into spreadsheet-style BI.</p></span><span data-en=""><p>Conversational analysis without a metric dictionary; metrics scattered across personal spreadsheets; choosing by visual demo; ignoring row-level permissions and export audit; forcing data-science work into spreadsheet-style BI.</p></span>
@@ -165,17 +170,12 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
 </nav>
 </body>
 </html>
