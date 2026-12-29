@@ -20,11 +20,11 @@
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../brand.js?v=ce12874e790f"></script>
-<link href="../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<script defer="" src="../brand.js?v=56a95f790cbd"></script>
+<link href="../brand.css?v=56a95f790cbd" rel="stylesheet"/>
 <link href="../site.css?v=8da0a89ec366" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Connected Papers","applicationCategory":"DeveloperApplication","sameAs":"https://www.connectedpapers.com/","description":"Connected Papers（Connected Papers）：输入一篇论文即可生成相似论文图谱，按引用与共引关系展示领域脉络与先行工作。","dateModified":"2026-12-19"}</script>
-<link href="https://tools.specul.com/research/connected-papers.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/research/connected-papers.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/research/connected-papers.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
+<link href="https://tools.specul.com/research/connected-papers.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/research/connected-papers.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/research/connected-papers.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
@@ -165,31 +165,31 @@
 <dl class="axes">
 <div class="axis" id="dimension-model_access">
 <dt><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></dt>
-<dd><span data-zh=""><p>以文献相似度与引用图谱算法为主，不含生成式写作。 本条目只记录公开能力与接入边界，模型版本以官方文档为准。</p></span><span data-en=""><p>Primarily literature-similarity and citation-graph algorithms; it does not generate prose. This entry records only public capabilities and access boundaries; model versions follow official documentation.</p></span></dd>
+<dd><span data-zh=""><p>以文献相似度与引用图谱算法为主，不含生成式写作。</p></span><span data-en=""><p>Primarily literature-similarity and citation-graph algorithms; it does not generate prose. This entry records only public capabilities and access boundaries; model versions follow official documentation.</p></span></dd>
 </div>
 <div class="axis" id="dimension-runtime">
 <dt><span data-zh="">运行位置</span><span data-en="">Where it runs</span></dt>
-<dd><span data-zh=""><p>云端网页应用，图形在浏览器渲染。 是否需要企业版、区域可用性或本地部署，按官方文档与合同核对。</p></span><span data-en=""><p>Cloud web app with graphs rendered in the browser. Check official documentation and your contract for enterprise editions, regional availability or local deployment.</p></span></dd>
+<dd><span data-zh=""><p>云端网页应用，图形在浏览器渲染。</p></span><span data-en=""><p>Cloud web app with graphs rendered in the browser. Check official documentation and your contract for enterprise editions, regional availability or local deployment.</p></span></dd>
 </div>
 <div class="axis" id="dimension-local_files">
 <dt><span data-zh="">本地文件</span><span data-en="">Local files</span></dt>
-<dd><span data-zh=""><p>可处理上传文件或连接企业内部数据源；本地文件通常需上传或授权读取。处理前应确认存储位置、保留期限与删除方式，避免违规留存。</p></span><span data-en=""><p>Can process uploaded files or connect to internal data sources; local files usually must be uploaded or read with authorization. Before processing, confirm storage location, retention period and deletion method to avoid improper retention.</p></span></dd>
+<dd><span data-zh=""><p>不处理上传文件；检索对象是公开学术图谱（OpenAlex、Crossref、Semantic Scholar 等）的元数据。</p></span><span data-en=""><p>Can process uploaded files or connect to internal data sources; local files usually must be uploaded or read with authorization. Before processing, confirm storage location, retention period and deletion method to avoid improper retention.</p></span></dd>
 </div>
 <div class="axis" id="dimension-background">
 <dt><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></dt>
-<dd><span data-zh=""><p>按任务、会话或工作流触发执行，不是常驻本地的通用代理；长任务需拆分为可复核步骤，并保留人工确认与回退点，避免无人值守下连续写操作。</p></span><span data-en=""><p>Runs when triggered by a task, session or workflow rather than as an always-on local agent; split long jobs into reviewable steps and keep human approval and rollback points so unattended write operations do not run continuously.</p></span></dd>
+<dd><span data-zh=""><p>交互式检索与浏览触发；无后台常驻。</p></span><span data-en=""><p>Runs when triggered by a task, session or workflow rather than as an always-on local agent; split long jobs into reviewable steps and keep human approval and rollback points so unattended write operations do not run continuously.</p></span></dd>
 </div>
 <div class="axis" id="dimension-tools">
 <dt><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></dt>
-<dd><span data-zh=""><p>文献图谱、作者页、导出与邮件提醒。 开放接口、连接器与集成范围以官方文档和当前授权为准，接入前先核对权限边界与审计能力。</p></span><span data-en=""><p>Literature graphs, author pages, exports and email alerts. Open interfaces, connectors and integration scope follow official documentation and your current licence; check permission boundaries and audit capabilities before connecting.</p></span></dd>
+<dd><span data-zh=""><p>文献图谱、作者页、导出与邮件提醒。</p></span><span data-en=""><p>Literature graphs, author pages, exports and email alerts. Open interfaces, connectors and integration scope follow official documentation and your current licence; check permission boundaries and audit capabilities before connecting.</p></span></dd>
 </div>
 <div class="axis" id="dimension-context">
 <dt><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></dt>
-<dd><span data-zh=""><p>围绕单篇种子论文与图谱，不保留生成式会话。 跨工作区、跨租户或跨项目访问需单独授权，上线前先确认数据隔离与上下文保留范围。</p></span><span data-en=""><p>Centred on one seed paper and its graph; no generative conversation is retained. Cross-workspace, cross-tenant or cross-project access requires separate authorization; confirm data isolation and context retention before launch.</p></span></dd>
+<dd><span data-zh=""><p>围绕单篇种子论文与图谱，不保留生成式会话。</p></span><span data-en=""><p>Centred on one seed paper and its graph; no generative conversation is retained. Cross-workspace, cross-tenant or cross-project access requires separate authorization; confirm data isolation and context retention before launch.</p></span></dd>
 </div>
 <div class="axis" id="dimension-permissions">
 <dt><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></dt>
-<dd><span data-zh=""><p>按组织角色、数据源权限与许可条款控制访问；上线前核对审计日志、导出范围、敏感数据脱敏与员工告知要求，避免默认管理员可见全部数据。</p></span><span data-en=""><p>Access is controlled by organisational roles, data-source permissions and licence terms; before launch check audit logs, export scope, sensitive-data redaction and employee notice requirements, and avoid making every record visible to admins by default.</p></span></dd>
+<dd><span data-zh=""><p>账户权限控制；数据来自公开文献库，批量复用需遵守各来源许可与限速。</p></span><span data-en=""><p>Access is controlled by organisational roles, data-source permissions and licence terms; before launch check audit logs, export scope, sensitive-data redaction and employee notice requirements, and avoid making every record visible to admins by default.</p></span></dd>
 </div>
 <div class="axis" id="dimension-fit">
 <dt><span data-zh="">适合什么任务</span><span data-en="">Best for</span></dt>
@@ -284,17 +284,12 @@
 </nav>
 </div>
 </footer>
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a aria-current="page" href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
-<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
-<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
-<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
 </nav>
 </body>
 </html>
