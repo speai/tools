@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>x402 and pay-per-call for machines: how HTTP 402 becomes…</title>
+<meta content="HTTP reserved status 402 without defining its use. x402 fills it in as a per-call settlement flow: request, quote, signed payment, retry." name="description"/>
+<link href="https://tools.specul.com/en/chain/deep-reads/x402-http-402-payments.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Tools" property="og:site_name"/>
+<meta content="https://tools.specul.com/en/chain/deep-reads/x402-http-402-payments.html" property="og:url"/>
+<meta content="x402 and pay-per-call for machines: how HTTP 402 becomes…" property="og:title"/>
+<meta content="HTTP reserved status 402 without defining its use. x402 fills it in as a per-call settlement flow: request, quote, signed payment, retry." property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/chain/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/chain/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/chain/brand.js?v=ce1d4fefe239"></script>
+<link href="/chain/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="/chain/site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="/chain/hub.css?v=a6fb2997587d" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"x402 and pay-per-call for machines: how HTTP 402 becomes…","description":"HTTP reserved status 402 without defining its use. x402 fills it in as a per-call settlement flow: request, quote, signed payment, retry.","url":"https://tools.specul.com/en/chain/deep-reads/x402-http-402-payments.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="x402 and pay-per-call for machines: how HTTP 402 becomes…" name="twitter:title"/><meta content="HTTP reserved status 402 without defining its use. x402 fills it in as a per-call settlement flow: request, quote, signed payment, retry." name="twitter:description"/><link href="https://tools.specul.com/chain/deep-reads/x402-http-402-payments.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/chain/deep-reads/x402-http-402-payments.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/chain/deep-reads/x402-http-402-payments.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/">Learn</a>
+        <a href="https://tools.specul.com/en/" aria-current="page">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/chain/deep-reads/x402-http-402-payments.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/" aria-current="page"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+<p class="hub-eyebrow">Deep read · Chain · payments and settlement</p>
+<h1 class="hub-title">x402 and pay-per-call for machines: how HTTP 402 becomes an agent settlement rail</h1>
+<p class="hub-lede">HTTP reserved status 402 without defining its use. x402 fills it in as a per-call settlement flow: request, quote, signed payment, retry.</p>
+<p class="hub-meta">Best for: Backend and product engineers building paid APIs for agents, Risk, finance and compliance staff evaluating machine-payment schemes; after reading you can: Restate how x402 verifies and settles a payment, and judge where per-call payments fit for agents and where compliance limits apply.; about 14 minutes. Last checked: 2026-12-29.</p>
+</header>
+<nav aria-label="On this page" class="hub-toc"><a href="#answer">Five-minute answer</a><a href="#s1">The gap HTTP 402 left open</a><a href="#s2">The five steps of x402</a><a href="#s3">Settlement assets and the facilitator role</a><a href="#s4">Where it fits agents and paid APIs</a><a href="#s5">A checklist for adoption</a><a href="#fail">Failure boundaries</a><a href="#next">Next steps</a><a href="#sources">Sources</a></nav>
+<section class="hub-answer" id="answer"><h2>Five-minute answer</h2><ul><li>x402 puts payment back into HTTP: the server replies 402 with price and payment requirements, the client signs and retries, with no prior account or API key.</li><li>Verification and on-chain settlement are usually handled by a facilitator, which eases integration but leaves finality, refunds, disputes and compliance with the parties and the on-chain asset.</li><li>For agents the value is a built-in budget: each tool call carries its own payment for external APIs, data or MCP tools without opening accounts everywhere.</li><li>Micropayment economics and security sit outside the protocol: gas, FX, replay protection, refunds and disputes need rules set by the service.</li></ul></section>
+<section class="hub-section" id="s1"><h2 class="hub-h2">The gap HTTP 402 left open</h2><p class="lede">Since HTTP/1.1, status 402 Payment Required has been reserved for future use without standard semantics. Today's API billing relies on accounts, subscriptions, API keys and monthly invoices, assuming a contract and credit relationship first.</p><p class="lede">That is heavy for ephemeral agents or one-off tool calls: either pre-issue keys to every service and manage leak risk, or don't call. The 402 idea is to let each request carry its own payment proof and get the resource once verified.</p></section><section class="hub-section" id="s2"><h2 class="hub-h2">The five steps of x402</h2><p class="lede">Per the official docs: the client requests a protected resource; the server returns 402 with payment requirements (amount, asset, network, pay-to address, scheme); the client builds and signs a payment payload; the client retries with the payment header; the server verifies and settles via a facilitator, then returns the resource.</p><p class="lede">The docs say the protocol itself charges no fee and supports EVM batch settlement. On 2026-12-16 the official repo merged NEAR Intents' exact cross-chain scheme: the client pays on any supported source chain, the merchant receives a chosen asset on the target chain, and a solver network converts in between—x402's first cross-chain payment option.</p></section><section class="hub-section" id="s3"><h2 class="hub-h2">Settlement assets and the facilitator role</h2><p class="lede">x402 payment payloads are signed by wallets and settle in an on-chain asset, commonly a small USD stablecoin amount. A facilitator verifies signatures and on-chain receipt and settles to the merchant, sparing the server from running nodes or holding keys; the cost is that finality, censorship and operations concentrate in the facilitator and chosen chain.</p><p class="lede">The cross-chain option hands conversion to an intent solver network: the client only pays on the source chain and the merchant only receives on the target chain, with routing and FX carried by intermediaries. That improves usability but adds counterparty and liquidity assumptions to assess separately.</p></section><section class="hub-section" id="s4"><h2 class="hub-h2">Where it fits agents and paid APIs</h2><p class="lede">Good fits are high-frequency, low-price calls that need no contract: search, crawling, data reads, per-call inference or MCP tools. Agents can pay per call under a budget cap without account onboarding or credit terms. For sellers, onboarding is easy but revenue depends on volume; for buyers, account overhead goes away while wallet and budget custody stay theirs.</p><p class="lede">Compared with neighbours: API-key billing has reconciliation and credit but heavy onboarding; AP2, Visa's Trusted Agent Protocol and Mastercard Agent Pay focus on user-to-agent mandates and card-network clearing; Cloudflare's pay-per-crawl charges crawlers per access; x402 is closer to a machine-to-machine coin slot—light, instant, per-call, but weak on refunds, disputes, identity and credit.</p></section><section class="hub-section" id="s5"><h2 class="hub-h2">A checklist for adoption</h2><p class="lede">Before launch answer: who sets the price and how are duplicate charges prevented (request IDs, nonces, single-use payloads)? Who handles retries and refunds after failures or timeouts? Where do settlement keys or facilitator credentials live and how broad are they? Which asset prices the call and how is FX locked? Do stablecoin, FX, tax or licensing rules bite? Can logs produce reconcilable invoices?</p><p class="lede">Assume network and client are untrusted: check that amount, asset, network and pay-to address match the quote, bound the payment header's validity and reuse, and cap agent wallets per call and per period. Start small on low-value, reversible or testnet scenarios before raising limits.</p></section>
+<section class="hub-section" id="fail"><h2 class="hub-h2">Failure boundaries and misreadings</h2><section class="hub-checklist"><h2>Where this breaks</h2><ul><li>Replayable payment headers or requests not bound to the quote, letting one payment be reused or data leak without payment.</li><li>Ignoring refunds and disputes: an on-chain transfer cannot be pulled back on failure and relies on the seller refunding separately.</li><li>Pricing in a volatile token or paying gas above the unit price, making micropayments uneconomic.</li><li>Launching stablecoin collection without checking jurisdiction, bypassing licensing, KYB or tax duties.</li></ul></section></section>
+<aside class="hub-boundary"><h2>Boundaries and non-goals</h2><p>Information only, not investment, legal or compliance advice; stablecoin or token routes carry regulatory and market risk; implementations and support follow official docs.</p></aside>
+<section class="hub-section" id="next"><h2 class="hub-h2">Next steps</h2><div class="hub-cards"><a class="hub-card" href="https://tools.specul.com/en/chain/coinbase-cdp-agent-payments.html"><b>Coinbase CDP: AgentKit, the x402 facilitator and Agentic Accounts</b><span>Chain · ← Back to Chain</span></a><a class="hub-card" href="https://specul.com/en/comparisons/agent-payment-credentials.html"><b>Agent payment and credential protocols: routes compared</b><span>Home · Selection matrix · no pricing</span></a><a class="hub-card" href="https://specul.com/en/comparisons/agent-payment-credentials.html"><b>Agent payment and credential protocols: routes compared</b><span>Home · Selection matrix · no pricing</span></a><a class="hub-card" href="https://specul.com/en/hubs/agent-payments.html"><b>Agent payments and the machine economy</b><span>Home · Agent payment protocols let software price, sign and settle API calls…</span></a><a class="hub-card" href="https://learn.specul.com/en/term/x402/"><b>x402</b><span>Learn · Let APIs, content and digital services charge directly over HTTP 402:…</span></a><a class="hub-card" href="https://learn.specul.com/en/term/Agent%20Payments/"><b>Agent Payments</b><span>Learn · Let an agent pay on a user’s behalf while making who authorised it, w…</span></a></div></section>
+<section class="hub-section hub-related"><h2 class="hub-h2">Related reading</h2><div class="hub-cards"><a class="hub-card" href="https://tools.specul.com/en/chain/coinbase-cdp-agent-payments.html"><b>Coinbase CDP: AgentKit, the x402 facilitator and Agentic Accounts</b><span>Chain · ← Back to Chain</span></a><a class="hub-card" href="https://specul.com/en/comparisons/agent-payment-credentials.html"><b>Agent payment and credential protocols: routes compared</b><span>Home · Selection matrix · no pricing</span></a><a class="hub-card" href="https://specul.com/en/comparisons/agent-payment-credentials.html"><b>Agent payment and credential protocols: routes compared</b><span>Home · Selection matrix · no pricing</span></a><a class="hub-card" href="https://specul.com/en/hubs/agent-payments.html"><b>Agent payments and the machine economy</b><span>Home · Agent payment protocols let software price, sign and settle API calls…</span></a><a class="hub-card" href="https://learn.specul.com/en/term/x402/"><b>x402</b><span>Learn · Let APIs, content and digital services charge directly over HTTP 402:…</span></a><a class="hub-card" href="https://learn.specul.com/en/term/Agent%20Payments/"><b>Agent Payments</b><span>Learn · Let an agent pay on a user’s behalf while making who authorised it, w…</span></a></div></section>
+<section class="hub-section" id="more"><h2 class="hub-h2">More deep reads on this site</h2><div class="hub-cards"><a class="hub-card" href="index.html"><b>All deep reads on this site</b><span>Browse every deep read on this site by topic</span></a><a class="hub-card" href="/en/chain/deep-reads/agent-account-permissions.html"><b>Permission models for agent wallets: from private keys to account abstraction and scoped sessions</b><span>Deep read · about 15 minutes</span></a><a class="hub-card" href="/en/chain/deep-reads/c2pa-and-dataset-provenance.html"><b>Content credentials and dataset lineage: wiring C2PA, W3C PROV and the AI supply chain together</b><span>Deep read · about 14 minutes</span></a><a class="hub-card" href="/en/chain/deep-reads/verifiable-credentials-for-agents.html"><b>Verifiable credentials and agent mandates: who allowed this agent to do what</b><span>Deep read · about 14 minutes</span></a></div></section>
+<section aria-label="Sources" class="hub-sources" id="sources"><h2>Sources and verification</h2><p class="hub-meta">Source grade: A/B (official/primary first); last checked: 2026-12-29. External pages may change; verify key claims at the original source.</p><ul><li><a href="https://docs.x402.org/" rel="noopener" target="_blank">x402 官方文档</a></li><li><a href="https://www.x402.org/" rel="noopener" target="_blank">x402 官网</a></li><li><a href="https://github.com/coinbase/x402" rel="noopener" target="_blank">x402 官方仓库</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener" target="_blank">RFC 9110: HTTP Semantics (402 Payment Required)</a></li><li><a href="https://blog.cloudflare.com/introducing-pay-per-crawl/" rel="noopener" target="_blank">Cloudflare: Introducing pay per crawl</a></li><li><a href="https://ap2-protocol.org/" rel="noopener" target="_blank">AP2 协议文档</a></li></ul></section>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+</nav>
+</body>
+</html>
