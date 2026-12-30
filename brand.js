@@ -273,7 +273,9 @@
       btn.addEventListener('click', function () { revealTo(shown + step); });
       /* 深链指向被折叠的卡片时，自动展开到该条（含后续 hashchange）。 */
       function revealHash() {
-        var hash = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+        var raw = location.hash ? location.hash.slice(1) : '';
+        var hash = raw;
+        try { hash = decodeURIComponent(raw); } catch (_) { /* 非法百分号编码：忽略，不应抛错打断页面 */ }
         if (!hash) return;
         var anchor = document.getElementById(hash);
         if (!anchor || !container.contains(anchor)) return;
