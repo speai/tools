@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>链上 AI · Specul</title>
+<meta content="从账户权限、身份凭证、内容溯源到数据权与机器结算看链上 AI，按七类归档；每条标已上线、Draft 或生产未确认。" name="description"/>
+<link href="https://tools.specul.com/chain/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="链上 AI · Specul" property="og:site_name"/>
+<meta content="https://tools.specul.com/chain/" property="og:url"/>
+<meta content="链上 AI · Specul" property="og:title"/>
+<meta content="从账户权限、身份凭证、内容溯源到数据权与机器结算看链上 AI，按七类归档；每条标已上线、Draft 或生产未确认。" property="og:description"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="brand.js?v=ce1d4fefe239"></script>
+<link href="brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="chain.css?v=ba898dc76c02" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"链上 AI · Specul","description":"从账户权限、身份凭证、内容溯源到数据权与机器结算看链上 AI，按七类归档；每条标已上线、Draft 或生产未确认。","url":"https://tools.specul.com/chain/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="https://tools.specul.com/chain/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/chain/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/chain/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/" aria-current="page"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/chain/" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/" aria-current="page"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container">
+<header class="site-hero">
+<h1><span data-zh="">链上 AI</span><span data-en="">On-chain AI</span></h1>
+<p class="site-hero-deck"><span data-zh="">68 条协议与凭证，按账户与权限、凭证、来源标识、数据权、支付结算、去中心化推理与协议档案分类。</span><span data-en="">68 protocols and credentials across accounts, identity, provenance, data rights, payments, inference and protocol records.</span></p>
+</header>
+<section class="vz-section" id="trust">
+<div class="container">
+<div class="vz-head">
+<h2 class="vz-title">AI 自己办事，<br class="br-sm"/>先解决「凭什么信它」 <span class="vz-title-sub">trust stack</span></h2>
+<p class="vz-dek"><span data-zh="">身份、声誉、验证、结算四层分开看；「上链」不等于「可信」。想找某个协议或标准，按下面的类目进去。</span><span data-en="">Identity, reputation, validation and settlement are kept separate; “on-chain” is not “trustworthy”. Pick a category below to find a protocol or standard.</span></p>
+</div>
+<div class="vz-grid"><figure class="vz-card vz-span-7">
+<figcaption class="vz-cap"><span class="vz-no">01</span><span><b><span data-zh="">四层信任栈</span><span data-en="">Four-layer trust stack</span></b><small><span data-zh="">从「谁」到「钱」</span><span data-en="">from who to money</span></small></span></figcaption>
+<div class="vz-plot"><svg aria-label="信任栈分层图" class="vz-svg" data-ui-aria-label-en="Trust-stack layers" data-ui-aria-label-zh="信任栈分层图" role="img" viewbox="0 0 720 328" xmlns="http://www.w3.org/2000/svg">
+<rect class="vz-stack" height="58" rx="12" style="stroke:var(--cat-violet);fill:var(--cat-violet);fill-opacity:.10" width="550" x="150" y="10"></rect>
+<text class="vz-t-strong" x="0" y="34">身份</text>
+<text class="vz-t-dim" x="0" y="55">谁在操作</text>
+<text class="vz-t" x="174" y="35">ERC-8004 Identity / ERC-721 / DID</text>
+<path class="vz-arrow" d="M360 68 L360 82 M354 76 L360 82 L366 76"></path>
+<rect class="vz-stack" height="58" rx="12" style="stroke:var(--cat-blue);fill:var(--cat-blue);fill-opacity:.10" width="550" x="150" y="88"></rect>
+<text class="vz-t-strong" x="0" y="112">声誉</text>
+<text class="vz-t-dim" x="0" y="133">过去做得怎样</text>
+<text class="vz-t" x="174" y="113">ERC-8004 Reputation / EAS</text>
+<path class="vz-arrow" d="M360 146 L360 160 M354 154 L360 160 L366 154"></path>
+<rect class="vz-stack" height="58" rx="12" style="stroke:var(--cat-teal);fill:var(--cat-teal);fill-opacity:.10" width="550" x="150" y="166"></rect>
+<text class="vz-t-strong" x="0" y="190">验证</text>
+<text class="vz-t-dim" x="0" y="211">这一次做得对不对</text>
+<text class="vz-t" x="174" y="191">ERC-8004 Validation / zkML / TEE</text>
+<path class="vz-arrow" d="M360 224 L360 238 M354 232 L360 238 L366 232"></path>
+<rect class="vz-stack" height="58" rx="12" style="stroke:var(--cat-amber);fill:var(--cat-amber);fill-opacity:.10" width="550" x="150" y="244"></rect>
+<text class="vz-t-strong" x="0" y="268">结算</text>
+<text class="vz-t-dim" x="0" y="289">钱怎么付、怎么退</text>
+<text class="vz-t" x="174" y="269">x402 / AP2 / Visa TAP / Agent Pay</text>
+</svg></div>
+<p class="vz-foot"><span data-zh="">四层可以分开采用：只做身份发现、不做链上声誉，也是一种合法用法。ERC-8004 的 supportedTrust 允许为空。</span><span data-en="">Layers can be adopted separately: identity discovery without on-chain reputation is legitimate. ERC-8004’s supportedTrust may be empty.</span></p>
+</figure><figure class="vz-card vz-span-5">
+<figcaption class="vz-cap"><span class="vz-no">02</span><span><b><span data-zh="">类目分布</span><span data-en="">Category distribution</span></b><small><span data-zh="">按主类目看条目</span><span data-en="">entries by primary category</span></small></span></figcaption>
+<div class="vz-plot"><svg aria-label="横向条形图" class="vz-svg" data-ui-aria-label-en="Horizontal bar chart" data-ui-aria-label-zh="横向条形图" role="img" viewbox="0 0 720 268" xmlns="http://www.w3.org/2000/svg">
+<line class="vz-gridline" x1="140" x2="710" y1="41" y2="41"></line>
+<text class="vz-t" x="0" y="40">payments</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-violet)" width="494" x="140" y="25"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="40">11</text>
+<line class="vz-gridline" x1="140" x2="710" y1="75" y2="75"></line>
+<text class="vz-t" x="0" y="74">protocol</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-blue)" width="494" x="140" y="59"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="74">11</text>
+<line class="vz-gridline" x1="140" x2="710" y1="109" y2="109"></line>
+<text class="vz-t" x="0" y="108">account</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-teal)" width="449.09090909090907" x="140" y="93"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="108">10</text>
+<line class="vz-gridline" x1="140" x2="710" y1="143" y2="143"></line>
+<text class="vz-t" x="0" y="142">inference</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-amber)" width="449.09090909090907" x="140" y="127"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="142">10</text>
+<line class="vz-gridline" x1="140" x2="710" y1="177" y2="177"></line>
+<text class="vz-t" x="0" y="176">provenance</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-rose)" width="449.09090909090907" x="140" y="161"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="176">10</text>
+<line class="vz-gridline" x1="140" x2="710" y1="211" y2="211"></line>
+<text class="vz-t" x="0" y="210">credential</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-violet)" width="359.2727272727273" x="140" y="195"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="210">8</text>
+<line class="vz-gridline" x1="140" x2="710" y1="245" y2="245"></line>
+<text class="vz-t" x="0" y="244">data-rights</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-blue)" width="359.2727272727273" x="140" y="229"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="244">8</text></svg></div>
+<p class="vz-foot"><span data-zh="">protocol 条目最多，因为标准比产品更容易留下可引原文；这不代表协议比产品更重要。</span><span data-en="">Protocol has the most entries because standards leave citable text more often than products; that is not a claim that protocols matter more.</span></p>
+</figure><figure class="vz-card vz-span-12">
+<figcaption class="vz-cap"><span class="vz-no">03</span><span><b>2021 → 2026 七个节点</b><small><span data-zh="">规范、上线与真实交易分开看</span><span data-en="">specs, launches and live transactions kept separate</span></small></span></figcaption>
+<div class="vz-plot"><svg aria-label="时间线" class="vz-svg" data-ui-aria-label-en="Timeline" data-ui-aria-label-zh="时间线" role="img" viewbox="0 0 700 312" xmlns="http://www.w3.org/2000/svg">
+<text class="vz-t-dim" text-anchor="end" x="104" y="27">2026-10</text>
+<line class="vz-axis" x1="120" x2="120" y1="10" y2="54"></line>
+<circle cx="120" cy="22" r="6" style="fill:var(--cat-rose)"></circle>
+<text class="vz-t-strong" x="140" y="27">BILL + Billtrust B2B pilot</text>
+<text class="vz-t-dim" x="140" y="47">TAP 完成供应商发票支付，端到端 live</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="69">2026-07</text>
+<line class="vz-axis" x1="120" x2="120" y1="52" y2="96"></line>
+<circle cx="120" cy="64" r="6" style="fill:var(--cat-amber)"></circle>
+<text class="vz-t-strong" x="140" y="69">Visa 欧洲真实交易</text>
+<text class="vz-t-dim" x="140" y="89">30+ 发卡行与 lastminute.com 等商户</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="111">2026-04-28</text>
+<line class="vz-axis" x1="120" x2="120" y1="94" y2="138"></line>
+<circle cx="120" cy="106" r="6" style="fill:var(--cat-teal)"></circle>
+<text class="vz-t-strong" data-zh="" x="140" y="111">AP2 v0.2 + 捐给 FIDO</text><text class="vz-t-strong" data-en="" x="140" y="111">AP2 v0.2 donated to FIDO</text>
+<text class="vz-t-dim" x="140" y="131">Human Not Present；SD-JWT mandate</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="153">2026-03</text>
+<line class="vz-axis" x1="120" x2="120" y1="136" y2="180"></line>
+<circle cx="120" cy="148" r="6" style="fill:var(--cat-rose)"></circle>
+<text class="vz-t-strong" x="140" y="153">Mastercard Agent Pay 多市场 live</text>
+<text class="vz-t-dim" x="140" y="173">Agentic Token + Payment Passkeys；新加坡/亚太/拉美</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="195">2026-01-29</text>
+<line class="vz-axis" x1="120" x2="120" y1="178" y2="222"></line>
+<circle cx="120" cy="190" r="6" style="fill:var(--cat-violet)"></circle>
+<text class="vz-t-strong" data-zh="" x="140" y="195">ERC-8004 主网上线</text><text class="vz-t-strong" data-en="" x="140" y="195">ERC-8004 mainnet launch</text>
+<text class="vz-t-dim" data-zh="" x="140" y="215">身份 / 声誉 / 验证三套 singleton registry</text><text class="vz-t-dim" data-en="" x="140" y="215">Three singleton registries: identity, reputation, validation</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="237">2025-10</text>
+<line class="vz-axis" x1="120" x2="120" y1="220" y2="264"></line>
+<circle cx="120" cy="232" r="6" style="fill:var(--cat-amber)"></circle>
+<text class="vz-t-strong" x="140" y="237">Visa TAP 发布</text>
+<text class="vz-t-dim" x="140" y="257">Visa + Cloudflare；HTTP 签名识别可信购物 agent</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="279">2021-09</text>
+<line class="vz-axis" x1="120" x2="120" y1="262" y2="306"></line>
+<circle cx="120" cy="274" r="6" style="fill:var(--cat-blue)"></circle>
+<text class="vz-t-strong" data-zh="" x="140" y="279">ERC-4337 草案</text><text class="vz-t-strong" data-en="" x="140" y="279">ERC-4337 draft</text>
+<text class="vz-t-dim" data-zh="" x="140" y="299">UserOperation + Bundler + Paymaster，不改共识层</text><text class="vz-t-dim" data-en="" x="140" y="299">UserOperation + Bundler + Paymaster, no consensus change</text></svg></div>
+<p class="vz-foot"><span data-zh="">ERC-8004 仍是 Draft，v2 在开发；AP2 已捐给 FIDO，截至 2026-10 仍没有公开确认的生产交易。Visa TAP 与 Mastercard Agent Pay 则已有真实商户/发票支付：前者 2026-07 在欧洲 30+ 发卡行跑通，后者 2026 在新加坡、亚太与拉美多市场 live。把「支付网络已跑通」写成「AP2 已普及」是两回事。</span><span data-en="">ERC-8004 is still Draft with v2 in development; AP2 is under FIDO and still has no publicly confirmed production transaction as of October 2026. Visa TAP and Mastercard Agent Pay, by contrast, have live merchant/invoice payments: TAP went live in Europe with 30+ issuers in July 2026, and Agent Pay completed live transactions across Singapore, Asia-Pacific and Latin America in 2026. “Card networks are live” is not “AP2 is everywhere”.</span></p>
+</figure></div>
+<p class="vz-foot vz-foot-wide"><span data-zh="">说明：已上线、Draft、生产未确认分开标；不合并成「可用」。</span><span data-en="">Note: live, Draft and unconfirmed-production are labelled separately, never collapsed into “available”.</span></p>
+<p class="vz-more"><a href="2026.html"><span data-zh="">看 2026 链增补：ERC-4337、ERC-8004、AP2、Visa TAP 与信任栈</span><span data-en="">See the 2026 chain patch: ERC-4337, ERC-8004, AP2, Visa TAP and the trust stack</span> →</a></p>
+</div>
+</section>
+<section aria-labelledby="ms-filter-title" class="fx-bar" id="ms-filter">
+<div class="fx-head">
+<span class="fx-title" id="ms-filter-title"><span data-zh="">想看哪一类？</span><span data-en="">What are you looking for?</span></span>
+<span aria-live="polite" class="fx-count"><b id="ms-filter-count">68</b> <span data-zh="">条</span><span data-en="">shown</span></span>
+</div>
+<div class="fx-chips" role="group"><button aria-pressed="true" class="fx-chip" data-filter-cat="all" type="button"><span class="fx-dot"></span><span data-zh="">全部</span><span data-en="">All</span><em class="fx-n">68</em></button><button aria-pressed="false" class="fx-chip" data-cat="credential" data-filter-cat="credential" type="button"><span class="fx-dot"></span><span data-zh="">凭证</span><span data-en="">Credentials</span><em class="fx-n">8</em></button><button aria-pressed="false" class="fx-chip" data-cat="account" data-filter-cat="account" type="button"><span class="fx-dot"></span><span data-zh="">账户与权限</span><span data-en="">Accounts &amp; permissions</span><em class="fx-n">10</em></button><button aria-pressed="false" class="fx-chip" data-cat="data-rights" data-filter-cat="data-rights" type="button"><span class="fx-dot"></span><span data-zh="">数据权</span><span data-en="">Data rights</span><em class="fx-n">8</em></button><button aria-pressed="false" class="fx-chip" data-cat="inference" data-filter-cat="inference" type="button"><span class="fx-dot"></span><span data-zh="">去中心化推理</span><span data-en="">Decentralised inference</span><em class="fx-n">10</em></button><button aria-pressed="false" class="fx-chip" data-cat="payments" data-filter-cat="payments" type="button"><span class="fx-dot"></span><span data-zh="">支付与结算</span><span data-en="">Payments &amp; settlement</span><em class="fx-n">11</em></button><button aria-pressed="false" class="fx-chip" data-cat="protocol" data-filter-cat="protocol" type="button"><span class="fx-dot"></span><span data-zh="">协议档案</span><span data-en="">Protocol records</span><em class="fx-n">11</em></button><button aria-pressed="false" class="fx-chip" data-cat="provenance" data-filter-cat="provenance" type="button"><span class="fx-dot"></span><span data-zh="">来源标识</span><span data-en="">Provenance</span><em class="fx-n">10</em></button></div>
+</section>
+<div hidden="" id="ms-anchors"><span id="erc-6551-token-bound-accounts"></span><span id="openid4vc"></span><span id="safe-smart-account"></span><span id="w3c-did"></span><span id="w3c-verifiable-credentials"></span><span id="ocean-protocol"></span><span id="story-protocol"></span><span id="akash-network"></span><span id="bittensor-subnet"></span><span id="gensyn"></span><span id="io-net"></span><span id="phala-network"></span><span id="prime-intellect"></span><span id="acp-agentic-commerce"></span><span id="ap2-agent-payments"></span><span id="arbitrum-nitro"></span><span id="chainlink-data-feeds"></span><span id="did-resolution"></span><span id="eigenlayer"></span><span id="eip-1271"></span><span id="eip-4844-blob-transactions"></span><span id="eip-712"></span><span id="eip-7702-set-code-eoa"></span><span id="erc-4337-account-abstraction"></span><span id="erc-6900-modular-accounts"></span><span id="erc-7579-minimal-modular-accounts"></span><span id="erc-8004-trustless-agents"></span><span id="erc20-token-standard"></span><span id="ethereum-attestation-service"></span><span id="ipld"></span><span id="mastercard-agent-pay"></span><span id="ocean-compute-to-data"></span><span id="visa-trusted-agent-protocol"></span><span id="x402-http-payments"></span><span id="c2pa-ai-ml-guidance"></span><span id="c2pa-content-credentials"></span><span id="erc721-token-standard"></span><span id="filecoin-verifiable-storage"></span><span id="ipfs-cid"></span><span id="tee-attestation"></span><span id="stripe-agentic-commerce"></span><span id="cloudflare-pay-per-crawl"></span><span id="coinbase-cdp-agent-payments"></span><span id="circle-gateway"></span><span id="skyfire-agent-payments"></span><span id="nevermined-pay"></span><span id="eip-5792-wallet-call-api"></span><span id="erc-7710-smart-contract-delegation"></span><span id="erc-7715-wallet-permissions"></span><span id="erc-7683-cross-chain-intents"></span><span id="eip-7594-peerdas"></span><span id="oid4vp"></span><span id="sd-jwt-vc"></span><span id="w3c-vc-data-integrity"></span><span id="eudi-wallet-arf"></span><span id="eu-data-act"></span><span id="eclipse-dataspace-protocol"></span><span id="w3c-odrl"></span><span id="data-provenance-initiative"></span><span id="w3c-prov-o"></span><span id="spdx-3-ai-profile"></span><span id="cyclonedx-mlbom"></span><span id="mlcommons-croissant"></span><span id="golem-network"></span><span id="aethir-network"></span><span id="render-compute-network"></span><span id="actual-computer"></span><span id="datadance-chain"></span></div>
+<div class="fx-grid" id="ms-grid"></div>
+<p hidden="" id="ms-more-wrap"><button aria-controls="ms-grid" class="fx-chip" id="ms-more" type="button"><span data-zh="">显示更多</span><span data-en="">Show more</span> <em class="fx-n" id="ms-more-n"></em></button></p>
+<noscript><p class="t-sm"><span data-zh="">未开启脚本：卡片与筛选不可用；下面是全部 68 条的直接链接。</span><span data-en="">Without JavaScript the cards and filters are unavailable; all 68 entries are listed below as plain links.</span> <a href="about.html"><span data-zh="">怎么用这个站</span><span data-en="">How to use this site</span></a></p><ul class="fx-list"><li><a href="erc-6551-token-bound-accounts.html"><span data-zh="">ERC-6551：给每个 NFT 一个链上账户</span><span data-en="">ERC-6551: token-bound accounts</span></a></li><li><a href="openid4vc.html"><span data-zh="">OpenID for Verifiable Credential Issuance 1.0</span><span data-en="">OpenID for Verifiable Credential Issuance 1.0</span></a></li><li><a href="safe-smart-account.html"><span data-zh="">Safe 智能账户：多签、阈值与账户抽象</span><span data-en="">Safe smart account: multisig, threshold and account abstraction</span></a></li><li><a href="w3c-did.html"><span data-zh="">W3C 去中心化标识符 DID</span><span data-en="">W3C Decentralized Identifiers (DID)</span></a></li><li><a href="w3c-verifiable-credentials.html"><span data-zh="">W3C 可验证凭证</span><span data-en="">W3C Verifiable Credentials</span></a></li><li><a href="ocean-protocol.html"><span data-zh="">Ocean Protocol 数据与算力协议</span><span data-en="">Ocean Protocol data and compute protocol</span></a></li><li><a href="story-protocol.html"><span data-zh="">Story Protocol：可编程 IP</span><span data-en="">Story Protocol: programmable IP</span></a></li><li><a href="akash-network.html"><span data-zh="">Akash Network：反向竞价的去中心化算力市场</span><span data-en="">Akash Network: a reverse-auction marketplace for compute</span></a></li><li><a href="bittensor-subnet.html"><span data-zh="">Bittensor 子网</span><span data-en="">Bittensor subnets</span></a></li><li><a href="gensyn.html"><span data-zh="">Gensyn：可审计的去中心化训练</span><span data-en="">Gensyn: auditable decentralised training</span></a></li><li><a href="io-net.html"><span data-zh="">io.net：分布式 GPU 聚合</span><span data-en="">io.net: aggregated distributed GPUs</span></a></li><li><a href="phala-network.html"><span data-zh="">Phala Network：机密 AI 云</span><span data-en="">Phala Network: confidential AI cloud</span></a></li><li><a href="prime-intellect.html"><span data-zh="">Prime Intellect：算力 + 训练 + 推理栈</span><span data-en="">Prime Intellect: compute + training + inference stack</span></a></li><li><a href="acp-agentic-commerce.html"><span data-zh="">ACP：让 AI Agent 走完商家结账</span><span data-en="">ACP: agent-ready merchant checkout</span></a></li><li><a href="ap2-agent-payments.html"><span data-zh="">AP2：Agent Payments Protocol</span><span data-en="">AP2: Agent Payments Protocol</span></a></li><li><a href="arbitrum-nitro.html"><span data-zh="">Arbitrum Nitro：乐观汇总与交互式欺诈证明</span><span data-en="">Arbitrum Nitro: optimistic rollup with interactive fraud proofs</span></a></li><li><a href="chainlink-data-feeds.html"><span data-zh="">Chainlink Data Feeds：把链下价格聚合成链上读数</span><span data-en="">Chainlink Data Feeds: aggregating off-chain prices into on-chain reads</span></a></li><li><a href="did-resolution.html"><span data-zh="">DID Resolution：把标识解析成可核验文档</span><span data-en="">DID Resolution: resolving identifiers into verifiable documents</span></a></li><li><a href="eigenlayer.html"><span data-zh="">EigenLayer：再质押与共享安全</span><span data-en="">EigenLayer: restaking and shared security</span></a></li><li><a href="eip-1271.html"><span data-zh="">ERC-1271：合约账户签名验证</span><span data-en="">ERC-1271: Standard Signature Validation Method for Contracts</span></a></li><li><a href="eip-4844-blob-transactions.html"><span data-zh="">EIP-4844：Shard Blob Transactions</span><span data-en="">EIP-4844: Shard Blob Transactions</span></a></li><li><a href="eip-712.html"><span data-zh="">EIP-712：类型化结构化数据哈希与签名</span><span data-en="">EIP-712: Typed Structured Data Hashing and Signing</span></a></li><li><a href="eip-7702-set-code-eoa.html"><span data-zh="">EIP-7702：给 EOA 设置代码</span><span data-en="">EIP-7702: Set Code for EOAs</span></a></li><li><a href="erc-4337-account-abstraction.html"><span data-zh="">ERC-4337：账户抽象（alt mempool）</span><span data-en="">ERC-4337: account abstraction (alt mempool)</span></a></li><li><a href="erc-6900-modular-accounts.html"><span data-zh="">ERC-6900：模块化智能合约账户</span><span data-en="">ERC-6900: Modular Smart Contract Accounts</span></a></li><li><a href="erc-7579-minimal-modular-accounts.html"><span data-zh="">ERC-7579：最小模块化智能账户</span><span data-en="">ERC-7579: Minimal Modular Smart Accounts</span></a></li><li><a href="erc-8004-trustless-agents.html"><span data-zh="">ERC-8004：Trustless Agents</span><span data-en="">ERC-8004: Trustless Agents</span></a></li><li><a href="erc20-token-standard.html"><span data-zh="">ERC-20：同质化代币的最小接口</span><span data-en="">ERC-20: the minimal interface for fungible tokens</span></a></li><li><a href="ethereum-attestation-service.html"><span data-zh="">Ethereum Attestation Service（EAS）</span><span data-en="">Ethereum Attestation Service (EAS)</span></a></li><li><a href="ipld.html"><span data-zh="">IPLD 规范集合</span><span data-en="">IPLD Specifications</span></a></li><li><a href="mastercard-agent-pay.html"><span data-zh="">Mastercard Agent Pay：卡组织的 Agent 支付框架</span><span data-en="">Mastercard Agent Pay: a card-network framework for agents</span></a></li><li><a href="ocean-compute-to-data.html"><span data-zh="">Ocean Compute-to-Data：数据不出域的授权计算</span><span data-en="">Ocean Compute-to-Data: authorised compute without moving data</span></a></li><li><a href="visa-trusted-agent-protocol.html"><span data-zh="">Visa TAP：让商家认出可信的购物 Agent</span><span data-en="">Visa TAP: letting merchants recognise trusted shopping agents</span></a></li><li><a href="x402-http-payments.html"><span data-zh="">x402：用 HTTP 402 直接为 API 付费</span><span data-en="">x402: paying for APIs over HTTP 402</span></a></li><li><a href="c2pa-ai-ml-guidance.html"><span data-zh="">C2PA 面向 AI/ML 的实施指南</span><span data-en="">C2PA guidance for AI and machine learning</span></a></li><li><a href="c2pa-content-credentials.html"><span data-zh="">C2PA 内容凭证</span><span data-en="">C2PA Content Credentials</span></a></li><li><a href="erc721-token-standard.html"><span data-zh="">ERC-721：每个 token 都唯一的 ownership 标准</span><span data-en="">ERC-721: a standard where every token is unique</span></a></li><li><a href="filecoin-verifiable-storage.html"><span data-zh="">Filecoin 可验证存储</span><span data-en="">Filecoin verifiable storage</span></a></li><li><a href="ipfs-cid.html"><span data-zh="">IPFS 内容标识 CID</span><span data-en="">IPFS content identifiers (CID)</span></a></li><li><a href="tee-attestation.html"><span data-zh="">TEE 远程证明（以 Phala 为例）</span><span data-en="">TEE remote attestation (Phala example)</span></a></li><li><a href="stripe-agentic-commerce.html"><span data-zh="">Stripe Agentic Commerce：SPT、Link Agent Wallet 与 ACS</span><span data-en="">Stripe Agentic Commerce: SPTs, Link agent wallet and ACS</span></a></li><li><a href="cloudflare-pay-per-crawl.html"><span data-zh="">Cloudflare Pay Per Crawl：让 AI 抓取按次付费</span><span data-en="">Cloudflare Pay Per Crawl: charging AI crawlers per fetch</span></a></li><li><a href="coinbase-cdp-agent-payments.html"><span data-zh="">Coinbase CDP：AgentKit、x402 Facilitator 与 Agentic Account</span><span data-en="">Coinbase CDP: AgentKit, the x402 facilitator and Agentic Accounts</span></a></li><li><a href="circle-gateway.html"><span data-zh="">Circle Gateway：统一 USDC 余额与跨链即时结算</span><span data-en="">Circle Gateway: a unified USDC balance and instant cross-chain settlement</span></a></li><li><a href="skyfire-agent-payments.html"><span data-zh="">Skyfire：给 AI Agent 的支付网络与预算控制</span><span data-en="">Skyfire: a payment network and budget control for AI agents</span></a></li><li><a href="nevermined-pay.html"><span data-zh="">Nevermined Pay：x402 上的额度、订阅与计量结算</span><span data-en="">Nevermined Pay: credits, subscriptions and metered settlement on x402</span></a></li><li><a href="eip-5792-wallet-call-api.html"><span data-zh="">EIP-5792：钱包批量调用 API</span><span data-en="">EIP-5792: Wallet Call API</span></a></li><li><a href="erc-7710-smart-contract-delegation.html"><span data-zh="">ERC-7710：智能合约委托（Smart Contract Delegation）</span><span data-en="">ERC-7710: Smart Contract Delegation</span></a></li><li><a href="erc-7715-wallet-permissions.html"><span data-zh="">ERC-7715：向钱包请求执行权限</span><span data-en="">ERC-7715: Request Permissions from Wallets</span></a></li><li><a href="erc-7683-cross-chain-intents.html"><span data-zh="">ERC-7683：跨链意图（Cross Chain Intents）</span><span data-en="">ERC-7683: Cross Chain Intents</span></a></li><li><a href="eip-7594-peerdas.html"><span data-zh="">EIP-7594：PeerDAS 对等数据可用性采样</span><span data-en="">EIP-7594: PeerDAS — Peer Data Availability Sampling</span></a></li><li><a href="oid4vp.html"><span data-zh="">OpenID for Verifiable Presentations 1.0（OID4VP）</span><span data-en="">OpenID for Verifiable Presentations 1.0 (OID4VP)</span></a></li><li><a href="sd-jwt-vc.html"><span data-zh="">SD-JWT VC：基于 SD-JWT 的可验证数字凭据</span><span data-en="">SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)</span></a></li><li><a href="w3c-vc-data-integrity.html"><span data-zh="">W3C 可验证凭据数据完整性 1.0</span><span data-en="">W3C Verifiable Credential Data Integrity 1.0</span></a></li><li><a href="eudi-wallet-arf.html"><span data-zh="">欧盟数字身份钱包架构与参考框架（EUDI Wallet ARF）</span><span data-en="">European Digital Identity Wallet — Architecture and Reference Framework (ARF)</span></a></li><li><a href="eu-data-act.html"><span data-zh="">欧盟《数据法案》（Data Act）</span><span data-en="">EU Data Act (Regulation on fair access to and use of data)</span></a></li><li><a href="eclipse-dataspace-protocol.html"><span data-zh="">Eclipse Dataspace Protocol（DSP）</span><span data-en="">Eclipse Dataspace Protocol (DSP)</span></a></li><li><a href="w3c-odrl.html"><span data-zh="">W3C ODRL 信息模型 2.2</span><span data-en="">W3C ODRL Information Model 2.2</span></a></li><li><a href="data-provenance-initiative.html"><span data-zh="">Data Provenance Initiative：AI 数据集许可与归属审计</span><span data-en="">The Data Provenance Initiative: A Large Scale Audit of Dataset Licensing &amp; Attribution in AI</span></a></li><li><a href="w3c-prov-o.html"><span data-zh="">W3C PROV-O：PROV 本体</span><span data-en="">W3C PROV-O: The PROV Ontology</span></a></li><li><a href="spdx-3-ai-profile.html"><span data-zh="">SPDX 3.0.1 AI 规范（AI Profile）</span><span data-en="">SPDX 3.0.1 AI Profile</span></a></li><li><a href="cyclonedx-mlbom.html"><span data-zh="">CycloneDX ML-BOM（机器学习物料清单）</span><span data-en="">CycloneDX ML-BOM (Machine Learning Bill of Materials)</span></a></li><li><a href="mlcommons-croissant.html"><span data-zh="">MLCommons Croissant：ML 数据集元数据词汇</span><span data-en="">MLCommons Croissant: metadata vocabulary for ML datasets</span></a></li><li><a href="golem-network.html"><span data-zh="">Golem Network：去中心化算力市场</span><span data-en="">Golem Network: decentralized compute marketplace</span></a></li><li><a href="aethir-network.html"><span data-zh="">Aethir：分布式 GPU 云算力网络</span><span data-en="">Aethir: distributed GPU cloud compute network</span></a></li><li><a href="render-compute-network.html"><span data-zh="">Render Network：分布式 GPU 渲染与 AI 计算网络</span><span data-en="">Render Network: distributed GPU rendering and AI compute network</span></a></li><li><a href="actual-computer.html"><span data-zh="">Actual Computer / actual-cpp：Bittensor Subnet 95 的去中心化推理网络与开源引擎</span><span data-en="">Actual Computer / actual-cpp: Bittensor Subnet 95's decentralised inference network and open engine</span></a></li><li><a href="datadance-chain.html"><span data-zh="">DataDance Chain（DDC）：面向 AI 数据资产的 EVM L2 与 ERC-7962 草案</span><span data-en="">DataDance Chain (DDC): an EVM L2 for AI data assets and the ERC-7962 draft</span></a></li></ul></noscript>
+<p><a href="about.html"><span data-zh="">怎么用这个站</span><span data-en="">How to use this site</span></a></p>
+</div>
+<script src="catalogue-data.js?v=8a80a49f1422"></script>
+<script>(function(){
+var D=window.__MS_DATA;if(!D)return;
+var bar=document.getElementById('ms-filter'),grid=document.getElementById('ms-grid'),more=document.getElementById('ms-more');
+if(!grid)return;
+var entries=D.entries||[],page=D.pageSize||6,shown=page,cat='all',wrap=more?more.parentNode:null;
+var count=document.getElementById('ms-filter-count');
+var stubBox=document.getElementById('ms-anchors'),stubs={};if(stubBox){var ss=stubBox.getElementsByTagName('span');for(var si=0;si<ss.length;si++)stubs[ss[si].id]=ss[si];}
+function el(tag,cls){var n=document.createElement(tag);if(cls)n.className=cls;return n;}
+function txt(node,value){var s=String(value==null?'':value).split(/\r?\n/);for(var i=0;i<s.length;i++){if(i)node.appendChild(document.createElement('br'));node.appendChild(document.createTextNode(s[i]));}}
+function bi(parent,zh,en){var z=el('span');z.setAttribute('data-zh','');txt(z,zh);parent.appendChild(z);var e=el('span');e.setAttribute('data-en','');txt(e,en);parent.appendChild(e);}
+function link(parent,cls,href,zh,en,arrow){var a=el('a',cls);a.setAttribute('href',href);if(href.slice(0,4)==='http')a.setAttribute('rel','noopener');bi(a,zh,en);if(arrow)a.appendChild(document.createTextNode(' \u2192'));parent.appendChild(a);}
+function card(it){var a=el('article','fx-card');a.setAttribute('id',it.id);a.setAttribute('data-cat',it.cat);
+ var top=el('div','fx-top'),badge=el('span','fx-badge');bi(badge,it.lzh,it.len);top.appendChild(badge);a.appendChild(top);
+ var h=el('h3'),ha=el('a');ha.setAttribute('href',it.id+'.html');ha.setAttribute('rel','noopener');txt(ha,it.tzh);h.appendChild(ha);if(it.ten&&it.ten!==it.tzh){var sub=el('span','fx-sub');sub.appendChild(document.createTextNode(' / '+it.ten));h.appendChild(sub);}a.appendChild(h);
+ var p=el('p');bi(p,it.nzh,it.nen);a.appendChild(p);
+ if(it.specs&&it.specs.length){var dl=el('dl','fx-specs');for(var i=0;i<it.specs.length;i++){var row=el('div'),dt=el('dt'),dd=el('dd');txt(dt,it.specs[i][0]);txt(dd,it.specs[i][1]);row.appendChild(dt);row.appendChild(dd);dl.appendChild(row);}a.appendChild(dl);}
+ if(it.uses&&it.uses.length){var up=el('p','fx-uses');for(var j=0;j<it.uses.length;j++){var ub=el('span','fx-badge');bi(ub,it.uses[j][0],it.uses[j][1]);up.appendChild(ub);if(j<it.uses.length-1)up.appendChild(document.createTextNode(' '));}a.appendChild(up);}
+ var meta=el('div','fx-meta'),m1=el('span'),k1=el('span','fx-key');bi(k1,'许可','Licence');m1.appendChild(k1);m1.appendChild(document.createTextNode(' '+it.lic));meta.appendChild(m1);meta.appendChild(el('span','fx-sep'));
+ var m2=el('span'),k2=el('span','fx-key');bi(k2,'类目','Category');m2.appendChild(k2);m2.appendChild(document.createTextNode(' '));bi(m2,it.lzh,it.len);meta.appendChild(m2);
+ if(it.stzh){meta.appendChild(el('span','fx-sep'));var m3=el('span'),k3=el('span','fx-key');bi(k3,'状态','Status');m3.appendChild(k3);m3.appendChild(document.createTextNode(' '));bi(m3,it.stzh,it.sten);meta.appendChild(m3);}
+ a.appendChild(meta);
+ var links=el('div','fx-card-links');link(links,'fx-source',it.id+'.html','看详情','Open entry',true);link(links,'fx-source',it.url,'去官网','Official page',true);if(it.code)link(links,'fx-source',it.code,'代码','Code',true);a.appendChild(links);
+ return a;
+}
+function filtered(){var out=[];for(var i=0;i<entries.length;i++){if(cat==='all'||entries[i].cat===cat)out.push(entries[i]);}return out;}
+function render(){var list=filtered();while(grid.firstChild)grid.removeChild(grid.firstChild);var frag=document.createDocumentFragment();var end=Math.min(shown,list.length);for(var i=0;i<end;i++){var node=card(list[i]);var st=stubs[node.id];if(st&&st.parentNode){st.parentNode.removeChild(st);stubs[node.id]=null;}frag.appendChild(node);}grid.appendChild(frag);if(count)count.textContent=String(list.length);if(wrap){var left=list.length-end;if(left>0){wrap.hidden=false;var num=document.getElementById('ms-more-n');if(num)num.textContent=String(left);}else{wrap.hidden=true;}}}
+var chips=bar?bar.querySelectorAll('[data-filter-cat]'):[];
+function setCat(v){cat=v;shown=page;for(var i=0;i<chips.length;i++){chips[i].setAttribute('aria-pressed',chips[i].getAttribute('data-filter-cat')===cat?'true':'false');}render();}
+for(var k=0;k<chips.length;k++){chips[k].addEventListener('click',function(){setCat(this.getAttribute('data-filter-cat'));});}
+if(more)more.addEventListener('click',function(){shown+=page;render();});
+var hash=location.hash?location.hash.slice(1):'';if(hash){try{hash=decodeURIComponent(hash);}catch(_){}for(var h=0;h<entries.length;h++){if(entries[h].id===hash&&h>=shown){shown=h+1;break;}}}
+render();
+if(hash){var target=document.getElementById(hash);if(target&&target.scrollIntoView)try{target.scrollIntoView();}catch(_){}}
+})();</script>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</nav>
+</body>
+</html>
