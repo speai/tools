@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>DataDance Chain (DDC): an EVM L2 for AI data assets and…</title>
+<meta content="Intersection: DataDance runs an AI data-asset network and announced on 28 December in Hong Kong that DataDance Chain (DDC) mainnet is live — an…" name="description"/>
+<link href="https://tools.specul.com/en/chain/datadance-chain.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Tools" property="og:site_name"/>
+<meta content="https://tools.specul.com/en/chain/datadance-chain.html" property="og:url"/>
+<meta content="DataDance Chain (DDC): an EVM L2 for AI data assets and…" property="og:title"/>
+<meta content="Intersection: DataDance runs an AI data-asset network and announced on 28 December in Hong Kong that DataDance Chain (DDC) mainnet is live — an…" property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/chain/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/chain/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/chain/brand.js?v=ce1d4fefe239"></script>
+<link href="/chain/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="/chain/site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="/chain/chain.css?v=ba898dc76c02" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"DataDance Chain (DDC): an EVM L2 for AI data assets and…","description":"Intersection: DataDance runs an AI data-asset network and announced on 28 December in Hong Kong that DataDance Chain (DDC) mainnet is live — an…","url":"https://tools.specul.com/en/chain/datadance-chain.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="DataDance Chain (DDC): an EVM L2 for AI data assets and…" name="twitter:title"/><meta content="Intersection: DataDance runs an AI data-asset network and announced on 28 December in Hong Kong that DataDance Chain (DDC) mainnet is live — an…" name="twitter:description"/><link href="https://tools.specul.com/chain/datadance-chain.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/chain/datadance-chain.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/chain/datadance-chain.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/">Learn</a>
+        <a href="https://tools.specul.com/en/" aria-current="page">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/chain/datadance-chain.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/" aria-current="page"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container ms-page fx-entry">
+<p class="fx-crumb"><a href="index.html">← Back to On-chain AI</a></p>
+<div class="fx-top"><span class="fx-badge">Data rights</span></div>
+<h1>DataDance Chain (DDC): an EVM L2 for AI data assets and the ERC-7962 draft</h1>
+<p class="fx-entry-lead">Intersection: DataDance runs an AI data-asset network and announced on 28 December in Hong Kong that DataDance Chain (DDC) mainnet is live — an EVM-compatible Ethereum L2 keeping raw personal data off-chain and asset credentials, authorisation and settlement records on-chain, with TEEs, MPC and ZK for privacy; DDC7962 implements ERC-7962, co-authored by team members and still under review, separating asset ownership from transaction submission via key-hash ownership and enabling third-party gas sponsorship and key rotation. Dentons issued a single-party legal opinion on data-trading and disclosure compliance outside mainland China.<br/>Scope: the company claims nearly 1 million registered users and over 1.7 million tokenised real-world data records as of December 2026; Life Capsule MCP integrations were listed on Claude and ChatGPT in 2026; after mainnet it prioritises testnet asset migration and phased explorer and bridge deployment.<br/>Open: mainnet and bridge are early, with no independent security audit, validator set/decentralisation, TPS or real volume disclosed; ERC-7962 is under review, not final; user and record counts and the legal opinion are project claims or single-party commissions; no token price, yield or investment assessment.</p>
+<section class="fx-entry-sec"><h2>Key specs</h2><dl class="fx-specs"><div><dt>项目 / project</dt><dd>DataDance Chain（DDC）：EVM 兼容以太坊 L2；EVM、Solidity、原生预编译/系统交易</dd></div><div><dt>数据模型 / data model</dt><dd>原始个人数据链下；凭证/授权/结算链上；TEE + MPC + ZKP 隐私保护</dd></div><div><dt>Standard</dt><dd>DDC7962 实现 ERC-7962（团队合著、审阅中）：key-hash 所有权、第三方 gas 赞助、密钥轮换</dd></div><div><dt>Status</dt><dd>2026-12-28 主网上线；测试网资产迁移、区块浏览器与跨链桥分阶段部署；近 100 万注册用户与 170 万条记录为项目方自报</dd></div><div><dt>Boundary</dt><dd>无独立安全审计/TPS/验证者数据；ERC-7962 不是最终标准；法律意见为单方委托</dd></div></dl></section>
+<section class="fx-entry-sec"><h2>What the source says</h2><figure class="fx-evidence">
+<blockquote>HONG KONG, Dec. 28, 2026 (GLOBE NEWSWIRE) -- DataDance announced the mainnet launch of DataDance Chain (DDC), an Ethereum Layer 2 network.</blockquote>
+<figcaption><span class="fx-ev-n">1</span> <a href="https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368" rel="noopener">https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>Raw personal data is kept off-chain, while asset credentials, authorization and settlement records can be registered and verified on-chain. Privacy protection is supported by trusted execution environments (TEEs), multi-party computation (MPC) and zero-knowledge proofs (ZKPs).</blockquote>
+<figcaption><span class="fx-ev-n">2</span> <a href="https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368" rel="noopener">https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>DDC7962 is DataDance’s implementation of ERC-7962, an Ethereum token standard proposal co-authored by DataDance team members and currently under review.</blockquote>
+<figcaption><span class="fx-ev-n">3</span> <a href="https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368" rel="noopener">https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>As of December 2026, DataDance has nearly 1 million registered users and has tokenized over 1.7 million real-world data records.</blockquote>
+<figcaption><span class="fx-ev-n">4</span> <a href="https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368" rel="noopener">https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368</a></figcaption>
+</figure></section>
+<section class="fx-entry-sec"><h2>Source and licence</h2>
+<dl class="fx-specs">
+<div><dt>Source checked</dt><dd>2026-12-29</dd></div>
+<div><dt>Licence / kind</dt><dd>official-blog</dd></div>
+<div><dt>Licence evidence</dt><dd><a href="https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368" rel="noopener">https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368</a></dd></div>
+<div><dt>Category</dt><dd>Data rights</dd></div>
+</dl>
+</section>
+<section class="fx-entry-sec"><h2>More in this category</h2><ul class="fx-list"><li><a href="/en/chain/ocean-protocol.html">Ocean Protocol data and compute protocol</a></li><li><a href="/en/chain/story-protocol.html">Story Protocol: programmable IP</a></li><li><a href="/en/chain/ocean-compute-to-data.html">Ocean Compute-to-Data: authorised compute without moving data</a></li></ul></section>
+<section class="fx-entry-sec"><h2>Next step</h2><ul class="fx-list"><li><a href="https://specul.com/en/domain-trust.html">A framework for licences, evals and credentials</a></li><li><a href="https://specul.com/en/topic-agent.html">Build agents: permissions, payments, guardrails</a></li></ul></section>
+<p><a class="fx-source" href="https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368" rel="noopener">Open the official page →</a></p>
+<p class="fx-crumb"><a href="index.html">← Back to On-chain AI</a></p>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+</nav>
+</body>
+</html>

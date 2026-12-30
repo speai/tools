@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>All deep reads · Chain | Tools</title>
+<meta content="Mechanism-led long reads on Chain: each gives a five-minute answer, principles, examples, failure boundaries, a decision table, next steps and sources." name="description"/>
+<link href="https://tools.specul.com/en/chain/deep-reads/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Tools" property="og:site_name"/>
+<meta content="https://tools.specul.com/en/chain/deep-reads/" property="og:url"/>
+<meta content="All deep reads · Chain | Tools" property="og:title"/>
+<meta content="Mechanism-led long reads on Chain: each gives a five-minute answer, principles, examples, failure boundaries, a decision table, next steps and sources." property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/chain/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/chain/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/chain/brand.js?v=ce1d4fefe239"></script>
+<link href="/chain/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="/chain/site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="/chain/hub.css?v=a6fb2997587d" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"All deep reads · Chain | Tools","description":"Mechanism-led long reads on Chain: each gives a five-minute answer, principles, examples, failure boundaries, a decision table, next steps and sources.","url":"https://tools.specul.com/en/chain/deep-reads/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="All deep reads · Chain | Tools" name="twitter:title"/><meta content="Mechanism-led long reads on Chain: each gives a five-minute answer, principles, examples, failure boundaries, a decision table, next steps and sources." name="twitter:description"/><link href="https://tools.specul.com/chain/deep-reads/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/chain/deep-reads/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/chain/deep-reads/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/">Learn</a>
+        <a href="https://tools.specul.com/en/" aria-current="page">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/chain/deep-reads/" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/" aria-current="page"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+<p class="hub-eyebrow">Specul · Chain · Deep reads</p>
+<h1 class="hub-title">All deep reads · Chain</h1>
+<p class="hub-lede">Mechanism-led long reads on Chain: each gives a five-minute answer, principles, examples, failure boundaries, a decision table, next steps and sources.</p>
+<p class="hub-meta">4 pages; last checked: 2026-12-19.</p>
+</header>
+<section class="hub-answer" id="answer"><h2>Five-minute answer</h2><ul><li>Every page lists sources, verification dates and boundaries; no first-party benchmark claims and no pricing.</li></ul></section>
+<section class="hub-section"><div class="hub-index-grid"><a class="hub-card" href="/en/chain/deep-reads/agent-account-permissions.html"><b>Permission models for agent wallets: from private keys to account abstraction and scoped sessions</b><span>Letting an agent spend is not the same as handing over a private key. Account abstraction and permission stan…</span></a><a class="hub-card" href="/en/chain/deep-reads/c2pa-and-dataset-provenance.html"><b>Content credentials and dataset lineage: wiring C2PA, W3C PROV and the AI supply chain together</b><span>Was this image AI-generated, and which data trained this model, are two questions. C2PA covers content; PROV,…</span></a><a class="hub-card" href="/en/chain/deep-reads/verifiable-credentials-for-agents.html"><b>Verifiable credentials and agent mandates: who allowed this agent to do what</b><span>When agents order, pay or access data for people, proof of authorisation matters more than a wallet signature.</span></a><a class="hub-card" href="/en/chain/deep-reads/x402-http-402-payments.html"><b>x402 and pay-per-call for machines: how HTTP 402 becomes an agent settlement rail</b><span>HTTP reserved status 402 without defining its use. x402 fills it in as a per-call settlement flow: request, q…</span></a></div></section>
+<aside class="hub-boundary"><h2>Boundaries and non-goals</h2><p>This index only lists sourced entries on stable dimensions, with no pricing, discounts or rankings; see each page for its boundaries.</p></aside>
+<section aria-label="Related" class="hub-related"><h2>Next across the network</h2><div class="hub-cards"><a class="hub-card" href="https://specul.com/hubs/index.html"><b>Topic hubs</b><span></span></a><a class="hub-card" href="https://specul.com/playbooks/index.html"><b>Task playbooks</b><span></span></a><a class="hub-card" href="https://specul.com/comparisons/index.html"><b>Selection matrices</b><span></span></a></div></section>
+<section aria-label="Sources" class="hub-sources" id="sources"><h2>Sources and verification</h2><p class="hub-meta">Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</p><ul><li><a href="https://specul.com/en/method.html" rel="noopener" target="_blank">Specul 内容图谱与页面族清单</a></li><li><a href="https://specul.com/en/method.html" rel="noopener" target="_blank">来源分级与核验说明</a></li></ul></section>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+</nav>
+</body>
+</html>
