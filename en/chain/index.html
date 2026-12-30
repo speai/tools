@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>On-chain AI | Tools</title>
+<meta content="68 protocols and credentials across accounts, identity, provenance, data rights, payments, inference and protocol records." name="description"/>
+<link href="https://tools.specul.com/en/chain/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Tools" property="og:site_name"/>
+<meta content="https://tools.specul.com/en/chain/" property="og:url"/>
+<meta content="On-chain AI | Tools" property="og:title"/>
+<meta content="68 protocols and credentials across accounts, identity, provenance, data rights, payments, inference and protocol records." property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/chain/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/chain/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/chain/brand.js?v=ce1d4fefe239"></script>
+<link href="/chain/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="/chain/site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="/chain/chain.css?v=ba898dc76c02" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"On-chain AI | Tools","description":"68 protocols and credentials across accounts, identity, provenance, data rights, payments, inference and protocol records.","url":"https://tools.specul.com/en/chain/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="On-chain AI | Tools" name="twitter:title"/><meta content="68 protocols and credentials across accounts, identity, provenance, data rights, payments, inference and protocol records." name="twitter:description"/><link href="https://tools.specul.com/chain/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/chain/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/chain/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/">Learn</a>
+        <a href="https://tools.specul.com/en/" aria-current="page">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/chain/" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/" aria-current="page"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container">
+<header class="site-hero">
+<h1>On-chain AI</h1>
+<p class="site-hero-deck">68 protocols and credentials across accounts, identity, provenance, data rights, payments, inference and protocol records.</p>
+</header>
+<section class="vz-section" id="trust">
+<div class="container">
+<div class="vz-head">
+<h2 class="vz-title">AI 自己办事，<br class="br-sm"/>先解决「凭什么信它」 <span class="vz-title-sub">trust stack</span></h2>
+<p class="vz-dek">Identity, reputation, validation and settlement are kept separate; “on-chain” is not “trustworthy”. Pick a category below to find a protocol or standard.</p>
+</div>
+<div class="vz-grid"><figure class="vz-card vz-span-7">
+<figcaption class="vz-cap"><span class="vz-no">01</span><span><b>Four-layer trust stack</b><small>from who to money</small></span></figcaption>
+<div class="vz-plot"><svg aria-label="Trust-stack layers" class="vz-svg" role="img" viewbox="0 0 720 328" xmlns="http://www.w3.org/2000/svg">
+<rect class="vz-stack" height="58" rx="12" style="stroke:var(--cat-violet);fill:var(--cat-violet);fill-opacity:.10" width="550" x="150" y="10"></rect>
+<text class="vz-t-strong" x="0" y="34">身份</text>
+<text class="vz-t-dim" x="0" y="55">谁在操作</text>
+<text class="vz-t" x="174" y="35">ERC-8004 Identity / ERC-721 / DID</text>
+<path class="vz-arrow" d="M360 68 L360 82 M354 76 L360 82 L366 76"></path>
+<rect class="vz-stack" height="58" rx="12" style="stroke:var(--cat-blue);fill:var(--cat-blue);fill-opacity:.10" width="550" x="150" y="88"></rect>
+<text class="vz-t-strong" x="0" y="112">声誉</text>
+<text class="vz-t-dim" x="0" y="133">过去做得怎样</text>
+<text class="vz-t" x="174" y="113">ERC-8004 Reputation / EAS</text>
+<path class="vz-arrow" d="M360 146 L360 160 M354 154 L360 160 L366 154"></path>
+<rect class="vz-stack" height="58" rx="12" style="stroke:var(--cat-teal);fill:var(--cat-teal);fill-opacity:.10" width="550" x="150" y="166"></rect>
+<text class="vz-t-strong" x="0" y="190">验证</text>
+<text class="vz-t-dim" x="0" y="211">这一次做得对不对</text>
+<text class="vz-t" x="174" y="191">ERC-8004 Validation / zkML / TEE</text>
+<path class="vz-arrow" d="M360 224 L360 238 M354 232 L360 238 L366 232"></path>
+<rect class="vz-stack" height="58" rx="12" style="stroke:var(--cat-amber);fill:var(--cat-amber);fill-opacity:.10" width="550" x="150" y="244"></rect>
+<text class="vz-t-strong" x="0" y="268">结算</text>
+<text class="vz-t-dim" x="0" y="289">钱怎么付、怎么退</text>
+<text class="vz-t" x="174" y="269">x402 / AP2 / Visa TAP / Agent Pay</text>
+</svg></div>
+<p class="vz-foot">Layers can be adopted separately: identity discovery without on-chain reputation is legitimate. ERC-8004’s supportedTrust may be empty.</p>
+</figure><figure class="vz-card vz-span-5">
+<figcaption class="vz-cap"><span class="vz-no">02</span><span><b>Category distribution</b><small>entries by primary category</small></span></figcaption>
+<div class="vz-plot"><svg aria-label="Horizontal bar chart" class="vz-svg" role="img" viewbox="0 0 720 268" xmlns="http://www.w3.org/2000/svg">
+<line class="vz-gridline" x1="140" x2="710" y1="41" y2="41"></line>
+<text class="vz-t" x="0" y="40">payments</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-violet)" width="494" x="140" y="25"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="40">11</text>
+<line class="vz-gridline" x1="140" x2="710" y1="75" y2="75"></line>
+<text class="vz-t" x="0" y="74">protocol</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-blue)" width="494" x="140" y="59"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="74">11</text>
+<line class="vz-gridline" x1="140" x2="710" y1="109" y2="109"></line>
+<text class="vz-t" x="0" y="108">account</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-teal)" width="449.09090909090907" x="140" y="93"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="108">10</text>
+<line class="vz-gridline" x1="140" x2="710" y1="143" y2="143"></line>
+<text class="vz-t" x="0" y="142">inference</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-amber)" width="449.09090909090907" x="140" y="127"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="142">10</text>
+<line class="vz-gridline" x1="140" x2="710" y1="177" y2="177"></line>
+<text class="vz-t" x="0" y="176">provenance</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-rose)" width="449.09090909090907" x="140" y="161"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="176">10</text>
+<line class="vz-gridline" x1="140" x2="710" y1="211" y2="211"></line>
+<text class="vz-t" x="0" y="210">credential</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-violet)" width="359.2727272727273" x="140" y="195"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="210">8</text>
+<line class="vz-gridline" x1="140" x2="710" y1="245" y2="245"></line>
+<text class="vz-t" x="0" y="244">data-rights</text>
+<rect class="vz-bar" height="18" rx="7" style="fill:var(--cat-blue)" width="359.2727272727273" x="140" y="229"></rect>
+<text class="vz-t-strong" text-anchor="end" x="716" y="244">8</text></svg></div>
+<p class="vz-foot">Protocol has the most entries because standards leave citable text more often than products; that is not a claim that protocols matter more.</p>
+</figure><figure class="vz-card vz-span-12">
+<figcaption class="vz-cap"><span class="vz-no">03</span><span><b>2021 → 2026 七个节点</b><small>specs, launches and live transactions kept separate</small></span></figcaption>
+<div class="vz-plot"><svg aria-label="Timeline" class="vz-svg" role="img" viewbox="0 0 700 312" xmlns="http://www.w3.org/2000/svg">
+<text class="vz-t-dim" text-anchor="end" x="104" y="27">2026-10</text>
+<line class="vz-axis" x1="120" x2="120" y1="10" y2="54"></line>
+<circle cx="120" cy="22" r="6" style="fill:var(--cat-rose)"></circle>
+<text class="vz-t-strong" x="140" y="27">BILL + Billtrust B2B pilot</text>
+<text class="vz-t-dim" x="140" y="47">TAP 完成供应商发票支付，端到端 live</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="69">2026-07</text>
+<line class="vz-axis" x1="120" x2="120" y1="52" y2="96"></line>
+<circle cx="120" cy="64" r="6" style="fill:var(--cat-amber)"></circle>
+<text class="vz-t-strong" x="140" y="69">Visa 欧洲真实交易</text>
+<text class="vz-t-dim" x="140" y="89">30+ 发卡行与 lastminute.com 等商户</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="111">2026-04-28</text>
+<line class="vz-axis" x1="120" x2="120" y1="94" y2="138"></line>
+<circle cx="120" cy="106" r="6" style="fill:var(--cat-teal)"></circle>
+AP2 v0.2 donated to FIDO
+<text class="vz-t-dim" x="140" y="131">Human Not Present；SD-JWT mandate</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="153">2026-03</text>
+<line class="vz-axis" x1="120" x2="120" y1="136" y2="180"></line>
+<circle cx="120" cy="148" r="6" style="fill:var(--cat-rose)"></circle>
+<text class="vz-t-strong" x="140" y="153">Mastercard Agent Pay 多市场 live</text>
+<text class="vz-t-dim" x="140" y="173">Agentic Token + Payment Passkeys；新加坡/亚太/拉美</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="195">2026-01-29</text>
+<line class="vz-axis" x1="120" x2="120" y1="178" y2="222"></line>
+<circle cx="120" cy="190" r="6" style="fill:var(--cat-violet)"></circle>
+ERC-8004 mainnet launch
+Three singleton registries: identity, reputation, validation
+<text class="vz-t-dim" text-anchor="end" x="104" y="237">2025-10</text>
+<line class="vz-axis" x1="120" x2="120" y1="220" y2="264"></line>
+<circle cx="120" cy="232" r="6" style="fill:var(--cat-amber)"></circle>
+<text class="vz-t-strong" x="140" y="237">Visa TAP 发布</text>
+<text class="vz-t-dim" x="140" y="257">Visa + Cloudflare；HTTP 签名识别可信购物 agent</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="279">2021-09</text>
+<line class="vz-axis" x1="120" x2="120" y1="262" y2="306"></line>
+<circle cx="120" cy="274" r="6" style="fill:var(--cat-blue)"></circle>
+ERC-4337 draft
+UserOperation + Bundler + Paymaster, no consensus change</svg></div>
+<p class="vz-foot">ERC-8004 is still Draft with v2 in development; AP2 is under FIDO and still has no publicly confirmed production transaction as of October 2026. Visa TAP and Mastercard Agent Pay, by contrast, have live merchant/invoice payments: TAP went live in Europe with 30+ issuers in July 2026, and Agent Pay completed live transactions across Singapore, Asia-Pacific and Latin America in 2026. “Card networks are live” is not “AP2 is everywhere”.</p>
+</figure></div>
+<p class="vz-foot vz-foot-wide">Note: live, Draft and unconfirmed-production are labelled separately, never collapsed into “available”.</p>
+<p class="vz-more"><a href="/en/chain/2026.html">See the 2026 chain patch: ERC-4337, ERC-8004, AP2, Visa TAP and the trust stack →</a></p>
+</div>
+</section>
+<section aria-labelledby="ms-filter-title" class="fx-bar" id="ms-filter">
+<div class="fx-head">
+<span class="fx-title" id="ms-filter-title">What are you looking for?</span>
+<span aria-live="polite" class="fx-count"><b id="ms-filter-count">68</b> shown</span>
+</div>
+<div class="fx-chips" role="group"><button aria-pressed="true" class="fx-chip" data-filter-cat="all" type="button"><span class="fx-dot"></span>All<em class="fx-n">68</em></button><button aria-pressed="false" class="fx-chip" data-cat="credential" data-filter-cat="credential" type="button"><span class="fx-dot"></span>Credentials<em class="fx-n">8</em></button><button aria-pressed="false" class="fx-chip" data-cat="account" data-filter-cat="account" type="button"><span class="fx-dot"></span>Accounts &amp; permissions<em class="fx-n">10</em></button><button aria-pressed="false" class="fx-chip" data-cat="data-rights" data-filter-cat="data-rights" type="button"><span class="fx-dot"></span>Data rights<em class="fx-n">8</em></button><button aria-pressed="false" class="fx-chip" data-cat="inference" data-filter-cat="inference" type="button"><span class="fx-dot"></span>Decentralised inference<em class="fx-n">10</em></button><button aria-pressed="false" class="fx-chip" data-cat="payments" data-filter-cat="payments" type="button"><span class="fx-dot"></span>Payments &amp; settlement<em class="fx-n">11</em></button><button aria-pressed="false" class="fx-chip" data-cat="protocol" data-filter-cat="protocol" type="button"><span class="fx-dot"></span>Protocol records<em class="fx-n">11</em></button><button aria-pressed="false" class="fx-chip" data-cat="provenance" data-filter-cat="provenance" type="button"><span class="fx-dot"></span>Provenance<em class="fx-n">10</em></button></div>
+</section>
+<div hidden="" id="ms-anchors"><span id="erc-6551-token-bound-accounts"></span><span id="openid4vc"></span><span id="safe-smart-account"></span><span id="w3c-did"></span><span id="w3c-verifiable-credentials"></span><span id="ocean-protocol"></span><span id="story-protocol"></span><span id="akash-network"></span><span id="bittensor-subnet"></span><span id="gensyn"></span><span id="io-net"></span><span id="phala-network"></span><span id="prime-intellect"></span><span id="acp-agentic-commerce"></span><span id="ap2-agent-payments"></span><span id="arbitrum-nitro"></span><span id="chainlink-data-feeds"></span><span id="did-resolution"></span><span id="eigenlayer"></span><span id="eip-1271"></span><span id="eip-4844-blob-transactions"></span><span id="eip-712"></span><span id="eip-7702-set-code-eoa"></span><span id="erc-4337-account-abstraction"></span><span id="erc-6900-modular-accounts"></span><span id="erc-7579-minimal-modular-accounts"></span><span id="erc-8004-trustless-agents"></span><span id="erc20-token-standard"></span><span id="ethereum-attestation-service"></span><span id="ipld"></span><span id="mastercard-agent-pay"></span><span id="ocean-compute-to-data"></span><span id="visa-trusted-agent-protocol"></span><span id="x402-http-payments"></span><span id="c2pa-ai-ml-guidance"></span><span id="c2pa-content-credentials"></span><span id="erc721-token-standard"></span><span id="filecoin-verifiable-storage"></span><span id="ipfs-cid"></span><span id="tee-attestation"></span><span id="stripe-agentic-commerce"></span><span id="cloudflare-pay-per-crawl"></span><span id="coinbase-cdp-agent-payments"></span><span id="circle-gateway"></span><span id="skyfire-agent-payments"></span><span id="nevermined-pay"></span><span id="eip-5792-wallet-call-api"></span><span id="erc-7710-smart-contract-delegation"></span><span id="erc-7715-wallet-permissions"></span><span id="erc-7683-cross-chain-intents"></span><span id="eip-7594-peerdas"></span><span id="oid4vp"></span><span id="sd-jwt-vc"></span><span id="w3c-vc-data-integrity"></span><span id="eudi-wallet-arf"></span><span id="eu-data-act"></span><span id="eclipse-dataspace-protocol"></span><span id="w3c-odrl"></span><span id="data-provenance-initiative"></span><span id="w3c-prov-o"></span><span id="spdx-3-ai-profile"></span><span id="cyclonedx-mlbom"></span><span id="mlcommons-croissant"></span><span id="golem-network"></span><span id="aethir-network"></span><span id="render-compute-network"></span><span id="actual-computer"></span><span id="datadance-chain"></span></div>
+<div class="fx-grid" id="ms-grid"></div>
+<p hidden="" id="ms-more-wrap"><button aria-controls="ms-grid" class="fx-chip" id="ms-more" type="button">Show more <em class="fx-n" id="ms-more-n"></em></button></p>
+<noscript><p class="t-sm">Without JavaScript the cards and filters are unavailable; all 68 entries are listed below as plain links. <a href="/en/chain/about.html">How to use this site</a></p><ul class="fx-list"><li><a href="/en/chain/erc-6551-token-bound-accounts.html">ERC-6551: token-bound accounts</a></li><li><a href="/en/chain/openid4vc.html">OpenID for Verifiable Credential Issuance 1.0</a></li><li><a href="/en/chain/safe-smart-account.html">Safe smart account: multisig, threshold and account abstraction</a></li><li><a href="/en/chain/w3c-did.html">W3C Decentralized Identifiers (DID)</a></li><li><a href="/en/chain/w3c-verifiable-credentials.html">W3C Verifiable Credentials</a></li><li><a href="/en/chain/ocean-protocol.html">Ocean Protocol data and compute protocol</a></li><li><a href="/en/chain/story-protocol.html">Story Protocol: programmable IP</a></li><li><a href="/en/chain/akash-network.html">Akash Network: a reverse-auction marketplace for compute</a></li><li><a href="/en/chain/bittensor-subnet.html">Bittensor subnets</a></li><li><a href="/en/chain/gensyn.html">Gensyn: auditable decentralised training</a></li><li><a href="/en/chain/io-net.html">io.net: aggregated distributed GPUs</a></li><li><a href="/en/chain/phala-network.html">Phala Network: confidential AI cloud</a></li><li><a href="/en/chain/prime-intellect.html">Prime Intellect: compute + training + inference stack</a></li><li><a href="/en/chain/acp-agentic-commerce.html">ACP: agent-ready merchant checkout</a></li><li><a href="/en/chain/ap2-agent-payments.html">AP2: Agent Payments Protocol</a></li><li><a href="/en/chain/arbitrum-nitro.html">Arbitrum Nitro: optimistic rollup with interactive fraud proofs</a></li><li><a href="/en/chain/chainlink-data-feeds.html">Chainlink Data Feeds: aggregating off-chain prices into on-chain reads</a></li><li><a href="/en/chain/did-resolution.html">DID Resolution: resolving identifiers into verifiable documents</a></li><li><a href="/en/chain/eigenlayer.html">EigenLayer: restaking and shared security</a></li><li><a href="/en/chain/eip-1271.html">ERC-1271: Standard Signature Validation Method for Contracts</a></li><li><a href="/en/chain/eip-4844-blob-transactions.html">EIP-4844: Shard Blob Transactions</a></li><li><a href="/en/chain/eip-712.html">EIP-712: Typed Structured Data Hashing and Signing</a></li><li><a href="/en/chain/eip-7702-set-code-eoa.html">EIP-7702: Set Code for EOAs</a></li><li><a href="/en/chain/erc-4337-account-abstraction.html">ERC-4337: account abstraction (alt mempool)</a></li><li><a href="/en/chain/erc-6900-modular-accounts.html">ERC-6900: Modular Smart Contract Accounts</a></li><li><a href="/en/chain/erc-7579-minimal-modular-accounts.html">ERC-7579: Minimal Modular Smart Accounts</a></li><li><a href="/en/chain/erc-8004-trustless-agents.html">ERC-8004: Trustless Agents</a></li><li><a href="/en/chain/erc20-token-standard.html">ERC-20: the minimal interface for fungible tokens</a></li><li><a href="/en/chain/ethereum-attestation-service.html">Ethereum Attestation Service (EAS)</a></li><li><a href="/en/chain/ipld.html">IPLD Specifications</a></li><li><a href="/en/chain/mastercard-agent-pay.html">Mastercard Agent Pay: a card-network framework for agents</a></li><li><a href="/en/chain/ocean-compute-to-data.html">Ocean Compute-to-Data: authorised compute without moving data</a></li><li><a href="/en/chain/visa-trusted-agent-protocol.html">Visa TAP: letting merchants recognise trusted shopping agents</a></li><li><a href="/en/chain/x402-http-payments.html">x402: paying for APIs over HTTP 402</a></li><li><a href="/en/chain/c2pa-ai-ml-guidance.html">C2PA guidance for AI and machine learning</a></li><li><a href="/en/chain/c2pa-content-credentials.html">C2PA Content Credentials</a></li><li><a href="/en/chain/erc721-token-standard.html">ERC-721: a standard where every token is unique</a></li><li><a href="/en/chain/filecoin-verifiable-storage.html">Filecoin verifiable storage</a></li><li><a href="/en/chain/ipfs-cid.html">IPFS content identifiers (CID)</a></li><li><a href="/en/chain/tee-attestation.html">TEE remote attestation (Phala example)</a></li><li><a href="/en/chain/stripe-agentic-commerce.html">Stripe Agentic Commerce: SPTs, Link agent wallet and ACS</a></li><li><a href="/en/chain/cloudflare-pay-per-crawl.html">Cloudflare Pay Per Crawl: charging AI crawlers per fetch</a></li><li><a href="/en/chain/coinbase-cdp-agent-payments.html">Coinbase CDP: AgentKit, the x402 facilitator and Agentic Accounts</a></li><li><a href="/en/chain/circle-gateway.html">Circle Gateway: a unified USDC balance and instant cross-chain settlement</a></li><li><a href="/en/chain/skyfire-agent-payments.html">Skyfire: a payment network and budget control for AI agents</a></li><li><a href="/en/chain/nevermined-pay.html">Nevermined Pay: credits, subscriptions and metered settlement on x402</a></li><li><a href="/en/chain/eip-5792-wallet-call-api.html">EIP-5792: Wallet Call API</a></li><li><a href="/en/chain/erc-7710-smart-contract-delegation.html">ERC-7710: Smart Contract Delegation</a></li><li><a href="/en/chain/erc-7715-wallet-permissions.html">ERC-7715: Request Permissions from Wallets</a></li><li><a href="/en/chain/erc-7683-cross-chain-intents.html">ERC-7683: Cross Chain Intents</a></li><li><a href="/en/chain/eip-7594-peerdas.html">EIP-7594: PeerDAS — Peer Data Availability Sampling</a></li><li><a href="/en/chain/oid4vp.html">OpenID for Verifiable Presentations 1.0 (OID4VP)</a></li><li><a href="/en/chain/sd-jwt-vc.html">SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)</a></li><li><a href="/en/chain/w3c-vc-data-integrity.html">W3C Verifiable Credential Data Integrity 1.0</a></li><li><a href="/en/chain/eudi-wallet-arf.html">European Digital Identity Wallet — Architecture and Reference Framework (ARF)</a></li><li><a href="/en/chain/eu-data-act.html">EU Data Act (Regulation on fair access to and use of data)</a></li><li><a href="/en/chain/eclipse-dataspace-protocol.html">Eclipse Dataspace Protocol (DSP)</a></li><li><a href="/en/chain/w3c-odrl.html">W3C ODRL Information Model 2.2</a></li><li><a href="/en/chain/data-provenance-initiative.html">The Data Provenance Initiative: A Large Scale Audit of Dataset Licensing &amp; Attribution in AI</a></li><li><a href="/en/chain/w3c-prov-o.html">W3C PROV-O: The PROV Ontology</a></li><li><a href="/en/chain/spdx-3-ai-profile.html">SPDX 3.0.1 AI Profile</a></li><li><a href="/en/chain/cyclonedx-mlbom.html">CycloneDX ML-BOM (Machine Learning Bill of Materials)</a></li><li><a href="/en/chain/mlcommons-croissant.html">MLCommons Croissant: metadata vocabulary for ML datasets</a></li><li><a href="/en/chain/golem-network.html">Golem Network: decentralized compute marketplace</a></li><li><a href="/en/chain/aethir-network.html">Aethir: distributed GPU cloud compute network</a></li><li><a href="/en/chain/render-compute-network.html">Render Network: distributed GPU rendering and AI compute network</a></li><li><a href="/en/chain/actual-computer.html">Actual Computer / actual-cpp: Bittensor Subnet 95's decentralised inference network and open engine</a></li><li><a href="/en/chain/datadance-chain.html">DataDance Chain (DDC): an EVM L2 for AI data assets and the ERC-7962 draft</a></li></ul></noscript>
+<p><a href="/en/chain/about.html">How to use this site</a></p>
+</div>
+<script src="/chain/catalogue-data.js?v=8a80a49f1422"></script>
+<script>(function(){
+var D=window.__MS_DATA;if(!D)return;
+var bar=document.getElementById('ms-filter'),grid=document.getElementById('ms-grid'),more=document.getElementById('ms-more');
+if(!grid)return;
+var entries=D.entries||[],page=D.pageSize||6,shown=page,cat='all',wrap=more?more.parentNode:null;
+var count=document.getElementById('ms-filter-count');
+var stubBox=document.getElementById('ms-anchors'),stubs={};if(stubBox){var ss=stubBox.getElementsByTagName('span');for(var si=0;si<ss.length;si++)stubs[ss[si].id]=ss[si];}
+function el(tag,cls){var n=document.createElement(tag);if(cls)n.className=cls;return n;}
+function txt(node,value){var s=String(value==null?'':value).split(/\r?\n/);for(var i=0;i<s.length;i++){if(i)node.appendChild(document.createElement('br'));node.appendChild(document.createTextNode(s[i]));}}
+function bi(parent,zh,en){var z=el('span');z.setAttribute('data-zh','');txt(z,zh);parent.appendChild(z);var e=el('span');e.setAttribute('data-en','');txt(e,en);parent.appendChild(e);}
+function link(parent,cls,href,zh,en,arrow){var a=el('a',cls);a.setAttribute('href',href);if(href.slice(0,4)==='http')a.setAttribute('rel','noopener');bi(a,zh,en);if(arrow)a.appendChild(document.createTextNode(' \u2192'));parent.appendChild(a);}
+function card(it){var a=el('article','fx-card');a.setAttribute('id',it.id);a.setAttribute('data-cat',it.cat);
+ var top=el('div','fx-top'),badge=el('span','fx-badge');bi(badge,it.lzh,it.len);top.appendChild(badge);a.appendChild(top);
+ var h=el('h3'),ha=el('a');ha.setAttribute('href',it.id+'.html');ha.setAttribute('rel','noopener');txt(ha,it.tzh);h.appendChild(ha);if(it.ten&&it.ten!==it.tzh){var sub=el('span','fx-sub');sub.appendChild(document.createTextNode(' / '+it.ten));h.appendChild(sub);}a.appendChild(h);
+ var p=el('p');bi(p,it.nzh,it.nen);a.appendChild(p);
+ if(it.specs&&it.specs.length){var dl=el('dl','fx-specs');for(var i=0;i<it.specs.length;i++){var row=el('div'),dt=el('dt'),dd=el('dd');txt(dt,it.specs[i][0]);txt(dd,it.specs[i][1]);row.appendChild(dt);row.appendChild(dd);dl.appendChild(row);}a.appendChild(dl);}
+ if(it.uses&&it.uses.length){var up=el('p','fx-uses');for(var j=0;j<it.uses.length;j++){var ub=el('span','fx-badge');bi(ub,it.uses[j][0],it.uses[j][1]);up.appendChild(ub);if(j<it.uses.length-1)up.appendChild(document.createTextNode(' '));}a.appendChild(up);}
+ var meta=el('div','fx-meta'),m1=el('span'),k1=el('span','fx-key');bi(k1,'许可','Licence');m1.appendChild(k1);m1.appendChild(document.createTextNode(' '+it.lic));meta.appendChild(m1);meta.appendChild(el('span','fx-sep'));
+ var m2=el('span'),k2=el('span','fx-key');bi(k2,'类目','Category');m2.appendChild(k2);m2.appendChild(document.createTextNode(' '));bi(m2,it.lzh,it.len);meta.appendChild(m2);
+ if(it.stzh){meta.appendChild(el('span','fx-sep'));var m3=el('span'),k3=el('span','fx-key');bi(k3,'状态','Status');m3.appendChild(k3);m3.appendChild(document.createTextNode(' '));bi(m3,it.stzh,it.sten);meta.appendChild(m3);}
+ a.appendChild(meta);
+ var links=el('div','fx-card-links');link(links,'fx-source',it.id+'.html','看详情','Open entry',true);link(links,'fx-source',it.url,'去官网','Official page',true);if(it.code)link(links,'fx-source',it.code,'代码','Code',true);a.appendChild(links);
+ return a;
+}
+function filtered(){var out=[];for(var i=0;i<entries.length;i++){if(cat==='all'||entries[i].cat===cat)out.push(entries[i]);}return out;}
+function render(){var list=filtered();while(grid.firstChild)grid.removeChild(grid.firstChild);var frag=document.createDocumentFragment();var end=Math.min(shown,list.length);for(var i=0;i<end;i++){var node=card(list[i]);var st=stubs[node.id];if(st&&st.parentNode){st.parentNode.removeChild(st);stubs[node.id]=null;}frag.appendChild(node);}grid.appendChild(frag);if(count)count.textContent=String(list.length);if(wrap){var left=list.length-end;if(left>0){wrap.hidden=false;var num=document.getElementById('ms-more-n');if(num)num.textContent=String(left);}else{wrap.hidden=true;}}}
+var chips=bar?bar.querySelectorAll('[data-filter-cat]'):[];
+function setCat(v){cat=v;shown=page;for(var i=0;i<chips.length;i++){chips[i].setAttribute('aria-pressed',chips[i].getAttribute('data-filter-cat')===cat?'true':'false');}render();}
+for(var k=0;k<chips.length;k++){chips[k].addEventListener('click',function(){setCat(this.getAttribute('data-filter-cat'));});}
+if(more)more.addEventListener('click',function(){shown+=page;render();});
+var hash=location.hash?location.hash.slice(1):'';if(hash){try{hash=decodeURIComponent(hash);}catch(_){}for(var h=0;h<entries.length;h++){if(entries[h].id===hash&&h>=shown){shown=h+1;break;}}}
+render();
+if(hash){var target=document.getElementById(hash);if(target&&target.scrollIntoView)try{target.scrollIntoView();}catch(_){}}
+})();</script>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+</nav>
+</body>
+</html>
