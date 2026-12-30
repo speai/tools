@@ -166,11 +166,11 @@
 <dl class="axes">
 <div class="axis" id="dimension-model_access">
 <dt><span data-zh="">模型与开放条件</span><span data-en="">Model &amp; openness</span></dt>
-<dd><span data-zh=""><p>使用自研与视觉语言模型组合的解析管线；具体模型不逐一公开。</p></span><span data-en=""><p>Uses a parsing pipeline combining in-house and vision-language models; individual models are not itemised. This entry records only public capabilities and access boundaries; model versions follow official documentation.</p></span></dd>
+<dd><span data-zh=""><p>使用自研与视觉语言模型组合的解析管线；具体模型不逐一公开。具体模型版本、路由与是否可切换以官方说明为准。</p></span><span data-en=""><p>Uses a parsing pipeline combining in-house and vision-language models; individual models are not itemised. This entry records only public capabilities and access boundaries; model versions follow official documentation.</p></span></dd>
 </div>
 <div class="axis" id="dimension-runtime">
 <dt><span data-zh="">运行位置</span><span data-en="">Where it runs</span></dt>
-<dd><span data-zh=""><p>云端 API 处理，支持分页、异步任务与结构化输出。</p></span><span data-en=""><p>Cloud API processing with paging, asynchronous jobs and structured output. Check official documentation and your contract for enterprise editions, regional availability or local deployment.</p></span></dd>
+<dd><span data-zh=""><p>云端 API 处理，支持分页、异步任务与结构化输出。部署形态、可用区域与并发限制以官方当前说明为准。</p></span><span data-en=""><p>Cloud API processing with paging, asynchronous jobs and structured output. Check official documentation and your contract for enterprise editions, regional availability or local deployment.</p></span></dd>
 </div>
 <div class="axis" id="dimension-local_files">
 <dt><span data-zh="">本地文件</span><span data-en="">Local files</span></dt>
@@ -178,15 +178,15 @@
 </div>
 <div class="axis" id="dimension-background">
 <dt><span data-zh="">关机后的任务</span><span data-en="">Tasks after shutdown</span></dt>
-<dd><span data-zh=""><p>异步作业（提交后回调或轮询）与同步解析；无后台常驻代理。</p></span><span data-en=""><p>Runs when triggered by a task, session or workflow rather than as an always-on local agent; split long jobs into reviewable steps and keep human approval and rollback points so unattended write operations do not run continuously.</p></span></dd>
+<dd><span data-zh=""><p>异步作业（提交后回调或轮询）与同步解析；无后台常驻代理。是否支持后台常驻、定时触发或本地代理以官方说明为准。</p></span><span data-en=""><p>Runs when triggered by a task, session or workflow rather than as an always-on local agent; split long jobs into reviewable steps and keep human approval and rollback points so unattended write operations do not run continuously.</p></span></dd>
 </div>
 <div class="axis" id="dimension-tools">
 <dt><span data-zh="">工具与扩展</span><span data-en="">Tools &amp; extensions</span></dt>
-<dd><span data-zh=""><p>REST API、SDK 与常见数据管道/向量库集成。</p></span><span data-en=""><p>REST API, SDKs and integrations with common data pipelines and vector stores. Open interfaces, connectors and integration scope follow official documentation and your current licence; check permission boundaries and audit capabilities before connecting.</p></span></dd>
+<dd><span data-zh=""><p>REST API、SDK 与常见数据管道/向量库集成。工具清单、调用方式与可扩展范围以官方当前文档为准。</p></span><span data-en=""><p>REST API, SDKs and integrations with common data pipelines and vector stores. Open interfaces, connectors and integration scope follow official documentation and your current licence; check permission boundaries and audit capabilities before connecting.</p></span></dd>
 </div>
 <div class="axis" id="dimension-context">
 <dt><span data-zh="">上下文与记忆</span><span data-en="">Context &amp; memory</span></dt>
-<dd><span data-zh=""><p>按文档或任务处理，不保存跨任务上下文。</p></span><span data-en=""><p>Processes per document or job; no cross-job context is retained. Cross-workspace, cross-tenant or cross-project access requires separate authorization; confirm data isolation and context retention before launch.</p></span></dd>
+<dd><span data-zh=""><p>按文档或任务处理，不保存跨任务上下文。多轮对话、长文档与跨文件任务的实际上限以官方说明为准。</p></span><span data-en=""><p>Processes per document or job; no cross-job context is retained. Cross-workspace, cross-tenant or cross-project access requires separate authorization; confirm data isolation and context retention before launch.</p></span></dd>
 </div>
 <div class="axis" id="dimension-permissions">
 <dt><span data-zh="">权限与限制</span><span data-en="">Permissions &amp; limits</span></dt>
