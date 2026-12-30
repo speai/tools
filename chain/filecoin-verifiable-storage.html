@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Filecoin 可验证存储 · 链上 AI</title>
+<meta content="交集：训练数据与模型权重的长期留存——「谁还持有这份数据」这件事有周期性证明可查，而不是只能相信服务商的状态页。适用范围：官方说明存储方每 24 小时窗口证明一次仍在维护文件，任何观察者都能查历史记录；文件按内容而非 URL 寻址。未解决：该页未列局限，也未对检索延迟、取回速度或长期可用性给出承诺—" name="description"/>
+<link href="https://tools.specul.com/chain/filecoin-verifiable-storage.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Filecoin 可验证存储 · 链上 AI" property="og:site_name"/>
+<meta content="https://tools.specul.com/chain/filecoin-verifiable-storage.html" property="og:url"/>
+<meta content="Filecoin 可验证存储 · 链上 AI" property="og:title"/>
+<meta content="交集：训练数据与模型权重的长期留存——「谁还持有这份数据」这件事有周期性证明可查，而不是只能相信服务商的状态页。适用范围：官方说明存储方每 24 小时窗口证明一次仍在维护文件，任何观察者都能查历史记录；文件按内容而非 URL 寻址。未解决：该页未列局限，也未对检索延迟、取回速度或长期可用性给出承诺—" property="og:description"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="brand.js?v=ce1d4fefe239"></script>
+<link href="brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="chain.css?v=ba898dc76c02" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Filecoin 可验证存储 · 链上 AI","description":"交集：训练数据与模型权重的长期留存——「谁还持有这份数据」这件事有周期性证明可查，而不是只能相信服务商的状态页。适用范围：官方说明存储方每 24 小时窗口证明一次仍在维护文件，任何观察者都能查历史记录；文件按内容而非 URL 寻址。未解决：该页未列局限，也未对检索延迟、取回速度或长期可用性给出承诺—","url":"https://tools.specul.com/chain/filecoin-verifiable-storage.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="https://tools.specul.com/chain/filecoin-verifiable-storage.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/chain/filecoin-verifiable-storage.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/chain/filecoin-verifiable-storage.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/" aria-current="page"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/chain/filecoin-verifiable-storage.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/" aria-current="page"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container ms-page fx-entry">
+<p class="fx-crumb"><a href="index.html"><span data-zh="">← 返回链上 AI</span><span data-en="">← Back to On-chain AI</span></a></p>
+<div class="fx-top"><span class="fx-badge"><span data-zh="">来源标识</span><span data-en="">Provenance</span></span></div>
+<h1><span data-zh="">Filecoin 可验证存储</span><span data-en="">Filecoin verifiable storage</span></h1>
+<p class="fx-entry-lead"><span data-zh="">交集：训练数据与模型权重的长期留存——「谁还持有这份数据」这件事有周期性证明可查，而不是只能相信服务商的状态页。适用范围：官方说明存储方每 24 小时窗口证明一次仍在维护文件，任何观察者都能查历史记录；文件按内容而非 URL 寻址。未解决：该页未列局限，也未对检索延迟、取回速度或长期可用性给出承诺——证明的是「仍在持有」，不等于「随时能快速取回」。页面本身营销表述较多（价格优势、抗审查等），本站不收录这类评价，只引可核的机制句。</span><span data-en="">The intersection: long-term retention of training data and model weights, where "who still holds this data" has a periodic proof anyone can inspect rather than a provider status page to be trusted. Scope: the vendor states that every storage provider proves it is maintaining its files in every 24-hour window, that any observer can check a provider’s track record, and that files are addressed by content rather than by URL. Open: the page lists no limitations and makes no commitment about retrieval latency, fetch speed or long-term availability — the proof says the data is still held, not that it can be fetched quickly. The page carries considerable marketing language (price, censorship resistance); this entry cites only the mechanism statements and does not repeat those evaluations.</span></p>
+<section class="fx-entry-sec"><h2><span data-zh="">关键参数</span><span data-en="">Key specs</span></h2><dl class="fx-specs"><div><dt>证明周期 / proof window</dt><dd>每 24 小时一次</dd></div><div><dt>可查性 / auditability</dt><dd>任何观察者可查存储方历史记录</dd></div><div><dt>寻址方式 / addressing</dt><dd>内容寻址，非 URL</dd></div><div><dt>未承诺 / not committed</dt><dd>检索延迟、取回速度、长期可用性</dd></div></dl></section>
+<section class="fx-entry-sec"><h2><span data-zh="">官方原文怎么说</span><span data-en="">What the source says</span></h2><figure class="fx-evidence">
+<blockquote>Every storage provider proves that they are maintaining their files in every 24-hour window.</blockquote>
+<figcaption><span class="fx-ev-n">1</span> <a href="https://docs.filecoin.io/getting-started/how-storage-works/filecoin-and-ipfs" rel="noopener">https://docs.filecoin.io/getting-started/how-storage-works/filecoin-and-ipfs</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>Any observer can check any storage provider’s track record and will notice if the provider has been faulty or offline in the past.</blockquote>
+<figcaption><span class="fx-ev-n">2</span> <a href="https://docs.filecoin.io/getting-started/how-storage-works/filecoin-and-ipfs" rel="noopener">https://docs.filecoin.io/getting-started/how-storage-works/filecoin-and-ipfs</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>Files are referred to by the data they contain, not by fragile identifiers such as URLs.</blockquote>
+<figcaption><span class="fx-ev-n">3</span> <a href="https://docs.filecoin.io/getting-started/how-storage-works/filecoin-and-ipfs" rel="noopener">https://docs.filecoin.io/getting-started/how-storage-works/filecoin-and-ipfs</a></figcaption>
+</figure></section>
+<section class="fx-entry-sec"><h2><span data-zh="">资料与许可</span><span data-en="">Source and licence</span></h2>
+<dl class="fx-specs">
+<div><dt><span data-zh="">资料时间</span><span data-en="">Source checked</span></dt><dd>2026-11-07</dd></div>
+<div><dt><span data-zh="">许可 / 类型</span><span data-en="">Licence / kind</span></dt><dd>official-specification</dd></div>
+<div><dt><span data-zh="">许可说明</span><span data-en="">Licence evidence</span></dt><dd><a href="https://docs.filecoin.io/getting-started/how-storage-works/filecoin-and-ipfs" rel="noopener">https://docs.filecoin.io/getting-started/how-storage-works/filecoin-and-ipfs</a></dd></div>
+<div><dt><span data-zh="">类目</span><span data-en="">Category</span></dt><dd><span data-zh="">来源标识</span><span data-en="">Provenance</span></dd></div>
+</dl>
+</section>
+<section class="fx-entry-sec"><h2><span data-zh="">同类目还有</span><span data-en="">More in this category</span></h2><ul class="fx-list"><li><a href="c2pa-ai-ml-guidance.html"><span data-zh="">C2PA 面向 AI/ML 的实施指南</span><span data-en="">C2PA guidance for AI and machine learning</span></a></li><li><a href="c2pa-content-credentials.html"><span data-zh="">C2PA 内容凭证</span><span data-en="">C2PA Content Credentials</span></a></li><li><a href="erc721-token-standard.html"><span data-zh="">ERC-721：每个 token 都唯一的 ownership 标准</span><span data-en="">ERC-721: a standard where every token is unique</span></a></li></ul></section>
+<section class="fx-entry-sec"><h2><span data-zh="">下一步</span><span data-en="">Next step</span></h2><ul class="fx-list"><li><a href="https://specul.com/domain-trust.html"><span data-zh="">许可、评测、凭证的判断框架</span><span data-en="">A framework for licences, evals and credentials</span></a></li><li><a href="https://specul.com/topic-agent.html"><span data-zh="">搭智能体：权限、支付与护栏</span><span data-en="">Build agents: permissions, payments, guardrails</span></a></li></ul></section>
+<p><a class="fx-source" href="https://docs.filecoin.io/getting-started/how-storage-works/filecoin-and-ipfs" rel="noopener"><span data-zh="">去官网看原页</span><span data-en="">Open the official page</span> →</a></p>
+<p class="fx-crumb"><a href="index.html"><span data-zh="">← 返回链上 AI</span><span data-en="">← Back to On-chain AI</span></a></p>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</nav>
+</body>
+</html>
