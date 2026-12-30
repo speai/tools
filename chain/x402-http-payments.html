@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>x402：用 HTTP 402 直接为 API 付费 · 链上 AI</title>
+<meta content="交集：把「按次付费」放回 HTTP 语义里——服务端返回 402 与付款指令，客户端付完再取资源，不需要账号、会话或凭据管理。对 AI Agent 的意义是工具调用可以自带预算：Agent 调一个付费 API，付款与取数在同一个请求链路里完成。 适用范围：官方文档把流程写成五步（请求、402 指令、" name="description"/>
+<link href="https://tools.specul.com/chain/x402-http-payments.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="x402：用 HTTP 402 直接为 API 付费 · 链上 AI" property="og:site_name"/>
+<meta content="https://tools.specul.com/chain/x402-http-payments.html" property="og:url"/>
+<meta content="x402：用 HTTP 402 直接为 API 付费 · 链上 AI" property="og:title"/>
+<meta content="交集：把「按次付费」放回 HTTP 语义里——服务端返回 402 与付款指令，客户端付完再取资源，不需要账号、会话或凭据管理。对 AI Agent 的意义是工具调用可以自带预算：Agent 调一个付费 API，付款与取数在同一个请求链路里完成。 适用范围：官方文档把流程写成五步（请求、402 指令、" property="og:description"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="brand.js?v=ce1d4fefe239"></script>
+<link href="brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<link href="chain.css?v=ba898dc76c02" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"x402：用 HTTP 402 直接为 API 付费 · 链上 AI","description":"交集：把「按次付费」放回 HTTP 语义里——服务端返回 402 与付款指令，客户端付完再取资源，不需要账号、会话或凭据管理。对 AI Agent 的意义是工具调用可以自带预算：Agent 调一个付费 API，付款与取数在同一个请求链路里完成。 适用范围：官方文档把流程写成五步（请求、402 指令、","url":"https://tools.specul.com/chain/x402-http-payments.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="https://tools.specul.com/chain/x402-http-payments.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/chain/x402-http-payments.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/chain/x402-http-payments.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/" aria-current="page"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/chain/x402-http-payments.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/" aria-current="page"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<div class="container ms-page fx-entry">
+<p class="fx-crumb"><a href="index.html"><span data-zh="">← 返回链上 AI</span><span data-en="">← Back to On-chain AI</span></a></p>
+<div class="fx-top"><span class="fx-badge"><span data-zh="">支付与结算</span><span data-en="">Payments &amp; settlement</span></span></div>
+<h1><span data-zh="">x402：用 HTTP 402 直接为 API 付费</span><span data-en="">x402: paying for APIs over HTTP 402</span></h1>
+<p class="fx-entry-lead"><span data-zh="">交集：把「按次付费」放回 HTTP 语义里——服务端返回 402 与付款指令，客户端付完再取资源，不需要账号、会话或凭据管理。对 AI Agent 的意义是工具调用可以自带预算：Agent 调一个付费 API，付款与取数在同一个请求链路里完成。<br/>适用范围：官方文档把流程写成五步（请求、402 指令、付款载荷、服务端或 facilitator 验证结算、返回资源），并说明标准本身 0 费用、支持 EVM 批量结算。<br/>跨链扩展：2026-12-16 官方仓库合入 NEAR Intents 的 `exact` 方案规范——客户端可在任一受支持的源链付款，商家在目标链收到指定资产，由 NEAR Intents solver 网络完成中间兑换（x402 标准的首个跨链支付选项）；官方仓库已列该规范与 TypeScript 机制包。<br/>未解决：付款的最终性、退款、争议与合规责任落在具体服务方与链上资产，不在协议层；本站不评价任何 x402 服务的定价或可靠性。</span><span data-en="">The intersection: putting pay-per-call back into HTTP semantics — the server returns 402 plus payment instructions, the client pays, then receives the resource, with no accounts, sessions or credential management. For AI agents this means tool calls can carry their own budget: a paid API call and its payment settle in the same request path.<br/>Scope: the official docs describe a five-step flow (request, 402 instructions, payment payload, verification and settlement by the server or a facilitator, resource) and state that the standard itself has zero fees and supports batched EVM settlement.<br/>Cross-chain extension: on 16 December 2026 the official repository merged the NEAR Intents `exact` scheme spec — the client pays a source asset on any supported origin network, the merchant receives an exact amount of a destination asset on any supported destination network, and the NEAR Intents solver network executes the swap in between (x402's first cross-chain payment option); the official repository lists the spec and a TypeScript mechanism package.<br/>Open: finality, refunds, disputes and compliance sit with the specific service and on-chain asset, not the protocol layer; this entry does not judge any x402 service’s pricing or reliability.</span></p>
+<section class="fx-entry-sec"><h2><span data-zh="">关键参数</span><span data-en="">Key specs</span></h2><dl class="fx-specs"><div><dt>协议基础 / basis</dt><dd>HTTP 402 Payment Required</dd></div><div><dt>费用 / protocol fee</dt><dd>0（标准本身，官方文档）</dd></div><div><dt>结算 / settlement</dt><dd>EVM 批量结算（batch settlement）</dd></div><div><dt>适用对象 / users</dt><dd>服务方、买家、AI Agent</dd></div><div><dt>许可 / license</dt><dd>Apache-2.0（官方文档声明）</dd></div><div><dt>跨链方案 / cross-chain</dt><dd>NEAR Intents `exact` 方案（官方仓库规范，2026-12-16 合入；1Click Swap API 结算）</dd></div><div><dt>协议状态 / status</dt><dd>已部署</dd></div></dl></section>
+<section class="fx-entry-sec"><h2><span data-zh="">官方原文怎么说</span><span data-en="">What the source says</span></h2><figure class="fx-evidence">
+<blockquote>x402 is the open payment standard that enables services to charge for access to their APIs and content directly over HTTP.</blockquote>
+<figcaption><span class="fx-ev-n">1</span> <a href="https://docs.x402.org/" rel="noopener">https://docs.x402.org/</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>It is built around the HTTP `402 Payment Required` status code and allows clients to programmatically pay for resources without accounts, sessions, or credential management.</blockquote>
+<figcaption><span class="fx-ev-n">2</span> <a href="https://docs.x402.org/" rel="noopener">https://docs.x402.org/</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>Native support for machine-to-machine payments, enabling seamless use by AI agents</blockquote>
+<figcaption><span class="fx-ev-n">3</span> <a href="https://docs.x402.org/" rel="noopener">https://docs.x402.org/</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>The `exact` payment scheme for NEAR Intents uses the NEAR Intents 1Click Swap API as the settlement backend. A client pays a source asset on any supported origin network. The resource server (merchant) receives an exact amount of a destination asset on any supported destination network. The NEAR Intents solver network executes the cross-chain swap in between.</blockquote>
+<figcaption><span class="fx-ev-n">4</span> <a href="https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_nearintents.md" rel="noopener">https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_nearintents.md</a></figcaption>
+</figure>
+<figure class="fx-evidence">
+<blockquote>The client pays with a plain transfer to a single-use deposit address and presents the transaction: the asset transfer method is `transaction-proof` in `instrument` mode, with the `upfront` payment flow. 1Click then delivers to the merchant: the asset delivery method is `near-intents`.</blockquote>
+<figcaption><span class="fx-ev-n">5</span> <a href="https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_nearintents.md" rel="noopener">https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_nearintents.md</a></figcaption>
+</figure></section>
+<section class="fx-entry-sec"><h2><span data-zh="">资料与许可</span><span data-en="">Source and licence</span></h2>
+<dl class="fx-specs">
+<div><dt><span data-zh="">资料时间</span><span data-en="">Source checked</span></dt><dd>2026-12-22</dd></div>
+<div><dt><span data-zh="">许可 / 类型</span><span data-en="">Licence / kind</span></dt><dd>official-documentation</dd></div>
+<div><dt><span data-zh="">许可说明</span><span data-en="">Licence evidence</span></dt><dd><a href="https://docs.x402.org/" rel="noopener">https://docs.x402.org/</a></dd></div>
+<div><dt><span data-zh="">类目</span><span data-en="">Category</span></dt><dd><span data-zh="">支付与结算</span><span data-en="">Payments &amp; settlement</span></dd></div>
+<div><dt><span data-zh="">状态</span><span data-en="">Status</span></dt><dd><span data-zh="">生产可用</span><span data-en="">Production</span></dd></div>
+</dl>
+</section>
+<section class="fx-entry-sec"><h2><span data-zh="">同类目还有</span><span data-en="">More in this category</span></h2><ul class="fx-list"><li><a href="acp-agentic-commerce.html"><span data-zh="">ACP：让 AI Agent 走完商家结账</span><span data-en="">ACP: agent-ready merchant checkout</span></a></li><li><a href="ap2-agent-payments.html"><span data-zh="">AP2：Agent Payments Protocol</span><span data-en="">AP2: Agent Payments Protocol</span></a></li><li><a href="mastercard-agent-pay.html"><span data-zh="">Mastercard Agent Pay：卡组织的 Agent 支付框架</span><span data-en="">Mastercard Agent Pay: a card-network framework for agents</span></a></li></ul></section>
+<section class="fx-entry-sec"><h2><span data-zh="">下一步</span><span data-en="">Next step</span></h2><ul class="fx-list"><li><a href="https://specul.com/domain-trust.html"><span data-zh="">许可、评测、凭证的判断框架</span><span data-en="">A framework for licences, evals and credentials</span></a></li><li><a href="https://specul.com/topic-agent.html"><span data-zh="">搭智能体：权限、支付与护栏</span><span data-en="">Build agents: permissions, payments, guardrails</span></a></li></ul></section>
+<p><a class="fx-source" href="https://docs.x402.org/" rel="noopener"><span data-zh="">去官网看原页</span><span data-en="">Open the official page</span> →</a></p>
+<p class="fx-crumb"><a href="index.html"><span data-zh="">← 返回链上 AI</span><span data-en="">← Back to On-chain AI</span></a></p>
+</div>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</nav>
+</body>
+</html>
