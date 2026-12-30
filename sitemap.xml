@@ -460,15 +460,31 @@
   <url><loc>https://tools.specul.com/collection-3d.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/collection-annotation.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/2026.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/chain/2026.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/chain/deep-reads/agent-account-permissions.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/chain/deep-reads/c2pa-and-dataset-provenance.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/chain/deep-reads/</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/chain/deep-reads/verifiable-credentials-for-agents.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/chain/deep-reads/x402-http-402-payments.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/deep-reads/coding-agent-architecture.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/deep-reads/document-ai-pipeline.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/deep-reads/</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/en/2026.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/chain/2026.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/chain/deep-reads/agent-account-permissions.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/chain/deep-reads/c2pa-and-dataset-provenance.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/chain/deep-reads/</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/chain/deep-reads/verifiable-credentials-for-agents.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/chain/deep-reads/x402-http-402-payments.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/en/deep-reads/coding-agent-architecture.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/en/deep-reads/document-ai-pipeline.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/en/deep-reads/</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/en/deep-reads/mcp-protocol-mechanism.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/skills/build-test.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/skills/</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/skills/review.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tools.specul.com/en/skills/structure.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/prompts/</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/skills/build-test.html</loc><priority>0.6</priority></url>
   <url><loc>https://tools.specul.com/skills/</loc><priority>0.6</priority></url>
@@ -519,6 +535,77 @@
   <url><loc>https://tools.specul.com/en/automation/vertex-agent-builder.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/voiceflow.html</loc></url>
   <url><loc>https://tools.specul.com/en/automation/zapier.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/about.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/acp-agentic-commerce.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/actual-computer.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/aethir-network.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/akash-network.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/ap2-agent-payments.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/arbitrum-nitro.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/bittensor-subnet.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/c2pa-ai-ml-guidance.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/c2pa-content-credentials.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/chainlink-data-feeds.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/circle-gateway.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/cloudflare-pay-per-crawl.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/coinbase-cdp-agent-payments.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/cyclonedx-mlbom.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/data-provenance-initiative.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/datadance-chain.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/did-resolution.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/eclipse-dataspace-protocol.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/eigenlayer.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/eip-1271.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/eip-4844-blob-transactions.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/eip-5792-wallet-call-api.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/eip-712.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/eip-7594-peerdas.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/eip-7702-set-code-eoa.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/erc-4337-account-abstraction.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/erc-6551-token-bound-accounts.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/erc-6900-modular-accounts.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/erc-7579-minimal-modular-accounts.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/erc-7683-cross-chain-intents.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/erc-7710-smart-contract-delegation.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/erc-7715-wallet-permissions.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/erc-8004-trustless-agents.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/erc20-token-standard.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/erc721-token-standard.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/ethereum-attestation-service.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/eu-data-act.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/eudi-wallet-arf.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/filecoin-verifiable-storage.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/gensyn.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/golem-network.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/io-net.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/ipfs-cid.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/ipld.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/mastercard-agent-pay.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/mlcommons-croissant.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/nevermined-pay.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/ocean-compute-to-data.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/ocean-protocol.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/oid4vp.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/openid4vc.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/path.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/phala-network.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/prime-intellect.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/render-compute-network.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/safe-smart-account.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/sd-jwt-vc.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/skyfire-agent-payments.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/spdx-3-ai-profile.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/story-protocol.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/stripe-agentic-commerce.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/tee-attestation.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/visa-trusted-agent-protocol.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/w3c-did.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/w3c-odrl.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/w3c-prov-o.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/w3c-vc-data-integrity.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/w3c-verifiable-credentials.html</loc></url>
+  <url><loc>https://tools.specul.com/en/chain/x402-http-payments.html</loc></url>
   <url><loc>https://tools.specul.com/en/chat/chatglm-chat.html</loc></url>
   <url><loc>https://tools.specul.com/en/chat/chatgpt.html</loc></url>
   <url><loc>https://tools.specul.com/en/chat/claude-chat.html</loc></url>
@@ -933,4 +1020,75 @@
   <url><loc>https://tools.specul.com/en/video/synthesia.html</loc></url>
   <url><loc>https://tools.specul.com/en/video/veo.html</loc></url>
   <url><loc>https://tools.specul.com/en/video/vidu.html</loc></url>
+  <url><loc>https://tools.specul.com/chain/about.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/acp-agentic-commerce.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/actual-computer.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/aethir-network.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/akash-network.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/ap2-agent-payments.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/arbitrum-nitro.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/bittensor-subnet.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/c2pa-ai-ml-guidance.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/c2pa-content-credentials.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/chainlink-data-feeds.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/circle-gateway.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/cloudflare-pay-per-crawl.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/coinbase-cdp-agent-payments.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/cyclonedx-mlbom.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/data-provenance-initiative.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/datadance-chain.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/did-resolution.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/eclipse-dataspace-protocol.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/eigenlayer.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/eip-1271.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/eip-4844-blob-transactions.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/eip-5792-wallet-call-api.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/eip-712.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/eip-7594-peerdas.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/eip-7702-set-code-eoa.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/erc-4337-account-abstraction.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/erc-6551-token-bound-accounts.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/erc-6900-modular-accounts.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/erc-7579-minimal-modular-accounts.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/erc-7683-cross-chain-intents.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/erc-7710-smart-contract-delegation.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/erc-7715-wallet-permissions.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/erc-8004-trustless-agents.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/erc20-token-standard.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/erc721-token-standard.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/ethereum-attestation-service.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/eu-data-act.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/eudi-wallet-arf.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/filecoin-verifiable-storage.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/gensyn.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/golem-network.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/io-net.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/ipfs-cid.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/ipld.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/mastercard-agent-pay.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/mlcommons-croissant.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/nevermined-pay.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/ocean-compute-to-data.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/ocean-protocol.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/oid4vp.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/openid4vc.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/path.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/phala-network.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/prime-intellect.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/render-compute-network.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/safe-smart-account.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/sd-jwt-vc.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/skyfire-agent-payments.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/spdx-3-ai-profile.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/story-protocol.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/stripe-agentic-commerce.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/tee-attestation.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/visa-trusted-agent-protocol.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/w3c-did.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/w3c-odrl.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/w3c-prov-o.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/w3c-vc-data-integrity.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/w3c-verifiable-credentials.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/chain/x402-http-payments.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
 </urlset>
