@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/chain/brand.js?v=ce1d4fefe239"></script>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Payment specs in the agent economy: authorisation…</title>
+<meta content="ERC-4337 handles custom accounts without consensus changes; ERC-8004 handles why an unknown agent is trusted; AP2 handles authorisation evidence for…" name="description"/>
+<link href="https://tools.specul.com/en/chain/2026.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Tools" property="og:site_name"/>
+<meta content="https://tools.specul.com/en/chain/2026.html" property="og:url"/>
+<meta content="Payment specs in the agent economy: authorisation…" property="og:title"/>
+<meta content="ERC-4337 handles custom accounts without consensus changes; ERC-8004 handles why an unknown agent is trusted; AP2 handles authorisation evidence for…" property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/chain/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/chain/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/chain/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="/chain/u26.css?v=d695da537a16" rel="stylesheet"/>
+<link href="/chain/site.css?v=ea1ef01f7a54" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Payment specs in the agent economy: authorisation…","description":"ERC-4337 handles custom accounts without consensus changes; ERC-8004 handles why an unknown agent is trusted; AP2 handles authorisation evidence for…","url":"https://tools.specul.com/en/chain/2026.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="Payment specs in the agent economy: authorisation…" name="twitter:title"/><meta content="ERC-4337 handles custom accounts without consensus changes; ERC-8004 handles why an unknown agent is trusted; AP2 handles authorisation evidence for…" name="twitter:description"/><meta content="noindex,follow" name="robots"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/">Learn</a>
+        <a href="https://tools.specul.com/en/" aria-current="page">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/chain/2026.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/" aria-current="page"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="u26-hero"><div class="container">
+<p class="u26-kicker">Chain · 2026 additions · 2026-12-17</p>
+<h1 class="u26-h1">Payment specs in the agent economy:<br/>authorisation, identity, card networks and the x402 draft</h1>
+<p class="u26-lede">ERC-4337 handles custom accounts without consensus changes; ERC-8004 handles why an unknown agent is trusted; AP2 handles authorisation evidence for agent payments; Visa TAP and Mastercard Agent Pay run real card-network transactions; Algorand x402 adds atomic and sponsored transactions to machine payments. The first three have very different status — a mature standard, a Draft and unconfirmed production — while card networks are live but do not replace AP2’s mandate layer. December adds two x402 updates: the released @x402/svm 2.33.0 splits one Solana payment across up to nine recipients, while transaction-proof is a spec-only draft in which the buyer broadcasts and presents a hash.</p>
+<p class="u26-note">Separating live / Draft / unconfirmed-production / card-network-live / technical-integration is the point of this page. Do not write “has a spec” as “widely used”, or “card networks are live” as “AP2 is deployed”.</p>
+</div></section>
+<section class="u26-section"><div class="container">
+<figure class="u26-figure"><svg aria-label="Timeline" class="vz-svg" role="img" viewbox="0 0 760 258" xmlns="http://www.w3.org/2000/svg">
+<text class="vz-t-dim" text-anchor="end" x="104" y="27">2026-11-23</text>
+<line class="vz-axis" x1="120" x2="120" y1="10" y2="54"></line>
+<circle cx="120" cy="22" r="6" style="fill:var(--cat-teal)"></circle>
+<text class="vz-t-strong" x="140" y="27">Algorand x402</text>
+<text class="vz-t-dim" x="140" y="47">Agreement / Payment</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="75">2026-04-28</text>
+<line class="vz-axis" x1="120" x2="120" y1="58" y2="102"></line>
+<circle cx="120" cy="70" r="6" style="fill:var(--cat-teal)"></circle>
+<text class="vz-t-strong" x="140" y="75">AP2</text>
+<text class="vz-t-dim" x="140" y="95">Agreement / Payment</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="123">2026-01-29</text>
+<line class="vz-axis" x1="120" x2="120" y1="106" y2="150"></line>
+<circle cx="120" cy="118" r="6" style="fill:var(--cat-teal)"></circle>
+<text class="vz-t-strong" x="140" y="123">ERC-8004</text>
+<text class="vz-t-dim" x="140" y="143">Protocol / identity</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="171">2025-10</text>
+<line class="vz-axis" x1="120" x2="120" y1="154" y2="198"></line>
+<circle cx="120" cy="166" r="6" style="fill:var(--cat-teal)"></circle>
+<text class="vz-t-strong" x="140" y="171">Visa TAP + Mastercard Agent Pay</text>
+<text class="vz-t-dim" x="140" y="191">Protocol / Card Organization</text>
+<text class="vz-t-dim" text-anchor="end" x="104" y="219">2021-09</text>
+<line class="vz-axis" x1="120" x2="120" y1="202" y2="246"></line>
+<circle cx="120" cy="214" r="6" style="fill:var(--cat-teal)"></circle>
+<text class="vz-t-strong" x="140" y="219">ERC-4337</text>
+<text class="vz-t-dim" x="140" y="239">protocol / account abstraction</text></svg><figcaption>Newest first; ERC-4337 is a 2021 standard still foundational in 2026; TAP, Agent Pay, ERC-8004, AP2 and Algorand x402 sit alongside it.</figcaption></figure>
+<div class="u26-grid">
+<article class="u26-card" id="allium-agent-payments-q3">
+<div class="u26-meta"><span class="u26-badge">2026-12-29</span><span class="u26-tag">Update / update</span></div>
+<h2>Allium: 68.3M stablecoin agent payments in Q3, but average ticket falls to ~$0.054 and counts include noise</h2>
+<p class="u26-p">Allium’s Q3 report, published on 28 December and circulated by Jay Yu and others on 29 December, counted about 68.3 million AI-agent-related stablecoin payments, more than three times Q1’s roughly 13.4 million; active agent wallets exceeded 38,000 and peaked near 52,000 in August; the average ticket fell from $0.23 in Q1 to $0.054, pointing to fragmented, high-frequency micropayments rather than large settlements. Base led with 20.43 million payments, ahead of BNB Chain (8.79M), Polygon (7.53M) and Solana (3.9M); USDC remained the main unit. The report warns that counts include internal transfers, grid bots and failed transactions and are not equivalent to verified real purchases by AI agents.</p>
+<dl class="u26-dl"><dt>Payments</dt><dd>About 68.3M in Q3, more than 3× Q1’s ~13.4M; active agent wallets &gt;38,000, peaking near 52,000 in August.</dd><dt>Average ticket</dt><dd>Average fell from $0.23 in Q1 to $0.054 in Q3 — more fragmented, high-frequency micropayments.</dd><dt>Chains</dt><dd>Base ~20.43M, BNB Chain 8.79M, Polygon 7.53M, Solana 3.9M; USDC is the main unit.</dd><dt>Caveats</dt><dd>Counts include internal transfers, grid bots and failed transactions; the author warns they are not verified real agent purchases.</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>A reality check for the agent-economy payments narrative: counts are rising but tickets are cents and methodology is noisy, showing how far it remains from real commercial settlement; useful for evaluating on-chain payment projects and data definitions.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>The methodology includes internal transfers, grid bots and failed transactions, so it is not verified real agent consumption; figures come from the Allium report and secondary coverage, and the full report was not retrieved here; counts, wallets and averages are report figures, not an independent audit; not token or investment advice.</p></div>
+<p class="u26-src">Sources：<a href="https://x.com/jaydabbler/status/2005740826073186505" rel="noopener" target="_blank">Jay Yu’s analysis of the Allium report (29 December)</a> · <a href="https://www.aicoin.com/zh-Hans/article/517013" rel="noopener" target="_blank">AiCoin: Q3 agent-payment data report</a> · <a href="https://finance.sina.com.cn/blockchain/roll/2026-12-29/doc-inhktkzs8572754.shtml" rel="noopener" target="_blank">Sina Finance: Allium Q3 report coverage (29 December)</a> · <a href="https://tools.specul.com/en/chain/2026.html#allium-agent-payments-q3" rel="noopener" target="_blank">Full story</a></p>
+</article>
+<article class="u26-card" id="datadance-chain-mainnet">
+<div class="u26-meta"><span class="u26-badge">2026-12-28</span><span class="u26-tag">链 / AI 数据资产</span></div>
+<h2>DataDance Chain 主网上线：面向 AI 数据资产的 EVM L2，采用 ERC-7962 草案与 TEE/MPC/ZK</h2>
+<p class="u26-p">DataDance 12-28 在香港宣布 DataDance Chain（DDC）主网上线：EVM 兼容的以太坊 L2，采用链下保存原始个人数据、链上登记资产凭证/授权/结算的混合架构，结合 TEE、MPC 与 ZK 做隐私保护；DDC7962 是实现其团队参与合著、仍在审阅中的 ERC-7962 提案，以 key hash 把资产所有权与交易提交分离，支持第三方代付 gas 与密钥轮换。官方称截至 2026-12 近 100 万注册用户、代币化 170 万条真实世界数据记录；主网后优先做测试网资产迁移、分阶段上线浏览器与跨链桥。</p>
+<dl class="u26-dl"><dt>Architecture</dt><dd>以太坊 L2，EVM 兼容，支持 Solidity；原生协议扩展、系统交易与预编译合约用于加密验证、数据授权、交易结算与自动化分润。</dd><dt>隐私 / privacy</dt><dd>原始个人数据链下；资产凭证、授权与结算记录可链上登记/验证；TEE + MPC + ZKP。</dd><dt>Standard</dt><dd>DDC7962 为 ERC-7962 提案实现（团队合著、仍在审阅）；key hash 所有权分离资产所有权与交易提交，支持第三方 gas 赞助与密钥轮换。</dd><dt>状态与边界 / status and limits</dt><dd>主网 12-28 上线；测试网资产迁移、区块浏览器与跨链桥分阶段部署；近 100 万注册用户与 170 万条记录为项目方自报；未披露独立审计/TPS/验证者数据；ERC-7962 仍在审阅。</dd></dl>
+<div class="u26-block"><b>为什么值得看</b><p>它代表「AI 数据资产化」的一个真实链上样本：把数据授权、收益分配和隐私计算写成链上凭证与结算规则，并尝试用 ERC-7962 解决钱包地址关联问题；对评估 AI×数据权属方向有参考价值。</p></div>
+<div class="u26-block u26-boundary"><b>边界 / 它没主张什么</b><p>主网刚上线，跨链桥与区块浏览器仍分阶段部署，风险高于成熟 L2；用户数、数据记录数、合规意见均为项目方自报/单方委托；ERC-7962 仍在审阅，未成为最终标准；未披露独立安全审计、去中心化程度、验证者集合或真实交易量；不构成代币价格或收益判断。</p></div>
+<p class="u26-src">来源：<a href="https://www.manilatimes.net/2026/12/29/tmt-newswire/globenewswire/datadance-chain-mainnet-goes-live-advancing-a-compliant-data-asset-infrastructure-for-the-ai-era/2498368" rel="noopener" target="_blank">The Manila Times / GlobeNewswire（12-29）</a></p>
+</article>
+<article class="u26-card" id="x402-near-intents-cross-chain">
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag">Machine payments / cross-chain x402</span></div>
+<h2>x402 adds its first cross-chain payment option with NEAR Intents: agents pay in a supported asset while merchants receive on their chain</h2>
+<p class="u26-p">NEAR Intents announced on 21 December that its cross-chain payment scheme has been merged into the x402 specification as x402’s first native cross-chain payment option (the spec was approved and merged on 16 December). After an API payment request, the agent selects a supported asset, receives a quote including swap and routing fees, and sends funds to a one-time address on the source chain; NEAR Intents’ solver network handles cross-chain conversion and delivers the merchant’s requested asset and amount on its chosen chain, and the API serves the response only after a payment facilitator confirms delivery. The spec includes refunds and return of unused surplus. As of 23 December, the SDK was still in development, with no general fee schedule or settlement-time figures disclosed.</p>
+<dl class="u26-dl"><dt>Status and dates</dt><dd>Specification merged on 16 December; NEAR Intents announced on 21 December; the first native cross-chain payment option</dd><dt>Flow</dt><dd>Agent picks an asset and gets a fee-inclusive quote → sends funds to a one-time source-chain address → solvers convert and deliver on the target chain → facilitator confirms before the API serves</dd><dt>Refunds and status</dt><dd>Spec includes refunds and return of unused surplus; as of 23 December the SDK was not released, and fee schedule and settlement times were undisclosed</dd><dt>Context</dt><dd>NEAR Foundation joined the x402 Foundation in July 2026; NEAR Intents also participates in Stripe and Tempo’s Machine Payments Protocol</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>This is a first step from same-chain stablecoin payments toward cross-chain settlement in x402, addressing the real problem of an agent holding USDC on Arbitrum while a merchant wants USDC on Base. But the spec precedes a usable SDK, so it should be treated as not yet deployed.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>This is a merged specification, not a production SDK; there is no public fee schedule, settlement time or real volume data; custodian and counterparty risks of NEAR Intents solvers were not independently audited; do not claim x402 supports arbitrary cross-chain payments; no model price numbers.</p></div>
+<p class="u26-src">Sources：<a href="https://chainexpress.net/2026/12/22/x402-adds-near-intents-to-its-payment-specification-for-cross-chain-purchases/" rel="noopener" target="_blank">Chain Express: x402 adds NEAR Intents (22 December)</a> · <a href="https://www.cryptoninjas.net/news/near-intents-unlocks-cross-chain-crypto-payments-for-ai-agents-with-new-x402-scheme/" rel="noopener" target="_blank">CryptoNinjas (23 December)</a> · <a href="https://cryptopeas.com/2026/12/22/x402-specifies-how-ai-agents-can-pay-across-chains-with-near-intents/" rel="noopener" target="_blank">CryptoPeas (22 December)</a></p>
+</article>
+<article class="u26-card u26-card--media" id="sui-agent-payments">
+<div class="u26-meta"><span class="u26-badge">2026-12-17</span><span class="u26-tag">Machine payments / x402</span></div>
+<figure class="u26-card-fig"><img alt="移动支付示意（非 Sui 产品界面）；Sui Agent Payments 用 USDC 与链上预算合约让 agent 按次付费。" decoding="async" height="450" loading="lazy" src="/chain/assets/updates/sui-agent-payments.webp" width="800"/><figcaption><span class="u26-fig-cap">移动支付示意（非 Sui 产品界面）；Sui Agent Payments 用 USDC 与链上预算合约让 agent 按次付费。</span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Mobile_Payment.jpg" rel="noopener" target="_blank">Richard Tanzer Fotografie / VeroPay</a> · CC BY-SA 3.0 · Wikimedia Commons</span></figcaption></figure>
+<h2>Sui Agent Payments enters mainnet public beta: x402 with a self-custodied USDC vault and on-chain budget limits</h2>
+<p class="u26-p">Sui launched Agent Payments in public beta on its mainnet on 17 December: using x402 as the payment standard, users deposit USDC into a self-custodied vault and Sui smart contracts enforce total budget, per-transaction caps and expiry at settlement, with agents connecting through an MCP server; every payment produces an on-chain receipt and gas is sponsored. The launch catalogue lists 50+ pay-per-call services (54 named), including Alibaba Cloud Model Studio, Walrus, OpenRouter, Groq and Mistral. Third-party analysts caution that real agent purchasing is still a small share of x402 transactions, so actual usage on Sui needs continued observation.</p>
+<dl class="u26-dl"><dt>Status</dt><dd>Sui mainnet public beta; built on the x402 standard</dd><dt>Funds</dt><dd>Self-custodied USDC vault; settled by Sui smart contracts</dd><dt>Limits</dt><dd>Contract-enforced total budget, per-payment cap and expiry</dd><dt>Access</dt><dd>MCP server; sponsored gas; on-chain receipt per payment</dd><dt>Catalogue</dt><dd>50+ pay-per-call services at launch (54 listed)</dd><dt>Examples</dt><dd>Alibaba Cloud Model Studio, Walrus, OpenRouter, Groq, Mistral and more</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>It moves pay-per-call from prepaid API keys to on-chain authorisation: an agent can hold a budget credential with a total cap, per-payment limit and expiry, and merchants no longer need an account for every agent.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Public-beta volume and real demand are unproven; the x402 ecosystem faces wash-trading and Sybil concerns; mainland China strictly regulates virtual-currency business, so this pilot should not be treated as a compliant domestic payment scheme.</p></div>
+</article>
+<article class="u26-card" id="actual-cpp">
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag">Chain / decentralised inference engine</span></div>
+<h2>Actual Computer open-sources actual-cpp: an MIT llama.cpp fork cutting 250K follow-up first-token latency by 15%</h2>
+<p class="u26-p">MIT llama.cpp fork from the Subnet 95 team, powering the Actual client on Macs, DGX Spark and consumer NVIDIA cards. Adds CUDA/Metal kernels and per-sequence KV blocks; the official blog on DGX Spark with Qwen3.8-27B Q4_K_M reports 250K follow-up first token 1.79s vs 2.10s (-15%), 92 vs 73 tok/s at 16 streams and +28% on 4K prompts.</p>
+<dl class="u26-dl"><dt>Project</dt><dd>Actual Computer open-sourced its production inference engine actual-cpp under MIT; it forks llama.cpp, keeps every upstream commit hash and supports two-way merging or cherry-picking; the Actual client (macOS Apple Silicon, Linux, Windows, DGX Spark, consumer NVIDIA plus source builds for ROCm/CPU) embeds it and exposes a local OpenAI-compatible API.</dd><dt>Benchmarks</dt><dd>Official blog, 21 December: alternating runs in November 2026 on DGX Spark with Qwen3.8-27B Q4_K_M, speculative decoding off and GPU clocks capped. A 250K-context follow-up returned the first token in 1.79s vs llama.cpp v1.0.0's 2.10s (~15% lower); 16 concurrent streams reached 92 vs 73 tok/s; 4K prompts averaged +28% across 2–16 streams; M3 Ultra gained 21% on 512-token prompts across 32–64 streams and M2 Ultra 7%.</dd><dt>What changed</dt><dd>NVIDIA: int8 prefill GEMMs, fused f16 GEMM, flash attention that skips KV chunks hidden by the mask, few-row multiply on by default for DGX Spark; Apple GPUs: Metal few-row extended from 16 to 64 rows on M1–M4 and tensor-API GEMM on M5-class chips; shared KV blocks allocated per sequence; batched multi-slot decode and parallel sampling; the server adds strict memory fitting (`--fit-strict`), a bounded `/v1/responses` store and a `tool_choice: required` fix.</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>It breaks the long-context multi-turn local serving bottleneck into auditable kernel, KV-block and scheduling changes, with a public FORK.md inventory and two-way-mergeable history; a more auditable reference than a black-box acceleration pack for teams serving open models on DGX Spark, Macs or consumer GPUs.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>All speed figures are Actual's own: one model (Qwen3.8-27B Q4_K_M), speculative decoding off, capped Spark GPU clocks and geometric means, with no independent reproduction; quantisation, context and hardware change the gains (M2 Ultra mixed load was -0.5%); they do not validate network performance or token value; no prebuilt packages exist outside the client; no pricing numbers.</p></div>
+<p class="u26-src">Sources：<a href="https://actual.inc/blog/in-search-of-perfection" rel="noopener" target="_blank">Actual Computer blog: In Search of Perfection (21 December)</a> · <a href="https://github.com/actual-computer/actual-cpp" rel="noopener" target="_blank">GitHub: actual-computer/actual-cpp (MIT)</a> · <a href="https://actual.inc/blog/in-search-of-perfection" rel="noopener" target="_blank">Actual blog (10 benchmark charts and test conditions)</a> · <a href="https://tools.specul.com/en/chain/2026.html#actual-cpp" rel="noopener" target="_blank">Full story</a></p>
+</article><article class="u26-card" id="shibarium-first-x402">
+<div class="u26-meta"><span class="u26-badge">2026-12-16</span><span class="u26-tag">x402 / payments</span></div>
+<h2>Shibarium settles its first x402 payment: a 0.01 WBONE test with a gas-paying facilitator</h2>
+<p class="u26-p">Shiba Inu developer Mazrael announced on 16 December that x402 payments are live on Shibarium, with the first 0.01 wrapped BONE (WBONE) test transaction settled at 02:19 UTC. A facilitator paid about 0.0001 BONE in gas, so the payer only signed and needed no gas. It supports six tokens — USDC, USDT, DAI, SHIB, TREAT and WBONE — with one-time Permit2 approval; the facilitator code uses Permit2 and the Coinbase x402 proxy at the same address and is on GitHub. As of the morning of 16 December there had been no SHIB payment and the payer was not confirmed to be an AI agent. Background: Coinbase launched x402 in May 2025; the Linux Foundation took it over in April 2026, and the x402 Foundation started on 14 July with 40 members including Google, Visa and Mastercard.</p>
+<dl class="u26-dl"><dt>Chain</dt><dd>Shibarium</dd><dt>First tx</dt><dd>2026-12-16 02:19 UTC, 0.01 WBONE (test)</dd><dt>Gas</dt><dd>Facilitator pays ~0.0001 BONE; payer only signs</dd><dt>Tokens</dt><dd>USDC / USDT / DAI / SHIB / TREAT / WBONE</dd><dt>Auth</dt><dd>One-time Permit2; facilitator uses Permit2 + Coinbase x402 proxy at the same address</dd><dt>Status</dt><dd>Code on GitHub; AI-agent payer not confirmed</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>x402 turns HTTP 402 into a machine-callable paid endpoint; Shibarium adds a Layer-2 settlement path and demonstrates the typical wallet experience of facilitator-paid gas plus Permit2.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>The first transaction is a 0.01 WBONE test and there has been no SHIB payment, so it says nothing yet about real demand; the payer is not confirmed to be an AI agent; the code/contracts have no third-party audit, and Permit2 and facilitators carry custody/abuse risk; assess Shibarium liquidity and bridge risk yourself.</p></div>
+<p class="u26-src">Sources：<a href="https://coindesk.cc/story/2026/12/shibarium-first-x402-payment-shib-ai-rail" rel="noopener" target="_blank">CoinDesk.cc report</a> · <a href="https://cryptocompass.com/articles/shiba-inu-enters-ai-payment-economy-as-shibarium-settles-first-x402-transaction" rel="noopener" target="_blank">CryptoCompass</a></p>
+</article>
+<article class="u26-card" id="groth16-batch-verifier">
+<div class="u26-meta"><span class="u26-badge">2026-12-13</span><span class="u26-tag">ZK / verification tool</span></div>
+<h2>ZK toolchain: open Groth16 batch verifier amortizing pairings</h2>
+<p class="u26-p">An open Groth16 batch verifier amortizes pairing checks across multiple proofs, cutting on-chain verification cost.</p>
+<dl class="u26-dl"><dt>Method</dt><dd>Multi-proof pair batch dilution</dd><dt>Target</dt><dd>on-chain verification cost</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>Batch verification amortises proof-checking costs, a practical optimisation for high-throughput ZK applications (payments, rollups).</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Source is a public repo relayed by media, not independently reproduced; implementation and audit status require reading the repo.</p></div>
+<p class="u26-src">Sources：<a href="https://github.com/" rel="noopener" target="_blank">Public repo (second-hand)</a></p>
+</article><article class="u26-card" id="ethereum-pq-devnet-2">
+<div class="u26-meta"><span class="u26-badge">2026-12-08</span><span class="u26-tag">Post-quantum / testnet</span></div>
+<h2>Ethereum pq-devnet-2 live: 65,536 validators on hash-based signatures</h2>
+<p class="u26-p">Ethereum’s second post-quantum development network, pq-devnet-2, went live on 8 December, scaling from roughly 10,000 validators on 20 nodes in the first round to 65,536 validators across 182 nodes and eight consensus clients. Validator votes use hash-based signatures (leanXMSS) from the first block, aggregated with a minimal zkVM (leanVM). The network has been producing blocks and reaching finality since launch. The question is not whether hash signatures work, but what block and finality timing do when every vote carries signatures far larger than BLS.</p>
+<dl class="u26-dl"><dt>Scale</dt><dd>65,536 validators / 182 nodes / 8 consensus clients (first round: ~10,000 / 20)</dd><dt>Signatures</dt><dd>leanXMSS hash-based signatures aggregated with the leanVM minimal zkVM</dd><dt>Status</dt><dd>Producing blocks and reaching finality; a development testnet, not mainnet</dd><dt>Tracking</dt><dd>The EF post-quantum security team (formed January 2026) tracks work publicly at pq.ethereum.org with weekly interop testing across 10+ client teams</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>Signature size eats directly into the block budget: the aggregation machinery has to hold block and finality timing after every vote switches to hash signatures, and this 65k-validator round exists to push that boundary. Mainnet timing is unset; testnet data feeds later decisions.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Sourcing note: no first-party blog.ethereum.org or EF blog announcement page was found; the scale, client count, block production and finality come from consistent reporting by ChainCatcher, cryptonite.ae, AInvest and others, with the leanXMSS/leanVM direction and weekly interop testing corroborated by the ethereum.org roadmap security page. Treat the testnet explorer and pq.ethereum.org as the reference. This is a development testnet, not a mainnet upgrade timetable.</p></div>
+<p class="u26-src">Sources：<a href="https://www.chaincatcher.com/en/article/2311263" rel="noopener" target="_blank">ChainCatcher report</a> · <a href="https://ethereum.org/zh/roadmap/security/" rel="noopener" target="_blank">ethereum.org roadmap: security</a></p>
+</article><article class="u26-card" id="aptos-pq-devnet">
+<div class="u26-meta"><span class="u26-badge">2026-12-08</span><span class="u26-tag">Post-quantum / account signatures</span></div>
+<h2>Aptos post-quantum signatures live on Devnet: opt-in, same address and assets</h2>
+<p class="u26-p">Aptos announced on 8 December that its SLH-DSA post-quantum account signatures are built, tested and live on Devnet (feature flag 107; CertiK confirmed the devnet enablement on 4 December, with Testnet and Mainnet still off). The scheme is AIP-137: SLH-DSA-SHA2-128s, the hash-based signature standardized by NIST as FIPS 205. Account holders can opt into post-quantum keys through the existing key-rotation mechanism, without changing addresses or moving assets. A governance proposal is planned for the week of 14 December with a one-week vote; mainnet activation would follow immediately if approved.</p>
+<dl class="u26-dl"><dt>Scheme</dt><dd>SLH-DSA-SHA2-128s (FIPS 205; AIP-137, authored by Alin Tomescu)</dd><dt>Signature cost</dt><dd>7,856-byte signatures vs 64 for Ed25519; verification ~294µs vs ~60µs (x86-64 benchmark)</dd><dt>Switch</dt><dd>Voluntary opt-in via key rotation; address and assets unchanged</dd><dt>Status</dt><dd>Live on Devnet (flag 107); governance vote not started; the consensus-layer upgrade is a separate Q1 2027 target</dd><dt>SDK</dt><dd>Japtos 2.0+ supports PQ accounts (BouncyCastle; 48-byte three-seed private key, 32-byte public key, 7,856-byte signature)</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>Hash-based assumptions are simpler than lattice ones, and Aptos explicitly chose the smaller-attack-surface route — with the cost stated outright in the proposal: signatures ~123x larger, verification about five times slower. The address-preserving opt-in keeps migration cost minimal, and the separation of account address from authorization keys is what makes it possible.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Mainnet activation depends on the governance vote: the week-of-14-December submission is a plan, not a fact until it happens. The 294/60µs and byte figures are AIP-137 benchmarks, not production measurements; the proposal itself lists network traffic, congestion and storage growth as risks under wide adoption. Checked against crypto.news (9 Dec) and aptos.dev docs; the official announcement is an Aptos X post.</p></div>
+<p class="u26-src">Sources：<a href="https://crypto.news/aptos-quantum-resistant-signatures-devnet-governance/" rel="noopener" target="_blank">crypto.news report</a> · <a href="https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md" rel="noopener" target="_blank">AIP-137 proposal</a> · <a href="https://aptos.dev/build/sdks/java-sdk" rel="noopener" target="_blank">Aptos docs: Java SDK</a></p>
+</article><article class="u26-card" id="interoperable-context">
+<div class="u26-meta"><span class="u26-badge">2026-12-07</span><span class="u26-tag">Protocol / public initiative</span></div>
+<h2>Interoperable Context: four companies pledge portable agent skills</h2>
+<p class="u26-p">NVIDIA, Microsoft, OpenAI and Notion published an open letter on Monday 7 December, committing to expand support for interoperable-context standards: adopt and extend standards that exist, and develop those that do not, so skills, plugins and instructions can move between agents.</p>
+<dl class="u26-dl"><dt>Signatories</dt><dd>NVIDIA, Microsoft, OpenAI, Notion</dd><dt>Form</dt><dd>An open letter inviting others to join, not a specification</dd><dt>Prior work</dt><dd>The letter names MCP, AGENTS.md, Agent Skills and Agent Plugins as “just the start”</dd><dt>Privacy</dt><dd>Conversation history, memory and personalisation may reasonably stay within a single agent or platform</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>Re-teaching skills and context after switching agents is a real cost in multi-agent workflows. The letter turns portable skills into a shared commitment; the next thing to track is whether standards actually land.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>This is a public initiative, not an effective standard: there is no version number, conformance test or timetable. The letter also says vendors outside the group can improve compatibility through APIs. We do not treat reported coalition size or commercial motives as facts.</p></div>
+<p class="u26-src">Sources：<a href="https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect" rel="noopener" target="_blank">The Verge (quotes the open letter)</a></p>
+</article><article class="u26-card" id="x402-svm-splits">
+<div class="u26-meta"><span class="u26-badge">2026-12-01</span><span class="u26-tag">Payment implementation / released</span></div>
+<h2>x402 SVM splits: one payment to up to nine recipients</h2>
+<p class="u26-p">The x402 Foundation published @x402/svm 2.33.0 on npm on 1 December: the exact scheme allows one Solana payment to split across a merchant plus up to eight additional recipients (nine legs) in a single transaction, for platform fees, revenue shares and referral commissions. The same version fixes verification that accepted a facilitator fee payer named inside protocol instructions.</p>
+<dl class="u26-dl"><dt>Package / date</dt><dd>@x402/svm 2.33.0；npm 2026-12-01；tag latest</dd><dt>Splits</dt><dd>Merchant + up to 8 additional payees, total of 9 legs; amount in absolute units.</dd><dt>Limits</dt><dd>Extra payees’ total must be less than the total amount; merchant balance must be above 0; v0/legacy ≤1232 bytes, v1 ≤4096 bytes.</dd><dt>Advertised</dt><dd>Facilitator declares via maxSplits; ataCreationSponsored decides whether to create token accounts on behalf (rent about 0.002 SOL)</dd><dt>Verification fix</dt><dd>Fee payer appearing in protocol instructions is invalid; reports invalid_exact_svm_payload_transaction_fee_payer_transferring_funds</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>It turns "one call, multiple payees" from a concept into a released SDK capability: platform fees, revenue shares and referral commissions settle in one atomic transaction instead of several requests. For teams using x402 for machine payments, this is a December feature they can upgrade to directly.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Message-size limits mean the practical number of extra recipients can be below eight; splits depend on a facilitator advertising maxSplits and are not universal. The changelog does not describe an exploited incident for the fee-payer fix, so it cannot be written up as "fixed an attack". The Python package x402 2.30.0 appeared on 02 December but its description does not mention splits — whether it includes them needs testing. Source is a third-party reading of the official changelog and spec, not a directly verified x402 Foundation page.</p></div>
+<p class="u26-src">Sources：<a href="https://solanahub.de/en/news/x402-svm-split-zahlungen" rel="noopener" target="_blank">SolanaHub report (12-03, cites official changelog and spec)</a></p>
+</article><article class="u26-card" id="x402-transaction-proof">
+<div class="u26-meta"><span class="u26-badge">2026-12-01</span><span class="u26-tag">Payment protocol / draft</span></div>
+<h2>x402 transaction-proof: the buyer broadcasts and presents a hash</h2>
+<p class="u26-p">x402 PR #4545 opened on 1 December adds transaction-proof: the buyer broadcasts an ERC-20 or native ETH transfer and presents the transaction hash; the facilitator submits nothing and only reads the chain to mark the hash as spent. It belongs to the client-submitted (payment proof) method family and supersedes the January TXID payload draft #1004.</p>
+<dl class="u26-dl"><dt>PR / status</dt><dd>#4545, proposed on 2026-12-01 09:39 UTC; Draft</dd><dt>Flow</dt><dd>paymentFlow=upfront; resource server calls /settle directly, doesn’t call /verify</dd><dt>Binding</dt><dd>signature (default), commitment, instrument; EVM supports signature and instrument</dd><dt>Key</dt><dd>network + ":" + transactionId</dd><dt>Implementation</dt><dd>spec-only; main branch has no TS / Go / Python implementation</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>It flips who submits the transaction and who pays gas: the buyer broadcasts first and the facilitator only reads the chain, removing the submission step. For researchers of minimal-trust agent payment paths, it is a clear December specification direction — but spec-only, so far from usable.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>The PR remains a draft specification with no implementation in any language on main (60d7693, 2026-12-01); the commitment mode is undefined on EVM because calldata suffixes break some contract transfers. Payment is upfront with no defined refund path, and proof validity is bounded by maxTimeoutSeconds. It is not an active standard; the verification was a third-party reproduction on a Base fork and cannot be written up as x402 support.</p></div>
+<p class="u26-src">Sources：<a href="https://llm4agents.com/blog/x402-exact-transaction-proof-pay-first-consumption-key-finality-audit" rel="noopener" target="_blank">LLM4Agents technical analysis (12-01, PR link + reproduction)</a></p>
+</article><article class="u26-card" id="algorand-x402">
+<div class="u26-meta"><span class="u26-badge">2026-11-23</span><span class="u26-tag">Protocol / payments</span></div>
+<h2>Algorand x402: atomic and sponsored transactions</h2>
+<p class="u26-p">Algorand has extended its x402 support from the February technical integration to atomic and sponsored transactions: multiple actions settle together or fail together; a facilitator or service can cover network fees for gasless payment flows. x402 uses CAIP-2 network identifiers, with Algorand mainnet USDC among the default assets.</p>
+<dl class="u26-dl"><dt>network</dt><dd>Algorand Mainnet / Testnet（CAIP-2）</dd><dt>asset</dt><dd>USDC（ASA 31566704）</dd><dt>atomic</dt><dd>Group trades all-or-nothing</dd><dt>sponsored</dt><dd>facilitator pays network fees on behalf</dd><dt>status</dt><dd>Tech integration is live; transaction volume not disclosed</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>The hard part of agent payments is not “can pay” but making payment, authorisation and usage accounting either all hold or all roll back. Algorand’s native atomic grouping puts them into one settlement unit; sponsored transactions let an agent without ALGO pay first. For pay-per-call APIs, paid MCP tools and M2M settlement, it is a notable step in x402’s multi-chain expansion.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Atomic grouping is an Algorand ledger capability, not a new cross-chain x402 standard; sponsored transactions still leave credit and compliance risk with the facilitator. Official pages disclose no live volume, failure rate or merchant count, and the 2026-11-23 report is secondary. It does not claim x402 is at large-scale production on Algorand, or that atomic transactions eliminate payment disputes.</p></div>
+<p class="u26-src">Sources：<a href="https://algorand.co/agentic-commerce/x402" rel="noopener" target="_blank">Algorand x402 official page</a> · <a href="https://algorand.co/agentic-commerce/x402/developers" rel="noopener" target="_blank">Algorand x402 developers</a> · <a href="https://coinmarketcap.com/community/articles/69f4ac0a7f48160f05edf0c4/" rel="noopener" target="_blank">CoinMarketCap report (2026-11-23)</a></p>
+</article><article class="u26-card" id="ap2">
+<div class="u26-meta"><span class="u26-badge">2026-04-28</span><span class="u26-tag">Protocol / payments</span></div>
+<h2>AP2: v0.2 and donation to the FIDO Alliance</h2>
+<p class="u26-p">Google donated AP2 to FIDO and released v0.2 with Human Not Present autonomous payments; Checkout / Payment mandates, each open or closed, signed with SD-JWT.</p>
+<dl class="u26-dl"><dt>introduced</dt><dd>2025-09</dd><dt>v0.2</dt><dd>2026-04-28</dd><dt>governance</dt><dd>FIDO Alliance</dd><dt>production</dt><dd>Unconfirmed as of October 2026</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>It writes the scope of agent payment authorisation into verifiable mandates instead of passing a card number; for agent checkout, subscriptions and disputes, it is a required protocol layer.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>No publicly confirmed production transaction as of October 2026; v0.2 is only the second release; AP2 does no checkout, catalogue or settlement and must sit inside UCP or another commerce protocol; FIDO stewardship just began. It does not claim scale, or unconditional agent charging.</p></div>
+<p class="u26-src">Sources：<a href="https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/" rel="noopener" target="_blank">Google blog</a> · <a href="https://ap2-protocol.org/faq/" rel="noopener" target="_blank">AP2 FAQ</a></p>
+</article><article class="u26-card" id="erc-8004">
+<div class="u26-meta"><span class="u26-badge">2026-01-29</span><span class="u26-tag">Protocol / identity</span></div>
+<h2>ERC-8004: Trustless Agents goes mainnet</h2>
+<p class="u26-p">Three singleton registries: Identity (ERC-721 + agent-card JSON with A2A / MCP endpoints), Reputation and Validation; integrates with x402 payments; still Draft, with v2 in development.</p>
+<dl class="u26-dl"><dt>mainnet</dt><dd>2026-01-29</dd><dt>registries</dt><dd>Identity / Reputation / Validation</dd><dt>payments</dt><dd>x402</dd><dt>status</dt><dd>Draft; v2 in Development</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>It splits “why trust an unknown agent” into three queryable layers instead of “on-chain means trust”. For agent marketplaces, cross-org delegation and payments, it is the first 2026 protocol to read.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Reputation can be sybil-attacked or farmed; validation is pluggable, not on by default; registration proves an entry exists, not capability or legality; cross-chain registrations are self-declared. It does not claim every agent must register, or that registration equals trust.</p></div>
+<p class="u26-src">Sources：<a href="https://www.8004.org/blog/welcome-to-8004" rel="noopener" target="_blank">8004 official blog</a> · <a href="https://www.8004.org/learn" rel="noopener" target="_blank">8004 learn</a></p>
+</article><article class="u26-card" id="visa-mastercard-agent-payments">
+<div class="u26-meta"><span class="u26-badge">2025-10</span><span class="u26-tag">Protocol / card networks</span></div>
+<h2>Visa TAP + Mastercard Agent Pay: card networks put agent payments into live merchants</h2>
+<p class="u26-p">Visa released TAP on 14 October 2025: Web Bot Auth HTTP signatures let merchants distinguish browsing from paying, with live European purchases across 30+ issuers and merchants such as lastminute.com in July 2026, and a BILL + Billtrust B2B invoice-payment pilot in October 2026. Mastercard Agent Pay combines KYA registration, a unique Agentic Token per agent, Payment Passkeys and Verifiable Intent; it launched in the US in 2025 and went live across Singapore, Asia-Pacific and Latin America in 2026.</p>
+<dl class="u26-dl"><dt>launch</dt><dd>TAP 2025-10-14；Agent Pay 2025</dd><dt>identity</dt><dd>TAP HTTP Signature + Agentic Directory; Mastercard KYA</dd><dt>auth</dt><dd>Visa token + user limit; Mastercard Passkeys + pre-authorization</dd><dt>status</dt><dd>2026 live transactions / live pilots</dd><dt>settlement</dt><dd>Card network, not on-chain settlement</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>It fills a missing layer: agent payments are not only on-chain. Card networks already run real transactions with signatures, tokens and biometrics. Compared with AP2’s mandate layer, it shows who authorises, who settles and who only has a spec.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>TAP and Agent Pay are different standards and cannot substitute for each other; they depend on card networks and issuers, and refunds, disputes and chargebacks stay under existing card rules. AP2 still has no publicly confirmed production transaction as of October 2026; writing “card networks are live” as “AP2 is everywhere” conflates layers.</p></div>
+<p class="u26-src">Sources：<a href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21716.html?categoryid=2826687" rel="noopener" target="_blank">Visa TAP launch</a> · <a href="https://www.visa.co.uk/about-visa/newsroom/press-releases.3457328.html" rel="noopener" target="_blank">Visa Europe live</a> · <a href="https://investor.visa.com/news/news-details/2026/Visa-BILL-and-Billtrust-Launch-First-Live-Pilot-for-Trusted-AI-Agent-Payments-Between-Buyer-and-Supplier-Platforms/default.aspx" rel="noopener" target="_blank">BILL + Billtrust pilot</a> · <a href="https://www.mastercard.com/news/ap/en/newsroom/press-releases/en/2026/mastercard-delivers-its-first-live-agentic-transaction-in-singapore-with-dbs-and-uob" rel="noopener" target="_blank">Mastercard Agent Pay</a> · <a href="https://www.mastercard.com/europe/en/news-and-trends/stories/2026/agentic-commerce-identity-know-your-agent.html" rel="noopener" target="_blank">Mastercard Trust Framework</a></p>
+</article><article class="u26-card" id="erc-4337">
+<div class="u26-meta"><span class="u26-badge">2021-09</span><span class="u26-tag">Protocol / account abstraction</span></div>
+<h2>ERC-4337: account abstraction without consensus changes</h2>
+<p class="u26-p">UserOperation + a separate mempool + Bundler + EntryPoint + Paymaster; custom signatures, batching and sponsored gas without touching the consensus layer.</p>
+<dl class="u26-dl"><dt>created</dt><dd>2021-09-29</dd><dt>object</dt><dd>UserOperation</dd><dt>roles</dt><dd>EntryPoint / Bundler / Paymaster</dd><dt>status</dt><dd>ERC Review</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>It is the base that “agent wallets” and sponsorship cannot avoid; understanding the alt mempool and Paymaster is how you tell real on-chain execution from a custodial account.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>The alt mempool brings bundler centralisation and censorship risk; Paymaster sponsorship can be abused; EntryPoint versions need separate compatibility checks; avoiding consensus changes leaves EOA + contract underneath. It does not claim guaranteed gasless transactions or the only AA route.</p></div>
+<p class="u26-src">Sources：<a href="https://eips-wg.github.io/EIPs/4337/" rel="noopener" target="_blank">EIP-4337 spec</a> · <a href="https://docs.erc4337.io/core-standards/erc-4337" rel="noopener" target="_blank">ERC-4337 docs</a></p>
+</article></div>
+<p class="u26-note"><b>Next：</b><a href="https://tools.specul.com/en/chain/">Back to all chain entries →</a></p>
+</div></section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+</nav>
+</body>
+</html>
