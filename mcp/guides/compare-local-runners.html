@@ -93,6 +93,29 @@
 <div class="detail-head">
 <div>
 <h1><span data-zh="">本地跑模型：Ollama / LM Studio / llama.cpp / vLLM 怎么选</span><span data-en="">Local runners: Ollama vs LM Studio vs llama.cpp vs vLLM</span></h1>
+<figure class="cx cx-flow" id="t-07-compare-local-runners-table-flow" data-cx="t-07-compare-local-runners-table-flow" data-cx-kind="flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>对照表变决策卡：每类场景的适用条件</span><span data-en>From comparison table to decision cards: when each option fits</span></b><span class="cx-meta"><span data-zh>6 节指南 · 卡片提炼自文首对照表</span><span data-en>6-section guide · cards distilled from the opening table</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">01</span>
+  <span class="cx-step-k"><span data-zh>形态</span><span data-en>形态</span></span><span class="cx-step-t"><span data-zh>Ollama：CLI + 本地 server；LM Studio：桌面图形应用；llama.cpp：C/C++ 库 + llama-server；vLLM：Python 服务</span><span data-en>Ollama: CLI + 本地 server; LM Studio: 桌面图形应用; llama.cpp: C/C++ 库 + llama-server; vLLM: Python 服务</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">02</span>
+  <span class="cx-step-k"><span data-zh>量化</span><span data-en>量化</span></span><span class="cx-step-t"><span data-zh>Ollama：GGUF 为主；LM Studio：GGUF（llama.cpp）与 MLX；llama.cpp：GGUF 定义者；vLLM：以 Hugging Face 权重与自量化为主</span><span data-en>Ollama: GGUF 为主; LM Studio: GGUF（llama.cpp）与 MLX; llama.cpp: GGUF 定义者; vLLM: 以 Hugging Face 权重与自量化为主</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">03</span>
+  <span class="cx-step-k"><span data-zh>硬件</span><span data-en>硬件</span></span><span class="cx-step-t"><span data-zh>Ollama：macOS / Linux / Windows；LM Studio：macOS / Windows / Linux；llama.cpp：几乎全平台，CPU 也能跑；vLLM：NVIDIA GPU 为主</span><span data-en>Ollama: macOS / Linux / Windows; LM Studio: macOS / Windows / Linux; llama.cpp: 几乎全平台，CPU 也能跑; vLLM: NVIDIA GPU 为主</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">04</span>
+  <span class="cx-step-k"><span data-zh>并发</span><span data-en>并发</span></span><span class="cx-step-t"><span data-zh>Ollama：单机轻量；LM Studio：单机；llama.cpp：单机；vLLM：面向多并发服务</span><span data-en>Ollama: 单机轻量; LM Studio: 单机; llama.cpp: 单机; vLLM: 面向多并发服务</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">05</span>
+  <span class="cx-step-k"><span data-zh>许可</span><span data-en>许可</span></span><span class="cx-step-t"><span data-zh>Ollama：工具 MIT。权重许可随模型；LM Studio：应用闭源。条款全文未直抓；llama.cpp：MIT；vLLM：Apache-2.0</span><span data-en>Ollama: 工具 MIT。权重许可随模型; LM Studio: 应用闭源。条款全文未直抓; llama.cpp: MIT; vLLM: Apache-2.0</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">06</span>
+  <span class="cx-step-k"><span data-zh>强项</span><span data-en>强项</span></span><span class="cx-step-t"><span data-zh>Ollama：一条命令拉起、OpenAI 兼容；LM Studio：图形下载与双运行时；llama.cpp：运行配置与集成；vLLM：PagedAttention、生产服务</span><span data-en>Ollama: 一条命令拉起、OpenAI 兼容; LM Studio: 图形下载与双运行时; llama.cpp: 运行配置与集成; vLLM: PagedAttention、生产服务</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>Ollama：CLI + 本地 server；LM Studio：桌面图形应用；llama.cpp：C/C++ 库 + llama-server；vLLM：Python 服务</span><span data-en>Ollama: CLI + 本地 server; LM Studio: 桌面图形应用; llama.cpp: C/C++ 库 + llama-server; vLLM: Python 服务</span></td></tr><tr><th scope="row">2</th><td><span data-zh>Ollama：GGUF 为主；LM Studio：GGUF（llama.cpp）与 MLX；llama.cpp：GGUF 定义者；vLLM：以 Hugging Face 权重与自量化为主</span><span data-en>Ollama: GGUF 为主; LM Studio: GGUF（llama.cpp）与 MLX; llama.cpp: GGUF 定义者; vLLM: 以 Hugging Face 权重与自量化为主</span></td></tr><tr><th scope="row">3</th><td><span data-zh>Ollama：macOS / Linux / Windows；LM Studio：macOS / Windows / Linux；llama.cpp：几乎全平台，CPU 也能跑；vLLM：NVIDIA GPU 为主</span><span data-en>Ollama: macOS / Linux / Windows; LM Studio: macOS / Windows / Linux; llama.cpp: 几乎全平台，CPU 也能跑; vLLM: NVIDIA GPU 为主</span></td></tr><tr><th scope="row">4</th><td><span data-zh>Ollama：单机轻量；LM Studio：单机；llama.cpp：单机；vLLM：面向多并发服务</span><span data-en>Ollama: 单机轻量; LM Studio: 单机; llama.cpp: 单机; vLLM: 面向多并发服务</span></td></tr><tr><th scope="row">5</th><td><span data-zh>Ollama：工具 MIT。权重许可随模型；LM Studio：应用闭源。条款全文未直抓；llama.cpp：MIT；vLLM：Apache-2.0</span><span data-en>Ollama: 工具 MIT。权重许可随模型; LM Studio: 应用闭源。条款全文未直抓; llama.cpp: MIT; vLLM: Apache-2.0</span></td></tr><tr><th scope="row">6</th><td><span data-zh>Ollama：一条命令拉起、OpenAI 兼容；LM Studio：图形下载与双运行时；llama.cpp：运行配置与集成；vLLM：PagedAttention、生产服务</span><span data-en>Ollama: 一条命令拉起、OpenAI 兼容; LM Studio: 图形下载与双运行时; llama.cpp: 运行配置与集成; vLLM: PagedAttention、生产服务</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每一行取自本页文首对照表，未新增判断；完整脚注、价格口径与出处以原表与下方正文为准。</span><span data-en>Each row is lifted from the opening table without new claims; see the table and guide for footnotes, pricing basis and sources.</span></p>
+</figure>
 <div class="vendor is-caps"><span data-zh="">规划</span><span data-en="">Planning</span></div>
 </div>
 </div>
