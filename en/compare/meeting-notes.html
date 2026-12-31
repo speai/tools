@@ -17,9 +17,9 @@
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="/brand.js?v=ce1d4fefe239"></script>
-<link href="/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
-<link href="/site.css?v=8da0a89ec366" rel="stylesheet"/>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="/site.css?v=568a122c0f73" rel="stylesheet"/>
 <link href="/decision.css?v=834d4402745d" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"会议转写怎么选：Otter、Fireflies、tl;dv、飞书、Whisper","description":"Compare meeting-note tools by transcription, speaker labels, action items and data boundary.","url":"https://tools.specul.com/en/compare/meeting-notes.html","dateModified":"2026-11-25","author":{"@type":"Organization","name":"投机取巧"}}</script>
 <meta content="Meeting notes tools compared: Otter, Fireflies, tl;dv and Whisper" name="twitter:title"/><meta content="Compare meeting-note tools by transcription, speaker labels, action items and data boundary." name="twitter:description"/><link href="https://tools.specul.com/compare/meeting-notes.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/compare/meeting-notes.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/compare/meeting-notes.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
@@ -103,6 +103,23 @@
 <div class="container">
 <p class="kicker">Let's look at the conclusion first</p>
 <h2>Four scenarios, four selection methods</h2>
+<figure class="cx cx-flow" data-cx="t-03-meeting-notes-quick-flow" data-cx-kind="flow" id="t-03-meeting-notes-quick-flow">
+<figcaption class="cx-cap"><span class="cx-tag">Decision flow</span><b class="cx-title">Four situations, four picks: find your row first, then read the details</b><span class="cx-meta">Checked 2026-11-25 · not a capability ranking</span></figcaption>
+<div class="cx-body"><ol class="cx-flow"><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">01</span>
+<span class="cx-step-k">Budget is zero, first check if it ‘can be used’</span><span class="cx-step-t">Start on the free tiers: Otter Basic · Fireflies Free · tl;dv Free</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">02</span>
+<span class="cx-step-k">Chinese meetings + already using Feishu for work</span><span class="cx-step-t">Feishu Smart Meeting</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">03</span>
+<span class="cx-step-k">Sales/recruitment meetings, need to sync records into CRM</span><span class="cx-step-t">Fireflies / tl;dv</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">04</span>
+<span class="cx-step-k">Meeting content cannot leave the device</span><span class="cx-step-t">Whisper (+ WhisperX) on your own machine</span>
+</li></ol></div>
+<details class="cx-data"><summary>View data table</summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col">Step</th><th scope="col">What</th></tr></thead><tbody><tr><th scope="row">1</th><td>Start on the free tiers: Otter Basic · Fireflies Free · tl;dv Free</td></tr><tr><th scope="row">2</th><td>Feishu Smart Meeting</td></tr><tr><th scope="row">3</th><td>Fireflies / tl;dv</td></tr><tr><th scope="row">4</th><td>Whisper (+ WhisperX) on your own machine</td></tr></tbody></table></div></details><p class="cx-note">Each step only answers “for your situation, what to look at first”; the reasons, costs and evidence sit in the four cards and sections below. No scores here.</p>
+</figure>
 <div class="decision-quick">
 <article class="quick-card">
 <span class="quick-num">01</span>
@@ -131,6 +148,11 @@
 <p class="kicker">Spread out horizontally</p>
 <h2>Use a table to eliminate unsuitable options first.</h2>
 <p class="section-desc">Prices, free quotas, and 'domestic direct connection' may change; the table only shows snapshots that can be retrieved this time. Check the official page again before placing an order.</p>
+<figure class="cx cx-matrix" data-cx="t-04-meeting-notes-matrix" data-cx-kind="matrix" id="t-04-meeting-notes-matrix">
+<figcaption class="cx-cap"><span class="cx-tag">Glyph matrix</span><b class="cx-title">Five meeting-notes tools: Chinese, on-device, direct access from China, collaboration hooks</b><span class="cx-meta">5 options × 4 stable dimensions · qualitative</span></figcaption>
+<div class="cx-body"><p class="cx-sr">Screen-reader note: ● yes, ◐ partial, ○ no, ? unknown, · not applicable.</p><div class="cx-scroll"><table class="cx-matrix"><thead><tr><th class="cx-mh-name">Option</th><th>Chinese</th><th>On-device</th><th>CN direct</th><th>CRM/collab</th><th class="cx-mh-total">Cov.</th></tr></thead><tbody><tr><th class="cx-rowh">Otter<small>Cloud bot + web / app</small></th><td data-v="partial">◐</td><td data-v="no">○</td><td data-v="yes">●</td><td data-v="partial">◐</td><td class="cx-tot">2<span>/4</span></td></tr><tr><th class="cx-rowh">Fireflies<small>Cloud bot + web / app</small></th><td data-v="yes">●</td><td data-v="no">○</td><td data-v="unknown">?</td><td data-v="yes">●</td><td class="cx-tot">2<span>/4</span></td></tr><tr><th class="cx-rowh">tl;dv<small>Cloud bot + desktop / web</small></th><td data-v="partial">◐</td><td data-v="no">○</td><td data-v="unknown">?</td><td data-v="yes">●</td><td class="cx-tot">1.5<span>/4</span></td></tr><tr><th class="cx-rowh">Feishu Meetings AI<small>In-Feishu recording + notes + transcript</small></th><td data-v="yes">●</td><td data-v="no">○</td><td data-v="yes">●</td><td data-v="partial">◐</td><td class="cx-tot">2.5<span>/4</span></td></tr><tr><th class="cx-rowh">Whisper<small>Local open model + your own scripts</small></th><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="no">○</td><td class="cx-tot">3<span>/4</span></td></tr></tbody></table></div><div class="cx-legend" role="list"><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-yes">●</b>Yes</span><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-partial">◐</b>Partial</span><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-no">○</b>No</span><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-unknown">?</b>Unknown</span></div></div>
+<p class="cx-note">The four dimensions come from the qualitative wording on this page; ● yes, ◐ partial/conditional, ○ no, ? unknown. No pricing and no overall ranking; full wording stays in the table and candidate cards below.</p>
+</figure>
 <div class="decision-table-wrap"><table class="decision-table">
 <caption>Free quotas, starting prices, and limits for the five paths</caption>
 <thead><tr><th>Candidate</th><th>Form</th><th>Free quota</th><th>Starting price</th><th>Chinese/Domestic</th><th>Main Limitations</th></tr></thead>

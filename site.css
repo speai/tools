@@ -831,6 +831,12 @@ dl.cn-rows { margin: 0; }
 .sl-2, .sc-2 { background: color-mix(in srgb, var(--brand) 80%, var(--bg)); }
 .sl-3, .sc-3 { background: var(--warn); }
 .sl-4, .sc-4, .sf-unknown { background: var(--ink-faint); }
+/* 2026-12-30：第 5 个切面「中国大陆直连」——sn-1 可直连 / sn-2 不可达 / sn-3 未核 */
+.sn-1 { background: var(--ok); }
+.sn-2 { background: var(--stop); }
+.sn-3 { background: var(--ink-faint); }
+/* 切面为奇数个时，最后一个占满整行，避免落单 */
+.shape-grid > .shape-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* 类目页「全部放一张表」：默认收起，想横着比的人再打开 */
 .all-table { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); }

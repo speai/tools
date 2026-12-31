@@ -451,6 +451,7 @@
   <url><loc>https://tools.specul.com/costs/</loc><priority>0.8</priority></url>
   <url><loc>https://tools.specul.com/finder/</loc><priority>0.9</priority></url>
   <url><loc>https://tools.specul.com/harness/</loc><priority>0.9</priority></url>
+  <url><loc>https://tools.specul.com/harness/matrix.html</loc><priority>0.8</priority></url>
   <url><loc>https://tools.specul.com/harness/qwen-code.html</loc><priority>0.8</priority></url>
   <url><loc>https://tools.specul.com/harness/deepseek-harness.html</loc><priority>0.8</priority></url>
   <url><loc>https://tools.specul.com/harness/openclaw.html</loc><priority>0.8</priority></url>
@@ -751,6 +752,7 @@
   <url><loc>https://tools.specul.com/en/guides/</loc></url>
   <url><loc>https://tools.specul.com/en/harness/deepseek-harness.html</loc></url>
   <url><loc>https://tools.specul.com/en/harness/</loc></url>
+  <url><loc>https://tools.specul.com/en/harness/matrix.html</loc></url>
   <url><loc>https://tools.specul.com/en/harness/openclaw.html</loc></url>
   <url><loc>https://tools.specul.com/en/harness/qwen-code.html</loc></url>
   <url><loc>https://tools.specul.com/en/image/adobe-firefly.html</loc></url>

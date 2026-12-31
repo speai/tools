@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Harness 能力点阵：10 个能力面 × 16 个候选 | 工具决策</title>
+<meta content="16 个 Agent Harness × 10 个能力面的符号点阵：● 具备、◐ 部分、○ 没有、? 未核；数据同源 candidates.json，不排名、不打分。" name="description"/>
+<link href="https://tools.specul.com/harness/matrix.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Harness 能力点阵：10 个能力面 × 16 个候选 | 工具决策" property="og:site_name"/>
+<meta content="https://tools.specul.com/harness/matrix.html" property="og:url"/>
+<meta content="Harness 能力点阵：10 个能力面 × 16 个候选 | 工具决策" property="og:title"/>
+<meta content="16 个 Agent Harness × 10 个能力面的符号点阵：● 具备、◐ 部分、○ 没有、? 未核；数据同源 candidates.json，不排名、不打分。" property="og:description"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../brand.js?v=bdf305967330"></script>
+<link href="../brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="../site.css?v=568a122c0f73" rel="stylesheet"/>
+<link href="../decision.css?v=834d4402745d" rel="stylesheet"/>
+<link href="../harness.css?v=bca5eee267ee" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Harness 能力点阵","description":"16 个 Agent Harness × 10 个能力面的符号点阵：● 具备、◐ 部分、○ 没有、? 未核；数据同源 candidates.json，不排名、不打分。","url":"https://tools.specul.com/harness/matrix.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+<link href="https://tools.specul.com/harness/matrix.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/harness/matrix.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/harness/matrix.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/" aria-current="page"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/harness/matrix.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/" aria-current="page"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="decision-hero">
+<div class="container">
+<p class="kicker"><span data-zh="">一屏速览 · 符号点阵</span><span data-en="">One-screen view · glyph matrix</span></p>
+<h1><span data-zh="">16 个 Harness，10 个能力面：谁有谁没有</span><span data-en="">Sixteen harnesses, ten capability surfaces: who has what</span></h1>
+<p class="lede"><span data-zh="">把 16 个候选 × 10 个能力面压成一张点阵：● 具备、◐ 部分、○ 没有、? 未核。数据与文字矩阵同源（candidates.json），这里只做「一屏看完」的图形版：不排名、不打分，每格都能回候选档案与官方来源。</span><span data-en="">Sixteen candidates by ten capability surfaces on one grid: ● yes, ◐ partial, ○ no, ? unknown. The data is the same candidates.json behind the text matrix; this is only the one-screen graphical view — no ranking, no scores, every cell traceable to the profile and official sources.</span></p>
+<div class="decision-meta">
+<span><b>16</b> <span data-zh="">个候选</span><span data-en="">candidates</span></span>
+<span><b>10</b> <span data-zh="">个能力面</span><span data-en="">surfaces</span></span>
+<span><span data-zh="">核验 <b>2026-12-28</b></span><span data-en="">Verified <b>2026-12-28</b></span></span>
+<span class="meta-warn"><span data-zh="">不是实测排名</span><span data-en="">Not a benchmark ranking</span></span>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<p class="kicker"><span data-zh="">能力面</span><span data-en="">Capability surfaces</span></p>
+<h2><span data-zh="">十个能力面，一眼看出谁覆盖面更宽</span><span data-en="">Ten surfaces: see whose coverage is wider at a glance</span></h2>
+<p class="section-desc"><span data-zh="">符号只看「有没有」这一层事实，不看做得好不好；「未核」和「没有」分开写。想按入口、模型、权限等文字维度细看，回 <a href="./">Harness 决策页</a> 的八维矩阵。</span><span data-en="">Glyphs only record whether a surface exists, never how well it works; “unknown” and “no” stay separate. For the text dimensions (entry, model, permissions and more), go back to the <a href="./">harness decision page</a>.</span></p>
+<figure class="cx cx-matrix" data-cx="t-01-harness-capability-matrix" data-cx-kind="matrix" id="t-01-harness-capability-matrix">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh="">符号点阵</span><span data-en="">Glyph matrix</span></span><b class="cx-title"><span data-zh="">10 个能力面 × 16 个候选：谁有谁没有，一屏看完</span><span data-en="">Ten capability surfaces across sixteen candidates, on one screen</span></b><span class="cx-meta"><span data-zh="">全量 16 个 · 核验 2026-12-28 · 静态，不受筛选影响</span><span data-en="">All 16 · verified 2026-12-28 · static, ignores filters</span></span></figcaption>
+<div class="cx-body"><p class="cx-sr"><span data-zh="">读屏说明：● 具备，◐ 部分，○ 没有，? 未核，· 不适用。</span><span data-en="">Screen-reader note: ● yes, ◐ partial, ○ no, ? unknown, · not applicable.</span></p><div class="cx-scroll"><table class="cx-matrix"><thead><tr><th class="cx-mh-name"><span data-zh="">候选</span><span data-en="">Candidate</span></th><th><span data-zh="">终端</span><span data-en="">Term</span></th><th><span data-zh="">IDE</span><span data-en="">IDE</span></th><th><span data-zh="">桌面</span><span data-en="">Desk</span></th><th><span data-zh="">Web</span><span data-en="">Web</span></th><th><span data-zh="">云</span><span data-en="">Cloud</span></th><th><span data-zh="">MCP</span><span data-en="">MCP</span></th><th><span data-zh="">Skills</span><span data-en="">Skills</span></th><th><span data-zh="">Hooks</span><span data-en="">Hooks</span></th><th><span data-zh="">自托管</span><span data-en="">Self-host</span></th><th><span data-zh="">开源</span><span data-en="">Open src</span></th><th class="cx-mh-total"><span data-zh="">覆盖</span><span data-en="">Cov.</span></th></tr></thead><tbody><tr><th class="cx-rowh">Claude Code</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="partial">◐</td><td data-v="no">○</td><td class="cx-tot">3.5<span>/10</span></td></tr><tr><th class="cx-rowh">Codex CLI</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="partial">◐</td><td data-v="yes">●</td><td class="cx-tot">4.5<span>/10</span></td></tr><tr><th class="cx-rowh">Cursor</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="partial">◐</td><td data-v="no">○</td><td class="cx-tot">3.5<span>/10</span></td></tr><tr><th class="cx-rowh">GitHub Copilot</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="unknown">?</td><td data-v="no">○</td><td data-v="no">○</td><td data-v="no">○</td><td class="cx-tot">1<span>/10</span></td></tr><tr><th class="cx-rowh">Google Antigravity</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="partial">◐</td><td data-v="no">○</td><td class="cx-tot">0.5<span>/10</span></td></tr><tr><th class="cx-rowh">Gemini CLI</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="partial">◐</td><td data-v="yes">●</td><td class="cx-tot">2.5<span>/10</span></td></tr><tr><th class="cx-rowh">Cline</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">4<span>/10</span></td></tr><tr><th class="cx-rowh">OpenCode</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">4<span>/10</span></td></tr><tr><th class="cx-rowh">Amp</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="partial">◐</td><td data-v="no">○</td><td class="cx-tot">1.5<span>/10</span></td></tr><tr><th class="cx-rowh">Goose</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">3<span>/10</span></td></tr><tr><th class="cx-rowh">Qwen Code</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">5<span>/10</span></td></tr><tr><th class="cx-rowh">DeepSeek Harness</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">4<span>/10</span></td></tr><tr><th class="cx-rowh">OpenClaw</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">5<span>/10</span></td></tr><tr><th class="cx-rowh">Hermes Agent</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">4<span>/10</span></td></tr><tr><th class="cx-rowh">Letta</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">2<span>/10</span></td></tr><tr><th class="cx-rowh">OpenHands</th><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="unknown">?</td><td data-v="unknown">?</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">3<span>/10</span></td></tr></tbody></table></div><div class="cx-legend" role="list"><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-yes">●</b><span data-zh="">具备</span><span data-en="">Yes</span></span><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-partial">◐</b><span data-zh="">部分</span><span data-en="">Partial</span></span><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-no">○</b><span data-zh="">没有</span><span data-en="">No</span></span><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-unknown">?</b><span data-zh="">未核 / 未公开</span><span data-en="">Unknown</span></span></div></div>
+<p class="cx-note"><span data-zh="">覆盖 = ● 记 1、◐ 记 0.5 的命中数，只表示功能面宽窄，不是好坏排名；? = 官方未披露或本站未核，不按「没有」算。行序同下方候选表。</span><span data-en="">Covered = ● counts 1, ◐ counts 0.5; it measures breadth, not quality, and is not a ranking. ? = not disclosed or not verified, never treated as “no”. Row order follows the candidate table below.</span></p>
+</figure>
+<figure class="cx cx-matrix" data-cx="t-02-harness-scenario-matrix" data-cx-kind="matrix" id="t-02-harness-scenario-matrix">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh="">符号点阵</span><span data-en="">Glyph matrix</span></span><b class="cx-title"><span data-zh="">五类任务 × 16 个候选：谁接哪几类活</span><span data-en="">Five scenarios by sixteen candidates</span></b><span class="cx-meta"><span data-zh="">标签按官方披露的能力面 · 不是实测得分</span><span data-en="">Documented capabilities · not benchmark scores</span></span></figcaption>
+<div class="cx-body"><p class="cx-sr"><span data-zh="">读屏说明：● 具备，◐ 部分，○ 没有，? 未核，· 不适用。</span><span data-en="">Screen-reader note: ● yes, ◐ partial, ○ no, ? unknown, · not applicable.</span></p><div class="cx-scroll"><table class="cx-matrix"><thead><tr><th class="cx-mh-name"><span data-zh="">候选</span><span data-en="">Candidate</span></th><th><span data-zh="">本地开发</span><span data-en="">Local dev</span></th><th><span data-zh="">团队云端</span><span data-en="">Team cloud</span></th><th><span data-zh="">隐私自托管</span><span data-en="">Self-host</span></th><th><span data-zh="">研究办公</span><span data-en="">Research / office</span></th><th><span data-zh="">个人助理</span><span data-en="">Assistant</span></th><th class="cx-mh-total"><span data-zh="">覆盖</span><span data-en="">Cov.</span></th></tr></thead><tbody><tr><th class="cx-rowh">Claude Code</th><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-tot">2<span>/5</span></td></tr><tr><th class="cx-rowh">Codex CLI</th><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-tot">2<span>/5</span></td></tr><tr><th class="cx-rowh">Cursor</th><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-tot">2<span>/5</span></td></tr><tr><th class="cx-rowh">GitHub Copilot</th><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-tot">2<span>/5</span></td></tr><tr><th class="cx-rowh">Google Antigravity</th><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-tot">2<span>/5</span></td></tr><tr><th class="cx-rowh">Gemini CLI</th><td data-v="yes">●</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-tot">1<span>/5</span></td></tr><tr><th class="cx-rowh">Cline</th><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-tot">3<span>/5</span></td></tr><tr><th class="cx-rowh">OpenCode</th><td data-v="yes">●</td><td class="cx-na">·</td><td data-v="yes">●</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-tot">2<span>/5</span></td></tr><tr><th class="cx-rowh">Amp</th><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-tot">2<span>/5</span></td></tr><tr><th class="cx-rowh">Goose</th><td data-v="yes">●</td><td class="cx-na">·</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-na">·</td><td class="cx-tot">3<span>/5</span></td></tr><tr><th class="cx-rowh">Qwen Code</th><td data-v="yes">●</td><td class="cx-na">·</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">4<span>/5</span></td></tr><tr><th class="cx-rowh">DeepSeek Harness</th><td class="cx-na">·</td><td class="cx-na">·</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">3<span>/5</span></td></tr><tr><th class="cx-rowh">OpenClaw</th><td class="cx-na">·</td><td class="cx-na">·</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">3<span>/5</span></td></tr><tr><th class="cx-rowh">Hermes Agent</th><td class="cx-na">·</td><td class="cx-na">·</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">3<span>/5</span></td></tr><tr><th class="cx-rowh">Letta</th><td class="cx-na">·</td><td class="cx-na">·</td><td data-v="yes">●</td><td class="cx-na">·</td><td data-v="yes">●</td><td class="cx-tot">2<span>/5</span></td></tr><tr><th class="cx-rowh">OpenHands</th><td class="cx-na">·</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-na">·</td><td class="cx-na">·</td><td class="cx-tot">2<span>/5</span></td></tr></tbody></table></div></div>
+<p class="cx-note"><span data-zh="">● = 官方文档写明这类场景用得上（candidates.json 的 scenarios 字段）；空白 = 没打这个标签，不等于做不了。覆盖 = 命中场景数（0–5），不按强弱排序。</span><span data-en="">● = the official docs list this scenario (scenarios field); blank = not tagged, not a claim it cannot do it. Covered = scenarios hit (0–5); no ranking.</span></p>
+</figure>
+<p class="vz-more"><a href="./">← <span data-zh="">回 Harness 决策页：8 维文字矩阵、第三方加权图表与逐项来源</span><span data-en="">Back to the harness decision page: eight-dimension text matrix, third-party weighted charts and sources</span></a></p>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</nav>
+</body>
+</html>
