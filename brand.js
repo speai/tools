@@ -190,7 +190,7 @@
    *       nav 分类目录、2026 专题页 u26 列表；其它站由生成器各自控制初始条数。 */
   function setupBatchLists() {
     var RULES = [
-      ['.hm-news-grid', 8, 8],
+      ['.hm-news-grid', 12, 12],
       ['.need-grid', 4, 4],
       ['.tm-mobile', 6, 6],
       ['.fam-block .grid', 4, 4],
