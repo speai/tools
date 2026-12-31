@@ -211,7 +211,7 @@
     }
     function apply(container, first, step) {
       if (!container || done.indexOf(container) >= 0) return;
-      if (container.closest('[data-lazy-list], .nav-drawer, .nav-tabbar, .site-header, .site-footer, table, form, figure')) return;
+      if (container.closest('[data-show-all], [data-lazy-list], .nav-drawer, .nav-tabbar, .site-header, .site-footer, table, form, figure')) return;
       if (container.hasAttribute('data-batch-ready')) return;
       done.push(container);
       var cards = directCards(container);
