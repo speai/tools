@@ -1,13 +1,14 @@
 /* ── 首页 Harness 四维图卡（2026-12-28）──────────────────────────────────
    只被 tools 首页（/ 与 /en/）引用，避免改动全站共用的 site.css 让 900+ 页
    的 ?v= 内容哈希一起变化。视觉语言对齐 specul.com 首页 quant 图卡。 */
+.hs-spot.section { padding-top: 6px; }
 .hs-spot .hs-inner { display: flex; flex-wrap: wrap; gap: clamp(22px, 3vw, 40px); align-items: center; }
-.hs-spot .hs-figure { position: relative; display: block; flex: 1 1 460px; max-width: 700px; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: #0b1120; text-decoration: none; box-shadow: var(--shadow); }
+.hs-spot .hs-figure { position: relative; display: block; flex: 2.4 1 620px; max-width: 840px; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: #0b1120; text-decoration: none; box-shadow: var(--shadow); }
 .hs-spot .hs-figure img { display: block; width: 100%; height: auto; aspect-ratio: 1320 / 720; object-fit: contain; transition: transform .35s ease; }
 .hs-spot .hs-figure:hover img { transform: scale(1.012); }
 .hs-spot .hs-zoom { position: absolute; right: 12px; bottom: 12px; padding: 6px 11px; border-radius: 999px; background: rgba(15, 13, 22, .82); color: #fff; font-size: var(--fs-micro); font-weight: 600; border: 1px solid rgba(255, 255, 255, .16); line-height: 1.3; transition: background .2s var(--ease); }
 .hs-spot .hs-figure:hover .hs-zoom { background: var(--brand); }
-.hs-spot .hs-copy { flex: 1 1 300px; min-width: 0; }
+.hs-spot .hs-copy { flex: 1 1 280px; min-width: 0; }
 .hs-spot .hs-kicker { display: inline-block; margin: 0 0 .5em; font-size: var(--fs-micro); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
 .hs-spot .hs-copy h2 { margin: 0 0 .55em; font-size: clamp(21px, 2.2vw, 29px); line-height: 1.2; letter-spacing: -.01em; }
 .hs-spot .hs-lead { margin: 0 0 13px; color: var(--ink-dim); font-size: var(--fs-xs); line-height: 1.65; }
@@ -20,7 +21,7 @@
 .hs-spot .hs-btn:hover { filter: brightness(1.08); }
 .hs-spot .hs-link { color: var(--brand); font-weight: 600; text-decoration: none; }
 .hs-spot .hs-link:hover { text-decoration: underline; }
-@media (max-width: 880px) {
+@media (max-width: 980px) {
   .hs-spot .hs-inner { gap: 16px; }
   .hs-spot .hs-figure { flex-basis: 100%; max-width: 100%; }
   .hs-spot .hs-copy h2 { font-size: clamp(20px, 5vw, 26px); }

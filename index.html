@@ -23,7 +23,7 @@
 <script defer="" src="brand.js?v=39c1269f95a0"></script>
 <link href="brand.css?v=39c1269f95a0" rel="stylesheet"/>
 <link href="site.css?v=568a122c0f73" rel="stylesheet"/>
-<link href="harness-home.css?v=d4183601691f" rel="stylesheet"/>
+<link href="harness-home.css?v=c5dfed61fd76" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI 工具","description":"想找能直接用的 AI 产品，还是自己搭一套？按任务挑：编程、对话、图像视频、音频、研究、安全与评测，再到自动化、框架和 MCP。每个条目写清能做什么、怎么接、限制在哪。","url":"https://tools.specul.com/","inLanguage":["zh-CN","en"],"publisher":{"@type":"Organization","name":"Specul","url":"https://specul.com/"}}</script>
 <link href="https://tools.specul.com/" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="brand-compat.css?v=1ecd6f666868"/>
 </head>
@@ -89,13 +89,25 @@
 </div>
 </aside>
 <main id="main">
-<section class="site-hero">
+<h1 class="u-sr-only"><span data-zh="">AI 工具</span><span data-en="">AI tools</span></h1>
+<section aria-labelledby="harness-spot-title" class="section hs-spot" id="harness-spot">
 <div class="container">
-<h1><span data-zh="">AI 工具</span><span data-en="">AI tools</span></h1>
-<p class="site-hero-deck"><span data-zh="">337 份工具档案，按任务、类目和限制筛。</span><span data-en="">337 tool profiles, filtered by task, category and constraint.</span></p>
+<div class="hs-inner">
+<a aria-label="打开 Agent Harness 四维综合判定交互大图" class="hs-figure" data-ui-aria-label-en="Open the interactive four-axis Agent Harness chart" data-ui-aria-label-zh="打开 Agent Harness 四维综合判定交互大图" href="/harness/"><img alt="12 个 Agent Harness 四维综合判定气泡散点图" data-en-src="/assets/harness-overview-en-dark.png" data-ui-alt-en="Four-axis bubble scatter chart for 12 agent harnesses" data-ui-alt-zh="12 个 Agent Harness 四维综合判定气泡散点图" decoding="async" height="720" loading="eager" src="assets/harness-overview-dark.png" width="1320"/><span class="hs-zoom"><span data-zh="">点击查看交互大图 →</span><span data-en="">Click for interactive chart →</span></span></a>
+<div class="hs-copy">
+<span class="hs-kicker"><span data-zh="">Agent Harness · 第三方公开数据 · 四维综合判定</span><span data-en="">Agent Harness · third-party public data · four-axis selection</span></span>
+<h2 id="harness-spot-title"><span data-zh="">Agent Harness，怎么选？</span><span data-en="">How to choose an agent harness?</span></h2>
+<p class="hs-lead"><span data-zh="">不想只看演示视频？这张图把 12 个 Harness 候选的能力、成本、速度与数据覆盖度放在同一张气泡散点图上：来源公开、权重公开、可复算。</span><span data-en="">No demo-video guessing: one bubble scatter puts 12 harness candidates on ability, cost, speed and data coverage, with public sources, public weights and reproducible numbers.</span></p>
+<ul class="hs-points">
+<li><span data-zh=""><b>只用可再发布的第三方公开数据</b>：3 个 Apache-2.0 来源（HF Harness Leaderboard v0.1.24、Terminal-Bench 2.1 / 4.1 官方榜），权重 0.4 / 0.4 / 0.2，缺失按可用权重归一。</span><span data-en=""><b>Third-party, redistributable public data only</b>: three Apache-2.0 sources (HF Harness Leaderboard v0.1.24, Terminal-Bench 2.1 / 4.1 official leaderboards), weights 0.4 / 0.4 / 0.2, missing inputs renormalised.</span></li>
+<li><span data-zh=""><b>四个维度一张图</b>：纵轴能力指数（95% CI）、横轴单次 trial 成本、气泡越大越快、颜色看覆盖度；浅紫优先区，虚线十字是中位数。</span><span data-en=""><b>Four dimensions in one chart</b>: vertical ability index (95% CI), horizontal cost per trial, larger bubble = faster, colour = coverage; pale purple = priority zone, dashed cross = medians.</span></li>
+<li><span data-zh=""><b>看完图再看细节</b>：12 个候选的精确数值、3 个来源与许可、加权方法，以及 16 份 Harness 档案与 8 维对照矩阵。</span><span data-en=""><b>Then check the detail</b>: exact values for all 12 candidates, three sources and licences, weighting method, plus 16 harness profiles and the 8-dimension matrix.</span></li>
+</ul>
+<p class="hs-foot"><a class="hs-btn" href="/harness/"><span data-zh="">打开 Harness 对比大图 →</span><span data-en="">Open the harness chart →</span></a><a class="hs-link" href="/harness/#third-party"><span data-zh="">方法与来源 →</span><span data-en="">Method and sources →</span></a></p>
+</div>
+</div>
 </div>
 </section>
-<!-- QP:START --><section class="qp" aria-label="看图找工具" data-ui-aria-label-zh="看图找工具" data-ui-aria-label-en="Find a tool in pictures"><div class="container"><div class="qp-head"><h2 class="qp-title"><span data-zh="">看图找工具</span><span data-en="">Find a tool in pictures</span></h2><span class="qp-note"><span data-zh="">点一张，直接到候选</span><span data-en="">Tap a card for candidates</span></span></div><div class="qp-grid"><a class="qp-card" href="harness/"><span class="qp-media qp-media--dark"><img src="assets/harness-overview-dark.png" alt="12 个 Agent Harness 四维综合判定气泡散点图" data-ui-alt-zh="12 个 Agent Harness 四维综合判定气泡散点图" data-ui-alt-en="Four-axis bubble scatter chart for 12 agent harnesses" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span><span data-zh="">Harness 对比</span><span data-en="">Harness chart</span></span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name"><span data-zh="">Harness 四维图</span><span data-en="">Harness in 4 axes</span></b><span class="qp-desc"><span data-zh="">12 个候选 · 4 个维度</span><span data-en="">12 candidates · 4 axes</span></span></span></a><a class="qp-card" href="finder/?task=coding"><span class="qp-media"><img src="assets/visual/dv-agent-coding-zh.svg" alt="写代码路线：多 IDE 团队→Copilot，IDE Agent→Cursor，终端重构→Claude Code，国内直连→Qoder CN" data-ui-alt-zh="写代码路线：多 IDE 团队→Copilot，IDE Agent→Cursor，终端重构→Claude Code，国内直连→Qoder CN" data-ui-alt-en="Coding routes: multi-IDE team→Copilot, IDE agent→Cursor, terminal refactors→Claude Code, mainland VPC→Qoder CN" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span><span data-zh="">写代码</span><span data-en="">Code</span></span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name"><span data-zh="">写代码 / 改仓库</span><span data-en="">Code &amp; refactor repos</span></b><span class="qp-desc"><span data-zh="">按工作方式对号入座</span><span data-en="">Match your workflow</span></span></span></a><a class="qp-card" href="finder/?task=writing"><span class="qp-media"><img src="assets/visual/dv-agent-office-zh.svg" alt="办公任务工具数条形图：写文档 40、总结 24、会议 21、文档 19、表格 19" data-ui-alt-zh="办公任务工具数条形图：写文档 40、总结 24、会议 21、文档 19、表格 19" data-ui-alt-en="Bar chart of office tools per task: writing 40, summarize 24, meetings 21, docs 19, tables 19" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span><span data-zh="">办公</span><span data-en="">Office</span></span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name"><span data-zh="">文档 · 表格 · 会议</span><span data-en="">Docs, sheets &amp; meetings</span></b><span class="qp-desc"><span data-zh="">先看哪类任务选择最多</span><span data-en="">See where the choices cluster</span></span></span></a><a class="qp-card" href="compare/ai-search.html"><span class="qp-media"><img src="assets/visual/dv-agent-research-zh.svg" alt="AI 搜索决策路线图：英文全球→Perplexity，无广告自建→Kagi，国内直连中文→秘塔或天工，底部提示引用不等于核实" data-ui-alt-zh="AI 搜索决策路线图：英文全球→Perplexity，无广告自建→Kagi，国内直连中文→秘塔或天工，底部提示引用不等于核实" data-ui-alt-en="AI search routes: global English to Perplexity, ad-free own index to Kagi, mainland Chinese to Metaso or Tiangong, with a citation-is-not-verification warning" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span><span data-zh="">搜索研究</span><span data-en="">Research</span></span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name"><span data-zh="">AI 搜索怎么选</span><span data-en="">Choose an AI search tool</span></b><span class="qp-desc"><span data-zh="">先按边界选，再回原文核证</span><span data-en="">Pick by boundary, then verify</span></span></span></a><a class="qp-card" href="chain/"><span class="qp-media"><img src="assets/visual/dv-agent-chain-zh.svg" alt="链上 AI 分类条形图：支付结算 11、协议档案 11、账户权限 10、推理 10、来源标识 10、凭证 8" data-ui-alt-zh="链上 AI 分类条形图：支付结算 11、协议档案 11、账户权限 10、推理 10、来源标识 10、凭证 8" data-ui-alt-en="On-chain AI bars: payments 11, protocols 11, accounts 10, inference 10, provenance 10, credentials 8" width="880" height="550" loading="eager" decoding="async"></span><span class="qp-body"><span class="qp-meta"><span><span data-zh="">链上 AI</span><span data-en="">On-chain AI</span></span><span class="qp-arrow" aria-hidden="true">↗</span></span><b class="qp-name"><span data-zh="">链上 AI 信任栈</span><span data-en="">On-chain AI trust stack</span></b><span class="qp-desc"><span data-zh="">68 条按 7 类看分布</span><span data-en="">68 entries across 7 categories</span></span></span></a></div><p class="qp-more"><b><span data-zh="">继续看</span><span data-en="">Keep going</span></b><a href="guides/"><span data-zh="">按任务看接入手册</span><span data-en="">Task playbooks</span></a><a href="prompts/"><span data-zh="">提示词指南与 24 个案例</span><span data-en="">Prompt guides and 24 cases</span></a></p></div></section><!-- QP:END -->
 <section aria-labelledby="need-first-title" class="section need-first" id="need-first">
 <div class="container">
 <div class="need-head">
@@ -222,24 +234,6 @@
 <span><span data-zh="">提示词与 Skill：</span><span data-en="">Prompts &amp; skills:</span></span>
 <a href="/prompts/"><span data-zh="">提示词指南（6 篇指南 + 24 个案例）→</span><span data-en="">Prompt guide (6 guides + 24 cases) →</span></a>
 <a href="/skills/"><span data-zh="">Skills 能力包：是什么、怎么写、怎么测 →</span><span data-en="">Skills: what they are, build and test →</span></a>
-</div>
-</div>
-</section>
-<section aria-labelledby="harness-spot-title" class="section hs-spot" id="harness-spot">
-<div class="container">
-<div class="hs-inner">
-<a aria-label="打开 Agent Harness 四维综合判定交互大图" class="hs-figure" data-ui-aria-label-en="Open the interactive four-axis Agent Harness chart" data-ui-aria-label-zh="打开 Agent Harness 四维综合判定交互大图" href="/harness/"><img alt="12 个 Agent Harness 四维综合判定气泡散点图" data-en-src="/assets/harness-overview-en-dark.png" data-ui-alt-en="Four-axis bubble scatter chart for 12 agent harnesses" data-ui-alt-zh="12 个 Agent Harness 四维综合判定气泡散点图" decoding="async" height="720" loading="eager" src="assets/harness-overview-dark.png" width="1320"/><span class="hs-zoom"><span data-zh="">点击查看交互大图 →</span><span data-en="">Click for interactive chart →</span></span></a>
-<div class="hs-copy">
-<span class="hs-kicker"><span data-zh="">Agent Harness · 第三方公开数据 · 四维综合判定</span><span data-en="">Agent Harness · third-party public data · four-axis selection</span></span>
-<h2 id="harness-spot-title"><span data-zh="">Agent Harness，怎么选？</span><span data-en="">How to choose an agent harness?</span></h2>
-<p class="hs-lead"><span data-zh="">不想只看演示视频？这张图把 12 个 Harness 候选的能力、成本、速度与数据覆盖度放在同一张气泡散点图上：来源公开、权重公开、可复算。</span><span data-en="">No demo-video guessing: one bubble scatter puts 12 harness candidates on ability, cost, speed and data coverage, with public sources, public weights and reproducible numbers.</span></p>
-<ul class="hs-points">
-<li><span data-zh=""><b>只用可再发布的第三方公开数据</b>：3 个 Apache-2.0 来源（HF Harness Leaderboard v0.1.24、Terminal-Bench 2.1 / 4.1 官方榜），权重 0.4 / 0.4 / 0.2，缺失按可用权重归一。</span><span data-en=""><b>Third-party, redistributable public data only</b>: three Apache-2.0 sources (HF Harness Leaderboard v0.1.24, Terminal-Bench 2.1 / 4.1 official leaderboards), weights 0.4 / 0.4 / 0.2, missing inputs renormalised.</span></li>
-<li><span data-zh=""><b>四个维度一张图</b>：纵轴能力指数（95% CI）、横轴单次 trial 成本、气泡越大越快、颜色看覆盖度；浅紫优先区，虚线十字是中位数。</span><span data-en=""><b>Four dimensions in one chart</b>: vertical ability index (95% CI), horizontal cost per trial, larger bubble = faster, colour = coverage; pale purple = priority zone, dashed cross = medians.</span></li>
-<li><span data-zh=""><b>看完图再看细节</b>：12 个候选的精确数值、3 个来源与许可、加权方法，以及 16 份 Harness 档案与 8 维对照矩阵。</span><span data-en=""><b>Then check the detail</b>: exact values for all 12 candidates, three sources and licences, weighting method, plus 16 harness profiles and the 8-dimension matrix.</span></li>
-</ul>
-<p class="hs-foot"><a class="hs-btn" href="/harness/"><span data-zh="">打开 Harness 对比大图 →</span><span data-en="">Open the harness chart →</span></a><a class="hs-link" href="/harness/#third-party"><span data-zh="">方法与来源 →</span><span data-en="">Method and sources →</span></a></p>
-</div>
 </div>
 </div>
 </section>
