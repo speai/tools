@@ -1,8 +1,8 @@
-/* Specul shared runtime. Run before styles to apply preferences before paint.
+/* Specul shared runtime. Loaded with defer before styles; the inline head boot
+ * paints the stored theme before first paint.
  * Language is decided by the path: /en/... is English, everything else is Chinese.
- * Site home pages may auto-show English when the browser prefers English and the
- * visitor has not chosen Chinese before; deep pages stay on their URL language.
- * No ?lang= or ?theme= is written into links or the address bar.
+ * Preferences live in first-party cookies (specul.com) + localStorage, never in
+ * the query string; no ?lang= or ?theme= is written into links or the address bar.
  */
 (function () {
   'use strict';
@@ -10,36 +10,49 @@
   var root = document.documentElement;
   var path = location.pathname;
   var isEnPath = /(?:^|\/)en(?:\/|$)/.test(path);
-  var isHome = path === '/' || path === '/index.html';
-  var cookieEnabled = /(^|\.)specul\.com$/.test(location.hostname) && location.protocol === 'https:';
+  var host = location.hostname;
+  var lang = isEnPath ? 'en' : 'zh';
   var validLang = function (v) { return /^(zh|en)$/.test(v || ''); };
   var validTheme = function (v) { return /^(light|dark)$/.test(v || ''); };
   function stored(key) { try { return localStorage.getItem(key); } catch (_) { return null; } }
-  function shared() {
+  function cookie(name) {
     try {
-      var match = /(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie);
-      return match ? { lang: match[1], theme: match[2] } : {};
+      var m = new RegExp('(?:^|;\\s*)' + name + '=([^;]+)').exec(document.cookie);
+      return m ? decodeURIComponent(m[1]) : null;
+    } catch (_) { return null; }
+  }
+  function writeCookie(name, value) {
+    try {
+      var parts = [name + '=' + encodeURIComponent(value), 'Path=/', 'Max-Age=31536000', 'SameSite=Lax'];
+      if (/(^|\.)specul\.com$/i.test(host)) parts.push('Domain=specul.com');
+      if (location.protocol === 'https:') parts.push('Secure');
+      document.cookie = parts.join('; ');
+    } catch (_) {}
+  }
+  function legacyShared() {
+    try {
+      var m = /(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie);
+      return m ? { lang: m[1], theme: m[2] } : {};
     } catch (_) { return {}; }
   }
-  function browserLang() { return /^zh\b/i.test((navigator.languages || [navigator.language])[0] || 'zh') ? 'zh' : 'en'; }
-  function systemTheme() { return window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
-  function queryPref(name, re) {
-    try { var m = new RegExp('(?:^|[?&])' + name + '=(' + re + ')(?:&|$)').exec(location.search || ''); return m ? m[1] : null; } catch (_) { return null; }
+  function shared() {
+    var l = cookie('specul-lang'), t = cookie('specul-theme'), legacy = legacyShared();
+    if (!validLang(l) && legacy.lang) l = legacy.lang;
+    if (!validTheme(t) && legacy.theme) t = legacy.theme;
+    return { lang: validLang(l) ? l : null, theme: validTheme(t) ? t : null };
   }
-  var common = cookieEnabled ? shared() : {};
-  var qLang = queryPref('lang', 'zh|en');
-  var qTheme = queryPref('theme', 'dark|light');
-  var chosen = common.lang || stored('specul-lang') || qLang;
-  var lang = isEnPath ? 'en' : (isHome && (chosen ? chosen === 'en' : browserLang() === 'en') ? 'en' : 'zh');
-  var theme = (common.theme || stored('specul-theme') || qTheme || systemTheme());
+  function systemTheme() { return window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  var common = shared();
+  var theme = common.theme || stored('specul-theme');
+  if (!validTheme(theme)) theme = systemTheme();
   function rememberLang(value) {
     if (!validLang(value)) return;
     try { localStorage.setItem('specul-lang', value); } catch (_) {}
-    if (cookieEnabled) try { document.cookie = 'specul-ui=' + value + '.' + theme + '; Domain=specul.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure'; } catch (_) {}
+    writeCookie('specul-lang', value);
   }
   function persistTheme() {
     try { localStorage.setItem('specul-theme', theme); } catch (_) {}
-    if (cookieEnabled) try { document.cookie = 'specul-ui=' + lang + '.' + theme + '; Domain=specul.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure'; } catch (_) {}
+    writeCookie('specul-theme', theme);
   }
   function paint() {
     root.lang = lang === 'en' ? 'en' : 'zh-CN';
@@ -47,13 +60,68 @@
     if (theme === 'light') root.dataset.theme = 'light'; else root.removeAttribute('data-theme');
     root.style.colorScheme = theme;
   }
-  paint(); persistTheme(); root.classList.add('js-on'); root.dataset.speculBoot = document.readyState;
+  paint(); root.classList.add('js-on'); root.dataset.speculBoot = document.readyState;
+
+  /* Path mapping for the language switch. Prefer the page's own hreflang
+     alternate so runtime and SEO share one source of truth; fall back to
+     inserting/removing the leading /en/ segment. `prefix` preserves local
+     mirror directories (e.g. /learn.specul) and is empty on production domains. */
+  var sitePrefix = null;
+  function prefix() {
+    if (sitePrefix !== null) return sitePrefix;
+    sitePrefix = '';
+    var can = document.querySelector('link[rel="canonical"]');
+    if (!can) return sitePrefix;
+    try {
+      var cp = new URL(can.getAttribute('href') || can.href, location.href).pathname;
+      var norm = function (p) { return String(p || '').replace(/\/index\.html$/, '/'); };
+      var cur = norm(path), target = norm(cp);
+      if (target !== '/' && cur.length > target.length && cur.slice(-target.length) === target) {
+        sitePrefix = cur.slice(0, -target.length).replace(/\/$/, '');
+      } else if (target === '/' && cur !== '/' && /\/$/.test(cur)) {
+        sitePrefix = cur.slice(0, -1);
+      }
+    } catch (_) {}
+    return sitePrefix;
+  }
+  function cleanSearch() {
+    var s = location.search || '';
+    if (s.charAt(0) === '?') s = s.slice(1);
+    if (!s) return '';
+    var kept = s.split('&').filter(function (part) { return part && !/^(?:lang|theme)=/.test(part); });
+    return kept.length ? '?' + kept.join('&') : '';
+  }
+  function languageUrl(targetLang) {
+    if (!validLang(targetLang)) targetLang = lang === 'en' ? 'zh' : 'en';
+    var pre = prefix();
+    var alt = document.querySelector(targetLang === 'en'
+      ? 'link[rel="alternate"][hreflang="en"]'
+      : 'link[rel="alternate"][hreflang="zh-CN"], link[rel="alternate"][hreflang="zh"]');
+    var p = null;
+    if (alt) {
+      try { p = new URL(alt.getAttribute('href') || alt.href, location.href).pathname; } catch (_) {}
+    }
+    if (!p) {
+      var base = pre && path.indexOf(pre) === 0 ? path.slice(pre.length) : path;
+      base = (base || '/').replace(/\/index\.html$/, '/');
+      if (base.charAt(0) !== '/') base = '/' + base;
+      var baseEn = /(?:^|\/)en(?:\/|$)/.test(base);
+      if (targetLang === 'en') p = baseEn ? base : (base === '/' ? '/en/' : '/en' + base);
+      else p = baseEn ? (base.replace(/(^|\/)en\//, '$1') || '/') : base;
+    }
+    if (p.charAt(0) !== '/') p = '/' + p;
+    return ((pre + p).replace(/\/{2,}/g, '/') || '/') + cleanSearch() + (location.hash || '');
+  }
   function labels() {
     var en = lang === 'en', button = document.getElementById('langBtn');
     if (button) {
+      var nextLang = en ? 'zh' : 'en';
       button.textContent = en ? '中' : 'EN';
       button.title = en ? 'Switch to Chinese' : '切换到英文';
       button.setAttribute('aria-label', button.title);
+      button.setAttribute('hreflang', nextLang === 'en' ? 'en' : 'zh-CN');
+      button.lang = nextLang === 'en' ? 'en' : 'zh-CN';
+      if (button.tagName === 'A') button.setAttribute('href', languageUrl(nextLang));
     }
     button = document.getElementById('themeBtn');
     if (button) {
@@ -96,93 +164,55 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
   }
-  function syncLinks() {
-    var host = location.hostname, inFamily = /(^|\.)specul\.com$/.test(host);
-    document.querySelectorAll('a[href]').forEach(function (a) {
-      var href = a.getAttribute('href') || '';
-      if (!href || href.charAt(0) === '#') return;
-      var u; try { u = new URL(href, location.href); } catch (_) { return; }
-      if (!/(^|\.)specul\.com$/.test(u.hostname)) return;
-      if (u.hostname === host) return;
-      if (!inFamily && !/^(127\.0\.0\.1|localhost)$/.test(host)) return;
-      u.searchParams.set('lang', lang); u.searchParams.set('theme', theme);
-      a.setAttribute('href', u.toString());
-    });
-  }
-  function updateLang(nextLang) {
-    if (!validLang(nextLang)) return;
-    lang = nextLang; paint(); rememberLang(lang); labels(); syncLinks();
-    document.dispatchEvent(new CustomEvent('specul:preferences', { detail: { lang: lang, theme: theme } }));
-  }
   function updateTheme(nextTheme) {
     if (!validTheme(nextTheme)) return;
-    theme = nextTheme; paint(); persistTheme(); labels(); syncLinks();
+    theme = nextTheme; paint(); persistTheme(); labels();
     document.dispatchEvent(new CustomEvent('specul:preferences', { detail: { lang: lang, theme: theme } }));
   }
   window.Specul = Object.freeze({
     get lang() { return lang; }, get theme() { return theme; },
     setLanguage: function (value) {
-      var btn = document.getElementById('langBtn');
-      /* 中文页仍带 data-zh/data-en 双语槽位：程序化切换可原地生效，不打断页面状态。
-       * 独立英文页已无中文槽位，只能走 #langBtn 路径返回对应中文页。 */
-      if (!document.querySelector('[data-zh]') && btn && btn.tagName === 'A' && btn.href) { rememberLang(value); location.href = btn.href; }
-      else updateLang(value);
+      if (!validLang(value)) return;
+      rememberLang(value);
+      if (value === lang) return;
+      location.assign(languageUrl(value));
     },
     setTheme: function (value) { updateTheme(value); },
     syncLinks: function () {}
   });
   function init() {
-    labels(); syncLinks();
-    document.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a) return;
-      var u; try { u = new URL(a.getAttribute('href') || '', location.href); } catch (_) { return; }
-      if (!/(^|\.)specul\.com$/.test(u.hostname) || u.hostname === location.hostname) return;
-      var host = location.hostname;
-      if (!/(^|\.)specul\.com$/.test(host) && !/^(127\.0\.0\.1|localhost)$/.test(host)) return;
-      u.searchParams.set('lang', lang); u.searchParams.set('theme', theme);
-      a.setAttribute('href', u.toString());
-    }, true);
+    labels();
     var langButton = document.getElementById('langBtn'), themeButton = document.getElementById('themeBtn');
-    if (langButton && langButton.tagName === 'A') {
-      // 语言切换走站内 /en/ 路径；带上当前查询串（路线 ?path=、筛选 ?vram= 等），
-      // 切换语言不丢上下文。无查询串时保持生成的干净链接。
-      if (location.search) {
-        try {
-          var langUrl = new URL(langButton.getAttribute('href') || '', location.href);
-          langUrl.search = location.search;
-          langButton.setAttribute('href', langUrl.pathname + langUrl.search);
-        } catch (_) {}
-      }
-      langButton.addEventListener('click', function () {
-        try {
-          var target = new URL(langButton.getAttribute('href') || '', location.href);
-          rememberLang(/\/en(?:\/|$)/.test(target.pathname) ? 'en' : 'zh');
-        } catch (_) { rememberLang(lang === 'en' ? 'zh' : 'en'); }
+    if (langButton) {
+      langButton.addEventListener('click', function (e) {
+        var targetLang = lang === 'en' ? 'zh' : 'en';
+        rememberLang(targetLang);
+        if (langButton.tagName === 'A' && langButton.getAttribute('href')) return;
+        e.preventDefault();
+        location.assign(languageUrl(targetLang));
       });
-    } else if (langButton) {
-      langButton.addEventListener('click', function () { updateLang(lang === 'en' ? 'zh' : 'en'); });
     }
     if (themeButton) themeButton.addEventListener('click', function () { updateTheme(theme === 'light' ? 'dark' : 'light'); });
     window.addEventListener('storage', function (e) {
-      if (e.key === 'specul-theme') updateTheme(stored('specul-theme'));
+      if (e.key === 'specul-theme') {
+        var next = stored('specul-theme');
+        if (validTheme(next)) updateTheme(next);
+      }
     });
-    /* bfcache 返回：本页脚本状态是冻住前的旧值，而用户在别的子域可能改了偏好；
-     * 共享 cookie（specul.com）与本地存储为准，恢复时重新同步语言与主题。 */
+    /* bfcache 返回：只同步主题（语言由当前 URL 路径决定，不在冻住页面里强改）。 */
     window.addEventListener('pageshow', function (e) {
       if (!e.persisted) return;
-      var c = cookieEnabled ? shared() : {};
-      var nextChosen = c.lang || stored('specul-lang');
+      var c = shared();
       var nextTheme = c.theme || stored('specul-theme');
-      var nextLang = isEnPath ? 'en' : (isHome && (nextChosen ? nextChosen === 'en' : browserLang() === 'en') ? 'en' : 'zh');
-      var changed = false;
-      if (nextLang !== lang) { lang = nextLang; changed = true; }
-      if (validTheme(nextTheme) && nextTheme !== theme) { theme = nextTheme; changed = true; }
-      if (changed) { paint(); labels(); syncLinks(); document.dispatchEvent(new CustomEvent('specul:preferences', { detail: { lang: lang, theme: theme } })); }
+      if (validTheme(nextTheme) && nextTheme !== theme) {
+        theme = nextTheme; paint(); labels();
+        document.dispatchEvent(new CustomEvent('specul:preferences', { detail: { lang: lang, theme: theme } }));
+      }
     });
     setupBatchLists();
     setupDrawer();
   }
+
   /* ── 长列表分批加载（2026-12-29 · 全站 UI 第 2 阶段）──────────────────────
    * SSR 列表保持完整可爬取；有 JS 时默认只展示首批卡片，点「展开其余」再分批显示。
    * 无脚本时本函数不执行：所有卡片可见、不出现按钮（渐进增强 / 优雅降级）。
