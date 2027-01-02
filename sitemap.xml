@@ -1093,4 +1093,6 @@
   <url><loc>https://tools.specul.com/chain/w3c-vc-data-integrity.html</loc><lastmod>2027-01-01</lastmod><priority>0.4</priority></url>
   <url><loc>https://tools.specul.com/chain/w3c-verifiable-credentials.html</loc><lastmod>2027-01-01</lastmod><priority>0.4</priority></url>
   <url><loc>https://tools.specul.com/chain/x402-http-payments.html</loc><lastmod>2027-01-01</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/2027.html</loc><lastmod>2027-01-02</lastmod><priority>0.4</priority></url>
+  <url><loc>https://tools.specul.com/en/2027.html</loc><lastmod>2027-01-02</lastmod><priority>0.4</priority></url>
 </urlset>

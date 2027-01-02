@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),home=p==="/"||p==="/index.html";function ck(n){try{var m=new RegExp("(?:^|;\\s*)"+n+"=([^;]+)").exec(document.cookie);return m?decodeURIComponent(m[1]):null}catch(_){return null}}function ls(k){try{return localStorage.getItem(k)}catch(_){return null}}var l=ck("specul-lang"),t=ck("specul-theme");if(!/^(zh|en)$/.test(l||"")||!/^(light|dark)$/.test(t||"")){try{var m=/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie);if(m){if(!/^(zh|en)$/.test(l||""))l=m[1];if(!/^(light|dark)$/.test(t||""))t=m[2]}}catch(_){}}if(!/^(zh|en)$/.test(l||""))l=ls("specul-lang");if(!/^(light|dark)$/.test(t||""))t=ls("specul-theme");l=/^(zh|en)$/.test(l||"")?l:null;t=/^(light|dark)$/.test(t||"")?t:null;var q="";if(location.search){q=location.search.slice(1).split("&").filter(function(x){return x&&!/^(?:lang|theme)=/.test(x)}).join("&")}var b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";if(home&&!e&&(l?l==="en":b==="en")){location.replace("/en/"+(q?"?"+q:"")+location.hash);return}t=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");r.lang=e?"en":"zh-CN";r.dataset.lang=e?"en":"zh";r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;if(/[?&](lang|theme)=/.test(location.search)){try{history.replaceState(null,"",p+(q?"?"+q:"")+location.hash)}catch(_){}}})();</script>
+<script defer src="/brand.js?v=4d7fe45087a6"></script>
+
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>2027 tool additions: Hermes agents, Taskling and ARD 1.0 | Tools</title>
+<meta content="2027 opening tool additions: 13 Hermes one-click agents, the Taskling parallel workspace, ARD 1.0 / Banyan discovery and the Anthropic–Sift data-sharing incident." name="description"/>
+<link href="https://tools.specul.com/en/2027.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Tools" property="og:site_name"/>
+<meta content="https://tools.specul.com/en/2027.html" property="og:url"/>
+<meta content="2027 tool additions: Hermes agents, Taskling and ARD 1.0 | Tools" property="og:title"/>
+<meta content="2027 opening tool additions: 13 Hermes one-click agents, the Taskling parallel workspace, ARD 1.0 / Banyan discovery and the Anthropic–Sift data-sharing incident." property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#FFF8EC" name="theme-color" media="(prefers-color-scheme: light)"/><meta content="#17100D" name="theme-color" media="(prefers-color-scheme: dark)"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/brand.css?v=4d7fe45087a6" rel="stylesheet"/>
+<link href="/u26.css?v=d695da537a16" rel="stylesheet"/>
+<link href="/site.css?v=568a122c0f73" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"2027 tool additions: Hermes agents, Taskling and ARD 1.0 | Tools","description":"2027 opening tool additions: 13 Hermes one-click agents, the Taskling parallel workspace, ARD 1.0 / Banyan discovery and the Anthropic–Sift data-sharing incident.","url":"https://tools.specul.com/en/2027.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Tools","url":"https://specul.com/"}}</script>
+<meta content="Agent tool wiring changed fifty times in 2026 | Tools" name="twitter:title"/><meta content="2026 tool additions: Claude Opus 5.6 API changes, OpenAI stereo sound, prebuilt Agents API agents and Codex CLI 0.180 among 67 entries." name="twitter:description"/><link href="https://tools.specul.com/2026.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/2026.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/2026.html" hreflang="x-default" rel="alternate"/>
+<link rel="stylesheet" href="../lazy-list.css?v=461656db8e43" />
+<link rel="stylesheet" href="../brand-compat.css?v=e77f474b249f"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/">Home</a>
+        <a href="https://learn.specul.com/en/">Learn</a>
+        <a href="https://tools.specul.com/en/" aria-current="page">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/2026.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/en/"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/" aria-current="page"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="u26-hero"><div class="container">
+<p class="u26-kicker">Tools · 2027 opening additions · 30 Dec 2026 – 2 Jan 2027</p>
+<h1 class="u26-h1">2027 opening tools: agent marketplace, parallel workspace and resource discovery</h1>
+<p class="u26-lede">From one-click agents to managing parallel agents and letting them discover data at runtime: these additions centre on what an agent can touch, how work is isolated and how resources are found, plus an Anthropic data-sharing incident.</p>
+<p class="u26-note">This page is the first 2027 addition set, including year-end releases from 30–31 December 2026; the 2026 annual patch is at <a href="2026.html">2026 patch</a>. Specs, licences and benchmarks come from official or primary public sources; this site does not rank models or treat vendor claims as independent tests.</p>
+</div></section>
+<section class="u26-section"><div class="container">
+<div class="u26-grid" data-show-all>
+<article class="u26-card" id="hermes-agent-catalog">
+<div class="u26-meta"><span class="u26-badge">2027-01-02</span><span class="u26-tag">Agent marketplace</span></div>
+<h2>Hermes Marketplace adds 13 one-click agents: official and community picks, but not a security audit</h2>
+<p class="u26-p">The Nous Research Hermes Marketplace added 13 ready-made one-click agents — nine from Nous and four written by a community author and adapted by Nous — covering tasks such as a decision coach, daily newspaper, refund tracker and study coach. Nous says every version is reviewed by a human but explicitly is not a security audit; a report found Decision Coach listed three tools while the installed agent could access 17, including terminal, files and browser, with per-agent tool disabling available.</p>
+<dl class="u26-dl"><dt>New agents</dt><dd>13 one-click agents: nine official from Nous, four written by a community author and adapted by Nous</dd><dt>Tasks</dt><dd>Ready-made workflows such as Decision Coach, Daily Newspaper, Refund Tracker and Study Coach</dd><dt>Review</dt><dd>Nous says every version is reviewed by a person, but explicitly not a security audit</dd><dt>Tool access</dt><dd>A report found Decision Coach listed three tools while installed it could access 17 (terminal, files, browser); tools can be disabled per agent</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>One-click agents are turning into an app-store experience, but what matters before installing is not the blurb — it is which files, terminals and browsers the agent can reach. This case makes the difference between human review and a security audit concrete, and suggests a practical habit: disable unneeded tools after install.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Review and security details come only from Nous’s statement and Sulat’s report; no independent security audit or vulnerability disclosure is available. The tool-count gap comes from the report’s comparison of Decision Coach’s listing with installed permissions and does not imply all agents behave the same. The Marketplace hosts thousands of plugins, so check permissions item by item and do not treat listing as a security endorsement.</p></div>
+<p class="u26-src">Sources: <a href="https://hermes-agent.nousresearch.com/marketplace" rel="noopener" target="_blank">Hermes Marketplace official page</a> · <a href="https://news.sulat.com/2027/01/02/hermes-agent-catalog/" rel="noopener" target="_blank">Sulat report</a> · <a href="https://specul.com/en/news/hermes-agent-catalog.html" rel="noopener" target="_blank">Full story</a></p>
+</article>
+<article class="u26-card" id="anthropic-sift-data-sharing">
+<div class="u26-meta"><span class="u26-badge">2027-01-01</span><span class="u26-tag">Privacy and security</span></div>
+<h2>Anthropic admits mistakenly sharing chat titles, web addresses and location with Sift</h2>
+<p class="u26-p">Anthropic says it recently discovered it had mistakenly shared user data it did not need to send with anti-fraud provider Sift, including chat titles, web addresses and location, dating back to June 2024. Sift says it is deleting the data and will not use title data to train models; Anthropic asks mobile users to update to 1.260709 or later and web or Claude Desktop users to refresh tabs and restart the app.</p>
+<dl class="u26-dl"><dt>Data involved</dt><dd>Chat titles, web addresses and location data that should not have been shared with Sift</dd><dt>Timeline</dt><dd>Earliest traces go back to June 2024; affected periods differ by how Claude is used</dd><dt>Fix</dt><dd>Mobile update to 1.260709+; refresh all web tabs and restart Claude Desktop</dd><dt>Sift response</dt><dd>Deleting the data rapidly; pledges not to use title data for model training</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>Chat titles are often auto-generated yet can carry sensitive details from prompts, while web addresses and location can expose context. The incident shows privacy boundaries depend not only on model training but on what the product hands to which partners behind the scenes.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>The details come from Anthropic’s statement and ITHome’s report, with no independent audit or regulatory finding. Sift’s deletion and “not used for training” commitments are its own statements, and deletion completion cannot be verified here. The report says Sift may have collected device location through mobile apps between September 2025 and July 2026 when location permission was granted; that does not mean every user was affected.</p></div>
+<p class="u26-src">Sources: <a href="https://www.ithome.com/1/050/742.htm" rel="noopener" target="_blank">ITHome report</a> · <a href="https://specul.com/en/news/anthropic-sift-data-sharing.html" rel="noopener" target="_blank">Full story</a></p>
+</article>
+<article class="u26-card" id="taskling">
+<div class="u26-meta"><span class="u26-badge">2026-12-31</span><span class="u26-tag">Agent workspace</span></div>
+<h2>Arcee releases Taskling beta: a multi-model desktop app that isolates parallel agents in separate Git worktrees</h2>
+<p class="u26-p">Arcee AI released Taskling in public beta: a native desktop app that lets multiple agents work in parallel inside separate Git worktrees, run tests and previews, and collect questions and approvals in an Inbox. It supports Codex and Grok subscriptions plus Arcee’s inference service or self-hosted compatible models, and you can switch models inside a session. Initial support is macOS on Apple silicon (macOS 14+) and Ubuntu 24.04 x86-64.</p>
+<dl class="u26-dl"><dt>Core features</dt><dd>Multiple agents run in parallel; each works in its own Git worktree so changes do not overwrite one another</dd><dt>Session view</dt><dd>A session combines conversation, code changes, test results and previews; the project list stays visible</dd><dt>Model access</dt><dd>Codex via ChatGPT subscription, Grok subscription, Arcee inference service and compatible self-hosted models; switchable within a session</dd><dt>Platform and stage</dt><dd>Public beta; macOS 14+ on Apple silicon and Ubuntu 24.04 x86-64</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>When several agents edit one repository at once, conflicts and invisible changes become a bigger headache than raw model capability; isolating work in Git worktrees and centralising approvals in an Inbox is a practical step from agent demos toward everyday engineering.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>Taskling is in public beta, initially limited to macOS on Apple silicon and Ubuntu 24.04 x86-64, with no Windows build. The company gives no stability or security guarantee, and data flows and permissions still need checking when connecting subscriptions or self-hosted models. Approval modes and automatic cleanup described on the page are product notes; behaviour depends on the current build.</p></div>
+<p class="u26-src">Sources: <a href="https://www.arcee.ai/blog/taskling" rel="noopener" target="_blank">Arcee official blog</a> · <a href="https://specul.com/en/news/taskling.html" rel="noopener" target="_blank">Full story</a></p>
+</article>
+<article class="u26-card" id="hf-ard-1-0-banyan">
+<div class="u26-meta"><span class="u26-badge">2026-12-31</span><span class="u26-tag">Agent protocol</span></div>
+<h2>Hugging Face releases ARD 1.0 and Banyan: letting agents discover tools and data at runtime</h2>
+<p class="u26-p">Hugging Face published the Agentic Resource Discovery (ARD) 1.0 specification and a reference implementation called Banyan: publishers place a /.well-known/ai-catalog.json catalogue and answer a basic POST /search request so agents can discover tools and data at runtime. Banyan builds on ARD and Open Knowledge Format, indexes more than 125,000 public variables, and offers a remote MCP endpoint with a search_datasets tool and no API key required.</p>
+<dl class="u26-dl"><dt>ARD 1.0</dt><dd>Registries publish /.well-known/ai-catalog.json and answer a basic POST /search request</dd><dt>Banyan</dt><dd>Built on ARD and Open Knowledge Format; indexes 125,000+ public variables, describing datasets rather than copying tables</dd><dt>MCP endpoint</dt><dd>https://huggingface-banyan-search.hf.space/mcp; remote Streamable HTTP, search_datasets tool, no API key required</dd><dt>Published</dt><dd>Hugging Face official blog, 31 December 2026</dd></dl>
+<div class="u26-block"><b>Why it matters</b><p>MCP solves how to call a tool you already know about; ARD aims at finding the right resource in the first place. Publishing a catalogue at a standard path and exposing a simple search protocol could let agents discover data at runtime instead of hardcoding every tool up front.</p></div>
+<div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>The blog describes ARD 1.0 and Banyan’s design and reference implementation but does not state a specification licence. The no-API-key MCP endpoint is a demo detail, not an SLA or unlimited quota. Coverage is limited to public dataset variables, not private data, and callers still need to verify licences and data quality.</p></div>
+<p class="u26-src">Sources: <a href="https://huggingface.co/blog/agentic-resource-discovery" rel="noopener" target="_blank">Hugging Face official blog</a> · <a href="https://huggingface-banyan-search.hf.space/mcp" rel="noopener" target="_blank">Banyan MCP endpoint</a> · <a href="https://specul.com/en/news/hf-ard-1-0-banyan.html" rel="noopener" target="_blank">Full story</a></p>
+</article>
+</div>
+<p class="u26-note"><b>Next:</b> <a href="index.html">Back to all entries</a> → <a href="2026.html">2026 patch</a></p>
+</div></section>
+</main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy">Specul · specul.com</span>
+        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener">Source</a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and privacy">
+        <a href="https://specul.com/en/legal.html">Legal</a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/en/legal.html#s8">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+</nav>
+<script src="../lazy-list.js?v=3c72320d17e7" defer></script>
+</body>
+</html>

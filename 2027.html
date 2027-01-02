@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),home=p==="/"||p==="/index.html";function ck(n){try{var m=new RegExp("(?:^|;\\s*)"+n+"=([^;]+)").exec(document.cookie);return m?decodeURIComponent(m[1]):null}catch(_){return null}}function ls(k){try{return localStorage.getItem(k)}catch(_){return null}}var l=ck("specul-lang"),t=ck("specul-theme");if(!/^(zh|en)$/.test(l||"")||!/^(light|dark)$/.test(t||"")){try{var m=/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie);if(m){if(!/^(zh|en)$/.test(l||""))l=m[1];if(!/^(light|dark)$/.test(t||""))t=m[2]}}catch(_){}}if(!/^(zh|en)$/.test(l||""))l=ls("specul-lang");if(!/^(light|dark)$/.test(t||""))t=ls("specul-theme");l=/^(zh|en)$/.test(l||"")?l:null;t=/^(light|dark)$/.test(t||"")?t:null;var q="";if(location.search){q=location.search.slice(1).split("&").filter(function(x){return x&&!/^(?:lang|theme)=/.test(x)}).join("&")}var b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";if(home&&!e&&(l?l==="en":b==="en")){location.replace("/en/"+(q?"?"+q:"")+location.hash);return}t=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");r.lang=e?"en":"zh-CN";r.dataset.lang=e?"en":"zh";r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;if(/[?&](lang|theme)=/.test(location.search)){try{history.replaceState(null,"",p+(q?"?"+q:"")+location.hash)}catch(_){}}})();</script>
+<script defer src="brand.js?v=4d7fe45087a6"></script>
+
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>2027 工具增补：Hermes Agent、Taskling 与 ARD 1.0 | 工具站</title>
+<meta content="2027 开年工具增补：Hermes 13 个一键 Agent、Taskling 并行工作台、ARD 1.0 / Banyan 资源发现与 Anthropic-Sift 数据共享事件。" name="description"/>
+<link href="https://tools.specul.com/2027.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="2026 工具协议增补 | 工具" property="og:site_name"/>
+<meta content="https://tools.specul.com/2027.html" property="og:url"/>
+<meta content="2027 工具增补：Hermes Agent、Taskling 与 ARD 1.0 | 工具站" property="og:title"/>
+<meta content="2027 开年工具增补：Hermes 13 个一键 Agent、Taskling 并行工作台、ARD 1.0 / Banyan 资源发现与 Anthropic-Sift 数据共享事件。" property="og:description"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="#FFF8EC" name="theme-color" media="(prefers-color-scheme: light)"/><meta content="#17100D" name="theme-color" media="(prefers-color-scheme: dark)"/>
+<link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="brand.css?v=4d7fe45087a6" rel="stylesheet"/>
+<link href="u26.css?v=d695da537a16" rel="stylesheet"/>
+<link href="site.css?v=568a122c0f73" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"2027 工具增补：Hermes Agent、Taskling 与 ARD 1.0 | 工具站","description":"2027 开年工具增补：Hermes 13 个一键 Agent、Taskling 并行工作台、ARD 1.0 / Banyan 资源发现与 Anthropic-Sift 数据共享事件。","url":"https://tools.specul.com/2027.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Tools","url":"https://specul.com/"}}</script>
+<link href="https://tools.specul.com/2026.html" hreflang="zh-CN" rel="alternate"/><link href="https://tools.specul.com/en/2026.html" hreflang="en" rel="alternate"/><link href="https://tools.specul.com/2026.html" hreflang="x-default" rel="alternate"/>
+<link rel="stylesheet" href="lazy-list.css?v=461656db8e43" />
+<link rel="stylesheet" href="brand-compat.css?v=e77f474b249f"/>
+</head>
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/" aria-current="page"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/2026.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/" aria-current="page"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="u26-hero"><div class="container">
+<p class="u26-kicker">工具 · 2027 开年增补 · 2026-12-30 至 2027-01-02</p>
+<h1 class="u26-h1">2027 开年工具：Agent 商店、并行工作台与资源发现协议</h1>
+<p class="u26-lede">从一键安装 Agent 到并行管理多个 Agent，再到让 Agent 自己在运行时找数据：这一批工具内容都围绕“谁能动什么、怎么隔离、怎么发现”展开，另附一条 Anthropic 数据共享事件。</p>
+<p class="u26-note">本页为 2027 年首批增补，含 2026-12-30 至 2026-12-31 的跨年发布；2026 年度增补见 <a href="2026.html">2026 增补</a>。参数、许可与基准均取官方或公开一手来源，本站不做排名，也不把厂商自评当实测。</p>
+</div></section>
+<section class="u26-section"><div class="container">
+<div class="u26-grid" data-show-all>
+<article class="u26-card" id="hermes-agent-catalog">
+<div class="u26-meta"><span class="u26-badge">2027-01-02</span><span class="u26-tag"><span data-zh="">Agent 商店</span><span data-en="">Agent marketplace</span></span></div>
+<h2><span data-zh="">Hermes Marketplace 新增 13 个一键安装 Agent：官方与社区同场，但不是安全审计</span><span data-en="">Hermes Marketplace adds 13 one-click agents: official and community picks, but not a security audit</span></h2>
+<p class="u26-p"><span data-zh="">Nous Research 的 Hermes Marketplace 新增 13 个可一键安装的现成 Agent（9 个来自 Nous，4 个为社区作者编写后由 Nous 适配），覆盖决策教练、每日报纸、退款追踪和学习教练等任务。Nous 表示每个版本都有人审阅，但明确不是安全审计；报道实测发现 Decision Coach 页面列 3 个工具，安装后可访问的工具有 17 个（含终端、文件与浏览器），用户可逐项关闭。</span><span data-en="">The Nous Research Hermes Marketplace added 13 ready-made one-click agents — nine from Nous and four written by a community author and adapted by Nous — covering tasks such as a decision coach, daily newspaper, refund tracker and study coach. Nous says every version is reviewed by a human but explicitly is not a security audit; a report found Decision Coach listed three tools while the installed agent could access 17, including terminal, files and browser, with per-agent tool disabling available.</span></p>
+<dl class="u26-dl"><dt><span data-zh="">新增数量</span><span data-en="">New agents</span></dt><dd><span data-zh="">13 个一键安装 Agent：9 个 Nous 官方，4 个社区作者编写后由 Nous 适配</span><span data-en="">13 one-click agents: nine official from Nous, four written by a community author and adapted by Nous</span></dd><dt><span data-zh="">覆盖任务</span><span data-en="">Tasks</span></dt><dd><span data-zh="">决策教练、每日报纸、退款追踪、学习教练等现成工作流</span><span data-en="">Ready-made workflows such as Decision Coach, Daily Newspaper, Refund Tracker and Study Coach</span></dd><dt><span data-zh="">审阅口径</span><span data-en="">Review</span></dt><dd><span data-zh="">Nous 表示每个版本都有人工审阅，但明确不是安全审计</span><span data-en="">Nous says every version is reviewed by a person, but explicitly not a security audit</span></dd><dt><span data-zh="">工具权限</span><span data-en="">Tool access</span></dt><dd><span data-zh="">报道实测 Decision Coach 页面列 3 个工具，安装后可访问 17 个（含 terminal、files、browser）；可逐项关闭</span><span data-en="">A report found Decision Coach listed three tools while installed it could access 17 (terminal, files, browser); tools can be disabled per agent</span></dd></dl>
+<div class="u26-block"><b><span data-zh="">为什么值得看</span><span data-en="">Why it matters</span></b><p><span data-zh="">“一键装 Agent”正在变成应用商店式的体验，但安装前真正要看的不是简介，而是它能碰到哪些文件、终端和浏览器。这个案例把「人工审阅」与「安全审计」的区别摆到台面上，也给出一个可操作的习惯：装完先关掉不需要的工具。</span><span data-en="">One-click agents are turning into an app-store experience, but what matters before installing is not the blurb — it is which files, terminals and browsers the agent can reach. This case makes the difference between human review and a security audit concrete, and suggests a practical habit: disable unneeded tools after install.</span></p></div>
+<div class="u26-block u26-boundary"><b><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></b><p><span data-zh="">审阅与安全结论只来自 Nous 的说明和 Sulat 的报道，未见独立安全审计或漏洞披露；工具数量差异来自报道对 Decision Coach 的页面与安装后权限核对，不代表所有 Agent 都一样；Marketplace 有 3,000 多个插件，插件质量与权限应逐个核对，不要把“官方收录”当成安全背书。</span><span data-en="">Review and security details come only from Nous’s statement and Sulat’s report; no independent security audit or vulnerability disclosure is available. The tool-count gap comes from the report’s comparison of Decision Coach’s listing with installed permissions and does not imply all agents behave the same. The Marketplace hosts thousands of plugins, so check permissions item by item and do not treat listing as a security endorsement.</span></p></div>
+<p class="u26-src"><span data-zh="">来源：</span><span data-en="">Sources: </span><a href="https://hermes-agent.nousresearch.com/marketplace" rel="noopener" target="_blank"><span data-zh="">Hermes Marketplace 官方页面</span><span data-en="">Hermes Marketplace official page</span></a> · <a href="https://news.sulat.com/2027/01/02/hermes-agent-catalog/" rel="noopener" target="_blank"><span data-zh="">Sulat 报道</span><span data-en="">Sulat report</span></a> · <a href="https://specul.com/news/hermes-agent-catalog.html" rel="noopener" target="_blank"><span data-zh="">新闻详情</span><span data-en="">Full story</span></a></p>
+</article>
+<article class="u26-card" id="anthropic-sift-data-sharing">
+<div class="u26-meta"><span class="u26-badge">2027-01-01</span><span class="u26-tag"><span data-zh="">隐私与安全</span><span data-en="">Privacy and security</span></span></div>
+<h2><span data-zh="">Anthropic 承认错误向 Sift 共享聊天标题、网页地址与位置信息</span><span data-en="">Anthropic admits mistakenly sharing chat titles, web addresses and location with Sift</span></h2>
+<p class="u26-p"><span data-zh="">Anthropic 表示，近期发现错误地向反欺诈服务商 Sift 共享了本无必要提供的用户信息，包括聊天标题、网页地址和位置，最早可追溯到 2024 年 6 月。Sift 称正在从系统中删除相关数据且不会用标题数据训练模型；Anthropic 要求移动端更新到 1.260709 或更高版本，网页与 Claude Desktop 用户刷新标签页并重启应用。</span><span data-en="">Anthropic says it recently discovered it had mistakenly shared user data it did not need to send with anti-fraud provider Sift, including chat titles, web addresses and location, dating back to June 2024. Sift says it is deleting the data and will not use title data to train models; Anthropic asks mobile users to update to 1.260709 or later and web or Claude Desktop users to refresh tabs and restart the app.</span></p>
+<dl class="u26-dl"><dt><span data-zh="">涉及数据</span><span data-en="">Data involved</span></dt><dd><span data-zh="">聊天标题、网页地址、位置信息；均为本无必要共享给 Sift 的数据</span><span data-en="">Chat titles, web addresses and location data that should not have been shared with Sift</span></dd><dt><span data-zh="">时间范围</span><span data-en="">Timeline</span></dt><dd><span data-zh="">最早可追溯到 2024 年 6 月；不同使用方式的受影响时段不同</span><span data-en="">Earliest traces go back to June 2024; affected periods differ by how Claude is used</span></dd><dt><span data-zh="">修复动作</span><span data-en="">Fix</span></dt><dd><span data-zh="">移动端更新到 1.260709+；网页版或 Claude Desktop 刷新所有标签页并重启</span><span data-en="">Mobile update to 1.260709+; refresh all web tabs and restart Claude Desktop</span></dd><dt><span data-zh="">Sift 回应</span><span data-en="">Sift response</span></dt><dd><span data-zh="">正迅速删除相关数据；承诺不用标题数据训练模型</span><span data-en="">Deleting the data rapidly; pledges not to use title data for model training</span></dd></dl>
+<div class="u26-block"><b><span data-zh="">为什么值得看</span><span data-en="">Why it matters</span></b><p><span data-zh="">聊天标题往往由模型自动生成，却可能带出提示词里的敏感信息；网页地址和位置则可能暴露使用场景。这次事件说明隐私边界不仅取决于模型训练，也取决于产品在后台把什么数据交给了哪些合作方。</span><span data-en="">Chat titles are often auto-generated yet can carry sensitive details from prompts, while web addresses and location can expose context. The incident shows privacy boundaries depend not only on model training but on what the product hands to which partners behind the scenes.</span></p></div>
+<div class="u26-block u26-boundary"><b><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></b><p><span data-zh="">信息来自 Anthropic 的公开说明与 IT之家报道，未见独立审计或监管调查结论；Sift 的删除与“不用于训练”承诺为 Sift 口径，本站无法核验删除完成度。报道称移动端在授权位置权限时，Sift 可能通过 2025 年 9 月至 2026 年 7 月期间的 App 收集设备位置；这不等于已确认所有用户都受影响。</span><span data-en="">The details come from Anthropic’s statement and IT之家’s report, with no independent audit or regulatory finding. Sift’s deletion and “not used for training” commitments are its own statements, and deletion completion cannot be verified here. The report says Sift may have collected device location through mobile apps between September 2025 and July 2026 when location permission was granted; that does not mean every user was affected.</span></p></div>
+<p class="u26-src"><span data-zh="">来源：</span><span data-en="">Sources: </span><a href="https://www.ithome.com/1/050/742.htm" rel="noopener" target="_blank"><span data-zh="">IT之家报道</span><span data-en="">IT之家 report</span></a> · <a href="https://specul.com/news/anthropic-sift-data-sharing.html" rel="noopener" target="_blank"><span data-zh="">新闻详情</span><span data-en="">Full story</span></a></p>
+</article>
+<article class="u26-card" id="taskling">
+<div class="u26-meta"><span class="u26-badge">2026-12-31</span><span class="u26-tag"><span data-zh="">Agent 工作台</span><span data-en="">Agent workspace</span></span></div>
+<h2><span data-zh="">Arcee 发布 Taskling Beta：多模型并行 Agent 桌面包，用独立 Git worktree 隔开改动</span><span data-en="">Arcee releases Taskling beta: a multi-model desktop app that isolates parallel agents in separate Git worktrees</span></h2>
+<p class="u26-p"><span data-zh="">Arcee AI 发布 Taskling 公开测试版：原生桌面应用，可让多个 Agent 在独立 Git worktree 里并行改代码、跑测试、出预览，并把问题与审批汇总到 Inbox；支持 Codex、Grok 订阅以及 Arcee 推理服务或本地自托管模型，可在会话内切换模型。首批支持 macOS（Apple silicon，macOS 14+）与 Ubuntu 24.04 x86-64。</span><span data-en="">Arcee AI released Taskling in public beta: a native desktop app that lets multiple agents work in parallel inside separate Git worktrees, run tests and previews, and collect questions and approvals in an Inbox. It supports Codex and Grok subscriptions plus Arcee’s inference service or self-hosted compatible models, and you can switch models inside a session. Initial support is macOS on Apple silicon (macOS 14+) and Ubuntu 24.04 x86-64.</span></p>
+<dl class="u26-dl"><dt><span data-zh="">核心能力</span><span data-en="">Core features</span></dt><dd><span data-zh="">多个 Agent 并行任务；每个 Agent 在独立 Git worktree 改代码，互不覆盖</span><span data-en="">Multiple agents run in parallel; each works in its own Git worktree so changes do not overwrite one another</span></dd><dt><span data-zh="">会话内容</span><span data-en="">Session view</span></dt><dd><span data-zh="">一个会话聚合对话、代码改动、测试结果与预览；项目列表常驻</span><span data-en="">A session combines conversation, code changes, test results and previews; the project list stays visible</span></dd><dt><span data-zh="">模型接入</span><span data-en="">Model access</span></dt><dd><span data-zh="">Codex（ChatGPT 订阅）、Grok 订阅、Arcee 推理服务与兼容自托管模型；会话内可切换</span><span data-en="">Codex via ChatGPT subscription, Grok subscription, Arcee inference service and compatible self-hosted models; switchable within a session</span></dd><dt><span data-zh="">平台与阶段</span><span data-en="">Platform and stage</span></dt><dd><span data-zh="">公开测试版；macOS 14+（Apple silicon）与 Ubuntu 24.04 x86-64</span><span data-en="">Public beta; macOS 14+ on Apple silicon and Ubuntu 24.04 x86-64</span></dd></dl>
+<div class="u26-block"><b><span data-zh="">为什么值得看</span><span data-en="">Why it matters</span></b><p><span data-zh="">当多个 Agent 同时改一个仓库时，冲突和不可见的改动比模型能力更先让人头疼；用 Git worktree 做隔离、把审批收进统一 Inbox，是把多 Agent 从演示推进到日常工程的一种务实做法。</span><span data-en="">When several agents edit one repository at once, conflicts and invisible changes become a bigger headache than raw model capability; isolating work in Git worktrees and centralising approvals in an Inbox is a practical step from agent demos toward everyday engineering.</span></p></div>
+<div class="u26-block u26-boundary"><b><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></b><p><span data-zh="">Taskling 处于公开测试阶段，首批只支持 macOS（Apple silicon）与 Ubuntu 24.04 x86-64，未提供 Windows 版；官方未给出稳定性或安全保证，接入订阅与自托管模型时仍需自行确认数据流向与权限。页面提到的审批模式与自动清理等功能属于产品说明，实际行为以当前版本为准。</span><span data-en="">Taskling is in public beta, initially limited to macOS on Apple silicon and Ubuntu 24.04 x86-64, with no Windows build. The company gives no stability or security guarantee, and data flows and permissions still need checking when connecting subscriptions or self-hosted models. Approval modes and automatic cleanup described on the page are product notes; behaviour depends on the current build.</span></p></div>
+<p class="u26-src"><span data-zh="">来源：</span><span data-en="">Sources: </span><a href="https://www.arcee.ai/blog/taskling" rel="noopener" target="_blank"><span data-zh="">Arcee 官方博客</span><span data-en="">Arcee official blog</span></a> · <a href="https://specul.com/news/taskling.html" rel="noopener" target="_blank"><span data-zh="">新闻详情</span><span data-en="">Full story</span></a></p>
+</article>
+<article class="u26-card" id="hf-ard-1-0-banyan">
+<div class="u26-meta"><span class="u26-badge">2026-12-31</span><span class="u26-tag"><span data-zh="">Agent 协议</span><span data-en="">Agent protocol</span></span></div>
+<h2><span data-zh="">Hugging Face 发布 ARD 1.0 与 Banyan：让 Agent 在运行时发现数据与工具</span><span data-en="">Hugging Face releases ARD 1.0 and Banyan: letting agents discover tools and data at runtime</span></h2>
+<p class="u26-p"><span data-zh="">Hugging Face 发布 Agentic Resource Discovery（ARD）1.0 规范与参考实现 Banyan：资源发布方在站点放 `/.well-known/ai-catalog.json` 并响应基础 `POST /search`，Agent 在运行时发现工具与数据；Banyan 基于 ARD 与 Open Knowledge Format，索引 125,000+ 公共变量，提供无需 API key 的远程 MCP endpoint（工具 search_datasets）。</span><span data-en="">Hugging Face published the Agentic Resource Discovery (ARD) 1.0 specification and a reference implementation called Banyan: publishers place a /.well-known/ai-catalog.json catalogue and answer a basic POST /search request so agents can discover tools and data at runtime. Banyan builds on ARD and Open Knowledge Format, indexes more than 125,000 public variables, and offers a remote MCP endpoint with a search_datasets tool and no API key required.</span></p>
+<dl class="u26-dl"><dt><span data-zh="">ARD 1.0</span><span data-en="">ARD 1.0</span></dt><dd><span data-zh="">注册表发布 /.well-known/ai-catalog.json，并响应基础 POST /search 请求</span><span data-en="">Registries publish /.well-known/ai-catalog.json and answer a basic POST /search request</span></dd><dt><span data-zh="">Banyan</span><span data-en="">Banyan</span></dt><dd><span data-zh="">基于 ARD + Open Knowledge Format；索引 125,000+ 公共变量，描述数据源而非复制数据表</span><span data-en="">Built on ARD and Open Knowledge Format; indexes 125,000+ public variables, describing datasets rather than copying tables</span></dd><dt><span data-zh="">MCP 入口</span><span data-en="">MCP endpoint</span></dt><dd><span data-zh="">https://huggingface-banyan-search.hf.space/mcp；远程 Streamable HTTP，工具 search_datasets，无需 API key</span><span data-en="">https://huggingface-banyan-search.hf.space/mcp; remote Streamable HTTP, search_datasets tool, no API key required</span></dd><dt><span data-zh="">发布</span><span data-en="">Published</span></dt><dd><span data-zh="">Hugging Face 官方博客，2026-12-31</span><span data-en="">Hugging Face official blog, 31 December 2026</span></dd></dl>
+<div class="u26-block"><b><span data-zh="">为什么值得看</span><span data-en="">Why it matters</span></b><p><span data-zh="">MCP 解决的是「已经知道某个工具怎么接」，ARD 想解决「还没找到该用哪个资源」：把目录放在标准路径、用简单的搜索协议暴露出来，Agent 才有可能在运行时按任务找数据，而不是把所有工具事先硬编码。</span><span data-en="">MCP solves how to call a tool you already know about; ARD aims at finding the right resource in the first place. Publishing a catalogue at a standard path and exposing a simple search protocol could let agents discover data at runtime instead of hardcoding every tool up front.</span></p></div>
+<div class="u26-block u26-boundary"><b><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></b><p><span data-zh="">官方博客说明的是 ARD 1.0 与 Banyan 的设计和参考实现，未在文中写明规范许可证；MCP endpoint 免 API key 是博客给出的演示口径，不等同生产 SLA 或无限额度。索引覆盖的是公开数据集变量，不包含私有数据；发现结果仍需调用方核对数据许可与质量。</span><span data-en="">The blog describes ARD 1.0 and Banyan’s design and reference implementation but does not state a specification licence. The no-API-key MCP endpoint is a demo detail, not an SLA or unlimited quota. Coverage is limited to public dataset variables, not private data, and callers still need to verify licences and data quality.</span></p></div>
+<p class="u26-src"><span data-zh="">来源：</span><span data-en="">Sources: </span><a href="https://huggingface.co/blog/agentic-resource-discovery" rel="noopener" target="_blank"><span data-zh="">Hugging Face 官方博客</span><span data-en="">Hugging Face official blog</span></a> · <a href="https://huggingface-banyan-search.hf.space/mcp" rel="noopener" target="_blank"><span data-zh="">Banyan MCP endpoint</span><span data-en="">Banyan MCP endpoint</span></a> · <a href="https://specul.com/news/hf-ard-1-0-banyan.html" rel="noopener" target="_blank"><span data-zh="">新闻详情</span><span data-en="">Full story</span></a></p>
+</article>
+</div>
+<p class="u26-note"><b>下一步：</b><a href="index.html">回到工具站看全部条目</a> → <a href="2026.html">看 2026 增补</a></p>
+</div></section>
+</main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and privacy">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</nav>
+<script src="lazy-list.js?v=3c72320d17e7" defer></script>
+</body>
+</html>
