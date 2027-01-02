@@ -27,6 +27,24 @@
   .hs-spot .hs-copy h2 { font-size: clamp(20px, 5vw, 26px); }
 }
 
+/* ── 首页 SpecForge 自研工具图卡（2027-01-02）────────────────────────────
+   放在 Harness 图卡上方，同样左大图右说明；图片为实际工作台的 01 西柚气泡
+   风格产品图，中英各一张。 */
+.forge-spot.section { padding-top: 8px; padding-bottom: 14px; }
+.forge-spot + .hs-spot.section { padding-top: 24px; }
+.forge-spot .hs-figure { background: #FFF8EC; }
+.forge-spot .hs-figure .forge-img-en,
+.forge-spot .hs-figure .forge-img-zh-dark,
+.forge-spot .hs-figure .forge-img-en-dark { display: none; }
+html[data-lang="en"] .forge-spot .hs-figure .forge-img-zh { display: none; }
+html[data-lang="en"] .forge-spot .hs-figure .forge-img-en { display: block; }
+html:not([data-theme="light"]) .forge-spot .hs-figure .forge-img-zh { display: none; }
+html:not([data-theme="light"]) .forge-spot .hs-figure .forge-img-zh-dark { display: block; }
+html[data-lang="en"]:not([data-theme="light"]) .forge-spot .hs-figure .forge-img-en { display: none; }
+html[data-lang="en"]:not([data-theme="light"]) .forge-spot .hs-figure .forge-img-en-dark { display: block; }
+.forge-spot .hs-foot { gap: 8px 14px; }
+.forge-spot .hs-meta { color: var(--ink-faint); font-size: var(--fs-micro); font-weight: 600; line-height: 1.4; }
+
 /* ── 首页按需求找 + 重点对比（2026-12-29）────────────────────────────── */
 .need-first .need-head, .cmp-spot .cmp-head { max-width: 880px; margin-bottom: 18px; }
 .need-first h2, .cmp-spot h2 { margin: 0 0 .45em; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.18; letter-spacing: -.015em; }
